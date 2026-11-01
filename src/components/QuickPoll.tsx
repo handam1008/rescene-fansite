@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { quickPoll } from "@/data/quick-poll";
+import { currentPoll } from "@/data/quick-poll";
 import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/config";
 import { createClient } from "@/lib/supabase/client";
@@ -24,7 +24,6 @@ function voterId() {
   }
 }
 
-const choiceKey = `rescene-poll-${quickPoll.id}`;
 
 /**
  * 홈 화면 원클릭 투표 (0017 SQL). 로그인 없이 누르면 바로 결과(%)가 보이고, 다시 누르면 고른 걸 바꿈.
@@ -32,6 +31,9 @@ const choiceKey = `rescene-poll-${quickPoll.id}`;
  */
 export default function QuickPoll() {
   const { m, locale } = useI18n();
+  // 발매 시각이 지나면 질문이 바뀜 (홈은 5분마다 새로 만들어지고, 열어 둔 화면도 다음 표시 때 바뀜)
+  const quickPoll = currentPoll();
+  const choiceKey = `rescene-poll-${quickPoll.id}`;
   const [mine, setMine] = useState<string | null>(null);
   const [rows, setRows] = useState<Row[] | null>(null);
   const [pending, setPending] = useState(false);
@@ -53,7 +55,7 @@ export default function QuickPoll() {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [choiceKey, quickPoll.id]);
 
   if (!isSupabaseConfigured) return null;
 
