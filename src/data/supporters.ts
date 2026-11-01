@@ -7,4 +7,8 @@ export const supporters: { name: string; url: string }[] = [
   { name: "리센느도감", url: "https://www.youtube.com/@rescene_dex" },
   // 2026-10-31 유튜브 커뮤니티 글
   { name: "햇살메이", url: "https://www.youtube.com/channel/UCygkMhHKRwT7xdauWIsTq9A" },
+  // 2026-10-31 영상 설명란·고정 댓글 소개 약속 (메일)
+  { name: "까엉이", url: "https://www.youtube.com/channel/UCbpiJk2RgrBopiikvDlkN1g" },
+  // 2026-11-01 소개 영상 요청 (메일, @리센느썰툰)
+  { name: "썰센느", url: "https://www.youtube.com/channel/UCswgsqlk2Ou4aW7WTIF-loQ" },
 ];
