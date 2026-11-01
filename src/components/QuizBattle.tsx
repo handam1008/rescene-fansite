@@ -73,7 +73,7 @@ export default function QuizBattle() {
   const [lbKey, setLbKey] = useState(0);
   /** 로그인한 회원 (랭킹은 회원만). undefined = 확인 중 */
   const [me, setMe] = useState<{ id: string; nickname: string } | null | undefined>(undefined);
-  const [saved, setSaved] = useState(false);
+  const [saved, setSaved] = useState<null | "ok" | "fail">(null);
   /** 비회원이 시작을 누르면 띄우는 "회원가입하면 기록이 남아요" 안내. 고른 동작을 기억했다가 그냥 진행하면 실행 */
   const [gate, setGate] = useState<null | "match" | "solo">(null);
   const [muted, setMutedState] = useState(false);
@@ -86,7 +86,8 @@ export default function QuizBattle() {
   }, []);
 
   const quiz = useMemo(() => (seed ? buildQuiz(seed, locale, m) : []), [seed, locale, m]);
-  const displayName = cleanName(name) || b.nicknamePlaceholder;
+  // 회원은 회원 닉네임으로 고정 (랭킹·상대 화면·기록 모두 같은 이름), 비회원만 직접 정함
+  const displayName = (me ? me.nickname : cleanName(name)) || b.nicknamePlaceholder;
 
   const track = useCallback(
     (state: Person["state"]) => lobby.current?.track({ name: displayName, state, since: Date.now() }),
@@ -107,8 +108,6 @@ export default function QuizBattle() {
       const { data: p } = await client.from("profiles").select("nickname").eq("id", data.user.id).maybeSingle();
       const nickname = cleanName(String(p?.nickname ?? ""));
       setMe({ id: data.user.id, nickname });
-      // 이름을 따로 정한 적 없으면 닉네임으로
-      setName((cur) => cur || nickname);
     });
     const ch = client.channel(BATTLE_LOBBY, { config: { presence: { key: myId.current } } });
     ch.on("presence", { event: "sync" }, () => {
@@ -157,7 +156,7 @@ export default function QuizBattle() {
     submitted.current = false;
     logged.current = false;
     resultPlayed.current = false;
-    setSaved(false);
+    setSaved(null);
     setQi(0);
     setAnswers([]);
     setFeedback(null);
@@ -359,7 +358,7 @@ export default function QuizBattle() {
       createClient()
         .rpc("submit_quiz_score", { p_score: score, p_ms: totalMs, p_mode: solo ? "solo" : "duel", p_won: won })
         .then(({ error }) => {
-          if (!error) setSaved(true);
+          setSaved(error ? "fail" : "ok");
           setLbKey((k) => k + 1);
         });
     },
@@ -549,14 +548,16 @@ export default function QuizBattle() {
           <label className="block space-y-1">
             <span className="text-sm font-semibold">{b.nickname}</span>
             <input
-              value={name}
+              value={me ? displayName : name}
               onChange={(e) => saveName(e.target.value)}
               maxLength={12}
               placeholder={b.nicknamePlaceholder}
-              disabled={phase === "searching"}
-              className={inputClass}
+              disabled={phase === "searching" || !!me}
+              readOnly={!!me}
+              className={`${inputClass} ${me ? "bg-lilac-50 text-ink-soft" : ""}`}
             />
           </label>
+          {me && <p className="mt-1 text-xs text-ink-soft">{b.nicknameMember}</p>}
           <p className="mt-3 text-xs text-ink-soft">{b.rules}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {phase === "lobby" ? (
@@ -793,7 +794,11 @@ export default function QuizBattle() {
             </Link>
           </p>
         ) : (
-          saved && <p className="mt-3 text-sm font-semibold text-emerald-700">✓ {b.lbSaved}</p>
+          saved && (
+            <p className={`mt-3 text-sm font-semibold ${saved === "ok" ? "text-emerald-700" : "text-red-600"}`}>
+              {saved === "ok" ? `✓ ${b.lbSaved}` : b.lbSaveFailed}
+            </p>
+          )
         )}
         <ShareButtons text={fmt(b.shareText, { score })} path="/battle" className="mt-4 justify-center" />
       </section>
