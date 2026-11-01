@@ -497,26 +497,16 @@ export const schedule: ScheduleEvent[] = [
     place: "안원잘부 몰 (helloiamwoni.com)",
     link: "https://helloiamwoni.com/",
   },
-  // 화요일(11/3) 또는 금요일(11/6) 중 하루에 업로드 → 두 날 모두 미확정으로 표시. 올라오면 실제 날짜 하나만 남기기
+  // 예고(11/3 또는 11/6)보다 이른 11/1 에 업로드됨. 이후 약 3주 휴재
   {
-    id: "2026-11-03-anwonjalbu",
-    date: "2026-11-03T19:00:00+09:00",
-    tentative: true,
-    title: "[안원잘부] 새 영상 업로드 (11/3 또는 11/6)",
-    i18n: { ja: "[안원잘부] 新しい動画公開（11/3または11/6）", en: "[안원잘부] New video (Nov 3 or Nov 6)" },
+    id: "2026-11-01-anwonjalbu",
+    date: "2026-11-01T00:00:00+09:00",
+    allDay: true,
+    title: "[안원잘부] 원이를 찾아서 (특별편)",
+    i18n: { ja: "[안원잘부] ウォニを探して（特別編）", en: "[안원잘부] Finding Woni (special)" },
     type: "content",
     place: "유튜브 안녕하세요원이입니다잘부탁드립니다 · 이후 약 3주 휴재(컴백 활동·연말 무대 준비)",
-    link: "https://www.youtube.com/@helloiamwoninicetomeetyou",
-  },
-  {
-    id: "2026-11-06-anwonjalbu",
-    date: "2026-11-06T19:00:00+09:00",
-    tentative: true,
-    title: "[안원잘부] 새 영상 업로드 (11/3 또는 11/6)",
-    i18n: { ja: "[안원잘부] 新しい動画公開（11/3または11/6）", en: "[안원잘부] New video (Nov 3 or Nov 6)" },
-    type: "content",
-    place: "유튜브 안녕하세요원이입니다잘부탁드립니다 · 이후 약 3주 휴재(컴백 활동·연말 무대 준비)",
-    link: "https://www.youtube.com/@helloiamwoninicetomeetyou",
+    link: "https://www.youtube.com/watch?v=Ky4R8o5cTKQ",
   },
 ];
 
