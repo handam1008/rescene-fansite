@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 
 type NotificationRow = {
   id: number;
-  type: "comment" | "inquiry";
+  type: "comment" | "inquiry" | "reply";
   post_id: number | null;
   created_at: string;
   read_at: string | null;
@@ -61,16 +61,16 @@ export default async function NotificationsPage() {
                 href={n.type === "inquiry" ? "/contact" : n.post_id ? `/board/${n.post_id}` : "/board"}
                 className={`flex items-start gap-3 px-4 py-3 text-sm hover:bg-lilac-50 ${n.read_at ? "" : "bg-lilac-50"}`}
               >
-                <span aria-hidden>{n.type === "inquiry" ? "📮" : "💬"}</span>
+                <span aria-hidden>{n.type === "inquiry" ? "📮" : n.type === "reply" ? "↩️" : "💬"}</span>
                 <span className="min-w-0 flex-1">
                   {n.type === "inquiry" ? (
                     m.notice.inquiryReply
                   ) : (
                     <>
                       <b>{n.actor?.nickname ?? m.notice.someone}</b>
-                      {m.notice.commentMid}
+                      {n.type === "reply" ? m.notice.replyMid : m.notice.commentMid}
                       <b className="text-lilac-700">{fmt(m.notice.commentQuote, { t: n.post?.title ?? m.notice.deletedPost })}</b>
-                      {m.notice.commentEnd}
+                      {n.type === "reply" ? m.notice.replyEnd : m.notice.commentEnd}
                     </>
                   )}
                   <span className="mt-0.5 block text-xs text-ink-soft">{formatFullDateTime(n.created_at)}</span>

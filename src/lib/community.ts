@@ -124,7 +124,7 @@ export async function getPost(id: number) {
     supabase.from("posts").select(`*, profiles(${PROFILE_COLUMNS})`).eq("id", id).maybeSingle(),
     supabase
       .from("comments")
-      .select(`id, user_id, content, created_at, profiles(${PROFILE_COLUMNS})`)
+      .select(`id, parent_id, user_id, content, created_at, profiles(${PROFILE_COLUMNS})`)
       .eq("post_id", id)
       .order("created_at", { ascending: true }),
     getMyReaction(id),

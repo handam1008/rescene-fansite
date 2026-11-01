@@ -106,6 +106,8 @@ const ko = {
     commentMid: "님이 내 글 ",
     commentQuote: "‘{t}’",
     commentEnd: "에 댓글을 남겼어요.",
+    replyMid: "님이 ",
+    replyEnd: "에 남긴 내 댓글에 답글을 달았어요.",
     inquiryReply: "운영자가 내 문의에 답변했어요.",
   },
   error: {
@@ -228,6 +230,8 @@ const ja: AccountMessages = {
     commentMid: "さんがあなたの投稿",
     commentQuote: "「{t}」",
     commentEnd: "にコメントしました。",
+    replyMid: "さんが",
+    replyEnd: "でのあなたのコメントに返信しました。",
     inquiryReply: "管理者があなたのお問い合わせに返信しました。",
   },
   error: {
@@ -348,6 +352,8 @@ const en: AccountMessages = {
     commentMid: " commented on your post ",
     commentQuote: "‘{t}’",
     commentEnd: ".",
+    replyMid: " replied to your comment on ",
+    replyEnd: ".",
     inquiryReply: "The admin replied to your message.",
   },
   error: {

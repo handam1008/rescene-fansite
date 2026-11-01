@@ -168,6 +168,8 @@ export type ReportReason = "idol" | "abuse" | "rumor" | "spam" | "adult" | "priv
 
 export type PostComment = {
   id: number;
+  /** 답글이면 원 댓글 id (0023) */
+  parent_id?: number | null;
   user_id: string;
   content: string;
   created_at: string;
