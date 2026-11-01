@@ -135,6 +135,7 @@ async function SummarySection() {
   return (
     <section className="space-y-4">
       <AdminOnlineCount />
+      <SiteStatsSection />
       <h2 className={sectionTitle}>한눈에 보기</h2>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {tiles.map((t) => (
@@ -146,6 +147,109 @@ async function SummarySection() {
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/* ───────── 방문 통계: 하루 방문자·최대 동접 (0024 SQL) ───────── */
+
+type SiteStatRow = { day: string; visitors: number; peak: number; peak_at: string | null };
+
+function shortDay(day: string) {
+  const [y, m, d] = day.split("-").map(Number);
+  const w = "일월화수목금토"[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+  return `${m}/${d} (${w})`;
+}
+
+function peakTime(iso: string | null) {
+  if (!iso) return "";
+  return new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", hour: "numeric", minute: "2-digit" }).format(new Date(iso));
+}
+
+async function SiteStatsSection() {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("admin_site_stats", { p_days: 400 });
+  if (error || !Array.isArray(data)) {
+    return (
+      <section className="card p-4 text-sm text-ink-soft">
+        📈 방문 통계를 불러오지 못했어요. (0024 SQL을 실행했는지 확인)
+      </section>
+    );
+  }
+  const rows: SiteStatRow[] = data.map((r) => ({
+    day: String(r.day),
+    visitors: Number(r.visitors) || 0,
+    peak: Number(r.peak) || 0,
+    peak_at: r.peak_at ?? null,
+  }));
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
+  const todayRow = rows.find((r) => r.day === today);
+  const best = <K extends "visitors" | "peak">(k: K) =>
+    rows.reduce<SiteStatRow | null>((a, r) => (r[k] > 0 && (!a || r[k] > a[k]) ? r : a), null);
+  const bestVisitors = best("visitors");
+  const bestPeak = best("peak");
+  const total = rows.reduce((sum, r) => sum + r.visitors, 0);
+  const recent = rows.slice(0, 30);
+  const maxVisitors = Math.max(1, ...recent.map((r) => r.visitors));
+
+  const tiles = [
+    { label: "오늘 최대 동접", value: todayRow?.peak ?? 0, note: todayRow?.peak_at ? peakTime(todayRow.peak_at) : "" },
+    { label: "역대 최대 동접", value: bestPeak?.peak ?? 0, note: bestPeak ? `${shortDay(bestPeak.day)} ${peakTime(bestPeak.peak_at)}` : "" },
+    { label: "하루 최대 방문자", value: bestVisitors?.visitors ?? 0, note: bestVisitors ? shortDay(bestVisitors.day) : "" },
+    { label: "누적 방문자", value: total, note: rows.length ? `${shortDay(rows[rows.length - 1].day)}부터` : "" },
+  ];
+
+  return (
+    <section className="space-y-3">
+      <h2 className={sectionTitle}>📈 방문 통계</h2>
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {tiles.map((t) => (
+          <li key={t.label} className="card p-4">
+            <p className="text-xs text-ink-soft">{t.label}</p>
+            <p className="mt-1 text-2xl font-extrabold tabular-nums">{t.value.toLocaleString("ko-KR")}</p>
+            {t.note && <p className="mt-0.5 text-[11px] text-ink-soft">{t.note}</p>}
+          </li>
+        ))}
+      </ul>
+      {recent.length > 0 && (
+        <details className="card p-4 text-sm">
+          <summary className="cursor-pointer font-bold">최근 {recent.length}일 보기</summary>
+          <table className="mt-3 w-full tabular-nums">
+            <thead>
+              <tr className="text-left text-xs text-ink-soft">
+                <th className="py-1 font-semibold">날짜</th>
+                <th className="py-1 font-semibold">방문자</th>
+                <th className="py-1 text-right font-semibold">최대 동접</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-lilac-100">
+              {recent.map((r) => (
+                <tr key={r.day}>
+                  <td className="whitespace-nowrap py-1.5 pr-3">{shortDay(r.day)}</td>
+                  <td className="w-full py-1.5 pr-3">
+                    <span className="flex items-center gap-2">
+                      <span className="inline-block h-2 bg-lilac-300" style={{ width: `${(r.visitors / maxVisitors) * 70}%` }} aria-hidden />
+                      {r.visitors.toLocaleString("ko-KR")}
+                    </span>
+                  </td>
+                  <td className="whitespace-nowrap py-1.5 text-right">
+                    {r.peak ? (
+                      <>
+                        {r.peak}명 <span className="text-[11px] text-ink-soft">{peakTime(r.peak_at)}</span>
+                      </>
+                    ) : (
+                      <span className="text-ink-soft">-</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-2 text-[11px] text-ink-soft">
+            방문자는 한 브라우저당 하루 1번(한국 시간). 최대 동접은 사이트를 열어 둔 화면(탭) 수의 하루 최고치이고, 기록은 이 기능을 넣은 날부터 쌓여요.
+          </p>
+        </details>
+      )}
     </section>
   );
 }

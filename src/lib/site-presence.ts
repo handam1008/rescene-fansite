@@ -18,6 +18,39 @@ let subscribed = false;
 let currentPath = "";
 const listeners = new Set<Listener>();
 let people: OnlinePerson[] = [];
+let myKey = "";
+
+// 하루 최대 동접 기록 (0024 SQL): 채널에 있는 사람 중 키가 가장 작은 한 명(대표)만 서버에 알려서 요청이 몰리지 않게
+let reportedMax = 0;
+let reportedDay = "";
+let peakTimer: ReturnType<typeof setTimeout> | null = null;
+
+function kstDay() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
+}
+
+function maybeReportPeak(keys: string[]) {
+  if (!keys.length || [...keys].sort()[0] !== myKey) return;
+  const day = kstDay();
+  if (day !== reportedDay) {
+    reportedDay = day;
+    reportedMax = 0;
+  }
+  if (people.length <= reportedMax) return;
+  // 페이지를 막 옮기거나 들락날락할 때 잠깐 튀는 숫자는 빼고, 3초 동안 유지된 숫자만
+  if (peakTimer) clearTimeout(peakTimer);
+  peakTimer = setTimeout(() => {
+    peakTimer = null;
+    const n = people.length;
+    if (n <= reportedMax) return;
+    reportedMax = n;
+    void createClient()
+      .rpc("record_online_peak", { p_n: n })
+      .then(({ error }) => {
+        if (error) reportedMax = 0; // 실패하면 다음 변화 때 다시
+      });
+  }, 3000);
+}
 
 function emit() {
   listeners.forEach((l) => l(people));
@@ -26,6 +59,7 @@ function emit() {
 function ensureChannel() {
   if (channel) return channel;
   const key = crypto.randomUUID();
+  myKey = key;
   channel = createClient().channel(CHANNEL, { config: { presence: { key } } });
   channel.on("presence", { event: "sync" }, () => {
     const state = channel!.presenceState<OnlinePerson>();
@@ -35,6 +69,7 @@ function ensureChannel() {
       return last ? [{ path: String(last.path ?? "/"), since: Number(last.since) || 0 }] : [];
     });
     emit();
+    maybeReportPeak(Object.keys(state));
   });
   channel.subscribe((s) => {
     if (s === "SUBSCRIBED") {
