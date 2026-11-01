@@ -152,6 +152,9 @@ export const schedule: ScheduleEvent[] = [
     important: true,
     place: "각종 음원 사이트",
     link: "https://www.mediapen.com/news/view/1132218",
+    // 18:00 뮤직비디오 공개 → 30분 전부터 "곧 LIVE", 1시간 동안 LIVE 줄 (공식 유튜브 채널로 연결)
+    endDate: "2026-11-03T19:00:00+09:00",
+    live: "https://www.youtube.com/@RESCENE_official",
   },
 
   // ── 방송 출연 ──
@@ -186,6 +189,9 @@ export const schedule: ScheduleEvent[] = [
     important: true,
     place: "블루스퀘어 우리WON뱅킹홀",
     link: "https://gall.dcinside.com/mgallery/board/view/?id=rescene1&no=781241",
+    // 생중계 채널은 아직 발표 전이라 공식 유튜브 라이브 탭으로 연결. 다른 곳에서 중계하면 /admin "라이브" 탭에서 그 주소로 추가
+    endDate: "2026-11-03T21:30:00+09:00",
+    live: "https://www.youtube.com/@RESCENE_official/live",
   },
   {
     id: "2026-11-03-idols-table",
