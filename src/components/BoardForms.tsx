@@ -235,27 +235,32 @@ export function PostForm({
   );
 }
 
-export function CommentForm({ postId }: { postId: number }) {
+export function CommentForm({ postId, parentId, placeholder, onDone }: { postId: number; parentId?: number; placeholder?: string; onDone?: () => void }) {
   const { m } = useI18n();
   const [state, formAction, pending] = useActionState<FormState, FormData>(addComment, undefined);
   const formRef = useRef<HTMLFormElement>(null);
 
   // 댓글이 등록되면 입력창 비우기
   useEffect(() => {
-    if (state && !state.error) formRef.current?.reset();
-  }, [state]);
+    if (state && !state.error) {
+      formRef.current?.reset();
+      onDone?.();
+    }
+  }, [state, onDone]);
 
   return (
     <form ref={formRef} action={formAction} className="space-y-2">
       <input type="hidden" name="postId" value={postId} />
+      {parentId && <input type="hidden" name="parentId" value={parentId} />}
       <div className="flex gap-2">
         <textarea
           name="content"
           required
           maxLength={1000}
-          rows={3}
+          rows={parentId ? 2 : 3}
+          autoFocus={Boolean(parentId)}
           className={`${inputClass} flex-1 resize-none`}
-          placeholder={m.board.commentPlaceholder}
+          placeholder={placeholder ?? m.board.commentPlaceholder}
         />
         <button type="submit" disabled={pending} className={`${buttonClass} w-20 shrink-0`}>
           {pending ? "…" : m.board.post}

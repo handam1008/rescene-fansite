@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import type { PostComment } from "@/types";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import BoardList from "@/components/BoardList";
 import BanNotice from "@/components/BanNotice";
 import { CommentForm } from "@/components/BoardForms";
+import ReplyBox from "@/components/ReplyBox";
 import Nickname from "@/components/Nickname";
 import PostReactions from "@/components/PostReactions";
 import ShareButtons from "@/components/ShareButtons";
@@ -57,6 +59,34 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
   const newPath = member ? `/board/new?member=${member.slug}` : "/board/new";
   const writeHref = user ? newPath : `/login?next=${encodeURIComponent(newPath)}`;
   const images = post.image_paths ?? [];
+
+  // 댓글 → 답글 묶기 (답글은 원 댓글 아래, 시간순)
+  const topComments = comments.filter((c) => !c.parent_id);
+  const repliesOf = new Map<number, PostComment[]>();
+  comments.filter((c) => c.parent_id).forEach((c) => repliesOf.set(c.parent_id!, [...(repliesOf.get(c.parent_id!) ?? []), c]));
+  const CommentRow = ({ c, reply = false }: { c: PostComment; reply?: boolean }) => (
+    <div className="flex flex-col gap-1 px-4 py-2.5 text-sm sm:flex-row sm:gap-4 sm:px-5">
+      <span className="flex shrink-0 items-start gap-1 font-semibold sm:w-36">
+        {reply && <span aria-hidden className="text-lilac-400">↳</span>}
+        <Nickname author={c.profiles} />
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="break-words whitespace-pre-wrap">{c.content}</p>
+        {isTranslationEnabled && needsTranslation(c.content, locale) && <TranslateButton kind="comment" id={c.id} />}
+        {!reply && user && !user.bannedUntil && <ReplyBox postId={post.id} parentId={c.id} name={c.profiles?.nickname ?? m.home.unknownUser} />}
+      </div>
+      <span className="flex shrink-0 items-start gap-2 text-xs text-ink-soft">
+        {formatFullDateTime(c.created_at).slice(5)}
+        {(user?.id === c.user_id || user?.isAdmin) && (
+          <form action={deleteComment}>
+            <input type="hidden" name="id" value={c.id} />
+            <input type="hidden" name="postId" value={post.id} />
+            <button type="submit" aria-label={m.board.deleteComment} className="hover:text-ink">✕</button>
+          </form>
+        )}
+      </span>
+    </div>
+  );
 
   return (
     <div className="space-y-6">
@@ -186,23 +216,15 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
         </h2>
         {comments.length > 0 && (
           <ul>
-            {comments.map((c) => (
-              <li key={c.id} className="flex flex-col gap-1 border-b border-lilac-100 px-4 py-2.5 text-sm sm:flex-row sm:gap-4 sm:px-5">
-                <Nickname author={c.profiles} className="shrink-0 font-semibold sm:w-36" />
-                <div className="min-w-0 flex-1">
-                  <p className="break-words whitespace-pre-wrap">{c.content}</p>
-                  {isTranslationEnabled && needsTranslation(c.content, locale) && <TranslateButton kind="comment" id={c.id} />}
-                </div>
-                <span className="flex shrink-0 items-start gap-2 text-xs text-ink-soft">
-                  {formatFullDateTime(c.created_at).slice(5)}
-                  {(user?.id === c.user_id || user?.isAdmin) && (
-                    <form action={deleteComment}>
-                      <input type="hidden" name="id" value={c.id} />
-                      <input type="hidden" name="postId" value={post.id} />
-                      <button type="submit" aria-label={m.board.deleteComment} className="hover:text-ink">✕</button>
-                    </form>
-                  )}
-                </span>
+            {topComments.map((c) => (
+              <li key={c.id} className="border-b border-lilac-100">
+                <CommentRow c={c} />
+                {/* 답글은 원 댓글 바로 아래에 들여 써서 */}
+                {(repliesOf.get(c.id) ?? []).map((r) => (
+                  <div key={r.id} className="border-t border-lilac-50 bg-lilac-50/60 pl-6 sm:pl-10">
+                    <CommentRow c={r} reply />
+                  </div>
+                ))}
               </li>
             ))}
           </ul>
