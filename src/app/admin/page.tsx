@@ -65,12 +65,12 @@ const KNOWN_ALBUMS = ["Re:Scene", "Dearest", "SCENEDROME", "Glow Up", "lip bomb"
 
 const TABS = [
   { key: "summary", label: "요약" },
+  { key: "stats", label: "통계" },
   { key: "board", label: "게시판" },
   { key: "members", label: "회원" },
   { key: "pokedex", label: "포카 도감" },
   { key: "live", label: "라이브" },
   { key: "inquiries", label: "문의" },
-  { key: "quiz", label: "퀴즈" },
 ] as const;
 type AdminTab = (typeof TABS)[number]["key"];
 
@@ -86,19 +86,20 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   }
 
   const { tab: rawTab, q, move } = await searchParams;
-  const tab: AdminTab = TABS.find((t) => t.key === rawTab)?.key ?? "summary";
+  // 예전 "퀴즈" 탭 주소는 통계로
+  const tab: AdminTab = TABS.find((t) => t.key === (rawTab === "quiz" ? "stats" : rawTab))?.key ?? "summary";
 
   return (
     <div className="space-y-8">
-      <PageHeader eyebrow="Admin" title="운영자" description="운영자만 볼 수 있는 화면이에요. 게시판·회원·포카 도감·라이브·문의를 관리해요." />
+      <PageHeader eyebrow="Admin" title="운영자" description="운영자만 볼 수 있는 화면이에요. 통계를 보고 게시판·회원·포카 도감·라이브·문의를 관리해요." />
 
-      <nav aria-label="운영자 메뉴" className="flex border-b-2 border-lilac-500">
+      <nav aria-label="운영자 메뉴" className="-mx-4 flex overflow-x-auto border-b-2 border-lilac-500 px-4 sm:mx-0 sm:px-0">
         {TABS.map((t) => (
           <Link
             key={t.key}
             href={t.key === "summary" ? "/admin" : `/admin?tab=${t.key}`}
             aria-current={tab === t.key ? "page" : undefined}
-            className={`px-4 py-2 text-sm font-bold ${tab === t.key ? "bg-lilac-500 text-white" : "text-ink-soft hover:text-ink"}`}
+            className={`shrink-0 whitespace-nowrap px-4 py-2 text-sm font-bold ${tab === t.key ? "bg-lilac-500 text-white" : "text-ink-soft hover:text-ink"}`}
           >
             {t.label}
           </Link>
@@ -111,7 +112,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       {tab === "pokedex" && <PokedexSection move={move} />}
       {tab === "live" && <LiveSection />}
       {tab === "inquiries" && <InquiriesSection />}
-      {tab === "quiz" && <QuizSection />}
+      {tab === "stats" && <StatsSection />}
     </div>
   );
 }
@@ -134,8 +135,6 @@ async function SummarySection() {
   ];
   return (
     <section className="space-y-4">
-      <AdminOnlineCount />
-      <SiteStatsSection />
       <h2 className={sectionTitle}>한눈에 보기</h2>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {tiles.map((t) => (
@@ -151,9 +150,37 @@ async function SummarySection() {
   );
 }
 
-/* ───────── 방문 통계: 하루 방문자·최대 동접 (0024 SQL) ───────── */
+/* ───────── 통계: 실시간 접속자 · 방문 통계 · 퀴즈 ───────── */
 
-type SiteStatRow = { day: string; visitors: number; peak: number; peak_at: string | null };
+async function StatsSection() {
+  return (
+    <div className="space-y-10">
+      <AdminOnlineCount />
+      <SiteStatsSection />
+      <QuizSection />
+    </div>
+  );
+}
+
+/* 방문 통계: 하루 방문자·최대 동접(0024)·세션 시간(0026) */
+
+type SiteStatRow = {
+  day: string;
+  visitors: number;
+  peak: number;
+  peak_at: string | null;
+  sessions: number;
+  avg: number | null;
+  median: number | null;
+};
+
+/** 초 → "2분 05초" */
+function duration(sec: number | null) {
+  if (sec === null || !Number.isFinite(sec)) return "-";
+  const m = Math.floor(sec / 60);
+  const s = Math.round(sec % 60);
+  return m ? `${m}분 ${String(s).padStart(2, "0")}초` : `${s}초`;
+}
 
 function shortDay(day: string) {
   const [y, m, d] = day.split("-").map(Number);
@@ -181,6 +208,9 @@ async function SiteStatsSection() {
     visitors: Number(r.visitors) || 0,
     peak: Number(r.peak) || 0,
     peak_at: r.peak_at ?? null,
+    sessions: Number(r.sessions) || 0,
+    avg: r.avg_seconds == null ? null : Number(r.avg_seconds),
+    median: r.median_seconds == null ? null : Number(r.median_seconds),
   }));
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
   const todayRow = rows.find((r) => r.day === today);
@@ -190,23 +220,33 @@ async function SiteStatsSection() {
   const bestPeak = best("peak");
   const total = rows.reduce((sum, r) => sum + r.visitors, 0);
   const recent = rows.slice(0, 30);
+  // 최근 7일 세션 평균 (세션 수로 가중)
+  const week = rows.slice(0, 7).filter((r) => r.sessions > 0 && r.avg !== null);
+  const weekSessions = week.reduce((n, r) => n + r.sessions, 0);
+  const weekAvg = weekSessions ? week.reduce((n, r) => n + (r.avg ?? 0) * r.sessions, 0) / weekSessions : null;
   const maxVisitors = Math.max(1, ...recent.map((r) => r.visitors));
 
-  const tiles = [
+  const tiles: { label: string; value: number | string; note: string }[] = [
     { label: "오늘 최대 동접", value: todayRow?.peak ?? 0, note: todayRow?.peak_at ? peakTime(todayRow.peak_at) : "" },
     { label: "역대 최대 동접", value: bestPeak?.peak ?? 0, note: bestPeak ? `${shortDay(bestPeak.day)} ${peakTime(bestPeak.peak_at)}` : "" },
     { label: "하루 최대 방문자", value: bestVisitors?.visitors ?? 0, note: bestVisitors ? shortDay(bestVisitors.day) : "" },
     { label: "누적 방문자", value: total, note: rows.length ? `${shortDay(rows[rows.length - 1].day)}부터` : "" },
+    {
+      label: "오늘 평균 세션 시간",
+      value: duration(todayRow?.avg ?? null),
+      note: todayRow?.sessions ? `방문 ${todayRow.sessions.toLocaleString("ko-KR")}번 · 중간값 ${duration(todayRow.median)}` : "",
+    },
+    { label: "최근 7일 평균 세션 시간", value: duration(weekAvg), note: weekSessions ? `방문 ${weekSessions.toLocaleString("ko-KR")}번` : "" },
   ];
 
   return (
     <section className="space-y-3">
       <h2 className={sectionTitle}>📈 방문 통계</h2>
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {tiles.map((t) => (
           <li key={t.label} className="card p-4">
             <p className="text-xs text-ink-soft">{t.label}</p>
-            <p className="mt-1 text-2xl font-extrabold tabular-nums">{t.value.toLocaleString("ko-KR")}</p>
+            <p className="mt-1 text-2xl font-extrabold tabular-nums">{typeof t.value === "number" ? t.value.toLocaleString("ko-KR") : t.value}</p>
             {t.note && <p className="mt-0.5 text-[11px] text-ink-soft">{t.note}</p>}
           </li>
         ))}
@@ -219,7 +259,8 @@ async function SiteStatsSection() {
               <tr className="text-left text-xs text-ink-soft">
                 <th className="py-1 font-semibold">날짜</th>
                 <th className="py-1 font-semibold">방문자</th>
-                <th className="py-1 text-right font-semibold">최대 동접</th>
+                <th className="py-1 pr-3 text-right font-semibold">최대 동접</th>
+                <th className="py-1 text-right font-semibold">평균 세션</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-lilac-100">
@@ -232,7 +273,7 @@ async function SiteStatsSection() {
                       {r.visitors.toLocaleString("ko-KR")}
                     </span>
                   </td>
-                  <td className="whitespace-nowrap py-1.5 text-right">
+                  <td className="whitespace-nowrap py-1.5 pr-3 text-right">
                     {r.peak ? (
                       <>
                         {r.peak}명 <span className="text-[11px] text-ink-soft">{peakTime(r.peak_at)}</span>
@@ -241,12 +282,13 @@ async function SiteStatsSection() {
                       <span className="text-ink-soft">-</span>
                     )}
                   </td>
+                  <td className="whitespace-nowrap py-1.5 text-right">{r.sessions ? duration(r.avg) : <span className="text-ink-soft">-</span>}</td>
                 </tr>
               ))}
             </tbody>
           </table>
           <p className="mt-2 text-[11px] text-ink-soft">
-            방문자는 한 브라우저당 하루 1번(한국 시간). 최대 동접은 사이트를 열어 둔 화면(탭) 수의 하루 최고치이고, 기록은 이 기능을 넣은 날부터 쌓여요.
+            방문자는 한 브라우저당 하루 1번(한국 시간). 최대 동접은 사이트를 열어 둔 화면(탭) 수의 하루 최고치. 세션 시간은 방문 한 번에 화면을 보고 있던 시간(다른 탭에 가 있던 시간 제외, 30분 넘게 안 보면 새 방문)이에요. 최대 동접·세션 시간은 기능을 넣은 날부터 쌓여요.
           </p>
         </details>
       )}
