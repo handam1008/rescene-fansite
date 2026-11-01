@@ -74,6 +74,8 @@ export default function QuizBattle() {
   /** 로그인한 회원 (랭킹은 회원만). undefined = 확인 중 */
   const [me, setMe] = useState<{ id: string; nickname: string } | null | undefined>(undefined);
   const [saved, setSaved] = useState(false);
+  /** 비회원이 시작을 누르면 띄우는 "회원가입하면 기록이 남아요" 안내. 고른 동작을 기억했다가 그냥 진행하면 실행 */
+  const [gate, setGate] = useState<null | "match" | "solo">(null);
   const [muted, setMutedState] = useState(false);
   /** 결과 소리를 이번 판에 냈는지 */
   const resultPlayed = useRef(false);
@@ -455,6 +457,20 @@ export default function QuizBattle() {
     setMuted(!muted);
     setMutedState(!muted);
   }
+  /** 비회원이면 안내를 먼저 (이번 접속에서 한 번만, "다시 보지 않기"면 계속 안 띄움) */
+  const gateShown = useRef(false);
+  function withGate(kind: "match" | "solo", run: () => void) {
+    let skip = false;
+    try {
+      skip = localStorage.getItem("rescene-battle-gate") === "off";
+    } catch {}
+    if (me === null && !gateShown.current && !skip) {
+      gateShown.current = true;
+      setGate(kind);
+      return;
+    }
+    run();
+  }
   function findMatch() {
     unlockAudio();
     if (phaseRef.current === "done") finishRecords(solo ? null : "unknown");
@@ -544,7 +560,7 @@ export default function QuizBattle() {
           <p className="mt-3 text-xs text-ink-soft">{b.rules}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {phase === "lobby" ? (
-              <button type="button" onClick={findMatch} disabled={status !== "ok"} className={buttonClass}>
+              <button type="button" onClick={() => withGate("match", findMatch)} disabled={status !== "ok"} className={buttonClass}>
                 {b.findMatch}
               </button>
             ) : (
@@ -552,7 +568,7 @@ export default function QuizBattle() {
                 {b.cancel}
               </button>
             )}
-            <button type="button" onClick={playSolo} className="border-2 border-lilac-200 bg-white px-4 py-2 text-sm font-bold text-ink-soft hover:border-lilac-400">
+            <button type="button" onClick={() => withGate("solo", playSolo)} className="border-2 border-lilac-200 bg-white px-4 py-2 text-sm font-bold text-ink-soft hover:border-lilac-400">
               {b.solo}
             </button>
           </div>
@@ -587,6 +603,47 @@ export default function QuizBattle() {
 
         <QuizLeaderboard refreshKey={lbKey} myUserId={me?.id} />
         <QuizHallOfFame refreshKey={lbKey} myUserId={me?.id} />
+
+        {gate && (
+          <div className="fixed inset-0 z-[60] flex items-end justify-center bg-ink/40 p-4 sm:items-center" onClick={() => setGate(null)}>
+            <div role="dialog" aria-modal="true" aria-labelledby="gate-title" onClick={(e) => e.stopPropagation()} className="card w-full max-w-md p-5 shadow-xl">
+              <p className="text-3xl" aria-hidden>🏆</p>
+              <h2 id="gate-title" className="mt-2 text-lg font-extrabold">{b.gateTitle}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{b.gateDesc}</p>
+              <div className="mt-5 flex flex-col gap-2">
+                <Link href="/signup" className={`${buttonClass} text-center`}>
+                  {b.gateSignup}
+                </Link>
+                <Link href="/login?next=/battle" className="border-2 border-lilac-300 bg-white px-4 py-2 text-center text-sm font-bold text-lilac-700">
+                  {b.gateLogin}
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const kind = gate;
+                    setGate(null);
+                    if (kind === "match") findMatch();
+                    else playSolo();
+                  }}
+                  className="px-4 py-2 text-sm font-semibold text-ink-soft underline"
+                >
+                  {b.gateContinue}
+                </button>
+              </div>
+              <label className="mt-3 flex items-center justify-center gap-1.5 text-xs text-ink-soft">
+                <input
+                  type="checkbox"
+                  onChange={(e) => {
+                    try {
+                      localStorage.setItem("rescene-battle-gate", e.target.checked ? "off" : "on");
+                    } catch {}
+                  }}
+                />
+                {b.gateNoMore}
+              </label>
+            </div>
+          </div>
+        )}
       </div>
     );
   }
