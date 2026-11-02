@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AttendanceBanner from "@/components/AttendanceBanner";
 import BattleBanner from "@/components/BattleBanner";
 import Countdown from "@/components/Countdown";
 import HomeHero from "@/components/HomeHero";
@@ -58,6 +59,7 @@ export default async function HomePage() {
       <HomeHero />
 
       {/* 들어오자마자 보이게: 실시간 대기 인원이 보이는 퀴즈 배틀 배너 */}
+      <AttendanceBanner />
       <BattleBanner />
 
       <QuickPoll />

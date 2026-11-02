@@ -48,6 +48,8 @@ export async function getCurrentUser() {
     collectedCount: (profile?.collected_count as number | undefined) ?? 0,
     contributedCount: (profile?.contributed_count as number | undefined) ?? 0,
     contributorRank: (profile?.contributor_rank as number | null | undefined) ?? null,
+    /** 리마인 경험치 (0031) */
+    exp: (profile?.exp as number | undefined) ?? 0,
     // 이용 제한 중이면 끝나는 때와 이유 (0010)
     bannedUntil:
       ban?.banned_until && new Date(ban.banned_until) > new Date() ? ban.banned_until : null,
