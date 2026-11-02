@@ -242,6 +242,25 @@ export async function banMember(formData: FormData) {
   revalidatePath("/admin");
 }
 
+/** 닉네임 강제 변경 (0028 SQL). 비워 두면 임시 닉네임으로 바꾸고 회원이 새로 정하게 함. 결과는 주소의 note 로 */
+export async function renameMember(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id"));
+  const wanted = String(formData.get("nickname") ?? "").trim().slice(0, 20);
+  const oldName = String(formData.get("old") ?? "");
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("admin_rename_member", { p_user: id, p_nickname: wanted || null });
+  revalidatePath("/admin");
+  revalidatePath("/board");
+  revalidatePath("/battle");
+  const note = error
+    ? `❌ ${error.message.replace(/^.*?: /, "")}`
+    : wanted
+      ? `✓ '${oldName}' → '${data}' 로 바꿨어요.`
+      : `✓ '${oldName}' 을(를) 임시 닉네임 '${data}' 로 바꿨어요. 다음 접속 때 새 닉네임을 정하게 돼요.`;
+  redirect(`/admin?tab=members&q=${encodeURIComponent(error ? oldName : String(data))}&note=${encodeURIComponent(note)}`);
+}
+
 export async function unbanMember(formData: FormData) {
   await requireAdmin();
   const supabase = await createClient();

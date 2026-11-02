@@ -32,6 +32,7 @@ import {
   moveProof,
   moveCatalogImage,
   banMember,
+  renameMember,
   clearDislikes,
   clearReports,
   deleteVote,
@@ -78,7 +79,7 @@ type AdminTab = (typeof TABS)[number]["key"];
 
 const sectionTitle = "mb-3 border-b-2 border-lilac-500 pb-1.5 font-bold";
 
-export default async function AdminPage({ searchParams }: { searchParams: Promise<{ tab?: string; q?: string; move?: string }> }) {
+export default async function AdminPage({ searchParams }: { searchParams: Promise<{ tab?: string; q?: string; move?: string; note?: string }> }) {
   if (!isSupabaseConfigured) return <SupabaseNotice />;
 
   const user = await getCurrentUser();
@@ -87,7 +88,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     return <EmptyState>운영자만 들어올 수 있는 페이지예요.</EmptyState>;
   }
 
-  const { tab: rawTab, q, move } = await searchParams;
+  const { tab: rawTab, q, move, note } = await searchParams;
   // 예전 "퀴즈" 탭 주소는 통계로
   const tab: AdminTab = TABS.find((t) => t.key === (rawTab === "quiz" ? "stats" : rawTab))?.key ?? "summary";
 
@@ -110,7 +111,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
 
       {tab === "summary" && <SummarySection />}
       {tab === "board" && <BoardSection />}
-      {tab === "members" && <MembersSection q={q ?? ""} myId={user.id} />}
+      {tab === "members" && <MembersSection q={q ?? ""} myId={user.id} note={note} />}
       {tab === "pokedex" && <PokedexSection move={move} />}
       {tab === "live" && <LiveSection />}
       {tab === "inquiries" && <InquiriesSection />}
@@ -473,11 +474,16 @@ async function BoardSection() {
 
 /* ───────── 회원: 검색, 이용 제한, 운영자 지정 ───────── */
 
-async function MembersSection({ q, myId }: { q: string; myId: string }) {
+async function MembersSection({ q, myId, note }: { q: string; myId: string; note?: string }) {
   const members = await getMembersForAdmin(q);
   return (
     <section className="space-y-4">
       <h2 className={sectionTitle}>회원 관리</h2>
+      {note && (
+        <p role="status" className={`card p-3 text-sm font-semibold ${note.startsWith("❌") ? "text-red-600" : "text-emerald-700"}`}>
+          {note.slice(0, 200)}
+        </p>
+      )}
       <form action="/admin" className="flex max-w-md gap-1.5" role="search">
         <input type="hidden" name="tab" value="members" />
         <input
@@ -558,6 +564,22 @@ async function MembersSection({ q, myId }: { q: string; myId: string }) {
                       </form>
                     ))}
                 </div>
+                {!m.is_admin && (
+                  <form action={renameMember} className="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
+                    <input type="hidden" name="id" value={m.id} />
+                    <input type="hidden" name="old" value={m.nickname} />
+                    <input
+                      name="nickname"
+                      maxLength={20}
+                      placeholder="새 닉네임 (비우면 임시 이름 → 회원이 다시 정함)"
+                      aria-label="새 닉네임"
+                      className="w-72 max-w-full border border-lilac-200 bg-white px-2 py-1"
+                    />
+                    <button type="submit" className="border border-lilac-500 bg-white px-2.5 py-1 font-semibold text-lilac-700">
+                      ✏️ 이름 강제 변경
+                    </button>
+                  </form>
+                )}
               </li>
             );
           })}
