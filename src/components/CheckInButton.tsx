@@ -1,8 +1,10 @@
 "use client";
 
-import { useActionState } from "react";
+import { useRouter } from "next/navigation";
+import { useActionState, useEffect } from "react";
 import { checkIn, type CheckInState } from "@/app/attendance/actions";
 import { useI18n } from "@/i18n/client";
+import { CHECKED_IN_EVENT } from "@/lib/member-visit";
 import { sfx } from "@/lib/sfx";
 
 /** 출석하기 버튼 (오늘 이미 했으면 완료 표시) */
@@ -18,6 +20,14 @@ export default function CheckInButton({ done }: { done: boolean }) {
     }
     return r;
   }, undefined);
+
+  // 자동 출석이 이 화면을 연 뒤에 끝나면 새로고침해서 "출석 완료"·경험치 반영
+  const router = useRouter();
+  useEffect(() => {
+    const refresh = () => router.refresh();
+    window.addEventListener(CHECKED_IN_EVENT, refresh);
+    return () => window.removeEventListener(CHECKED_IN_EVENT, refresh);
+  }, [router]);
 
   return (
     <div className="text-center">

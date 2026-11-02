@@ -71,6 +71,7 @@ export default async function AttendancePage() {
         <>
           <section className="card space-y-5 p-5 sm:p-6">
             <CheckInButton done={checkedToday} />
+            <p className="-mt-3 text-center text-xs text-ink-soft">{a.autoNote}</p>
             <div className="grid grid-cols-3 gap-2 text-center">
               <div className="bg-lilac-50 p-3">
                 <p className="text-xs text-ink-soft">{a.streak}</p>

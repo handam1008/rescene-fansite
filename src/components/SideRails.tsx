@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import AttendanceWidget from "@/components/AttendanceWidget";
 import PopularPosts from "@/components/PopularPosts";
 import UpcomingSchedule from "@/components/UpcomingSchedule";
 import { supporters } from "@/data/supporters";
@@ -59,6 +60,8 @@ export async function RightRail() {
       <Suspense fallback={null}>
         <ScheduleRail />
       </Suspense>
+      {/* 출석 체크 + 경험치 TOP10 (좁은 화면에서는 홈 중간에 따로 나옴) */}
+      <AttendanceWidget className="mt-4" />
     </aside>
   );
 }
