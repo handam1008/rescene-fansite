@@ -8,13 +8,14 @@ import { boardCategories } from "@/data/board-categories";
 import { members, nameOf } from "@/data/members";
 import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/config";
+import { parseEmbed } from "@/lib/embed";
 import { shrinkImage, storagePath } from "@/lib/image";
 import { createClient } from "@/lib/supabase/client";
 import { POST_IMAGE_BUCKET, POST_VIDEO_BUCKET } from "@/lib/supabase/env";
 import { postImageUrl, postVideoUrl } from "@/lib/storage-url";
 import { buttonClass, FormMessage, inputClass } from "./ui";
 
-const MAX_IMAGES = 4;
+const MAX_IMAGES = 10;
 const MAX_BYTES = 5 * 1024 * 1024;
 const ACCEPT = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 /** 영상 (0029 SQL 의 저장소 설정과 같게) */
@@ -30,6 +31,7 @@ export type EditablePost = {
   image_paths: string[];
   category?: string;
   video_path?: string | null;
+  embed_url?: string | null;
 };
 
 /**
@@ -60,6 +62,8 @@ export function PostForm({
   const [keptVideo, setKeptVideo] = useState<string | null>(editing?.video_path ?? null);
   const [video, setVideo] = useState<File | null>(null);
   const [videoPreview, setVideoPreview] = useState<string>();
+  const [embedText, setEmbedText] = useState(editing?.embed_url ?? "");
+  const embed = parseEmbed(embedText);
 
   useEffect(() => {
     if (!video) return setVideoPreview(undefined);
@@ -107,6 +111,8 @@ export function PostForm({
     setError(undefined);
     if (!title || title.length > 100) return setError(m.board.errTitle);
     if (!content || content.length > 5000) return setError(m.board.errContent);
+    if (embedText.trim() && !embed) return setError(m.board.errEmbed);
+    const embedUrl = embed?.url ?? null;
 
     setPending(true);
     const supabase = createClient();
@@ -144,7 +150,7 @@ export function PostForm({
     if (editing) {
       const { error: updateError } = await supabase
         .from("posts")
-        .update({ title, content, member: member || null, image_paths: [...kept, ...uploaded], category, video_path: videoPath })
+        .update({ title, content, member: member || null, image_paths: [...kept, ...uploaded], category, video_path: videoPath, embed_url: embedUrl })
         .eq("id", editing.id);
       if (updateError) {
         if (uploaded.length) await supabase.storage.from(POST_IMAGE_BUCKET).remove(uploaded);
@@ -164,6 +170,7 @@ export function PostForm({
     const row: Record<string, unknown> = { title, content };
     if (category !== "post") row.category = category;
     if (videoPath) row.video_path = videoPath;
+    if (embedUrl) row.embed_url = embedUrl;
     if (uploaded.length) row.image_paths = uploaded;
     if (member) row.member = member;
     const { data, error: insertError } = await supabase.from("posts").insert(row).select("id").single();
@@ -292,6 +299,25 @@ export function PostForm({
             </ul>
           )}
         </div>
+
+        <label className="block border border-dashed border-lilac-300 bg-lilac-50 p-3">
+          <span className="text-sm font-semibold">{m.board.embedLabel}</span>
+          <span className="mt-0.5 block text-xs text-ink-soft">{m.board.embedHint}</span>
+          <input
+            type="url"
+            inputMode="url"
+            value={embedText}
+            onChange={(e) => setEmbedText(e.target.value)}
+            maxLength={300}
+            placeholder={m.board.embedPlaceholder}
+            className={`${inputClass} mt-2 bg-white`}
+          />
+          {embedText.trim() && (
+            <span className={`mt-1 block text-xs font-semibold ${embed ? "text-emerald-700" : "text-red-600"}`}>
+              {embed ? (embed.kind === "x" ? m.board.embedX : m.board.embedYoutube) : m.board.errEmbed}
+            </span>
+          )}
+        </label>
 
         <div className="border border-dashed border-lilac-300 bg-lilac-50 p-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
