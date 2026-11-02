@@ -67,7 +67,7 @@ export async function getPosts(page: number, tab: BoardTab = "all", member?: str
 }
 
 /**
- * 홈 화면 인기글: 최근 7일 글 중 조회수 높은 순. 최근 글이 부족하면 전체 기간에서 채웁니다.
+ * 홈 화면 인기글: 최근 7일 글 중 조회수 높은 순 (운영자 글 제외). 최근 글이 부족하면 전체 기간에서 채웁니다.
  * 쿠키 없는 클라이언트를 써서 홈 페이지를 정적으로 유지하고, 실패해도 홈이 깨지지 않게 빈 배열을 돌려줍니다.
  * cache: 홈 본문과 사이드바가 한 화면에서 같이 불러도 DB 조회는 한 번만
  */
@@ -77,7 +77,8 @@ export const getPopularPosts = cache(async (limit = 5): Promise<PostSummary[]> =
     const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
     let byViews = true;
     const base = () => {
-      let query = supabase.from("posts").select(POST_SUMMARY_COLUMNS);
+      // 운영자 글(공지 등)은 인기글에 올리지 않음
+      let query = supabase.from("posts").select(POST_NOTICE_COLUMNS).eq("profiles.is_admin", false);
       if (byViews) query = query.order("view_count", { ascending: false });
       return query.order("created_at", { ascending: false }).limit(limit);
     };
