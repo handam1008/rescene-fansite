@@ -123,6 +123,8 @@ export type Author = {
   quiz_rank?: number | null;
   quiz_rank_week?: string | null;
   quiz_fame?: boolean;
+  /** 리마인 경험치 (0031) */
+  exp?: number;
 } | null;
 
 export type PostSummary = {
