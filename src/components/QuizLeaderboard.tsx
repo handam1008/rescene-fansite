@@ -49,7 +49,7 @@ export default function QuizLeaderboard({ refreshKey = 0, myUserId }: { refreshK
             <li key={r.userId} className={`flex items-center gap-3 py-2 text-sm ${myUserId && r.userId === myUserId ? "bg-lilac-50" : ""}`}>
               <span className="w-7 shrink-0 text-center font-extrabold text-lilac-700 tabular-nums">{medal[i] ?? i + 1}</span>
               <span className="flex min-w-0 flex-1 flex-wrap items-center gap-1 font-semibold">
-                {authors.get(r.userId) && <TitleBadges author={authors.get(r.userId)!} locale={locale} />}
+                {authors.get(r.userId) && <TitleBadges author={authors.get(r.userId)!} locale={locale} max={1} />}
                 <span className="truncate">{r.name}</span>
                 {myUserId && r.userId === myUserId && <span className="ml-1 text-xs text-lilac-700">({b.lbMine})</span>}
               </span>

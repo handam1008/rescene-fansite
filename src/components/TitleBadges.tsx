@@ -4,29 +4,44 @@ import type { Locale } from "@/i18n/config";
 import type { Author } from "@/types";
 
 /**
- * 닉네임 옆 칭호들: 리마인 레벨(경험치가 있을 때) → 퀴즈(명예의 전당·이번 주 순위) → 도감 기여 → 포카 수집 순.
- * 훅이 없어서 서버(Nickname)·클라이언트(퀴즈 랭킹) 어디서나 씀
+ * 닉네임 옆 칭호들. 귀한 순서: 퀴즈 명예의 전당 → 이번 주 퀴즈 순위 → 도감 기여 → 리마인 레벨 → 포카 수집.
+ * max 개만 보여주고 나머지는 "+n" (마우스를 올리면 전부 보임). 목록에서는 1개, 글 본문에서는 전부
  */
-export default function TitleBadges({ author, locale }: { author: NonNullable<Author>; locale: Locale }) {
-  const list = [
-    author.quiz_fame ? quizFameTitle : undefined,
-    quizWeekTitleFor(author.quiz_rank, author.quiz_rank_week),
-    contributorTitleFor(author.contributor_rank, author.contributed_count),
-    titleFor(author.collected_count),
-  ].filter((t) => t !== undefined);
+export default function TitleBadges({ author, locale, max = Infinity }: { author: NonNullable<Author>; locale: Locale; max?: number }) {
   const lv = author.exp ? levelFor(author.exp) : undefined;
+  const list = [
+    author.quiz_fame ? { label: titleName(quizFameTitle, locale), className: quizFameTitle.className } : undefined,
+    (() => {
+      const t = quizWeekTitleFor(author.quiz_rank, author.quiz_rank_week);
+      return t && { label: titleName(t, locale), className: t.className };
+    })(),
+    (() => {
+      const t = contributorTitleFor(author.contributor_rank, author.contributed_count);
+      return t && { label: titleName(t, locale), className: t.className };
+    })(),
+    lv ? { label: `${lv.emoji}Lv.${lv.level}`, full: `Lv.${lv.level} ${lv.name[locale]}`, className: lv.className } : undefined,
+    (() => {
+      const t = titleFor(author.collected_count);
+      return t && { label: titleName(t, locale), className: t.className };
+    })(),
+  ].filter((t): t is { label: string; full?: string; className: string } => Boolean(t));
+  const shown = list.slice(0, max);
+  const rest = list.slice(shown.length);
   return (
     <>
-      {lv && (
-        <span title={`Lv.${lv.level} ${lv.name[locale]}`} className={`shrink-0 px-1 text-[10px] leading-4 font-bold ${lv.className}`}>
-          {lv.emoji}Lv.{lv.level}
-        </span>
-      )}
-      {list.map((t) => (
-        <span key={t.name} className={`shrink-0 px-1 text-[10px] leading-4 font-bold ${t.className}`}>
-          {titleName(t, locale)}
+      {shown.map((t) => (
+        <span key={t.label} title={t.full} className={`shrink-0 px-1 text-[10px] leading-4 font-bold whitespace-nowrap ${t.className}`}>
+          {t.label}
         </span>
       ))}
+      {rest.length > 0 && (
+        <span
+          title={rest.map((t) => t.full ?? t.label).join(" · ")}
+          className="shrink-0 bg-lilac-100 px-1 text-[10px] leading-4 font-bold text-lilac-700"
+        >
+          +{rest.length}
+        </span>
+      )}
     </>
   );
 }
