@@ -6,7 +6,7 @@ import { supporters } from "@/data/supporters";
 import { getI18n } from "@/i18n/server";
 import { getPopularPosts } from "@/lib/community";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
-import { getSchedule } from "@/lib/schedule";
+import { getSchedule, kstDateKey } from "@/lib/schedule";
 
 /*
  * 넓은 PC 화면(1400px 이상)에서만 보이는 양옆 사이드바. 스크롤해도 따라옴.
@@ -23,7 +23,9 @@ async function PopularRail() {
 
 async function ScheduleRail() {
   const { upcoming } = await getSchedule();
-  return <UpcomingSchedule events={upcoming.slice(0, 6)} compact />;
+  // 이미 시작한 일정(진행 중인 판매 기간 등)은 빼고, 오늘 이후에 시작하는 일정만 4개
+  const today = kstDateKey(new Date());
+  return <UpcomingSchedule events={upcoming.filter((e) => kstDateKey(e.date) >= today).slice(0, 4)} compact />;
 }
 
 export async function LeftRail() {
