@@ -51,6 +51,37 @@ export default function Countdown({
   }
 
   const dLabel = parts ? (parts.days === 0 ? "D-DAY" : `D-${parts.days}`) : "D-…";
+  const pad = (value: number | undefined) => (value === undefined ? "--" : String(value).padStart(2, "0"));
+  // 24시간 안: 빨간 긴박 모드 (일 칸은 빼고 시·분·초 크게), 1시간 안: 문구도 더 급하게
+  const left = parts ? targetTime - (now ?? 0) : Infinity;
+  if (parts && left < 86_400_000) {
+    const tiles: [string, number][] = [
+      [m.countdown.hours, parts.hours],
+      [m.countdown.minutes, parts.minutes],
+      [m.countdown.seconds, parts.seconds],
+    ];
+    return (
+      <div>
+        <p className={`font-extrabold text-red-600 ${compact ? "text-sm" : "text-lg"} ${left < 3_600_000 ? "animate-pulse" : ""}`}>
+          {left < 3_600_000 ? m.countdown.lastHour : m.countdown.soon}
+        </p>
+        <p className={`font-extrabold text-red-600 ${compact ? "text-3xl" : "text-5xl sm:text-6xl"}`}>D-DAY</p>
+        <div className={`grid grid-cols-3 ${compact ? "mt-2 gap-1.5" : "mt-4 gap-2 sm:gap-3"}`} aria-live="off">
+          {tiles.map(([label, value]) => (
+            <div key={label} className={`animate-urgent-ring border-2 border-red-400 bg-red-50 text-center ${compact ? "py-1.5" : "px-2 py-3"}`}>
+              <p
+                key={label === m.countdown.seconds ? value : undefined}
+                className={`font-extrabold text-red-600 tabular-nums ${compact ? "text-xl" : "text-3xl sm:text-4xl"} ${label === m.countdown.seconds ? "animate-urgent-tick" : ""}`}
+              >
+                {pad(value)}
+              </p>
+              <p className="text-[10px] font-semibold text-red-500 sm:text-xs">{label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   const units: [string, number | undefined][] = [
     [m.countdown.days, parts?.days],
@@ -58,7 +89,6 @@ export default function Countdown({
     [m.countdown.minutes, parts?.minutes],
     [m.countdown.seconds, parts?.seconds],
   ];
-  const pad = (value: number | undefined) => (value === undefined ? "--" : String(value).padStart(2, "0"));
 
   // 홈 카드용: D-day 와 작은 남은 시간 칸
   if (compact) {
