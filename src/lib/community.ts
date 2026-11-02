@@ -176,6 +176,9 @@ export async function getCatalog(): Promise<CatalogCard[]> {
   return sortByMember((data ?? []) as CatalogCard[]);
 }
 
+/** 앨범은 나온 순서대로 (나중에 등록해도 제자리에). 여기 없는 세트는 처음 나온 순 */
+const RELEASE_ORDER = ["Re:Scene", "SCENEDROME", "Glow Up", "Dearest", "lip bomb", "PULSE"];
+
 /** 멤버 순서 (원이 → 리브 → 미나미 → 메이 → 제나 → 단체·유닛 등 나머지) */
 const MEMBER_ORDER = ["woni", "liv", "minami", "may", "zena"];
 
@@ -185,7 +188,7 @@ const MEMBER_ORDER = ["woni", "liv", "minami", "may", "zena"];
  */
 function sortByMember(cards: CatalogCard[]) {
   const albumIndex = new Map<string, number>();
-  cards.forEach((c) => albumIndex.has(c.album) || albumIndex.set(c.album, albumIndex.size));
+  cards.forEach((c) => albumIndex.has(c.album) || albumIndex.set(c.album, RELEASE_ORDER.includes(c.album) ? RELEASE_ORDER.indexOf(c.album) : 100 + albumIndex.size));
   const memberIndex = (m: string) => (MEMBER_ORDER.includes(m) ? MEMBER_ORDER.indexOf(m) : MEMBER_ORDER.length);
   return [...cards].sort(
     (a, b) =>
