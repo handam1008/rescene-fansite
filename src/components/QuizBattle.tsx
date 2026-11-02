@@ -536,7 +536,7 @@ export default function QuizBattle() {
       })}
     </span>
   );
-  const sec = (ms: number) => (ms / 1000).toFixed(1);
+  const sec = (ms: number) => (ms / 1000).toFixed(3);
 
   // ── 화면 ──
   if (phase === "lobby" || phase === "searching") {

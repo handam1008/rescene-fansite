@@ -54,7 +54,7 @@ export default function QuizLeaderboard({ refreshKey = 0, myUserId }: { refreshK
                 {myUserId && r.userId === myUserId && <span className="ml-1 text-xs text-lilac-700">({b.lbMine})</span>}
               </span>
               {r.wins > 0 && <span className="shrink-0 text-xs text-ink-soft">{fmt(b.lbWins, { n: r.wins })}</span>}
-              <span className="shrink-0 font-bold tabular-nums">{fmt(b.scoreLine, { score: r.score, sec: (r.ms / 1000).toFixed(1) })}</span>
+              <span className="shrink-0 font-bold tabular-nums">{fmt(b.scoreLine, { score: r.score, sec: (r.ms / 1000).toFixed(3) })}</span>
             </li>
           ))}
         </ol>
