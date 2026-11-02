@@ -160,9 +160,81 @@ async function StatsSection() {
     <div className="space-y-10">
       <AdminOnlineCount />
       <SiteStatsSection />
+      <MemberVisitsSection />
       <StorageSection />
       <QuizSection />
     </div>
+  );
+}
+
+/* 회원 재방문 (0030 SQL): 회원마다 사이트에 온 날 수 */
+
+async function MemberVisitsSection() {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("admin_member_visits", { p_limit: 1000 });
+  if (error || !Array.isArray(data)) {
+    return <section className="card p-4 text-sm text-ink-soft">🔁 회원 재방문을 불러오지 못했어요. (0030 SQL을 실행했는지 확인)</section>;
+  }
+  const rows = data.map((r) => ({
+    id: String(r.user_id),
+    nickname: String(r.nickname ?? ""),
+    days: Number(r.days) || 0,
+    last: r.last_day ? String(r.last_day) : null,
+    joined: String(r.joined_at),
+  }));
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
+  const returning = rows.filter((r) => r.days >= 2).length;
+  const loyal = rows.filter((r) => r.days >= 4).length;
+  const todayCount = rows.filter((r) => r.last === today).length;
+  const rate = rows.length ? Math.round((returning / rows.length) * 100) : 0;
+  const tiles = [
+    { label: "재방문율", value: `${rate}%`, note: `회원 ${rows.length}명 중 ${returning}명이 2일 이상` },
+    { label: "4일 이상 온 회원", value: `${loyal}명`, note: "단골" },
+    { label: "오늘 온 회원", value: `${todayCount}명`, note: "로그인해서 들어온 회원" },
+  ];
+  return (
+    <section className="space-y-3">
+      <h2 className={sectionTitle}>🔁 회원 재방문</h2>
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {tiles.map((t) => (
+          <li key={t.label} className="card p-4">
+            <p className="text-xs text-ink-soft">{t.label}</p>
+            <p className="mt-1 text-2xl font-extrabold tabular-nums">{t.value}</p>
+            <p className="mt-0.5 text-[11px] text-ink-soft">{t.note}</p>
+          </li>
+        ))}
+      </ul>
+      <details className="card p-4 text-sm">
+        <summary className="cursor-pointer font-bold">회원별 방문한 날 보기 (많은 순)</summary>
+        <table className="mt-3 w-full tabular-nums">
+          <thead>
+            <tr className="text-left text-xs text-ink-soft">
+              <th className="py-1 font-semibold">닉네임</th>
+              <th className="py-1 font-semibold">온 날</th>
+              <th className="py-1 font-semibold">마지막</th>
+              <th className="py-1 text-right font-semibold">가입</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-lilac-100">
+            {rows.slice(0, 200).map((r) => (
+              <tr key={r.id}>
+                <td className="max-w-0 truncate py-1.5 pr-2">
+                  <Link href={`/admin?tab=members&q=${encodeURIComponent(r.nickname)}`} className="hover:underline">
+                    {r.nickname}
+                  </Link>
+                </td>
+                <td className={`py-1.5 pr-2 font-bold ${r.days >= 4 ? "text-lilac-700" : r.days >= 2 ? "" : "text-ink-soft"}`}>{r.days}일</td>
+                <td className="py-1.5 pr-2 whitespace-nowrap">{r.last ? shortDay(r.last) : "-"}</td>
+                <td className="py-1.5 text-right whitespace-nowrap text-ink-soft">{shortDay(new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date(r.joined)))}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-2 text-[11px] text-ink-soft">
+          로그인해서 들어온 날을 하루 한 번씩 세요(한국 시간). 이 기능 전의 날짜는 글·댓글·추천·퀴즈·포카 인증·문의 기록으로 채워서, 구경만 하고 간 날은 빠져 있어요.
+        </p>
+      </details>
+    </section>
   );
 }
 

@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { recordMemberVisit } from "@/lib/member-visit";
 import { startSessionTimer } from "@/lib/session-time";
 import { trackPage } from "@/lib/site-presence";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -13,6 +14,8 @@ export default function SitePresence() {
     if (!isSupabaseConfigured) return;
     trackPage(pathname || "/");
     startSessionTimer();
+    // 페이지를 옮길 때마다 확인하지만 실제로는 회원마다 하루 한 번만 보냄 (로그인 직후도 잡힘)
+    void recordMemberVisit();
   }, [pathname]);
   return null;
 }
