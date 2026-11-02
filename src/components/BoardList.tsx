@@ -5,6 +5,7 @@ import { fmt, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
 import { getI18n } from "@/i18n/server";
 import { POSTS_PER_PAGE, postImageUrl, postVideoUrl, type BoardTab } from "@/lib/community";
+import { parseEmbed } from "@/lib/embed";
 import { formatBoardDate } from "@/lib/format";
 import { translateTitles } from "@/lib/translate";
 import type { PostSummary } from "@/types";
@@ -75,7 +76,7 @@ function PostTitle({
         {translated ?? post.title}
       </span>
       {(post.image_paths?.length ?? 0) > 0 && <ImageIcon label={m.board.photoAria} />}
-      {post.video_path && <VideoIcon label={m.board.videoAria} />}
+      {(post.video_path || post.embed_url) && <VideoIcon label={m.board.videoAria} />}
       {isNew && (
         <span aria-label={m.board.newAria} className="shrink-0 bg-blush-400 px-1 text-[10px] leading-4 font-bold text-white">
           N
@@ -92,6 +93,7 @@ function GalleryGrid({ posts, m, titles }: { posts: PostSummary[]; m: Messages; 
     <ul className="grid grid-cols-2 gap-2 border-b border-lilac-200 bg-white p-2 sm:grid-cols-3 lg:grid-cols-4">
       {posts.map((post) => {
         const image = post.image_paths?.[0];
+        const embed = parseEmbed(post.embed_url);
         const comments = post.comments[0]?.count ?? 0;
         const category = getCategory(post.category);
         return (
@@ -103,12 +105,19 @@ function GalleryGrid({ posts, m, titles }: { posts: PostSummary[]; m: Messages; 
                   <img src={postImageUrl(image)} alt="" loading="lazy" className="h-full w-full object-cover transition group-hover:scale-105" />
                 ) : post.video_path ? (
                   <video src={`${postVideoUrl(post.video_path)}#t=0.1`} muted playsInline preload="metadata" className="h-full w-full object-cover" />
+                ) : embed?.kind === "youtube" ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- 유튜브 썸네일
+                  <img src={`https://i.ytimg.com/vi/${embed.id}/hqdefault.jpg`} alt="" loading="lazy" className="h-full w-full object-cover" />
+                ) : embed?.kind === "x" ? (
+                  <span className="flex h-full items-center justify-center bg-ink text-4xl font-black text-white" aria-hidden>
+                    𝕏
+                  </span>
                 ) : (
                   <span className="flex h-full items-center justify-center text-4xl" aria-hidden>
                     {category?.emoji ?? "📝"}
                   </span>
                 )}
-                {post.video_path && (
+                {(post.video_path || embed) && (
                   <span className="absolute right-1.5 bottom-1.5 bg-ink/70 px-1.5 py-0.5 text-[11px] font-bold text-white" aria-label={m.board.videoAria}>
                     ▶
                   </span>

@@ -8,6 +8,7 @@ import { CommentForm } from "@/components/BoardForms";
 import ReplyBox from "@/components/ReplyBox";
 import Nickname from "@/components/Nickname";
 import PostReactions from "@/components/PostReactions";
+import PostEmbed from "@/components/PostEmbed";
 import ShareButtons from "@/components/ShareButtons";
 import TranslateButton from "@/components/TranslateButton";
 import ViewCounter from "@/components/ViewCounter";
@@ -17,6 +18,7 @@ import { getMember, nameOf } from "@/data/members";
 import { fmt } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 import { getPost, getPostPreview, getPosts, postImageUrl, postVideoUrl } from "@/lib/community";
+import { parseEmbed } from "@/lib/embed";
 import { formatFullDateTime } from "@/lib/format";
 import { isTranslationEnabled } from "@/lib/translate";
 import { needsTranslation } from "@/lib/translate-detect";
@@ -61,6 +63,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
   const writeHref = user ? newPath : `/login?next=${encodeURIComponent(newPath)}`;
   const images = post.image_paths ?? [];
   const category = getCategory(post.category);
+  const embed = parseEmbed(post.embed_url);
 
   // 댓글 → 답글 묶기 (답글은 원 댓글 아래, 시간순)
   const topComments = comments.filter((c) => !c.parent_id);
@@ -140,6 +143,15 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
 
         {/* 본문: 텍스트로만 출력 (HTML로 해석하지 않음) */}
         <div className="min-h-40 px-4 py-6 sm:px-5">
+          {embed && (
+            <div className="mb-5">
+              <PostEmbed
+                embed={embed}
+                title={post.title}
+                labels={{ play: `▶ ${post.title}`, openX: m.board.openX, openYoutube: m.board.openYoutube }}
+              />
+            </div>
+          )}
           {post.video_path && (
             <video
               src={postVideoUrl(post.video_path)}
