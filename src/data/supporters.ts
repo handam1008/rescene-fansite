@@ -15,4 +15,6 @@ export const supporters: { name: string; url: string }[] = [
   { name: "리센느 로그", url: "https://www.youtube.com/@RESCENE_log" },
   // 2026-11-03 쇼츠 댓글로 링크 (메일)
   { name: "리센느닷없이", url: "https://www.youtube.com/channel/UC8e-MnpGsQrWgkGVrZxH8Zg" },
+  // 2026-11-03
+  { name: "리브한입", url: "https://www.youtube.com/@LivBite-RESCENE" },
 ];
