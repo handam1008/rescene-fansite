@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import BoardList from "@/components/BoardList";
 import { PageHeader, SupabaseNotice } from "@/components/ui";
+import { getCategory } from "@/data/board-categories";
 import { getI18n } from "@/i18n/server";
 import { cleanSearch, getPosts, type BoardTab } from "@/lib/community";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -17,7 +18,7 @@ export const dynamic = "force-dynamic";
 export default async function BoardPage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string; tab?: string; q?: string }>;
+  searchParams: Promise<{ page?: string; tab?: string; q?: string; cat?: string }>;
 }) {
   const { m } = await getI18n();
   if (!isSupabaseConfigured) {
@@ -33,19 +34,23 @@ export default async function BoardPage({
   const page = Math.max(1, Number(params.page) || 1);
   const tab: BoardTab = params.tab === "best" ? "best" : "all";
   const q = cleanSearch(params.q);
-  const [{ posts, total, notices }, user] = await Promise.all([getPosts(page, tab, undefined, q), getCurrentUser()]);
+  const category = getCategory(params.cat)?.key;
+  const [{ posts, total, notices }, user] = await Promise.all([getPosts(page, tab, undefined, q, category), getCurrentUser()]);
+  const newPath = category ? `/board/new?cat=${category}` : "/board/new";
 
   return (
     <>
-      <PageHeader eyebrow="Board" title={m.board.title} description={m.board.desc} />
+      <PageHeader eyebrow="Gallery" title={m.board.title} description={m.board.desc} />
       <BoardList
         posts={posts}
         notices={notices}
         total={total}
         page={page}
         tab={tab}
-        writeHref={user ? "/board/new" : "/login?next=/board/new"}
+        writeHref={user ? newPath : `/login?next=${encodeURIComponent(newPath)}`}
         q={q}
+        category={category}
+        showCategories
       />
     </>
   );

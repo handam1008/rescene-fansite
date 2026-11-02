@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import type { FormState } from "@/app/auth/actions";
 import { reportReasons } from "@/data/moderation";
 import { getI18n } from "@/i18n/server";
-import { POST_IMAGE_BUCKET } from "@/lib/supabase/env";
+import { POST_IMAGE_BUCKET, POST_VIDEO_BUCKET } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
 // 글 작성은 사진 업로드 때문에 브라우저에서 바로 저장합니다 (components/BoardForms.tsx)
@@ -20,6 +20,7 @@ export async function deletePost(formData: FormData) {
   if (imagePaths.length > 0) {
     await supabase.storage.from(POST_IMAGE_BUCKET).remove(imagePaths);
   }
+  if (data?.video_path) await supabase.storage.from(POST_VIDEO_BUCKET).remove([data.video_path]);
 
   revalidatePath("/board");
   redirect("/board");

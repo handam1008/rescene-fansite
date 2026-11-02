@@ -18,7 +18,7 @@ const POST_SUMMARY_COLUMNS = `*, profiles(${PROFILE_COLUMNS}), comments(count)`;
 /** 글쓴이가 운영자인지로 거를 때 (profiles 가 꼭 있어야 하는 inner join) */
 const POST_NOTICE_COLUMNS = `*, profiles!inner(${PROFILE_COLUMNS}), comments(count)`;
 
-export { catalogImageUrl, postImageUrl } from "@/lib/storage-url";
+export { catalogImageUrl, postImageUrl, postVideoUrl } from "@/lib/storage-url";
 
 /** 검색어 정리: 검색 문법에 쓰이는 특수문자는 빼고 50자까지 */
 export function cleanSearch(q: string | undefined) {
@@ -33,16 +33,17 @@ const MAX_NOTICES = 5;
  * 게시판 목록. "전체글" 탭(검색 아님)에서는 운영자가 쓴 글을 공지로 맨 위에 고정하고(notices),
  * 아래 일반 목록에서는 빼서 두 번 보이지 않게 함. 인기글 탭·검색 결과에는 운영자 글도 섞여 나옴.
  */
-export async function getPosts(page: number, tab: BoardTab = "all", member?: string, q?: string) {
+export async function getPosts(page: number, tab: BoardTab = "all", member?: string, q?: string, category?: string) {
   const search = cleanSearch(q);
   const supabase = await createClient();
   const from = (page - 1) * POSTS_PER_PAGE;
-  const pinNotices = tab === "all" && !search;
+  const pinNotices = tab === "all" && !search && !category;
   const run = (byViews: boolean) => {
     let query = pinNotices
       ? supabase.from("posts").select(POST_NOTICE_COLUMNS, { count: "exact" }).eq("profiles.is_admin", false)
       : supabase.from("posts").select(POST_SUMMARY_COLUMNS, { count: "exact" });
     if (member) query = query.eq("member", member);
+    if (category) query = query.eq("category", category);
     if (search) query = query.or(`title.ilike.*${search}*,content.ilike.*${search}*`);
     if (byViews) query = query.order("view_count", { ascending: false });
     return query.order("created_at", { ascending: false }).range(from, from + POSTS_PER_PAGE - 1);

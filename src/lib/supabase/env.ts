@@ -19,6 +19,8 @@ export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
 
 /** 게시판 글 사진을 저장하는 Storage 버킷 이름 (supabase/migrations/0002 참고) */
 export const POST_IMAGE_BUCKET = "post-images";
+/** 갤러리 글 영상 (0029 SQL, 한 개 30MB 까지) */
+export const POST_VIDEO_BUCKET = "post-videos";
 
 /** 포카 도감 카드 이미지 (공개, 관리자만 올림) · 회원 인증 사진 (비공개) — supabase/migrations/0003 참고 */
 export const CATALOG_BUCKET = "pc-catalog";

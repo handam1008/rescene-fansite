@@ -160,8 +160,63 @@ async function StatsSection() {
     <div className="space-y-10">
       <AdminOnlineCount />
       <SiteStatsSection />
+      <StorageSection />
       <QuizSection />
     </div>
+  );
+}
+
+/* 저장 공간: 버킷별 사용량 (0029 SQL). Supabase 무료 요금제는 1GB */
+
+const FREE_STORAGE_BYTES = 1024 ** 3;
+const BUCKET_NAMES: Record<string, string> = {
+  "post-videos": "🎬 갤러리 영상",
+  "post-images": "🖼️ 갤러리 사진",
+  "pc-catalog": "🃏 도감 카드 이미지",
+  "pc-proofs": "📸 포카 인증 사진",
+};
+
+function bytesText(n: number) {
+  if (n >= 1024 ** 3) return `${(n / 1024 ** 3).toFixed(2)}GB`;
+  if (n >= 1024 ** 2) return `${(n / 1024 ** 2).toFixed(1)}MB`;
+  return `${Math.round(n / 1024)}KB`;
+}
+
+async function StorageSection() {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("admin_storage_usage");
+  if (error || !Array.isArray(data)) return null;
+  const rows = data.map((r) => ({ bucket: String(r.bucket), files: Number(r.files) || 0, bytes: Number(r.bytes) || 0 }));
+  const total = rows.reduce((n, r) => n + r.bytes, 0);
+  const pct = Math.min(100, (total / FREE_STORAGE_BYTES) * 100);
+  return (
+    <section className="space-y-3">
+      <h2 className={sectionTitle}>💾 저장 공간</h2>
+      <div className="card p-4 text-sm">
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="font-bold">
+            {bytesText(total)} <span className="font-normal text-ink-soft">/ 1GB (무료 요금제)</span>
+          </span>
+          <span className={`font-extrabold tabular-nums ${pct >= 80 ? "text-red-600" : "text-lilac-700"}`}>{pct.toFixed(1)}%</span>
+        </div>
+        <div className="mt-2 h-2.5 bg-lilac-100" aria-hidden>
+          <div className={`h-full ${pct >= 80 ? "bg-red-500" : "bg-lilac-500"}`} style={{ width: `${pct}%` }} />
+        </div>
+        <ul className="mt-3 divide-y divide-lilac-100">
+          {rows.map((r) => (
+            <li key={r.bucket} className="flex justify-between gap-3 py-1.5">
+              <span>{BUCKET_NAMES[r.bucket] ?? r.bucket}</span>
+              <span className="tabular-nums text-ink-soft">
+                {r.files.toLocaleString("ko-KR")}개 · <b className="text-ink">{bytesText(r.bytes)}</b>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-2 text-[11px] text-ink-soft">
+          80%가 넘으면 빨간색이 돼요. 꽉 차면 사진·영상 업로드가 안 되니, 그 전에 오래된 영상을 지우거나 요금제를 올려야 해요. 한 달 전송량(무료 5GB)은 Supabase 대시보드에서 확인해요.
+        </p>
+      </div>
+    </section>
   );
 }
 

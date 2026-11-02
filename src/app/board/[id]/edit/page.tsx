@@ -40,6 +40,8 @@ export default async function EditPostPage({ params }: { params: Promise<{ id: s
           content: post.content,
           member: post.member ?? null,
           image_paths: post.image_paths ?? [],
+          category: post.category,
+          video_path: post.video_path ?? null,
         }}
       />
     </div>

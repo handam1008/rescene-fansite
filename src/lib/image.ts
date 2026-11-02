@@ -43,6 +43,14 @@ export function sharePath(photoPath: string) {
 
 /** 확장자 포함 저장 경로: "<폴더>/<랜덤>.jpg" */
 export function storagePath(folder: string, file: File) {
-  const ext = file.type === "image/gif" ? "gif" : file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+  const ext =
+    {
+      "image/gif": "gif",
+      "image/png": "png",
+      "image/webp": "webp",
+      "video/mp4": "mp4",
+      "video/webm": "webm",
+      "video/quicktime": "mov",
+    }[file.type] ?? "jpg";
   return `${folder}/${crypto.randomUUID()}.${ext}`;
 }

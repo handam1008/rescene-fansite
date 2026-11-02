@@ -132,6 +132,9 @@ export type PostSummary = {
   /** supabase/migrations/0002 실행 전에는 없을 수 있음 */
   view_count?: number;
   image_paths?: string[];
+  /** 갤러리 카테고리·영상 (0029) */
+  category?: string;
+  video_path?: string | null;
   /** 멤버 게시판 글이면 멤버 slug (0003) */
   member?: string | null;
   /** 추천 수와 숨김 상태 (0007). 숨긴 글은 글쓴이·운영자 목록에만 보임 */
@@ -149,6 +152,8 @@ export type Post = {
   created_at: string;
   view_count?: number;
   image_paths?: string[];
+  category?: string;
+  video_path?: string | null;
   member?: string | null;
   /** 추천·비추천·신고 수와 숨김 상태 (0007) */
   like_count?: number;

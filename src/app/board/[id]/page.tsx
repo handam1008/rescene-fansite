@@ -12,10 +12,11 @@ import ShareButtons from "@/components/ShareButtons";
 import TranslateButton from "@/components/TranslateButton";
 import ViewCounter from "@/components/ViewCounter";
 import { SupabaseNotice } from "@/components/ui";
+import { getCategory } from "@/data/board-categories";
 import { getMember, nameOf } from "@/data/members";
 import { fmt } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
-import { getPost, getPostPreview, getPosts, postImageUrl } from "@/lib/community";
+import { getPost, getPostPreview, getPosts, postImageUrl, postVideoUrl } from "@/lib/community";
 import { formatFullDateTime } from "@/lib/format";
 import { isTranslationEnabled } from "@/lib/translate";
 import { needsTranslation } from "@/lib/translate-detect";
@@ -59,6 +60,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
   const newPath = member ? `/board/new?member=${member.slug}` : "/board/new";
   const writeHref = user ? newPath : `/login?next=${encodeURIComponent(newPath)}`;
   const images = post.image_paths ?? [];
+  const category = getCategory(post.category);
 
   // 댓글 → 답글 묶기 (답글은 원 댓글 아래, 시간순)
   const topComments = comments.filter((c) => !c.parent_id);
@@ -109,6 +111,11 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
       <article className="border-t-2 border-lilac-500 bg-white">
         {/* 제목 · 글쓴이 정보 */}
         <header className="border-b border-lilac-200 px-4 py-3 sm:px-5">
+          {category && category.key !== "post" && !member && (
+            <Link href={`/board?cat=${category.key}`} className="mb-1 inline-block text-xs font-bold text-lilac-700 hover:underline">
+              {category.emoji} {category.label[locale]}
+            </Link>
+          )}
           <h1 className="font-board text-lg font-bold break-words sm:text-xl">{post.title}</h1>
           <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-ink-soft">
             <span className="flex min-w-0 items-center">
@@ -133,6 +140,15 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
 
         {/* 본문: 텍스트로만 출력 (HTML로 해석하지 않음) */}
         <div className="min-h-40 px-4 py-6 sm:px-5">
+          {post.video_path && (
+            <video
+              src={postVideoUrl(post.video_path)}
+              controls
+              playsInline
+              preload="metadata"
+              className="mx-auto mb-5 block max-h-[80vh] max-w-full bg-black"
+            />
+          )}
           {images.length > 0 && (
             <div className="mb-5 space-y-3">
               {images.map((path, i) => (
