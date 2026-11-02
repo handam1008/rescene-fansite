@@ -18,7 +18,7 @@ export type PokedexSet = {
 };
 
 /** 도감 위쪽 출처 탭 순서 (여기 없는 출처는 맨 뒤에 붙음) */
-export const pokedexSources = ["앨범", "CU 리센느빵", "할리스", "MLB", "도미노피자"];
+export const pokedexSources = ["앨범", "CU 콜라보", "나랑드사이다", "할리스", "MLB", "도미노피자"];
 
 export const pokedexSets: Record<string, PokedexSet> = {
   "Re:Scene": {
@@ -56,6 +56,17 @@ export const pokedexSets: Record<string, PokedexSet> = {
     note: "총 28종은 보도로 확인됐지만, 멤버별 4장 + 단체 8장 구성은 임시예요. 실제 구성과 다르면 고칠게요.",
     link: "https://www.fnnews.com/news/202610191619265229",
   },
+  "CU 원이 도시락": {
+    i18n: { ja: {"how": "CU「ドギョニの娘ウォニ弁当」2種（キムチ豚炒め・醤油チムタク、各5,900ウォン）に、ウォニのトレカ15種からランダム1枚・キムチ豚炒め 2026.11.10〜、醤油チムタク 11.17〜（ポケットCUで先行予約）"}, en: {"how": "CU 'Wonee lunch box' (2 kinds: kimchi pork and soy braised chicken, ₩5,900 each): 1 random of 15 Wonee photocards · kimchi pork from 2026.11.10, soy chicken from 11.17 (pre-order on Pocket CU)"} },
+    how: "CU '덕연이 딸 원이 도시락' 2종(김치제육·간장찜닭, 각 5,900원)에 원이 포토카드 15종 중 랜덤 1장 · 김치제육 2026.11.10~, 간장찜닭 11.17~ (포켓CU 예약 판매 먼저)",
+    link: "https://zdnet.co.kr/view/?no=20261101084515",
+  },
+  "나랑드사이다 리센느 에디션": {
+    i18n: { ja: {"how": "ナランドサイダー×RESCENE リミテッドエディション（300ml瓶・345ml缶セット）にランダムトレカ1枚（＋ブロマイド）・2026.09〜", "note": "全部で何種類かは公開されていないため、メンバーごと1枚の仮構成です。実際の構成がわかれば直します。"}, en: {"how": "Narangd Cider × RESCENE limited edition (300ml bottle / 345ml can sets) with 1 random photocard (+ poster) · from 2026.09", "note": "The total number of cards hasn't been published, so this is a provisional lineup of 1 per member. It will be corrected once the real lineup is known."} },
+    how: "나랑드사이다 × 리센느 리미티드 에디션(300ml 유리병·345ml 캔 세트)에 랜덤 포토카드 1장(+ 브로마이드) · 2026.09~",
+    note: "전체 몇 종인지 공개되지 않아 멤버별 1장씩 넣어둔 임시 구성이에요. 실제 구성을 알게 되면 고칠게요.",
+    link: "https://www.mirae-biz.com/news/articleView.html?idxno=111226",
+  },
   "할리스 리센느 세트 증정": {
     i18n: { ja: {"how": "HOLLYSの店舗でメンバー別RESCENEセット（13,500ウォン）を購入すると5種からランダム1枚・2026.08.26〜なくなり次第終了"}, en: {"how": "Buy a member RESCENE set (₩13,500) at HOLLYS to get 1 random of 5 · from 2026.08.26 while supplies last"} },
     how: "할리스 매장에서 멤버별 리센느 세트(13,500원) 구매 시 5종 중 랜덤 1장 · 2026.08.26~소진 시",
@@ -83,7 +94,8 @@ export function cardSourceUrl(card: Pick<CatalogCard, "album" | "source_url">) {
 
 const SOURCE_NAMES: Record<string, Record<"ja" | "en", string>> = {
   앨범: { ja: "アルバム", en: "Album" },
-  "CU 리센느빵": { ja: "CU RESCENEパン", en: "CU RESCENE Bread" },
+  "CU 콜라보": { ja: "CUコラボ", en: "CU collab" },
+  나랑드사이다: { ja: "ナランドサイダー", en: "Narangd Cider" },
   할리스: { ja: "HOLLYS", en: "HOLLYS" },
   도미노피자: { ja: "ドミノ・ピザ", en: "Domino's Pizza" },
 };
@@ -91,6 +103,8 @@ const SOURCE_NAMES: Record<string, Record<"ja" | "en", string>> = {
 const SET_NAMES: Record<string, Record<"ja" | "en", string>> = {
   "CU 리센느빵 1탄": { ja: "CU RESCENEパン 第1弾", en: "CU RESCENE Bread vol.1" },
   "CU 리센느빵 2탄": { ja: "CU RESCENEパン 第2弾", en: "CU RESCENE Bread vol.2" },
+  "CU 원이 도시락": { ja: "CU ウォニ弁当", en: "CU Wonee lunch box" },
+  "나랑드사이다 리센느 에디션": { ja: "ナランドサイダー RESCENEエディション", en: "Narangd Cider RESCENE edition" },
   "할리스 리센느 세트 증정": { ja: "HOLLYS RESCENEセット特典", en: "HOLLYS RESCENE set gift" },
   "도미노피자 방문포장 증정": { ja: "ドミノ・ピザ テイクアウト特典", en: "Domino's Pizza takeout gift" },
   "MLB 미야옹비니 증정": { ja: "MLB ミヤオンビーニー特典", en: "MLB 'Miyaong' beanie gift" },
@@ -102,6 +116,8 @@ const CARD_WORDS: [string, Record<"ja" | "en", string>][] = [
   ["스페셜 투명 포토카드", { ja: "スペシャル クリアトレカ", en: "Special clear photocard" }],
   ["방문포장 증정 포토카드", { ja: "テイクアウト特典トレカ", en: "Takeout gift photocard" }],
   ["세트 증정 포토카드", { ja: "セット特典トレカ", en: "Set gift photocard" }],
+  ["도시락 포토카드", { ja: "弁当トレカ", en: "Lunch box photocard" }],
+  ["에디션 포토카드", { ja: "エディショントレカ", en: "Edition photocard" }],
   ["홀로그램 스페셜 카드", { ja: "ホログラム スペシャルカード", en: "Hologram special card" }],
   ["투명 포토카드", { ja: "クリアトレカ", en: "Clear photocard" }],
   ["화보 포토카드", { ja: "グラビアトレカ", en: "Photoshoot photocard" }],
