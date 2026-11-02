@@ -1186,7 +1186,7 @@ function QuizPlayer({ r, badge, strong = false }: { r: QuizGameRow; badge?: stri
       <span className={strong ? "font-extrabold" : "font-semibold"}>{r.name}</span>
       {r.nickname && <span className="bg-lilac-100 px-1 text-xs text-lilac-700">회원 {r.nickname}</span>}
       <span className="font-bold tabular-nums">
-        {r.score}/10 · {(r.ms / 1000).toFixed(1)}초
+        {r.score}/10 · {(r.ms / 1000).toFixed(3)}초
       </span>
       {badge && <span className={`text-xs ${strong ? "font-bold text-lilac-700" : "text-ink-soft"}`}>{badge}</span>}
     </span>

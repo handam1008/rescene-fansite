@@ -38,7 +38,7 @@ export default function QuizHallOfFame({ refreshKey = 0, myUserId }: { refreshKe
     };
   }, [refreshKey]);
 
-  const line = (r: Row) => fmt(b.scoreLine, { score: r.score, sec: (r.ms / 1000).toFixed(1) });
+  const line = (r: Row) => fmt(b.scoreLine, { score: r.score, sec: (r.ms / 1000).toFixed(3) });
   const [first, ...rest] = rows ?? [];
 
   return (
