@@ -70,7 +70,7 @@ export default function QuizHallOfFame({ refreshKey = 0, myUserId }: { refreshKe
             <li key={r.userId} className={`flex items-center gap-3 py-2 text-sm ${myUserId === r.userId ? "bg-lilac-50" : ""}`}>
               <span className="w-6 shrink-0 text-center font-extrabold text-lilac-700">{i + 2}</span>
               <span className="flex min-w-0 flex-1 flex-wrap items-center gap-1 font-semibold">
-                {authors.get(r.userId) && <TitleBadges author={authors.get(r.userId)!} locale={locale} />}
+                {authors.get(r.userId) && <TitleBadges author={authors.get(r.userId)!} locale={locale} max={1} />}
                 <span className="truncate">{r.name}</span>
               </span>
               <span className="shrink-0 font-bold tabular-nums">{line(r)}</span>

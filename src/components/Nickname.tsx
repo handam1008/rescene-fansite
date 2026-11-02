@@ -2,8 +2,11 @@ import { getI18n } from "@/i18n/server";
 import type { Author } from "@/types";
 import TitleBadges from "./TitleBadges";
 
-/** 닉네임 + 운영자 표시 + 칭호(퀴즈·도감 기여·포카 수집) */
-export default async function Nickname({ author, className = "" }: { author: Author; className?: string }) {
+/**
+ * 닉네임 + 운영자 표시 + 칭호. 목록에서는 이름이 잘리지 않게 칭호를 1개 + "+n" 만,
+ * full 이면(글 본문 머리말) 칭호를 전부
+ */
+export default async function Nickname({ author, className = "", full = false }: { author: Author; className?: string; full?: boolean }) {
   const { m, locale } = await getI18n();
   if (!author) return <span className={className}>{m.home.unknownUser}</span>;
 
@@ -12,8 +15,10 @@ export default async function Nickname({ author, className = "" }: { author: Aut
       {author.is_admin && (
         <span className="shrink-0 bg-ink px-1 text-[10px] leading-4 font-bold text-white">{m.auth.admin}</span>
       )}
-      <TitleBadges author={author} locale={locale} />
-      <span className="truncate">{author.nickname}</span>
+      <TitleBadges author={author} locale={locale} max={full ? Infinity : 1} />
+      <span className="min-w-[2.5em] truncate" title={author.nickname}>
+        {author.nickname}
+      </span>
     </span>
   );
 }
