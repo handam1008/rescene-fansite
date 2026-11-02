@@ -22,8 +22,8 @@ export const pokedexSources = ["앨범", "CU 리센느빵", "할리스", "MLB", 
 
 export const pokedexSets: Record<string, PokedexSet> = {
   "Re:Scene": {
-    i18n: { ja: {"how": "1stシングル・2024.03.26・フォトブック2種（トレカA・B各5種からランダム1枚）、PLVE 2種（セルカトレカ5種からランダム1枚）"}, en: {"how": "1st single · 2024.03.26 · 2 photobook versions (1 random of 5 photocards each for A and B), 2 PLVE versions (1 random of 5 selfie photocards)"} },
-    how: "싱글 1집 · 2024.03.26 · 포토북 2종(포토카드 A·B 각 5종 중 랜덤 1장), PLVE 2종(셀카 포토카드 5종 중 랜덤 1장)",
+    i18n: { ja: {"how": "1stシングル・2024.03.26・フォトブック2種（トレカA・B各5種からランダム1枚＋ハート型ムエット5種からランダム1枚）、PLVE 2種（セルカトレカ5種からランダム1枚）"}, en: {"how": "1st single · 2024.03.26 · 2 photobook versions (1 random of 5 photocards each for A and B + 1 random of 5 heart-shaped scent blotters), 2 PLVE versions (1 random of 5 selfie photocards)"} },
+    how: "싱글 1집 · 2024.03.26 · 포토북 2종(포토카드 A·B 각 5종 중 랜덤 1장 + 하트 모양 시향지 5종 중 랜덤 1장), PLVE 2종(셀카 포토카드 5종 중 랜덤 1장)",
     link: "https://rescene.fandom.com/wiki/Re:Scene",
   },
   Dearest: {
@@ -108,6 +108,7 @@ const CARD_WORDS: [string, Record<"ja" | "en", string>][] = [
   ["셀카 포토카드", { ja: "セルカトレカ", en: "Selfie photocard" }],
   ["콘셉트 포토카드", { ja: "コンセプトトレカ", en: "Concept photocard" }],
   ["유닛 포토카드", { ja: "ユニットトレカ", en: "Unit photocard" }],
+  ["하트 시향지", { ja: "ハート型ムエット", en: "Heart scent blotter" }],
   ["포토북", { ja: "フォトブック", en: "Photobook" }],
   ["립밤", { ja: "リップバーム", en: "Lip balm" }],
   ["포토카드", { ja: "トレカ", en: "Photocard" }],
