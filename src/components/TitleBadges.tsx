@@ -35,11 +35,19 @@ export default function TitleBadges({ author, locale, max = Infinity }: { author
         </span>
       ))}
       {rest.length > 0 && (
-        <span
-          title={rest.map((t) => t.full ?? t.label).join(" · ")}
-          className="shrink-0 bg-lilac-100 px-1 text-[10px] leading-4 font-bold text-lilac-700"
-        >
-          +{rest.length}
+        // 마우스를 올리면 바로 뜨는 말풍선 (브라우저 기본 툴팁은 늦게 떠서)
+        <span className="group/more relative shrink-0" tabIndex={0} aria-label={rest.map((t) => t.full ?? t.label).join(", ")}>
+          <span className="block cursor-help bg-lilac-100 px-1 text-[10px] leading-4 font-bold text-lilac-700">+{rest.length}</span>
+          <span
+            role="tooltip"
+            className="pointer-events-none invisible absolute bottom-full left-1/2 z-30 mb-1 flex -translate-x-1/2 flex-col items-start gap-0.5 border border-lilac-200 bg-white p-1.5 opacity-0 shadow-lg transition group-hover/more:visible group-hover/more:opacity-100 group-focus/more:visible group-focus/more:opacity-100"
+          >
+            {rest.map((t) => (
+              <span key={t.label} className={`px-1 text-[10px] leading-4 font-bold whitespace-nowrap ${t.className}`}>
+                {t.full ?? t.label}
+              </span>
+            ))}
+          </span>
         </span>
       )}
     </>
