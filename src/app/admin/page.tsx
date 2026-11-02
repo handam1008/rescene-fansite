@@ -32,7 +32,9 @@ import {
   moveProof,
   moveCatalogImage,
   banMember,
+  clearDislikes,
   clearReports,
+  deleteVote,
   closeInquiry,
   deleteCatalogCard,
   deleteInquiry,
@@ -300,6 +302,22 @@ async function SiteStatsSection() {
 
 async function BoardSection() {
   const [moderation, disliked] = await Promise.all([getModerationQueue(), getMostDislikedPosts(20)]);
+  // 누가 비추천했는지 (운영자만, 0027 SQL)
+  const supabase = await createClient();
+  const { data: voteRows } = disliked.length
+    ? await supabase
+        .from("post_votes")
+        .select("id, post_id, user_id, created_at")
+        .eq("value", -1)
+        .in("post_id", disliked.map((p) => p.id))
+        .order("created_at", { ascending: false })
+    : { data: [] };
+  const votes = (voteRows ?? []) as { id: number; post_id: number; user_id: string; created_at: string }[];
+  const voterIds = [...new Set(votes.map((v) => v.user_id))];
+  const { data: voterRows } = voterIds.length ? await supabase.from("profiles").select("id, nickname").in("id", voterIds) : { data: [] };
+  const voterName = new Map((voterRows ?? []).map((r) => [r.id as string, String(r.nickname ?? "")]));
+  const votesByPost = new Map<number, typeof votes>();
+  for (const v of votes) votesByPost.set(v.post_id, [...(votesByPost.get(v.post_id) ?? []), v]);
   return (
     <div className="space-y-10">
       {/* 게시판: 신고·숨김 글 */}
@@ -393,7 +411,7 @@ async function BoardSection() {
               </tr>
             </thead>
             <tbody>
-              {disliked.map((post) => (
+              {disliked.flatMap((post) => [
                 <tr key={post.id} className="border-t border-lilac-100">
                   <td className="max-w-0 truncate py-2 pr-2">
                     {post.hidden_at && <span className="mr-1 bg-ink-soft px-1 text-[10px] font-bold text-white">숨김</span>}
@@ -414,8 +432,37 @@ async function BoardSection() {
                       </button>
                     </form>
                   </td>
-                </tr>
-              ))}
+                </tr>,
+                <tr key={`${post.id}-voters`}>
+                  <td colSpan={5} className="pb-3 pl-2 text-xs text-ink-soft">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span>비추한 회원:</span>
+                      {(votesByPost.get(post.id) ?? []).map((v) => (
+                        <form key={v.id} action={deleteVote} className="flex items-center border border-lilac-200 bg-white">
+                          <input type="hidden" name="id" value={post.id} />
+                          <input type="hidden" name="voteId" value={v.id} />
+                          <Link href={`/admin?tab=members&q=${encodeURIComponent(voterName.get(v.user_id) ?? "")}`} className="px-1.5 py-0.5 font-semibold text-ink hover:underline">
+                            {voterName.get(v.user_id) || "(알 수 없음)"}
+                          </Link>
+                          <span className="pr-1 tabular-nums">{formatFullDateTime(v.created_at)}</span>
+                          <button type="submit" title="이 비추천 지우기" className="border-l border-lilac-200 px-1.5 py-0.5 text-red-600 hover:bg-red-50">
+                            ✕
+                          </button>
+                        </form>
+                      ))}
+                      {(votesByPost.get(post.id) ?? []).length === 0 && <span>(확인 안 됨)</span>}
+                      {(votesByPost.get(post.id) ?? []).length > 1 && (
+                        <form action={clearDislikes}>
+                          <input type="hidden" name="id" value={post.id} />
+                          <button type="submit" className="border border-red-300 bg-white px-1.5 py-0.5 font-semibold text-red-600 hover:bg-red-50">
+                            비추 모두 지우기
+                          </button>
+                        </form>
+                      )}
+                    </div>
+                  </td>
+                </tr>,
+              ])}
             </tbody>
           </table>
         )}
