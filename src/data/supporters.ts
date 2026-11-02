@@ -11,4 +11,6 @@ export const supporters: { name: string; url: string }[] = [
   { name: "까엉이", url: "https://www.youtube.com/channel/UCbpiJk2RgrBopiikvDlkN1g" },
   // 2026-11-01 소개 영상 요청 (메일, @리센느썰툰)
   { name: "썰센느", url: "https://www.youtube.com/channel/UCswgsqlk2Ou4aW7WTIF-loQ" },
+  // 2026-11-02 유튜브 커뮤니티 글
+  { name: "리센느 로그", url: "https://www.youtube.com/@RESCENE_log" },
 ];
