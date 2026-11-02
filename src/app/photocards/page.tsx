@@ -144,8 +144,10 @@ export default async function PhotocardsPage({
   const missingImages = catalog.filter((c) => !c.image_path).length;
   const sets = new Map<string, CatalogCard[]>();
   for (const c of cards) sets.set(c.album, [...(sets.get(c.album) ?? []), c]);
+  // 출처 탭 순서 → 같은 출처 안에서는 getCatalog 순서(앨범은 발매 순)
+  const setIndex = new Map([...sets.keys()].map((k, i) => [k, i]));
   const orderedSets = [...sets.entries()].sort(
-    ([a, ca], [b, cb]) => sources.indexOf(sourceOf(ca[0])) - sources.indexOf(sourceOf(cb[0])) || ca[0].id - cb[0].id || a.localeCompare(b),
+    ([a, ca], [b, cb]) => sources.indexOf(sourceOf(ca[0])) - sources.indexOf(sourceOf(cb[0])) || setIndex.get(a)! - setIndex.get(b)!,
   );
 
   const filled = catalog.length - missingImages;
