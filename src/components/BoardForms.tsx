@@ -4,21 +4,33 @@ import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useRef, useState } from "react";
 import type { FormState } from "@/app/auth/actions";
 import { addComment } from "@/app/board/actions";
+import { boardCategories } from "@/data/board-categories";
 import { members, nameOf } from "@/data/members";
 import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/config";
 import { shrinkImage, storagePath } from "@/lib/image";
 import { createClient } from "@/lib/supabase/client";
-import { POST_IMAGE_BUCKET } from "@/lib/supabase/env";
-import { postImageUrl } from "@/lib/storage-url";
+import { POST_IMAGE_BUCKET, POST_VIDEO_BUCKET } from "@/lib/supabase/env";
+import { postImageUrl, postVideoUrl } from "@/lib/storage-url";
 import { buttonClass, FormMessage, inputClass } from "./ui";
 
 const MAX_IMAGES = 4;
 const MAX_BYTES = 5 * 1024 * 1024;
 const ACCEPT = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+/** 영상 (0029 SQL 의 저장소 설정과 같게) */
+const VIDEO_ACCEPT = ["video/mp4", "video/webm", "video/quicktime"];
+const MAX_VIDEO_BYTES = 30 * 1024 * 1024;
 
 /** 수정할 때 폼에 채워 넣는 원래 글 */
-export type EditablePost = { id: number; title: string; content: string; member: string | null; image_paths: string[] };
+export type EditablePost = {
+  id: number;
+  title: string;
+  content: string;
+  member: string | null;
+  image_paths: string[];
+  category?: string;
+  video_path?: string | null;
+};
 
 /**
  * 글쓰기·글 수정 폼.
@@ -29,10 +41,12 @@ export type EditablePost = { id: number; title: string; content: string; member:
 export function PostForm({
   userId,
   defaultMember = "",
+  defaultCategory = "post",
   editing,
 }: {
   userId: string;
   defaultMember?: string;
+  defaultCategory?: string;
   editing?: EditablePost;
 }) {
   const router = useRouter();
@@ -42,6 +56,27 @@ export function PostForm({
   const [previews, setPreviews] = useState<string[]>([]);
   const [error, setError] = useState<string>();
   const [pending, setPending] = useState(false);
+  /** 남겨 둘 기존 영상 (수정할 때), 새로 고른 영상 */
+  const [keptVideo, setKeptVideo] = useState<string | null>(editing?.video_path ?? null);
+  const [video, setVideo] = useState<File | null>(null);
+  const [videoPreview, setVideoPreview] = useState<string>();
+
+  useEffect(() => {
+    if (!video) return setVideoPreview(undefined);
+    const url = URL.createObjectURL(video);
+    setVideoPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [video]);
+
+  function pickVideo(list: FileList | null) {
+    setError(undefined);
+    const file = list?.[0];
+    if (!file) return;
+    if (!VIDEO_ACCEPT.includes(file.type)) return setError(m.board.errVideoType);
+    if (file.size > MAX_VIDEO_BYTES) return setError(m.board.errVideoSize);
+    setVideo(file);
+    setKeptVideo(null);
+  }
 
   useEffect(() => {
     const urls = files.map((f) => URL.createObjectURL(f));
@@ -68,6 +103,7 @@ export function PostForm({
     const title = String(form.get("title") ?? "").trim();
     const content = String(form.get("content") ?? "").trim();
     const member = String(form.get("member") ?? "");
+    const category = String(form.get("category") ?? "post");
     setError(undefined);
     if (!title || title.length > 100) return setError(m.board.errTitle);
     if (!content || content.length > 5000) return setError(m.board.errContent);
@@ -89,18 +125,36 @@ export function PostForm({
       uploaded.push(path);
     }
 
+    // 영상 (하나)
+    let videoPath: string | null = keptVideo;
+    if (video) {
+      const path = storagePath(userId, video);
+      const { error: videoError } = await supabase.storage.from(POST_VIDEO_BUCKET).upload(path, video, { contentType: video.type });
+      if (videoError) {
+        if (uploaded.length) await supabase.storage.from(POST_IMAGE_BUCKET).remove(uploaded);
+        setPending(false);
+        return setError(fmt(m.board.errUpload, { msg: videoError.message }));
+      }
+      videoPath = path;
+    }
+    const dropNewVideo = async () => {
+      if (video && videoPath) await supabase.storage.from(POST_VIDEO_BUCKET).remove([videoPath]);
+    };
+
     if (editing) {
       const { error: updateError } = await supabase
         .from("posts")
-        .update({ title, content, member: member || null, image_paths: [...kept, ...uploaded] })
+        .update({ title, content, member: member || null, image_paths: [...kept, ...uploaded], category, video_path: videoPath })
         .eq("id", editing.id);
       if (updateError) {
         if (uploaded.length) await supabase.storage.from(POST_IMAGE_BUCKET).remove(uploaded);
+        await dropNewVideo();
         setPending(false);
         return setError(m.board.errEdit);
       }
       const removed = editing.image_paths.filter((p) => !kept.includes(p));
       if (removed.length) await supabase.storage.from(POST_IMAGE_BUCKET).remove(removed);
+      if (editing.video_path && editing.video_path !== videoPath) await supabase.storage.from(POST_VIDEO_BUCKET).remove([editing.video_path]);
       router.push(`/board/${editing.id}`);
       router.refresh();
       return;
@@ -108,11 +162,14 @@ export function PostForm({
 
     // 새 칸(사진·멤버)은 값이 있을 때만 보냄
     const row: Record<string, unknown> = { title, content };
+    if (category !== "post") row.category = category;
+    if (videoPath) row.video_path = videoPath;
     if (uploaded.length) row.image_paths = uploaded;
     if (member) row.member = member;
     const { data, error: insertError } = await supabase.from("posts").insert(row).select("id").single();
     if (insertError) {
       if (uploaded.length) await supabase.storage.from(POST_IMAGE_BUCKET).remove(uploaded);
+      await dropNewVideo();
       setPending(false);
       return setError(m.board.errSave);
     }
@@ -125,6 +182,22 @@ export function PostForm({
     <form onSubmit={handleSubmit} className="border border-lilac-200 bg-white">
       <div className="border-b border-lilac-200 bg-lilac-50 px-4 py-2.5 text-sm font-bold">{editing ? m.board.editPost : m.board.writePost}</div>
       <div className="space-y-3 p-4">
+        <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={m.board.categoryAria}>
+          {boardCategories.map((c) => (
+            <label key={c.key} className="cursor-pointer">
+              <input
+                type="radio"
+                name="category"
+                value={c.key}
+                defaultChecked={(editing?.category ?? defaultCategory) === c.key}
+                className="peer sr-only"
+              />
+              <span className="block border border-lilac-200 bg-white px-3 py-1.5 text-sm font-bold text-ink-soft peer-checked:border-lilac-500 peer-checked:bg-lilac-500 peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-lilac-500">
+                {c.emoji} {c.label[locale]}
+              </span>
+            </label>
+          ))}
+        </div>
         <div className="flex gap-2">
           <select
             name="member"
@@ -220,6 +293,53 @@ export function PostForm({
           )}
         </div>
 
+        <div className="border border-dashed border-lilac-300 bg-lilac-50 p-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-sm font-semibold">
+              🎬 {m.board.attachVideo} <span className="font-normal text-ink-soft">{m.board.videoInfo}</span>
+            </span>
+            <label
+              className={`cursor-pointer border border-lilac-300 bg-white px-3 py-1 text-sm font-semibold hover:bg-lilac-100 ${
+                video || keptVideo ? "pointer-events-none opacity-40" : ""
+              }`}
+            >
+              {m.board.pickVideo}
+              <input
+                type="file"
+                accept={VIDEO_ACCEPT.join(",")}
+                className="sr-only"
+                disabled={Boolean(video || keptVideo)}
+                onChange={(e) => {
+                  pickVideo(e.target.files);
+                  e.target.value = "";
+                }}
+              />
+            </label>
+          </div>
+          {(videoPreview || keptVideo) && (
+            <div className="relative mt-3 max-w-xs">
+              <video
+                src={videoPreview ?? postVideoUrl(keptVideo!)}
+                controls
+                playsInline
+                preload="metadata"
+                className="max-h-80 w-full border border-lilac-200 bg-black"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  setVideo(null);
+                  setKeptVideo(null);
+                }}
+                className="absolute top-1 right-1 bg-ink/70 px-1.5 text-xs text-white hover:bg-ink"
+                aria-label={m.board.removeVideo}
+              >
+                ✕
+              </button>
+            </div>
+          )}
+        </div>
+
         <FormMessage error={error} />
 
         <div className="flex justify-end gap-2">
@@ -227,7 +347,7 @@ export function PostForm({
             {m.board.cancel}
           </button>
           <button type="submit" disabled={pending} className={buttonClass}>
-            {pending ? (files.length ? m.board.uploadingPhotos : m.board.saving) : editing ? m.board.saveEdit : m.board.post}
+            {pending ? (video ? m.board.uploadingVideo : files.length ? m.board.uploadingPhotos : m.board.saving) : editing ? m.board.saveEdit : m.board.post}
           </button>
         </div>
       </div>

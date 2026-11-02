@@ -4,6 +4,7 @@ import { PostForm } from "@/components/BoardForms";
 import BanNotice from "@/components/BanNotice";
 import { BoardRulesSummary } from "@/components/BoardRules";
 import { PageHeader, SupabaseNotice } from "@/components/ui";
+import { getCategory } from "@/data/board-categories";
 import { getMember, nameOf } from "@/data/members";
 import { fmt } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
@@ -21,14 +22,16 @@ export const dynamic = "force-dynamic";
 export default async function NewPostPage({
   searchParams,
 }: {
-  searchParams: Promise<{ member?: string }>;
+  searchParams: Promise<{ member?: string; cat?: string }>;
 }) {
   if (!isSupabaseConfigured) return <SupabaseNotice />;
 
   const { locale, m } = await getI18n();
-  const member = getMember((await searchParams).member);
+  const params = await searchParams;
+  const member = getMember(params.member);
+  const category = getCategory(params.cat)?.key ?? "post";
   const user = await getCurrentUser();
-  if (!user) redirect(`/login?next=${encodeURIComponent(member ? `/board/new?member=${member.slug}` : "/board/new")}`);
+  if (!user) redirect(`/login?next=${encodeURIComponent(member ? `/board/new?member=${member.slug}` : `/board/new?cat=${category}`)}`);
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -38,7 +41,7 @@ export default async function NewPostPage({
       ) : (
         <>
           <BoardRulesSummary />
-          <PostForm userId={user.id} defaultMember={member?.slug} />
+          <PostForm userId={user.id} defaultMember={member?.slug} defaultCategory={category} />
         </>
       )}
     </div>

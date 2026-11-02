@@ -8,7 +8,7 @@ import { fmt, LOCALES } from "@/i18n/config";
 import { dictionaries } from "@/i18n/messages";
 import { getI18n } from "@/i18n/server";
 import { nicknameFormatOk } from "@/lib/nickname";
-import { POST_IMAGE_BUCKET, PROOF_BUCKET } from "@/lib/supabase/env";
+import { POST_IMAGE_BUCKET, POST_VIDEO_BUCKET, PROOF_BUCKET } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
 export async function updateNickname(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -52,8 +52,8 @@ export async function deleteAccount(_prev: FormState, formData: FormData): Promi
   } = await supabase.auth.getUser();
   if (!user) redirect("/login?next=/account");
 
-  // 저장소에 있는 내 사진(글 첨부·포카 인증). 내 폴더(<회원 id>/)만 지울 수 있음
-  for (const bucket of [POST_IMAGE_BUCKET, PROOF_BUCKET]) {
+  // 저장소에 있는 내 사진·영상(글 첨부·포카 인증). 내 폴더(<회원 id>/)만 지울 수 있음
+  for (const bucket of [POST_IMAGE_BUCKET, POST_VIDEO_BUCKET, PROOF_BUCKET]) {
     const { data: files } = await supabase.storage.from(bucket).list(user.id, { limit: 1000 });
     const paths = (files ?? []).map((f) => `${user.id}/${f.name}`);
     if (paths.length > 0) await supabase.storage.from(bucket).remove(paths);

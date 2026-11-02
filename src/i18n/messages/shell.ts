@@ -3,7 +3,7 @@
 const ko = {
   meta: {
     siteName: "RESCENE 팬사이트 (비공식)",
-    description: "리센느(RESCENE) 비공식 팬사이트 💜 컴백 일정 달력 · 다 같이 채우는 포카 도감 · 리마인 게시판",
+    description: "리센느(RESCENE) 비공식 팬사이트 💜 컴백 일정 달력 · 다 같이 채우는 포카 도감 · 리마인 갤러리",
     ogLocale: "ko_KR",
   },
   nav: {
@@ -28,7 +28,7 @@ const ko = {
     live: "LIVE",
     liveDesc: "지금 방송 중 · 다가오는 라이브",
     photocards: "포카도감",
-    board: "게시판",
+    board: "갤러리",
   },
   auth: {
     write: "글쓰기",
@@ -143,7 +143,7 @@ const ja: ShellMessages = {
     live: "LIVE",
     liveDesc: "放送中・これからのライブ",
     photocards: "トレカ図鑑",
-    board: "掲示板",
+    board: "ギャラリー",
   },
   auth: {
     write: "投稿",
@@ -231,7 +231,7 @@ const ja: ShellMessages = {
 const en: ShellMessages = {
   meta: {
     siteName: "RESCENE Fan Site (Unofficial)",
-    description: "Unofficial RESCENE fan site 💜 Comeback calendar · Photocard collection we fill together · REMINE board",
+    description: "Unofficial RESCENE fan site 💜 Comeback calendar · Photocard collection we fill together · REMINE gallery",
     ogLocale: "en_US",
   },
   nav: {
@@ -256,7 +256,7 @@ const en: ShellMessages = {
     live: "LIVE",
     liveDesc: "On air now · Upcoming lives",
     photocards: "Photocards",
-    board: "Board",
+    board: "Gallery",
   },
   auth: {
     write: "Write",

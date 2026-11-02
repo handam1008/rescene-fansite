@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { boardCategories, getCategory } from "@/data/board-categories";
 import { getMember, nameOf } from "@/data/members";
 import { fmt, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
 import { getI18n } from "@/i18n/server";
-import { POSTS_PER_PAGE, type BoardTab } from "@/lib/community";
+import { POSTS_PER_PAGE, postImageUrl, postVideoUrl, type BoardTab } from "@/lib/community";
 import { formatBoardDate } from "@/lib/format";
 import { translateTitles } from "@/lib/translate";
 import type { PostSummary } from "@/types";
@@ -11,8 +12,9 @@ import Nickname from "./Nickname";
 
 const DAY = 24 * 60 * 60 * 1000;
 
-function boardHref(basePath: string, tab: BoardTab, page = 1, q = "") {
+function boardHref(basePath: string, tab: BoardTab, page = 1, q = "", cat = "") {
   const params = new URLSearchParams();
+  if (cat) params.set("cat", cat);
   if (tab !== "all") params.set("tab", tab);
   if (page > 1) params.set("page", String(page));
   if (q) params.set("q", q);
@@ -27,6 +29,14 @@ function ImageIcon({ label }: { label: string }) {
         fill="currentColor"
         d="M2 3h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm0 1v6.3l3-3 3 3 2-2 4 4V4H2Zm9 1.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z"
       />
+    </svg>
+  );
+}
+
+function VideoIcon({ label }: { label: string }) {
+  return (
+    <svg aria-label={label} viewBox="0 0 16 16" className="inline-block h-3.5 w-3.5 shrink-0 text-lilac-500">
+      <path fill="currentColor" d="M2 3h9a1 1 0 0 1 1 1v2l3-2v8l-3-2v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" />
     </svg>
   );
 }
@@ -51,14 +61,21 @@ function PostTitle({
   const comments = post.comments[0]?.count ?? 0;
   const isNew = now - new Date(post.created_at).getTime() < DAY;
   const member = showMember ? getMember(post.member) : undefined;
+  const category = post.category && post.category !== "post" ? getCategory(post.category) : undefined;
   return (
     <span className="flex min-w-0 items-center gap-1">
+      {category && (
+        <span className="shrink-0 text-xs font-bold text-lilac-700" title={category.label[locale]}>
+          {category.emoji}
+        </span>
+      )}
       {post.hidden_at && <span className="shrink-0 bg-ink-soft px-1 text-[10px] leading-4 font-bold text-white">{m.board.hidden}</span>}
       {member && <span className="shrink-0 text-xs font-bold text-lilac-700">[{nameOf(member, locale)}]</span>}
       <span className="font-board truncate" title={translated ? post.title : undefined}>
         {translated ?? post.title}
       </span>
       {(post.image_paths?.length ?? 0) > 0 && <ImageIcon label={m.board.photoAria} />}
+      {post.video_path && <VideoIcon label={m.board.videoAria} />}
       {isNew && (
         <span aria-label={m.board.newAria} className="shrink-0 bg-blush-400 px-1 text-[10px] leading-4 font-bold text-white">
           N
@@ -66,6 +83,53 @@ function PostTitle({
       )}
       {comments > 0 && <span className="shrink-0 text-xs font-bold text-lilac-500">[{comments}]</span>}
     </span>
+  );
+}
+
+/** 그림·클립·창작: 사진·영상 카드 격자 */
+function GalleryGrid({ posts, m, titles }: { posts: PostSummary[]; m: Messages; titles: Map<number, string> }) {
+  return (
+    <ul className="grid grid-cols-2 gap-2 border-b border-lilac-200 bg-white p-2 sm:grid-cols-3 lg:grid-cols-4">
+      {posts.map((post) => {
+        const image = post.image_paths?.[0];
+        const comments = post.comments[0]?.count ?? 0;
+        const category = getCategory(post.category);
+        return (
+          <li key={post.id}>
+            <Link href={`/board/${post.id}`} className="group block border border-lilac-100 bg-white hover:border-lilac-400">
+              <div className="relative aspect-square overflow-hidden bg-lilac-50">
+                {image ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage 이미지
+                  <img src={postImageUrl(image)} alt="" loading="lazy" className="h-full w-full object-cover transition group-hover:scale-105" />
+                ) : post.video_path ? (
+                  <video src={`${postVideoUrl(post.video_path)}#t=0.1`} muted playsInline preload="metadata" className="h-full w-full object-cover" />
+                ) : (
+                  <span className="flex h-full items-center justify-center text-4xl" aria-hidden>
+                    {category?.emoji ?? "📝"}
+                  </span>
+                )}
+                {post.video_path && (
+                  <span className="absolute right-1.5 bottom-1.5 bg-ink/70 px-1.5 py-0.5 text-[11px] font-bold text-white" aria-label={m.board.videoAria}>
+                    ▶
+                  </span>
+                )}
+                {post.hidden_at && <span className="absolute top-1.5 left-1.5 bg-ink-soft px-1 text-[10px] font-bold text-white">{m.board.hidden}</span>}
+              </div>
+              <div className="px-2 py-1.5">
+                <p className="font-board truncate text-sm font-semibold">
+                  {titles.get(post.id) ?? post.title}
+                  {comments > 0 && <span className="ml-1 text-xs font-bold text-lilac-500">[{comments}]</span>}
+                </p>
+                <p className="mt-0.5 flex items-center justify-between gap-1 text-[11px] text-ink-soft">
+                  <Nickname author={post.profiles} className="min-w-0" />
+                  <span className="shrink-0 tabular-nums">♥ {post.like_count ?? 0}</span>
+                </p>
+              </div>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -120,7 +184,13 @@ export default async function BoardList({
   currentPostId,
   q = "",
   notices = [],
+  category,
+  showCategories = false,
 }: {
+  /** 갤러리 카테고리로 거르기 (없으면 전체) */
+  category?: string;
+  /** 위에 카테고리 고르는 줄 표시 (갤러리 메인 목록에서만) */
+  showCategories?: boolean;
   posts: PostSummary[];
   /** 운영자 글: 맨 위에 공지로 고정 */
   notices?: PostSummary[];
@@ -146,16 +216,34 @@ export default async function BoardList({
   ];
   // 다른 언어로 쓴 제목은 화면 언어로 (한 번 번역한 제목은 서버에 저장돼서 다시 번역하지 않음)
   const titles = await translateTitles([...notices, ...posts], locale);
+  const cat = category ?? "";
+  const asGallery = Boolean(getCategory(category)?.gallery);
   const rowClass = (id: number) => (id === currentPostId ? "bg-lilac-100 font-semibold" : "hover:bg-lilac-50");
 
   return (
     <div>
+      {showCategories && (
+        <nav aria-label={m.board.categoryAria} className="-mx-4 mb-3 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+          {[{ key: "", emoji: "🌈", label: m.board.catAll }, ...boardCategories.map((c) => ({ key: c.key, emoji: c.emoji, label: c.label[locale] }))].map((c) => (
+            <Link
+              key={c.key || "all"}
+              href={boardHref(basePath, tab, 1, q, c.key)}
+              aria-current={c.key === cat ? "page" : undefined}
+              className={`shrink-0 border px-3 py-1.5 text-sm font-bold whitespace-nowrap ${
+                c.key === cat ? "border-lilac-500 bg-lilac-500 text-white" : "border-lilac-200 bg-white text-ink-soft hover:border-lilac-400 hover:text-ink"
+              }`}
+            >
+              {c.emoji} {c.label}
+            </Link>
+          ))}
+        </nav>
+      )}
       <div className="flex items-end justify-between border-b-2 border-lilac-500">
         <div className="flex">
           {tabs.map((t) => (
             <Link
               key={t.key}
-              href={boardHref(basePath, t.key, 1, q)}
+              href={boardHref(basePath, t.key, 1, q, cat)}
               aria-current={t.key === tab ? "page" : undefined}
               className={`px-4 py-2 text-sm font-bold ${
                 t.key === tab ? "bg-lilac-500 text-white" : "text-ink-soft hover:text-ink"
@@ -181,7 +269,7 @@ export default async function BoardList({
       {q && (
         <p className="flex items-center justify-between border-b border-lilac-200 bg-lilac-50 px-3 py-2 text-sm">
           <span className="font-semibold">{fmt(m.board.searchResult, { q, n: total })}</span>
-          <Link href={boardHref(basePath, tab)} className="text-xs text-ink-soft underline hover:text-ink">
+          <Link href={boardHref(basePath, tab, 1, "", cat)} className="text-xs text-ink-soft underline hover:text-ink">
             {m.board.searchCancel}
           </Link>
         </p>
@@ -189,8 +277,10 @@ export default async function BoardList({
 
       {posts.length === 0 && notices.length === 0 ? (
         <p className="border-b border-lilac-200 bg-white py-16 text-center text-sm text-ink-soft">
-          {q ? m.board.noResults : m.board.empty}
+          {q ? m.board.noResults : category ? m.board.galleryEmpty : m.board.empty}
         </p>
+      ) : asGallery ? (
+        <GalleryGrid posts={posts} m={m} titles={titles} />
       ) : (
         <>
           {/* PC: 표 */}
@@ -274,12 +364,13 @@ export default async function BoardList({
         </>
       )}
 
-      <Pagination page={page} lastPage={lastPage} href={(p) => boardHref(basePath, tab, p, q)} m={m} />
+      <Pagination page={page} lastPage={lastPage} href={(p) => boardHref(basePath, tab, p, q, cat)} m={m} />
 
       {/* 검색 (제목·내용). 글 보기 화면 아래 목록에서는 숨김 */}
       {currentPostId === undefined && (
         <form action={basePath} className="mx-auto mt-4 flex max-w-md gap-1.5" role="search">
           {tab !== "all" && <input type="hidden" name="tab" value={tab} />}
+          {cat && <input type="hidden" name="cat" value={cat} />}
           <input
             name="q"
             defaultValue={q}

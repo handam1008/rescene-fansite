@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { sharePath } from "@/lib/image";
-import { CATALOG_BUCKET, POST_IMAGE_BUCKET, PROOF_BUCKET } from "@/lib/supabase/env";
+import { CATALOG_BUCKET, POST_IMAGE_BUCKET, POST_VIDEO_BUCKET, PROOF_BUCKET } from "@/lib/supabase/env";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
 
 // 관리자 기능. 화면에서도 확인하지만, 실제로 막는 건 DB 보안 규칙(public.is_admin())입니다.
@@ -214,9 +214,10 @@ export async function adminDeletePost(formData: FormData) {
   await requireAdmin();
   const id = Number(formData.get("id"));
   const supabase = await createClient();
-  const { data } = await supabase.from("posts").delete().eq("id", id).select("image_paths").maybeSingle();
+  const { data } = await supabase.from("posts").delete().eq("id", id).select("image_paths, video_path").maybeSingle();
   const imagePaths: string[] = data?.image_paths ?? [];
   if (imagePaths.length > 0) await supabase.storage.from(POST_IMAGE_BUCKET).remove(imagePaths);
+  if (data?.video_path) await supabase.storage.from(POST_VIDEO_BUCKET).remove([data.video_path]);
   revalidateBoard(id);
   const back = String(formData.get("back") ?? "");
   if (back.startsWith("/")) redirect(back);
