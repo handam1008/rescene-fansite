@@ -190,6 +190,25 @@ export async function clearReports(formData: FormData) {
   revalidateBoard(id);
 }
 
+/** 비추천 하나 지우기 (0027 SQL). 숫자는 트리거가 다시 셈 */
+export async function deleteVote(formData: FormData) {
+  await requireAdmin();
+  const voteId = Number(formData.get("voteId"));
+  const postId = Number(formData.get("id"));
+  const supabase = await createClient();
+  await supabase.from("post_votes").delete().eq("id", voteId).eq("value", -1);
+  revalidateBoard(postId);
+}
+
+/** 이 글의 비추천 모두 지우기 */
+export async function clearDislikes(formData: FormData) {
+  await requireAdmin();
+  const postId = Number(formData.get("id"));
+  const supabase = await createClient();
+  await supabase.from("post_votes").delete().eq("post_id", postId).eq("value", -1);
+  revalidateBoard(postId);
+}
+
 /** 완전히 삭제 (사진 파일도 함께). back 이 있으면 그 목록으로 이동 */
 export async function adminDeletePost(formData: FormData) {
   await requireAdmin();
