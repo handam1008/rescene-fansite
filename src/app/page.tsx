@@ -1,5 +1,5 @@
 import Link from "next/link";
-import AttendanceBanner from "@/components/AttendanceBanner";
+import AttendanceWidget from "@/components/AttendanceWidget";
 import BattleBanner from "@/components/BattleBanner";
 import Countdown from "@/components/Countdown";
 import HomeHero from "@/components/HomeHero";
@@ -59,24 +59,16 @@ export default async function HomePage() {
       <HomeHero />
 
       {/* 들어오자마자 보이게: 실시간 대기 인원이 보이는 퀴즈 배틀 배너 */}
-      <AttendanceBanner />
       <BattleBanner />
 
       <QuickPoll />
 
-      {/* 컴백 응원 가이드 · 공유해서 퍼지는 이벤트(나만의 리마인 카드 · 컴백 응원 롤링페이퍼) */}
-      <div className="grid gap-3 sm:grid-cols-3">
+      {/* 컴백 응원 가이드 · 컴백 응원 롤링페이퍼 */}
+      <div className="grid gap-3 sm:grid-cols-2">
         <Link href="/guide" className="card btn flex items-center justify-between gap-3 border-lilac-400 p-4 hover:bg-lilac-50">
           <span>
             <span className="block font-extrabold">{m.guide.homeLink}</span>
             <span className="mt-0.5 block text-xs text-ink-soft">{m.guide.homeDesc}</span>
-          </span>
-          <span aria-hidden className="text-lilac-500">→</span>
-        </Link>
-        <Link href="/card" className="card btn flex items-center justify-between gap-3 p-4 hover:bg-lilac-50">
-          <span>
-            <span className="block font-extrabold">{m.card.homeLink}</span>
-            <span className="mt-0.5 block text-xs text-ink-soft">{m.card.desc}</span>
           </span>
           <span aria-hidden className="text-lilac-500">→</span>
         </Link>
@@ -88,6 +80,9 @@ export default async function HomePage() {
           <span aria-hidden className="text-lilac-500">→</span>
         </Link>
       </div>
+
+      {/* 출석 체크 + 경험치 TOP10: 휴대폰·좁은 화면은 여기(홈 중간), 넓은 PC 는 오른쪽 사이드바 아래 */}
+      <AttendanceWidget className="wide:hidden" />
 
       <div className="grid gap-5 md:grid-cols-3">
         {/* 컴백 */}
