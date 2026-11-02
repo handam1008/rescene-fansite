@@ -32,6 +32,12 @@ export const pokedexSets: Record<string, PokedexSet> = {
     note: "포토북 10종·셀카 20종은 멤버별 같은 장수로 나눈 추정 구성이에요.",
     link: "https://rescene.fandom.com/wiki/Dearest",
   },
+  "lip bomb": {
+    i18n: { ja: {"how": "3rdミニアルバム・2025.11.25・Tint／Balm（フォトブック、トレカ20種からランダム2枚・両バージョン共通）、lip balm（QR・缶ケース、トレカ10種からランダム2枚）、Photocard（QR、セルカ15種からランダム3枚）", "note": "販売店の構成表に基づき、メンバーごとに同じ枚数で分けた推定構成です。予約特典の未公開トレカは含めていません。"}, en: {"how": "3rd mini album · 2025.11.25 · Tint / Balm (photobook, 2 random of 20 photocards, same for both), lip balm (QR, tin case, 2 random of 10), Photocard (QR, 3 random of 15 selfies)", "note": "Based on retailers' lists, split evenly per member as an estimate. Pre-order unreleased photocards are not included."} },
+    how: "미니 3집 · 2025.11.25 · Tint·Balm(포토북, 포토카드 20종 중 랜덤 2장 · 두 버전 같은 카드), lip balm(QR·틴케이스, 포토카드 10종 중 랜덤 2장), Photocard(QR, 셀카 15종 중 랜덤 3장)",
+    note: "판매처 구성표 기준으로 멤버별 같은 장수로 나눈 추정 구성이에요. 예약 특전 미공개 포카는 넣지 않았어요.",
+    link: "https://www.ktown4u.com/iteminfo?goods_no=150776",
+  },
   PULSE: {
     i18n: { ja: {"how": "4thミニアルバム・2026.11.03・Standard（トレカ10種から2枚＋ユニット5種から1枚）、Limited（10種から2枚）、Wappen（5種から1枚）、QR（セルカ15種から3枚）", "note": "発売前の販売店の構成表に基づいています。Guardianバージョンのトレカセット、QRランダムトレカは構成が公開され次第追加します。"}, en: {"how": "4th mini album · 2026.11.03 · Standard (2 of 10 photocards + 1 of 5 unit cards), Limited (2 of 10), Wappen (1 of 5), QR (3 of 15 selfies)", "note": "Based on retailers' pre-release lists. Guardian version photocard sets and QR random photocards will be added once announced."} },
     how: "미니 4집 · 2026.11.03 · Standard(포토카드 10종 중 2장 + 유닛 5종 중 1장), Limited(10종 중 2장), Wappen(5종 중 1장), QR(셀카 15종 중 3장)",
@@ -103,6 +109,7 @@ const CARD_WORDS: [string, Record<"ja" | "en", string>][] = [
   ["콘셉트 포토카드", { ja: "コンセプトトレカ", en: "Concept photocard" }],
   ["유닛 포토카드", { ja: "ユニットトレカ", en: "Unit photocard" }],
   ["포토북", { ja: "フォトブック", en: "Photobook" }],
+  ["립밤", { ja: "リップバーム", en: "Lip balm" }],
   ["포토카드", { ja: "トレカ", en: "Photocard" }],
 ];
 
