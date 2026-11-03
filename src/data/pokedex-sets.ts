@@ -26,6 +26,18 @@ export const pokedexSets: Record<string, PokedexSet> = {
     how: "싱글 1집 · 2024.03.26 · 포토북 2종(포토카드 A·B 각 5종 중 랜덤 1장 + 하트 모양 시향지 5종 중 랜덤 1장), PLVE 2종(셀카 포토카드 5종 중 랜덤 1장)",
     link: "https://rescene.fandom.com/wiki/Re:Scene",
   },
+  SCENEDROME: {
+    i18n: { ja: {"how": "1stミニアルバム・2024.08.27・フォトブック Ver.1／Ver.2（トレカ10種からランダム2枚）、PLVE Ver.1／Ver.2（トレカ各5種からランダム1枚）", "note": "販売店の構成表に基づき、メンバーごとに同じ枚数で分けた推定構成です。初回特典・予約特典のトレカは含めていません。"}, en: {"how": "1st mini album · 2024.08.27 · Photobook Ver.1 / Ver.2 (2 random of 10 photocards), PLVE Ver.1 / Ver.2 (1 random of 5 photocards each)", "note": "Based on retailers' lists, split evenly per member as an estimate. First-press and pre-order photocards are not included."} },
+    how: "미니 1집 · 2024.08.27 · 포토북 Ver.1·Ver.2(포토카드 10종 중 랜덤 2장), PLVE Ver.1·Ver.2(버전별 포토카드 5종 중 랜덤 1장)",
+    note: "판매처 구성표 기준으로 멤버별 같은 장수로 나눈 추정 구성이에요. 초도·예약 특전 포카는 넣지 않았어요.",
+    link: "https://www.allkpopmag.com/products/rescene-mini-album-1-scenedrome-random-version",
+  },
+  "Glow Up": {
+    i18n: { ja: {"how": "2ndミニアルバム・2025.02.05・WE／ME（フォトブック、トレカ・両面トレカ・ユニットトレカ各5種からランダム1枚）、QR WE／ME（トレカ5種から1枚＋セルカ10種からランダム2枚＋ユニット・団体トレカ）", "note": "販売店の構成表に基づき、メンバーごとに同じ枚数で分けた推定構成です。ユニットトレカ・団体トレカ、予約特典は組み合わせが確認でき次第追加します。"}, en: {"how": "2nd mini album · 2025.02.05 · WE / ME (photobook, 1 random each of 5 photocards, 5 double-sided photocards and 5 unit photocards), QR WE / ME (1 of 5 photocards + 2 random of 10 selfies + unit and group photocards)", "note": "Based on retailers' lists, split evenly per member as an estimate. Unit/group photocards and pre-order gifts will be added once the lineups are confirmed."} },
+    how: "미니 2집 · 2025.02.05 · WE·ME(포토북, 포토카드·양면 포토카드·유닛 포토카드 각 5종 중 랜덤 1장), QR WE·ME(포토카드 5종 중 1장 + 셀카 10종 중 랜덤 2장 + 유닛·단체 포토카드)",
+    note: "판매처 구성표 기준으로 멤버별 같은 장수로 나눈 추정 구성이에요. 유닛·단체 포토카드와 예약 특전은 조합이 확인되면 추가할게요.",
+    link: "https://www.kpopalbums.com/products/rescene-glow-up-2nd-mini-album-me-version",
+  },
   Dearest: {
     i18n: { ja: {"how": "2ndシングル・2025.07.02・フォトブック（トレカ10種からランダム2枚）、QRバージョン（セルカ20種からランダム3枚＋コンセプト5種から1枚）", "note": "フォトブック10種・セルカ20種は、メンバーごとに同じ枚数で分けた推定構成です。"}, en: {"how": "2nd single · 2025.07.02 · Photobook (2 random of 10 photocards), QR version (3 random of 20 selfies + 1 of 5 concept cards)", "note": "The 10 photobook cards and 20 selfies are an estimated split with the same number per member."} },
     how: "싱글 2집 · 2025.07.02 · 포토북(포토카드 10종 중 랜덤 2장), QR 버전(셀카 20종 중 랜덤 3장 + 콘셉트 5종 중 1장)",
@@ -121,6 +133,7 @@ const CARD_WORDS: [string, Record<"ja" | "en", string>][] = [
   ["홀로그램 스페셜 카드", { ja: "ホログラム スペシャルカード", en: "Hologram special card" }],
   ["투명 포토카드", { ja: "クリアトレカ", en: "Clear photocard" }],
   ["화보 포토카드", { ja: "グラビアトレカ", en: "Photoshoot photocard" }],
+  ["양면 포토카드", { ja: "両面トレカ", en: "Double-sided photocard" }],
   ["셀카 포토카드", { ja: "セルカトレカ", en: "Selfie photocard" }],
   ["콘셉트 포토카드", { ja: "コンセプトトレカ", en: "Concept photocard" }],
   ["유닛 포토카드", { ja: "ユニットトレカ", en: "Unit photocard" }],
