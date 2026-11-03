@@ -5,7 +5,7 @@ import CardImage from "@/components/CardImage";
 import PokedexRanking from "@/components/PokedexRanking";
 import { EmptyState, PageHeader, SupabaseNotice } from "@/components/ui";
 import { pokedexMemberName, pokedexMembersFor } from "@/data/members";
-import { cardLabel, cardSourceUrl, pokedexSources, setInfo, setName, sourceName } from "@/data/pokedex-sets";
+import { cardLabel, cardSourceUrl, pokedexSets, pokedexSources, setInfo, setName, sourceName } from "@/data/pokedex-sets";
 import { contributorTitleFor, nextTitle, titleFor, titleName } from "@/data/titles";
 import { fmt, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
@@ -144,10 +144,18 @@ export default async function PhotocardsPage({
   const missingImages = catalog.filter((c) => !c.image_path).length;
   const sets = new Map<string, CatalogCard[]>();
   for (const c of cards) sets.set(c.album, [...(sets.get(c.album) ?? []), c]);
-  // 출처 탭 순서 → 같은 출처 안에서는 getCatalog 순서(앨범은 발매 순)
+  // 출처 탭 순서 → 앨범은 pokedexSets 에 적힌 순서(발매 순) → 나머지는 getCatalog 순서
   const setIndex = new Map([...sets.keys()].map((k, i) => [k, i]));
+  const albumOrder = Object.keys(pokedexSets);
+  const albumRank = (album: string, source: string) => {
+    const i = source === "앨범" ? albumOrder.indexOf(album) : -1;
+    return i < 0 ? albumOrder.length : i;
+  };
   const orderedSets = [...sets.entries()].sort(
-    ([a, ca], [b, cb]) => sources.indexOf(sourceOf(ca[0])) - sources.indexOf(sourceOf(cb[0])) || setIndex.get(a)! - setIndex.get(b)!,
+    ([a, ca], [b, cb]) =>
+      sources.indexOf(sourceOf(ca[0])) - sources.indexOf(sourceOf(cb[0])) ||
+      albumRank(a, sourceOf(ca[0])) - albumRank(b, sourceOf(cb[0])) ||
+      setIndex.get(a)! - setIndex.get(b)!,
   );
 
   const filled = catalog.length - missingImages;
