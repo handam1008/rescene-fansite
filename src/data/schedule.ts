@@ -154,7 +154,7 @@ export const schedule: ScheduleEvent[] = [
     link: "https://www.mediapen.com/news/view/1132218",
     // 18:00 뮤직비디오 공개 → 30분 전부터 "곧 LIVE", 1시간 동안 LIVE 줄 (공식 유튜브 채널로 연결)
     endDate: "2026-11-03T19:00:00+09:00",
-    live: "https://www.youtube.com/@RESCENE_official",
+    live: "https://www.youtube.com/watch?v=pey3E47eSc8",
   },
 
   // ── 방송 출연 ──
