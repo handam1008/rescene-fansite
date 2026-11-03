@@ -191,7 +191,8 @@ export const schedule: ScheduleEvent[] = [
     link: "https://gall.dcinside.com/mgallery/board/view/?id=rescene1&no=781241",
     // 생중계 채널은 아직 발표 전이라 공식 유튜브 라이브 탭으로 연결. 다른 곳에서 중계하면 /admin "라이브" 탭에서 그 주소로 추가
     endDate: "2026-11-03T21:30:00+09:00",
-    live: "https://www.youtube.com/@RESCENE_official/live",
+    // 원이 공지(멜론 뮤직웨이브): Mnet Plus 앱 생중계
+    live: "https://www.mnetplus.world/",
   },
   {
     id: "2026-11-03-idols-table",
