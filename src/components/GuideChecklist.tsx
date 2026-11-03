@@ -8,7 +8,7 @@ import { fmt } from "@/i18n/config";
 export type GuideTask = { id: string; label: string; href: string; external?: boolean };
 
 /**
- * 컴백 응원 가이드의 "오늘 할 일". 체크한 건 이 브라우저에만 저장하고, 날짜(한국 시간)가 바뀌면 새로 시작.
+ * 컴백 활동 가이드의 "오늘 할 일". 체크한 건 이 브라우저에만 저장하고, 날짜(한국 시간)가 바뀌면 새로 시작.
  * 할 일 목록은 서버에서 그날 일정·투표로 만들어서 넘겨줌
  */
 export default function GuideChecklist({ tasks, dateKey }: { tasks: GuideTask[]; dateKey: string }) {
