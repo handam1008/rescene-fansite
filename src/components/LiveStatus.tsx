@@ -77,33 +77,30 @@ export function LiveStrip() {
   const { m, locale } = useI18n();
   if (!s || (s.live.length === 0 && s.soon.length === 0)) return null;
 
-  const isLive = s.live.length > 0;
-  const list = isLive ? s.live : s.soon;
-  const first = list[0];
+  // 방송 중인 것(빨강)과 곧 시작하는 것(어두운 색)을 한 줄씩 전부 보여줌
+  const rows = [...s.live.map((item) => ({ item, on: true })), ...s.soon.map((item) => ({ item, on: false }))];
 
   return (
-    <div className={isLive ? "bg-red-500 text-white" : "bg-ink text-white"}>
-      <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-1.5 text-sm xl:px-6 wide:max-w-[1520px]">
-        <span className="flex shrink-0 items-center gap-1.5 font-extrabold tracking-wider">
-          <LiveDot pulse={isLive} />
-          {isLive ? "LIVE" : fmt(m.live.soon, { time: formatTime(first.startsAt, locale) })}
-        </span>
-        <Link href="/live" className="min-w-0 flex-1 truncate font-semibold hover:underline">
-          {first.title}
-          {list.length > 1 && <span className="font-normal opacity-80">{fmt(m.live.more, { n: list.length - 1 })}</span>}
-        </Link>
-        <Link href="/live" className="shrink-0 font-bold hover:underline">
-          {isLive ? m.live.watchNow : m.live.goWatch}
-        </Link>
-        <a
-          href={first.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hidden shrink-0 text-xs text-white/85 underline hover:text-white sm:inline"
-        >
-          {isYouTube(first.url) ? m.live.onYoutubeShort : m.live.originalShort}
-        </a>
-      </div>
+    <div>
+      {rows.map(({ item, on }) => (
+        <div key={item.id} className={`border-b border-white/10 last:border-0 ${on ? "bg-red-500 text-white" : "bg-ink text-white"}`}>
+          <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-1.5 text-sm xl:px-6 wide:max-w-[1600px]">
+            <span className="flex shrink-0 items-center gap-1.5 font-extrabold tracking-wider">
+              <LiveDot pulse={on} />
+              {on ? "LIVE" : fmt(m.live.soon, { time: formatTime(item.startsAt, locale) })}
+            </span>
+            <a href={item.url} target="_blank" rel="noopener noreferrer" className="min-w-0 flex-1 truncate font-semibold hover:underline">
+              {item.title}
+            </a>
+            <Link href="/live" className="hidden shrink-0 font-bold hover:underline sm:inline">
+              {on ? m.live.watchNow : m.live.goWatch}
+            </Link>
+            <a href={item.url} target="_blank" rel="noopener noreferrer" className="shrink-0 text-xs text-white/85 underline hover:text-white">
+              {isYouTube(item.url) ? m.live.onYoutubeShort : m.live.originalShort}
+            </a>
+          </div>
+        </div>
+      ))}
     </div>
   );
 }
