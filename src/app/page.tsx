@@ -2,6 +2,8 @@ import Link from "next/link";
 import AttendanceWidget from "@/components/AttendanceWidget";
 import BattleBanner from "@/components/BattleBanner";
 import ComebackBanner from "@/components/ComebackBanner";
+import VoteChecklist from "@/components/VoteChecklist";
+import { getDailyVotes } from "@/lib/daily-votes";
 import Countdown from "@/components/Countdown";
 import HomeHero from "@/components/HomeHero";
 import PokedexNews from "@/components/PokedexNews";
@@ -46,6 +48,7 @@ export default async function HomePage() {
     getContributorRanking(10),
   ]);
   const { m, locale } = await getI18n();
+  const dailyVotes = await getDailyVotes(locale);
   const comeback = rawComeback && localizeComeback(rawComeback, locale);
   const latestSong = songs[0];
   const activeVotes = votes
@@ -63,6 +66,9 @@ export default async function HomePage() {
       {comeback && <ComebackBanner target={comeback.releaseDate} album={comeback.albumTitle} />}
 
       {/* 들어오자마자 보이게: 실시간 대기 인원이 보이는 퀴즈 배틀 배너 */}
+      {/* 오늘의 투표: 매일 들어올 이유 (체크·연속 기록·경험치) */}
+      {dailyVotes.length > 0 && <VoteChecklist votes={dailyVotes} />}
+
       <BattleBanner />
 
       <QuickPoll />
