@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PROFILE_COLUMNS } from "@/lib/profile-columns";
 import { redirect } from "next/navigation";
 import AdminOnlineCount from "@/components/AdminOnlineCount";
+import PushAdmin from "@/components/PushAdmin";
 import CardImage from "@/components/CardImage";
 import CatalogForm from "@/components/CatalogForm";
 import CatalogImageButton from "@/components/CatalogImageButton";
@@ -162,6 +163,7 @@ async function StatsSection() {
       <SiteStatsSection />
       <MemberVisitsSection />
       <StorageSection />
+      <PushSection />
       <QuizSection />
     </div>
   );
@@ -235,6 +237,25 @@ async function MemberVisitsSection() {
         </p>
       </details>
     </section>
+  );
+}
+
+/* 푸시 알림 설정 상태 (0036 SQL). 환경 변수는 있는지만 확인하고 값은 화면에 내보내지 않음 */
+async function PushSection() {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("admin_push_stats");
+  const st = (Array.isArray(data) ? data[0] : null) as { devices: number; members: number } | null;
+  return (
+    <PushAdmin
+      status={{
+        publicKey: Boolean(process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY),
+        privateKey: Boolean(process.env.VAPID_PRIVATE_KEY),
+        serviceRole: Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY),
+        cron: Boolean(process.env.CRON_SECRET),
+        devices: Number(st?.devices) || 0,
+        members: Number(st?.members) || 0,
+      }}
+    />
   );
 }
 
