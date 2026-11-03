@@ -28,6 +28,20 @@ const ko = {
     streamTeamDesc: "스밍리스트(곡 순서)와 사이트별 방법은 여기를 따라 주세요",
     streamSites: "음원 사이트 바로가기",
     streamRules: "꼭 지킬 기본 규칙",
+    dlTitle: "💾 멜론 개별곡 다운로드 하는 법",
+    dlSteps: [
+      "멜론 앱에서 '리센느 With'를 검색해요. (수록곡도 같은 방법)",
+      "곡 오른쪽 ⋮(더보기)를 누르고 '다운로드'를 눌러요. 곡 상세 화면의 다운로드 버튼도 돼요.",
+      "다운로드 이용권이 있으면 바로 받아지고, 없으면 곡 단위로 결제(MP3 구매)해요.",
+      "PC는 멜론 웹·멜론 플레이어에서 곡을 체크하고 '다운' 버튼을 눌러요.",
+    ],
+    dlWhyTitle: "다운로드하면 뭐가 좋아요?",
+    dlWhy: [
+      "멜론 차트 순위에 들어가요. 멜론은 스트리밍과 다운로드 이용량을 합쳐서 순위를 매겨요.",
+      "음악방송 1위 점수에도 들어가요. 음방 '음원 점수'가 스트리밍과 다운로드를 같이 봐요. 컴백 첫 주 다운로드가 특히 중요해요.",
+      "곡을 소장할 수 있어요.",
+    ],
+    dlNote: "한 계정에서 같은 곡은 한 번만 점수에 들어가요. 받은 파일로 들으면 스밍으로 안 칠 수 있으니, 듣기는 스트리밍으로 해요. 앱 버전에 따라 메뉴 이름이 조금 다를 수 있어요.",
     streamTips: [
       "음원 사이트에 로그인한 상태로 들어야 기록이 남아요.",
       "재생목록을 비우고 스밍리스트대로 새로 넣어요. 전체 반복 ON, 랜덤 재생 OFF.",
@@ -82,6 +96,20 @@ const ja: GuideMessages = {
     streamTeamDesc: "ストリーミングリスト（曲順）とサイト別の方法はこちらに従ってください",
     streamSites: "音楽配信サイト",
     streamRules: "必ず守る基本ルール",
+    dlTitle: "💾 Melonで曲単位ダウンロードする方法",
+    dlSteps: [
+      "Melonアプリで「リセンヌ With」を検索します。（収録曲も同じ方法）",
+      "曲の右の⋮（その他）→「ダウンロード」を押します。曲の詳細画面のダウンロードボタンでもOK。",
+      "ダウンロード利用券があればそのまま、なければ曲ごとに購入（MP3購入）します。",
+      "PCはMelonウェブ・Melonプレーヤーで曲を選んで「ダウン」を押します。",
+    ],
+    dlWhyTitle: "ダウンロードすると何がいいの？",
+    dlWhy: [
+      "Melonチャートの順位に反映されます。Melonはストリーミングとダウンロードを合わせて順位を決めます。",
+      "音楽番組1位のスコアにも入ります。音楽番組の「音源スコア」はストリーミングとダウンロードを両方見ます。カムバ1週目のダウンロードが特に大事です。",
+      "曲を所有できます。",
+    ],
+    dlNote: "1つのアカウントで同じ曲は1回だけカウントされます。ダウンロードしたファイルで聴くとストリーミングとして数えられないことがあるので、聴くときはストリーミングで。アプリのバージョンによってメニュー名が少し違うことがあります。",
     streamTips: [
       "音楽配信サイトにログインした状態で聴かないと記録が残りません。",
       "再生リストを空にして、ストリーミングリストどおりに入れ直します。全曲リピートON、シャッフルOFF。",
@@ -134,6 +162,20 @@ const en: GuideMessages = {
     streamTeamDesc: "Follow this for the streaming list (track order) and each site's method",
     streamSites: "Streaming sites",
     streamRules: "Basic rules",
+    dlTitle: "💾 How to download a single song on Melon",
+    dlSteps: [
+      "Search 'RESCENE With' in the Melon app. (Same for the B-sides)",
+      "Tap ⋮ (more) next to the song → 'Download'. The download button on the song page works too.",
+      "With a download pass it downloads right away; otherwise buy the song (MP3 purchase).",
+      "On PC, check the song on the Melon website or Melon Player and press 'Download'.",
+    ],
+    dlWhyTitle: "Why download?",
+    dlWhy: [
+      "It counts toward the Melon chart, which ranks songs by streams and downloads combined.",
+      "It counts toward music show wins too — the 'digital score' looks at both streams and downloads. Downloads in the first week of a comeback matter most.",
+      "You get to keep the song.",
+    ],
+    dlNote: "Each account counts only once per song. Playing the downloaded file may not count as a stream, so listen by streaming. Menu names may differ slightly by app version.",
     streamTips: [
       "Stay logged in to the streaming site so your plays are counted.",
       "Clear your playlist and add songs in the streaming-list order. Repeat all ON, shuffle OFF.",
