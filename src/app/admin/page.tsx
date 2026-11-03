@@ -124,7 +124,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
 /* ───────── 요약 ───────── */
 
 async function SummarySection() {
-  const s = await getAdminSummary();
+  const supabase = await createClient();
+  const [s, { data: eng }] = await Promise.all([getAdminSummary(), supabase.rpc("admin_engagement")]);
+  const e = (Array.isArray(eng) ? eng[0] : null) as Record<string, number> | null;
   const tiles: { label: string; value: number; href?: string; alert?: boolean }[] = [
     { label: "회원", value: s.members, href: "/admin?tab=members" },
     { label: "오늘 새 회원", value: s.newMembersToday, href: "/admin?tab=members" },
@@ -136,6 +138,10 @@ async function SummarySection() {
     { label: "답변 안 한 문의", value: s.openInquiries, href: "/admin?tab=inquiries", alert: s.openInquiries > 0 },
     { label: "이용 제한 중", value: s.bannedMembers, href: "/admin?tab=members" },
     { label: "도감 채운 카드", value: s.filledCards, href: "/photocards" },
+    // 0037 SQL: 알림·투표 체크 (실행 전이면 0)
+    { label: "🔔 투표 알림 켠 회원", value: Number(e?.push_members) || 0, href: "/admin?tab=stats" },
+    { label: "🔔 오늘 알림 켠 회원", value: Number(e?.push_new_today) || 0, href: "/admin?tab=stats" },
+    { label: "🗳️ 오늘 투표 체크한 회원", value: Number(e?.voters_today) || 0, href: "/votes" },
   ];
   return (
     <section className="space-y-4">
