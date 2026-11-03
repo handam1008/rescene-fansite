@@ -2,6 +2,7 @@ import Link from "next/link";
 import AttendanceWidget from "@/components/AttendanceWidget";
 import BattleBanner from "@/components/BattleBanner";
 import ComebackBanner from "@/components/ComebackBanner";
+import PushToggle from "@/components/PushToggle";
 import VoteChecklist from "@/components/VoteChecklist";
 import { getDailyVotes } from "@/lib/daily-votes";
 import Countdown from "@/components/Countdown";
@@ -67,6 +68,8 @@ export default async function HomePage() {
 
       {/* 들어오자마자 보이게: 실시간 대기 인원이 보이는 퀴즈 배틀 배너 */}
       {/* 오늘의 투표: 매일 들어올 이유 (체크·연속 기록·경험치) */}
+      {/* 매일 투표 알림 받기 (켜면 사라짐) */}
+      {dailyVotes.length > 0 && <PushToggle variant="banner" />}
       {dailyVotes.length > 0 && <VoteChecklist votes={dailyVotes} />}
 
       <BattleBanner />
