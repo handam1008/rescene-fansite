@@ -27,7 +27,7 @@ export const songs: Song[] = [
     title: "With",
     album: "미니 4집 PULSE",
     releaseDate: "2026-11-03T18:00:00+09:00",
-    youtubeId: "", // 발매 후 공식 MV ID를 넣어주세요
+    youtubeId: "pey3E47eSc8", // 'With' Official MV
     image: "/images/hero/pulse-blue.jpg",
     streamingLinks: searchLinks("With"),
   },
