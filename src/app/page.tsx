@@ -2,7 +2,6 @@ import Link from "next/link";
 import AttendanceWidget from "@/components/AttendanceWidget";
 import BattleBanner from "@/components/BattleBanner";
 import ComebackBanner from "@/components/ComebackBanner";
-import PushToggle from "@/components/PushToggle";
 import VoteChecklist from "@/components/VoteChecklist";
 import { getDailyVotes } from "@/lib/daily-votes";
 import Countdown from "@/components/Countdown";
@@ -12,14 +11,13 @@ import PopularPosts from "@/components/PopularPosts";
 import QuickPoll from "@/components/QuickPoll";
 import UpcomingSchedule from "@/components/UpcomingSchedule";
 import YouTubeLite from "@/components/YouTubeLite";
-import { VoteStatusBadge } from "@/components/VoteCard";
-import { EmptyState, MoreLink, SampleBadge } from "@/components/ui";
+import { MoreLink, SampleBadge } from "@/components/ui";
 import { getContributorRanking, getPokedexNews, getPopularPosts } from "@/lib/community";
-import { getLatestComeback, getSongs, getVotes } from "@/lib/data";
+import { getLatestComeback, getSongs } from "@/lib/data";
 import { fmt } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 import { albumLabel } from "@/lib/album";
-import { localizeComeback, localizeVote } from "@/lib/localize";
+import { localizeComeback } from "@/lib/localize";
 import { getSchedule } from "@/lib/schedule";
 import { formatDate, formatDateTime } from "@/lib/format";
 import { SITE_URL } from "@/lib/site-url";
@@ -39,10 +37,9 @@ const SITE_JSON_LD = JSON.stringify({
 export const revalidate = 300;
 
 export default async function HomePage() {
-  const [rawComeback, songs, votes, popularPosts, schedule, pokedex, ranking] = await Promise.all([
+  const [rawComeback, songs, popularPosts, schedule, pokedex, ranking] = await Promise.all([
     getLatestComeback(),
     getSongs(),
-    getVotes(),
     getPopularPosts(5),
     getSchedule(),
     getPokedexNews(5),
@@ -52,10 +49,6 @@ export default async function HomePage() {
   const dailyVotes = await getDailyVotes(locale);
   const comeback = rawComeback && localizeComeback(rawComeback, locale);
   const latestSong = songs[0];
-  const activeVotes = votes
-    .filter((v) => v.status !== "ended")
-    .slice(0, 2)
-    .map((v) => localizeVote(v, locale));
 
   return (
     <div className="space-y-8">
@@ -66,38 +59,13 @@ export default async function HomePage() {
       {/* 컴백 24시간 전부터: 빨간 카운트다운 띠 (공개 뒤 24시간은 "지금 공개!") */}
       {comeback && <ComebackBanner target={comeback.releaseDate} album={comeback.albumTitle} />}
 
-      {/* 들어오자마자 보이게: 실시간 대기 인원이 보이는 퀴즈 배틀 배너 */}
-      {/* 오늘의 투표: 매일 들어올 이유 (체크·연속 기록·경험치) */}
-      {/* 매일 투표 알림 받기 (켜면 사라짐) */}
-      {dailyVotes.length > 0 && <PushToggle variant="banner" />}
+      {/* 오늘의 투표: 매일 들어올 이유 (체크·연속 기록·경험치, 안에 투표 알림 켜기) */}
       {dailyVotes.length > 0 && <VoteChecklist votes={dailyVotes} />}
 
+      {/* 방문자가 가장 많이 쓰는 퀴즈 배틀 (실시간 대기 인원) */}
       <BattleBanner />
 
-      <QuickPoll />
-
-      {/* 컴백 응원 가이드 · 컴백 응원 롤링페이퍼 */}
-      <div className="grid gap-3 sm:grid-cols-2">
-        <Link href="/guide" className="card btn flex items-center justify-between gap-3 border-lilac-400 p-4 hover:bg-lilac-50">
-          <span>
-            <span className="block font-extrabold">{m.guide.homeLink}</span>
-            <span className="mt-0.5 block text-xs text-ink-soft">{m.guide.homeDesc}</span>
-          </span>
-          <span aria-hidden className="text-lilac-500">→</span>
-        </Link>
-        <Link href="/cheer" className="card btn flex items-center justify-between gap-3 p-4 hover:bg-lilac-50">
-          <span>
-            <span className="block font-extrabold">{m.cheer.homeLink}</span>
-            <span className="mt-0.5 block text-xs text-ink-soft">{m.cheer.desc}</span>
-          </span>
-          <span aria-hidden className="text-lilac-500">→</span>
-        </Link>
-      </div>
-
-      {/* 출석 체크 + 경험치 TOP10: 휴대폰·좁은 화면은 여기(홈 중간), 넓은 PC 는 오른쪽 사이드바 아래 */}
-      <AttendanceWidget className="wide:hidden" />
-
-      <div className="grid gap-5 md:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-2">
         {/* 컴백 */}
         <section className="card flex flex-col p-5">
           <div className="flex items-center justify-between gap-2">
@@ -158,33 +126,10 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 투표 */}
-        <section className="card flex flex-col p-5">
-          <h2 className="font-bold">{m.home.voteTitle}</h2>
-          {activeVotes.length > 0 ? (
-            <ul className="mt-4 flex-1 space-y-3">
-              {activeVotes.map((vote) => (
-                <li key={vote.id} className="border border-lilac-100 bg-lilac-50 p-3">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <VoteStatusBadge status={vote.status} />
-                    <SampleBadge show={vote.isSample} />
-                  </div>
-                  <p className="mt-1.5 text-sm font-semibold">{vote.awardName}</p>
-                  <p className="text-xs text-ink-soft">{fmt(m.home.voteEnds, { date: formatDateTime(vote.endDate, locale) })}</p>
-                  {vote.alert && <p className="mt-1.5 text-xs font-bold text-red-600">⚠️ {vote.alert}</p>}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <div className="mt-4 flex-1">
-              <EmptyState>{m.home.noVote}</EmptyState>
-            </div>
-          )}
-          <div className="mt-4">
-            <MoreLink href="/votes">{m.home.voteMore}</MoreLink>
-          </div>
-        </section>
       </div>
+
+      {/* 출석 체크 + 경험치 TOP5: 휴대폰·좁은 화면은 여기, 넓은 PC 는 오른쪽 사이드바 아래(TOP10) */}
+      <AttendanceWidget className="wide:hidden" limit={5} />
 
       {/* 넓은 PC 화면에서는 양옆 사이드바에 같은 내용이 있어서 숨김 */}
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 wide:hidden">
@@ -193,6 +138,8 @@ export default async function HomePage() {
       </div>
 
       {pokedex && pokedex.total > 0 && <PokedexNews {...pokedex} ranking={ranking} />}
+
+      <QuickPoll />
     </div>
   );
 }

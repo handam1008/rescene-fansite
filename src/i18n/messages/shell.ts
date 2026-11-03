@@ -88,6 +88,8 @@ const ko = {
     privacy: "개인정보처리방침",
     rules: "게시판 규칙",
     contact: "문의하기",
+    album: "💜 이 사이트가 마음에 들었다면, 개발자 말고 리센느 앨범을 사주세요!",
+    albumLink: "PULSE 앨범 보러 가기 →",
   },
   common: {
     sample: "예시",
@@ -203,6 +205,8 @@ const ja: ShellMessages = {
     privacy: "プライバシーポリシー",
     rules: "掲示板ルール",
     contact: "お問い合わせ",
+    album: "💜 このサイトが気に入ったら、開発者ではなくRESCENEのアルバムを買ってください！",
+    albumLink: "PULSEアルバムを見る →",
   },
   common: {
     sample: "サンプル",
@@ -316,6 +320,8 @@ const en: ShellMessages = {
     privacy: "Privacy Policy",
     rules: "Board Rules",
     contact: "Contact",
+    album: "💜 If you like this site, buy a RESCENE album instead of buying the developer a coffee!",
+    albumLink: "See the PULSE album →",
   },
   common: {
     sample: "Sample",

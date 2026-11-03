@@ -17,7 +17,7 @@ type Row = { user_id: string; nickname: string; exp: number };
  * 출석 체크 버튼 + 경험치 TOP10 (0031 SQL). 넓은 PC 는 오른쪽 사이드바 아래, 그 밖에는 홈 화면 중간에.
  * 홈은 미리 만들어 둔 화면이라 회원별 상태(오늘 출석했는지)·순위는 브라우저에서 불러옴
  */
-export default function AttendanceWidget({ className = "" }: { className?: string }) {
+export default function AttendanceWidget({ className = "", limit = 10 }: { className?: string; limit?: number }) {
   const { m, locale } = useI18n();
   const a = m.attend;
   const [me, setMe] = useState<string | null | undefined>(undefined);
@@ -28,7 +28,7 @@ export default function AttendanceWidget({ className = "" }: { className?: strin
 
   const load = useCallback(async () => {
     const supabase = createClient();
-    const [{ data: ranking }, { data: auth }] = await Promise.all([supabase.rpc("exp_ranking", { p_limit: 10 }), supabase.auth.getSession()]);
+    const [{ data: ranking }, { data: auth }] = await Promise.all([supabase.rpc("exp_ranking", { p_limit: limit }), supabase.auth.getSession()]);
     if (Array.isArray(ranking)) setRows(ranking.map((r) => ({ user_id: String(r.user_id), nickname: String(r.nickname), exp: Number(r.exp) || 0 })));
     const id = auth.session?.user.id ?? null;
     setMe(id);
@@ -37,7 +37,7 @@ export default function AttendanceWidget({ className = "" }: { className?: strin
       const { data } = await supabase.from("attendance").select("streak").eq("user_id", id).eq("day", today).maybeSingle();
       setStreak(data ? Number(data.streak) || 1 : null);
     }
-  }, []);
+  }, [limit]);
 
   useEffect(() => {
     if (!isSupabaseConfigured) return;
@@ -97,7 +97,7 @@ export default function AttendanceWidget({ className = "" }: { className?: strin
 
       <p className="mt-1.5 text-[11px] text-ink-soft">{a.autoNote}</p>
 
-      <h3 className="mt-4 text-sm font-bold">{a.top10}</h3>
+      <h3 className="mt-4 text-sm font-bold">{fmt(a.top10, { n: limit })}</h3>
       {rows === null ? (
         <div className="mt-2 h-40 animate-pulse bg-lilac-50" />
       ) : rows.length === 0 ? (
