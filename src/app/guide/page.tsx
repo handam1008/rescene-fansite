@@ -226,6 +226,22 @@ export default async function GuidePage() {
                 <li key={tip}>{tip}</li>
               ))}
             </ul>
+            {/* 멜론 개별곡 다운로드 방법 + 왜 좋은지 */}
+            <details className="mt-4 border border-lilac-200 bg-lilac-50 p-3" open>
+              <summary className="cursor-pointer text-sm font-bold">{m.guide.dlTitle}</summary>
+              <ol className="mt-2 list-inside list-decimal space-y-1 text-xs">
+                {m.guide.dlSteps.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
+              <p className="mt-3 text-xs font-bold">{m.guide.dlWhyTitle}</p>
+              <ul className="mt-1 list-inside list-disc space-y-1 text-xs text-ink-soft">
+                {m.guide.dlWhy.map((why) => (
+                  <li key={why}>{why}</li>
+                ))}
+              </ul>
+              <p className="mt-2 text-[11px] text-ink-soft">⚠️ {m.guide.dlNote}</p>
+            </details>
           </section>
 
           <section className="card p-5">
