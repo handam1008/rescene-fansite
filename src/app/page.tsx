@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import AttendanceWidget from "@/components/AttendanceWidget";
 import BattleBanner from "@/components/BattleBanner";
@@ -28,10 +29,16 @@ import { SITE_URL } from "@/lib/site-url";
 const SITE_JSON_LD = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "RESCENE 팬사이트",
-  alternateName: ["리센느 팬사이트", "RESCENE Fan Site", "리센느 비공식 팬사이트"],
+  name: "리센느 팬사이트",
+  alternateName: ["RESCENE 팬사이트", "RESCENE Fan Site", "리센느 비공식 팬사이트"],
   url: `${SITE_URL}/`,
 });
+
+/** 구글 검색 결과에서 눈에 띄게: 홈은 사이트 이름 + 할 수 있는 것 */
+export async function generateMetadata(): Promise<Metadata> {
+  const { m } = await getI18n();
+  return { title: { absolute: m.meta.homeTitle }, description: m.meta.description, openGraph: { title: m.meta.homeTitle, description: m.meta.description } };
+}
 
 // 인기글·투표 상태가 시간에 따라 바뀌므로 5분마다 다시 생성
 export const revalidate = 300;
