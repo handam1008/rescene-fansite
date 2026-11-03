@@ -33,9 +33,9 @@ export const pokedexSets: Record<string, PokedexSet> = {
     link: "https://www.allkpopmag.com/products/rescene-mini-album-1-scenedrome-random-version",
   },
   "Glow Up": {
-    i18n: { ja: {"how": "2ndミニアルバム・2025.02.05・WE／ME（フォトブック、トレカ・両面トレカ・ユニットトレカ各5種からランダム1枚）、QR WE／ME（トレカ5種から1枚＋セルカ10種からランダム2枚＋ユニット・団体トレカ）", "note": "販売店の構成表に基づき、メンバーごとに同じ枚数で分けた推定構成です。ユニットトレカ・団体トレカ、予約特典は組み合わせが確認でき次第追加します。"}, en: {"how": "2nd mini album · 2025.02.05 · WE / ME (photobook, 1 random each of 5 photocards, 5 double-sided photocards and 5 unit photocards), QR WE / ME (1 of 5 photocards + 2 random of 10 selfies + unit and group photocards)", "note": "Based on retailers' lists, split evenly per member as an estimate. Unit/group photocards and pre-order gifts will be added once the lineups are confirmed."} },
+    i18n: { ja: {"how": "2ndミニアルバム・2025.02.05・WE／ME（フォトブック、トレカ・両面トレカ・ユニットトレカ各5種からランダム1枚）、QR WE／ME（トレカ5種から1枚＋セルカ10種からランダム2枚＋ユニット・団体トレカ）", "note": "販売店の構成表に基づき、メンバーごとに同じ枚数で分けた推定構成です。ユニット・団体トレカはメンバーの組み合わせが未確認のため「グループ」に入れています。予約特典は含めていません。"}, en: {"how": "2nd mini album · 2025.02.05 · WE / ME (photobook, 1 random each of 5 photocards, 5 double-sided photocards and 5 unit photocards), QR WE / ME (1 of 5 photocards + 2 random of 10 selfies + unit and group photocards)", "note": "Based on retailers' lists, split evenly per member as an estimate. Unit and group photocards are listed under Group since the member pairings aren't confirmed. Pre-order gifts are not included."} },
     how: "미니 2집 · 2025.02.05 · WE·ME(포토북, 포토카드·양면 포토카드·유닛 포토카드 각 5종 중 랜덤 1장), QR WE·ME(포토카드 5종 중 1장 + 셀카 10종 중 랜덤 2장 + 유닛·단체 포토카드)",
-    note: "판매처 구성표 기준으로 멤버별 같은 장수로 나눈 추정 구성이에요. 유닛·단체 포토카드와 예약 특전은 조합이 확인되면 추가할게요.",
+    note: "판매처 구성표 기준으로 멤버별 같은 장수로 나눈 추정 구성이에요. 유닛·단체 포토카드는 멤버 조합이 확인되지 않아 '단체'에 넣었어요. 예약 특전은 넣지 않았어요.",
     link: "https://www.kpopalbums.com/products/rescene-glow-up-2nd-mini-album-me-version",
   },
   Dearest: {
