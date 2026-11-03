@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import YouTubeLite from "@/components/YouTubeLite";
 import GuideChecklist, { type GuideTask } from "@/components/GuideChecklist";
 import ShareButtons from "@/components/ShareButtons";
 import { MoreLink, PageHeader } from "@/components/ui";
@@ -246,7 +247,11 @@ export default async function GuidePage() {
 
           <section className="card p-5">
             <h2 className="font-bold">📣 {m.guide.chantTitle}</h2>
-            <p className="mt-3 text-sm text-ink-soft">{m.guide.chantEmpty}</p>
+            {/* 공식 응원법 영상 (RESCENE 채널) */}
+            <p className="mt-3 text-sm text-ink-soft">{m.guide.chantDesc}</p>
+            <div className="mt-3">
+              <YouTubeLite videoId="cLtl2aFq_6M" title="RESCENE 'With' Fanchant Guide" playLabel={m.guide.chantPlay} />
+            </div>
             <Link href="/cheer" className="mt-3 inline-block text-sm font-semibold text-lilac-700 hover:underline">
               {m.cheer.homeLink} →
             </Link>
