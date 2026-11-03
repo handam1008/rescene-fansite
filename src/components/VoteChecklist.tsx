@@ -8,6 +8,7 @@ import { fmt } from "@/i18n/config";
 import { sfx } from "@/lib/sfx";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+import PushToggle from "./PushToggle";
 
 export type DailyVote = { id: string; title: string; endDate: string; link?: { label: string; url: string } };
 
@@ -142,6 +143,7 @@ export default function VoteChecklist({ votes, showHowTo = true, className = "" 
               )}
               {msg?.bonus && <p className="animate-battle-pop text-amber-600">{msg.bonus}</p>}
             </div>
+            {me && <PushToggle className="mt-2" />}
             {me === null && (
               <p className="mt-2 flex flex-wrap items-center justify-between gap-2 bg-lilac-50 px-3 py-2 text-sm">
                 <span>{d.login}</span>
