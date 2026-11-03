@@ -193,7 +193,21 @@ export default async function GuidePage() {
 
           <section className="card p-5">
             <h2 className="font-bold">🎧 {m.guide.streamTitle}</h2>
-            <div className="mt-3 grid grid-cols-3 gap-2">
+            {/* 스밍리스트·플랫폼별 방법은 리센느 음원총공팀 공식 가이드를 따르게 */}
+            <a
+              href="https://rescene.stream/streaming"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn mt-3 flex items-center justify-between gap-2 border-2 border-lilac-500 bg-lilac-50 px-4 py-3 hover:bg-lilac-100"
+            >
+              <span>
+                <span className="block font-extrabold text-lilac-700">{m.guide.streamTeam}</span>
+                <span className="mt-0.5 block text-xs text-ink-soft">{m.guide.streamTeamDesc}</span>
+              </span>
+              <span aria-hidden className="text-lilac-500">↗</span>
+            </a>
+            <p className="mt-4 text-xs font-bold text-ink-soft">{m.guide.streamSites}</p>
+            <div className="mt-2 grid grid-cols-3 gap-2">
               {searchLinks(released ? "PULSE" : "").map((l) => (
                 <a
                   key={l.platform}
@@ -206,7 +220,8 @@ export default async function GuidePage() {
                 </a>
               ))}
             </div>
-            <ul className="mt-3 list-inside list-disc space-y-1 text-xs text-ink-soft">
+            <p className="mt-4 text-xs font-bold text-ink-soft">{m.guide.streamRules}</p>
+            <ul className="mt-1.5 list-inside list-disc space-y-1 text-xs text-ink-soft">
               {m.guide.streamTips.map((tip) => (
                 <li key={tip}>{tip}</li>
               ))}
