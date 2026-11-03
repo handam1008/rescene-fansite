@@ -1,0 +1,38 @@
+import type { Locale } from "@/i18n/config";
+
+/**
+ * 홈 맨 위 소식 띠 (초동·1위 같은 큰 소식). until 이 지나면 저절로 안 보임.
+ * 숫자는 공식 집계가 아니면 "집계 중"이라고 꼭 적기
+ */
+export type NewsItem = {
+  id: string;
+  emoji: string;
+  text: Record<Locale, string>;
+  /** 작게 덧붙이는 말 (출처·집계 중 등) */
+  note?: Record<Locale, string>;
+  href?: string;
+  until: string;
+};
+
+export const news: NewsItem[] = [
+  {
+    id: "pulse-day1-sales",
+    emoji: "🎉",
+    text: {
+      ko: "PULSE 첫날 판매량 13만 장 돌파! 리센느 커리어 하이",
+      ja: "PULSE初日販売13万枚突破！RESCENEキャリアハイ",
+      en: "PULSE sold over 130K copies on day one — RESCENE's career high!",
+    },
+    note: {
+      ko: "한터차트 집계 중 · 초동은 11/9까지",
+      ja: "Hanteo集計中・初動は11/9まで",
+      en: "Hanteo count in progress · first week ends Nov 9",
+    },
+    href: "/comeback",
+    until: "2026-11-10T00:00:00+09:00",
+  },
+];
+
+export function currentNews(now: Date = new Date()) {
+  return news.filter((n) => new Date(n.until) > now);
+}

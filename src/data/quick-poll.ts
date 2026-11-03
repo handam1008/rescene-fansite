@@ -27,20 +27,20 @@ const beforeRelease: QuickPoll = {
   ],
 };
 
-/** 'With' 발매(11/3 18:00) 뒤 질문 */
+/** 'With' 발매(11/3 18:00) 뒤 질문: PULSE 수록곡 5곡 중 최애곡 */
 const afterRelease: QuickPoll = {
-  id: "with-first-impression",
+  id: "pulse-favorite-track",
   question: {
-    ko: "'With' 첫인상, 몇 점?",
-    ja: "『With』の第一印象は何点？",
-    en: "First impression of 'With' — your score?",
+    ko: "PULSE 수록곡 중 내 최애곡은?",
+    ja: "PULSEの収録曲で一番好きな曲は？",
+    en: "Your favorite track on PULSE?",
   },
   options: [
-    { key: "s100", emoji: "💯", label: { ko: "100점 만점에 100점", ja: "100点満点", en: "A perfect 100" } },
-    { key: "s90", emoji: "😍", label: { ko: "벌써 중독됐어요", ja: "もう中毒です", en: "Already addicted" } },
-    { key: "s80", emoji: "🎧", label: { ko: "들을수록 좋아요", ja: "聴くほど好き", en: "Grows on me" } },
-    { key: "mv", emoji: "🎬", label: { ko: "뮤비가 미쳤어요", ja: "MVが最高", en: "The MV is insane" } },
-    { key: "bside", emoji: "💿", label: { ko: "수록곡이 더 좋아요", ja: "収録曲の方が好き", en: "I prefer a B-side" } },
+    { key: "with", emoji: "💜", label: { ko: "With", ja: "With", en: "With" } },
+    { key: "finest", emoji: "✨", label: { ko: "Finest Thing", ja: "Finest Thing", en: "Finest Thing" } },
+    { key: "insideout", emoji: "🌸", label: { ko: "백화요란", ja: "百花繚乱", en: "Inside Out" } },
+    { key: "meme", emoji: "😆", label: { ko: "MEME", ja: "MEME", en: "MEME" } },
+    { key: "dragon", emoji: "🐉", label: { ko: "Dragon", ja: "Dragon", en: "Dragon" } },
   ],
 };
 

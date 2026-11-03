@@ -61,7 +61,7 @@ const ko = {
     count: "{n}명 참여",
     mine: "내 선택",
     error: "투표하지 못했어요. 잠시 후 다시 눌러 주세요.",
-    talk: "왜 골랐는지 게시판에 남겨주세요 →",
+    talk: "왜 골랐는지 갤러리에 남겨주세요 →",
   },
 };
 
@@ -126,7 +126,7 @@ const ja: FunMessages = {
     count: "{n}人が参加",
     mine: "自分の選択",
     error: "投票できませんでした。しばらくしてからもう一度押してください。",
-    talk: "選んだ理由を掲示板で教えてください →",
+    talk: "選んだ理由をギャラリーで教えてください →",
   },
 };
 
@@ -189,7 +189,7 @@ const en: FunMessages = {
     count: "{n} {n|vote|votes}",
     mine: "Your pick",
     error: "Couldn't save your vote. Please try again in a moment.",
-    talk: "Tell us why on the board →",
+    talk: "Tell us why in the gallery →",
   },
 };
 
