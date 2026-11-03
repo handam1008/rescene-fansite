@@ -6,6 +6,12 @@ export default async function Footer() {
   return (
     <footer className="mt-16 border-t border-lilac-200 bg-white">
       <div className="mx-auto max-w-5xl px-4 py-6 text-center text-xs leading-relaxed text-ink-soft">
+        <p className="mb-3 font-bold text-lilac-700">
+          {m.footer.album}{" "}
+          <a href="https://search.shopping.naver.com/search/all?query=%EB%A6%AC%EC%84%BC%EB%8A%90%20PULSE%20%EC%95%A8%EB%B2%94" target="_blank" rel="noopener noreferrer" className="underline">
+            {m.footer.albumLink}
+          </a>
+        </p>
         <p className="font-medium">{m.footer.unofficial}</p>
         <p className="mt-1">{m.footer.media}</p>
         <p className="mt-1">{m.footer.photos}</p>
