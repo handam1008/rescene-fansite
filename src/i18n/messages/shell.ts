@@ -3,8 +3,8 @@
 const ko = {
   meta: {
     siteName: "리센느 팬사이트",
-    homeTitle: "리센느 팬사이트 💜 오늘의 투표 · 1:1 퀴즈 대결 · 포카 도감 | RESCENE",
-    description: "리마인 300명이 함께하는 리센느(RESCENE) 비공식 팬사이트 💜 매일 오늘의 투표 체크하고 저녁 알림 받기, 리마인끼리 1:1 퀴즈 대결, 다 같이 채우는 포카 도감, PULSE 컴백 일정까지 한 곳에서!",
+    homeTitle: "RESCENE 팬 커뮤니티 | 일정 · 소식 · 포카도감",
+    description: "리센느(RESCENE) 팬들을 위한 커뮤니티입니다. 컴백 일정과 소식, 다 같이 채우는 포카 도감, 오늘의 투표, 리마인끼리 1:1 퀴즈 대결 등 여러 기능을 한곳에서 만나보세요. (비공식 팬사이트)",
     ogLocale: "ko_KR",
   },
   nav: {
@@ -121,8 +121,8 @@ export type ShellMessages = typeof ko;
 const ja: ShellMessages = {
   meta: {
     siteName: "RESCENE ファンサイト",
-    homeTitle: "RESCENE ファンサイト 💜 今日の投票・1:1クイズ対決・トレカ図鑑",
-    description: "REMINE 300人以上が集まるRESCENE非公式ファンサイト 💜 毎日の投票チェックと夜の通知、REMINE同士の1:1クイズ対決、みんなで埋めるトレカ図鑑、PULSEカムバ日程までひとつに！",
+    homeTitle: "RESCENE ファンコミュニティ | 日程・ニュース・トレカ図鑑",
+    description: "RESCENEファンのためのコミュニティです。カムバ日程とニュース、みんなで埋めるトレカ図鑑、今日の投票、REMINE同士の1:1クイズ対決など、さまざまな機能をひとつに。（非公式ファンサイト）",
     ogLocale: "ja_JP",
   },
   nav: {
@@ -237,8 +237,8 @@ const ja: ShellMessages = {
 const en: ShellMessages = {
   meta: {
     siteName: "RESCENE Fan Site",
-    homeTitle: "RESCENE Fan Site 💜 Daily Votes · 1:1 Quiz Battles · Photocard Collection",
-    description: "Unofficial RESCENE fan site with 300+ REMINE 💜 Check off daily votes with evening reminders, 1:1 quiz battles, a photocard collection we fill together, and the PULSE comeback schedule — all in one place!",
+    homeTitle: "RESCENE Fan Community | Schedule · News · Photocard Collection",
+    description: "A community for RESCENE fans. Comeback schedule and news, a photocard collection we fill together, daily votes, 1:1 quiz battles between REMINE and more — all in one place. (Unofficial fan site)",
     ogLocale: "en_US",
   },
   nav: {

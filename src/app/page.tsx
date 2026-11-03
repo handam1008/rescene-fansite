@@ -31,7 +31,7 @@ const SITE_JSON_LD = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "리센느 팬사이트",
-  alternateName: ["RESCENE 팬사이트", "RESCENE Fan Site", "리센느 비공식 팬사이트"],
+  alternateName: ["RESCENE 팬 커뮤니티", "RESCENE 팬사이트", "RESCENE Fan Site", "리센느 비공식 팬사이트"],
   url: `${SITE_URL}/`,
 });
 
