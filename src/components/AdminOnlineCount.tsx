@@ -3,6 +3,54 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { subscribeOnline, type OnlinePerson } from "@/lib/site-presence";
+import { createClient } from "@/lib/supabase/client";
+
+type OnlineMember = { nickname: string; started_at: string; last_seen: string };
+
+/** 지금 접속 중인 회원(로그인한 사람만, 0039 SQL)과 접속한 지 얼마나 됐는지. 30초마다 새로 */
+function OnlineMembers() {
+  const [rows, setRows] = useState<OnlineMember[] | null>(null);
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    let alive = true;
+    const load = () =>
+      createClient()
+        .rpc("admin_online_members")
+        .then(({ data }) => alive && setRows(Array.isArray(data) ? (data as OnlineMember[]) : []));
+    load();
+    const t = setInterval(() => {
+      load();
+      setNow(Date.now());
+    }, 30_000);
+    return () => {
+      alive = false;
+      clearInterval(t);
+    };
+  }, []);
+  const dur = (iso: string) => {
+    const m = Math.max(0, Math.floor((now - new Date(iso).getTime()) / 60_000));
+    return m < 1 ? "방금" : m < 60 ? `${m}분째` : `${Math.floor(m / 60)}시간 ${m % 60}분째`;
+  };
+  return (
+    <div className="mt-4 border-t border-lilac-100 pt-3">
+      <p className="text-sm font-bold">
+        👤 로그인한 회원 {rows === null ? "…" : `${rows.length}명`}
+        <span className="ml-1 text-xs font-normal text-ink-soft">(나머지는 비회원)</span>
+      </p>
+      {rows && rows.length > 0 && (
+        <ul className="mt-2 divide-y divide-lilac-100 text-sm">
+          {rows.map((r) => (
+            <li key={r.nickname + r.started_at} className="flex justify-between gap-3 py-1.5">
+              <span className="truncate font-semibold">{r.nickname}</span>
+              <span className="shrink-0 tabular-nums text-ink-soft">{dur(r.started_at)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="mt-1 text-[11px] text-ink-soft">1분마다 확인해요. 3분 넘게 소식이 없으면 목록에서 빠지고, 5분 넘게 끊겼다 오면 새 접속으로 세요.</p>
+    </div>
+  );
+}
 
 /** 운영자 전용 실시간 접속자. compact 면 헤더용 작은 배지, 아니면 페이지별 인원까지 */
 export default function AdminOnlineCount({ compact = false }: { compact?: boolean }) {
@@ -49,6 +97,7 @@ export default function AdminOnlineCount({ compact = false }: { compact?: boolea
           ))}
         </ul>
       )}
+      <OnlineMembers />
     </section>
   );
 }

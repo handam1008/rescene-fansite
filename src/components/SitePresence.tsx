@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/config";
 import { autoCheckIn, type AutoCheckIn } from "@/lib/member-visit";
+import { startOnlineHeartbeat } from "@/lib/member-online";
 import { startSessionTimer } from "@/lib/session-time";
 import { trackPage } from "@/lib/site-presence";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -23,6 +24,7 @@ export default function SitePresence() {
     if (!isSupabaseConfigured) return;
     trackPage(pathname || "/");
     startSessionTimer();
+    startOnlineHeartbeat();
     // 페이지를 옮길 때마다 확인하지만 실제로는 회원마다 하루 한 번만 보냄 (로그인 직후도 잡힘)
     void autoCheckIn().then((r) => r && setToast(r));
   }, [pathname]);
