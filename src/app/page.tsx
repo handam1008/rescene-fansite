@@ -7,6 +7,7 @@ import VoteChecklist from "@/components/VoteChecklist";
 import { getDailyVotes } from "@/lib/daily-votes";
 import Countdown from "@/components/Countdown";
 import HomeHero from "@/components/HomeHero";
+import NewsBanner from "@/components/NewsBanner";
 import PokedexNews from "@/components/PokedexNews";
 import PopularPosts from "@/components/PopularPosts";
 import QuickPoll from "@/components/QuickPoll";
@@ -62,6 +63,9 @@ export default async function HomePage() {
       {/* 직접 만든 고정 JSON (사용자 입력 없음) */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: SITE_JSON_LD }} />
       <HomeHero />
+
+      {/* 큰 소식 띠 (초동·1위 등, data/news.ts) */}
+      <NewsBanner locale={locale} />
 
       {/* 컴백 24시간 전부터: 빨간 카운트다운 띠 (공개 뒤 24시간은 "지금 공개!") */}
       {comeback && <ComebackBanner target={comeback.releaseDate} album={comeback.albumTitle} />}
