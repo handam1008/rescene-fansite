@@ -1,9 +1,9 @@
-/** 컴백 응원 가이드: 오늘 할 일 체크리스트 · 이번 주 일정 · 음방 요일표 · 스밍 · 팬싸 응모처 */
+/** 컴백 활동 가이드: 오늘 할 일 체크리스트 · 이번 주 일정 · 음방 요일표 · 스밍 · 팬싸 응모처 */
 
 const ko = {
   guide: {
-    title: "컴백 응원 가이드",
-    metaTitle: "리센느 컴백 응원 가이드 · 음방 시간표 · 투표 · 스밍",
+    title: "컴백 활동 가이드",
+    metaTitle: "리센느 컴백 활동 가이드 · 음방 시간표 · 투표 · 스밍",
     desc: "리센느 활동 기간에 리마인이 매일 할 일을 한곳에 모았어요. 체크하면서 같이 응원해요!",
     daysToGo: "PULSE 컴백까지 {dday}",
     dayN: "PULSE 활동 {n}일째",
@@ -46,7 +46,7 @@ const ko = {
     chantTitle: "응원법",
     chantEmpty: "'With' 공식 응원법이 나오면 여기에 정리할게요.",
     votesMore: "투표 방법 자세히 보기",
-    homeLink: "📣 컴백 응원 가이드",
+    homeLink: "📣 컴백 활동 가이드",
     homeDesc: "오늘 할 일 체크리스트 · 음방 · 투표 · 스밍",
     weekdays: ["일", "월", "화", "수", "목", "금", "토"],
   },
@@ -56,8 +56,8 @@ export type GuideMessages = typeof ko;
 
 const ja: GuideMessages = {
   guide: {
-    title: "カムバック応援ガイド",
-    metaTitle: "RESCENE カムバック応援ガイド・音楽番組・投票・ストリーミング",
+    title: "カムバック活動ガイド",
+    metaTitle: "RESCENE カムバック活動ガイド・音楽番組・投票・ストリーミング",
     desc: "RESCENEの活動期間にREMINEが毎日やることをまとめました。チェックしながら一緒に応援しよう！",
     daysToGo: "PULSEカムバックまで {dday}",
     dayN: "PULSE活動 {n}日目",
@@ -100,7 +100,7 @@ const ja: GuideMessages = {
     chantTitle: "掛け声",
     chantEmpty: "『With』の公式掛け声が出たら、ここにまとめます。",
     votesMore: "投票方法を詳しく見る",
-    homeLink: "📣 カムバック応援ガイド",
+    homeLink: "📣 カムバック活動ガイド",
     homeDesc: "今日やることチェックリスト・音楽番組・投票・ストリーミング",
     weekdays: ["日", "月", "火", "水", "木", "金", "土"],
   },
@@ -108,8 +108,8 @@ const ja: GuideMessages = {
 
 const en: GuideMessages = {
   guide: {
-    title: "Comeback Support Guide",
-    metaTitle: "RESCENE Comeback Guide · Music Shows · Votes · Streaming",
+    title: "Comeback Activity Guide",
+    metaTitle: "RESCENE Comeback Activity Guide · Music Shows · Votes · Streaming",
     desc: "Everything REMINE can do each day during RESCENE's promotions, in one place. Check things off and cheer together!",
     daysToGo: "{dday} until the PULSE comeback",
     dayN: "PULSE promotions · day {n}",
@@ -152,7 +152,7 @@ const en: GuideMessages = {
     chantTitle: "Fan chant",
     chantEmpty: "The official fan chant for 'With' will be added here once it's released.",
     votesMore: "How to vote",
-    homeLink: "📣 Comeback support guide",
+    homeLink: "📣 Comeback activity guide",
     homeDesc: "Daily checklist · music shows · votes · streaming",
     weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
   },
