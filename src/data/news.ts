@@ -16,6 +16,22 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    id: "with-melon-entry-2",
+    emoji: "🏆",
+    text: {
+      ko: "'With' 멜론 TOP100 진입 2위! PULSE 5곡 전부 TOP11 줄 세우기",
+      ja: "『With』Melon TOP100 初登場2位！PULSE全5曲がTOP11入り",
+      en: "'With' debuts at #2 on Melon TOP100! All 5 PULSE tracks in the top 11",
+    },
+    note: {
+      ko: "11/3 19:00 멜론 TOP100 기준 · 밤새 스밍하면 1위도 가능!",
+      ja: "11/3 19:00 Melon TOP100基準・ストリーミングで1位も狙える！",
+      en: "Melon TOP100 as of Nov 3, 7 PM KST · Keep streaming for #1!",
+    },
+    href: "/guide",
+    until: "2026-11-05T00:00:00+09:00",
+  },
+  {
     id: "pulse-day1-sales",
     emoji: "🎉",
     text: {
