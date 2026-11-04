@@ -1,4 +1,5 @@
 import Link from "next/link";
+import NewMark from "./NewMark";
 import { boardCategories, getCategory } from "@/data/board-categories";
 import { getMember, nameOf } from "@/data/members";
 import { fmt, type Locale } from "@/i18n/config";
@@ -77,11 +78,7 @@ function PostTitle({
       </span>
       {(post.image_paths?.length ?? 0) > 0 && <ImageIcon label={m.board.photoAria} />}
       {(post.video_path || post.embed_url) && <VideoIcon label={m.board.videoAria} />}
-      {isNew && (
-        <span aria-label={m.board.newAria} className="shrink-0 bg-blush-400 px-1 text-[10px] leading-4 font-bold text-white">
-          N
-        </span>
-      )}
+      {isNew && <NewMark postId={post.id} label={m.board.newAria} />}
       {comments > 0 && <span className="shrink-0 text-xs font-bold text-lilac-500">[{comments}]</span>}
     </span>
   );
