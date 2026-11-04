@@ -6,11 +6,11 @@ import ComebackBanner from "@/components/ComebackBanner";
 import VoteChecklist from "@/components/VoteChecklist";
 import { getDailyVotes } from "@/lib/daily-votes";
 import Countdown from "@/components/Countdown";
+import BalanceGame from "@/components/BalanceGame";
 import HomeHero from "@/components/HomeHero";
 import NewsBanner from "@/components/NewsBanner";
 import PokedexNews from "@/components/PokedexNews";
 import PopularPosts from "@/components/PopularPosts";
-import QuickPoll from "@/components/QuickPoll";
 import UpcomingSchedule from "@/components/UpcomingSchedule";
 import YouTubeLite from "@/components/YouTubeLite";
 import { MoreLink, SampleBadge } from "@/components/ui";
@@ -63,6 +63,9 @@ export default async function HomePage() {
       {/* 직접 만든 고정 JSON (사용자 입력 없음) */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: SITE_JSON_LD }} />
       <HomeHero />
+
+      {/* 오늘의 밸런스 게임: 매일 자정 새 질문, 로그인 없이 원클릭 (data/balance.ts) */}
+      <BalanceGame />
 
       {/* 큰 소식 띠 (초동·1위 등, data/news.ts) */}
       <NewsBanner locale={locale} />
@@ -150,7 +153,6 @@ export default async function HomePage() {
 
       {pokedex && pokedex.total > 0 && <PokedexNews {...pokedex} ranking={ranking} />}
 
-      <QuickPoll />
     </div>
   );
 }

@@ -63,6 +63,19 @@ const ko = {
     error: "투표하지 못했어요. 잠시 후 다시 눌러 주세요.",
     talk: "왜 골랐는지 갤러리에 남겨주세요 →",
   },
+  balance: {
+    label: "⚖️ 오늘의 밸런스 게임 #{n}",
+    title: "둘 중 하나만 고른다면?",
+    hint: "로그인 없이 누르면 바로 결과가 보여요 · 매일 자정 새 질문",
+    vs: "VS",
+    count: "{n}명 참여",
+    mine: "내 선택",
+    error: "투표하지 못했어요. 잠시 후 다시 눌러 주세요.",
+    talk: "💬 왜 골랐는지 갤러리에 남기기 →",
+    share: "결과 공유",
+    copied: "복사했어요!",
+    shareText: "오늘의 밸런스 게임 #{n} ⚖️\n{a} vs {b}\n나는 {mine}! 너는?",
+  },
 };
 
 export type FunMessages = typeof ko;
@@ -128,6 +141,19 @@ const ja: FunMessages = {
     error: "投票できませんでした。しばらくしてからもう一度押してください。",
     talk: "選んだ理由をギャラリーで教えてください →",
   },
+  balance: {
+    label: "⚖️ 今日のバランスゲーム #{n}",
+    title: "どちらか1つ選ぶなら？",
+    hint: "ログインなしでタップするとすぐ結果が見られます・毎日0時に新しい質問",
+    vs: "VS",
+    count: "{n}人が参加",
+    mine: "自分の選択",
+    error: "投票できませんでした。しばらくしてからもう一度押してください。",
+    talk: "💬 選んだ理由をギャラリーで教えて →",
+    share: "結果をシェア",
+    copied: "コピーしました！",
+    shareText: "今日のバランスゲーム #{n} ⚖️\n{a} vs {b}\n私は{mine}！あなたは？",
+  },
 };
 
 const en: FunMessages = {
@@ -190,6 +216,19 @@ const en: FunMessages = {
     mine: "Your pick",
     error: "Couldn't save your vote. Please try again in a moment.",
     talk: "Tell us why in the gallery →",
+  },
+  balance: {
+    label: "⚖️ Today's Balance Game #{n}",
+    title: "If you could only pick one?",
+    hint: "Tap to see results instantly, no login needed · New question every day at midnight (KST)",
+    vs: "VS",
+    count: "{n} votes",
+    mine: "My pick",
+    error: "Couldn't vote. Please try again in a moment.",
+    talk: "💬 Tell us why in the gallery →",
+    share: "Share result",
+    copied: "Copied!",
+    shareText: "Today's Balance Game #{n} ⚖️\n{a} vs {b}\nI picked {mine}! What about you?",
   },
 };
 
