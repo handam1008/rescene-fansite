@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { isActive, navItems, type NavLink } from "./Header";
+import { isActive, navItems, NewBadge, type NavLink } from "./Header";
+import { useNewPostCount } from "@/lib/new-posts";
 import { useI18n } from "@/i18n/client";
 
 const icon = (d: ReactNode) => (
@@ -33,6 +34,7 @@ export default function BottomNav() {
   const pathname = usePathname();
   const { m } = useI18n();
   const [open, setOpen] = useState(false);
+  const newPosts = useNewPostCount();
 
   const main = [
     { href: "/", label: m.nav.home, icon: ICONS.home },
@@ -102,7 +104,10 @@ export default function BottomNav() {
           const here = !open && isActive(pathname, t.href);
           return (
             <Link key={t.href} href={t.href} aria-current={here ? "page" : undefined} className={`${tab} ${here ? "text-lilac-700" : "text-ink-soft"}`}>
-              {t.icon}
+              <span className="relative">
+                {t.icon}
+                {t.href === "/board" && <NewBadge count={newPosts} className="absolute -top-1.5 left-4" />}
+              </span>
               {t.label}
             </Link>
           );
