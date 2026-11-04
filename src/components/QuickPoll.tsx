@@ -7,23 +7,10 @@ import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/config";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { pollVoterId as voterId } from "@/lib/poll-voter";
 import { FormMessage } from "./ui";
 
 type Row = { choice: string; votes: number };
-
-/** 브라우저마다 한 번 만들어 두는 무작위 번호 (투표 한 표의 주인). 저장소를 못 쓰면 매번 새로 만듦 */
-function voterId() {
-  try {
-    const saved = localStorage.getItem("rescene-poll-voter");
-    if (saved) return saved;
-    const id = crypto.randomUUID();
-    localStorage.setItem("rescene-poll-voter", id);
-    return id;
-  } catch {
-    return crypto.randomUUID();
-  }
-}
-
 
 /**
  * 홈 화면 원클릭 투표 (0017 SQL). 로그인 없이 누르면 바로 결과(%)가 보이고, 다시 누르면 고른 걸 바꿈.
