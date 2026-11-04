@@ -16,6 +16,22 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    id: "pulse-melon-4m",
+    emoji: "🎧",
+    text: {
+      ko: "PULSE 발매 하루 만에 멜론 스트리밍 400만 돌파! 🎉",
+      ja: "PULSE、リリース1日でMelonストリーミング400万突破！🎉",
+      en: "PULSE passes 4 million Melon streams within a day of release! 🎉",
+    },
+    note: {
+      ko: "멜론 기준 11/4 17:20 누적 418만 · 팬 집계로는 걸그룹 역대 24시간 스트리밍 1위",
+      ja: "Melon基準 11/4 17:20 累計418万・ファン集計ではガールズグループ歴代24時間ストリーミング1位",
+      en: "4.18M on Melon as of Nov 4, 5:20 PM KST · Fan tallies call it the most for a girl group in 24 hours",
+    },
+    href: "/guide",
+    until: "2026-11-11T00:00:00+09:00",
+  },
+  {
     id: "with-melon-1",
     emoji: "🏆",
     text: {
