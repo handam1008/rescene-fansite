@@ -1,6 +1,7 @@
 import { getI18n } from "@/i18n/server";
 import type { Author } from "@/types";
 import TitleBadges from "./TitleBadges";
+import { countryName, flagOf } from "@/lib/countries";
 
 /**
  * 닉네임 + 운영자 표시 + 칭호. 목록에서는 이름이 잘리지 않게 칭호를 1개 + "+n" 만,
@@ -16,6 +17,11 @@ export default async function Nickname({ author, className = "", full = false }:
         <span className="shrink-0 bg-ink px-1 text-[10px] leading-4 font-bold text-white">{m.auth.admin}</span>
       )}
       <TitleBadges author={author} locale={locale} max={full ? Infinity : 1} />
+      {author.country && flagOf(author.country) && (
+        <span className="shrink-0 leading-none" title={countryName(author.country, locale)} aria-label={countryName(author.country, locale)}>
+          {flagOf(author.country)}
+        </span>
+      )}
       <span className="min-w-[2.5em] truncate" title={author.nickname}>
         {author.nickname}
       </span>

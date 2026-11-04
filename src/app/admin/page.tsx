@@ -22,6 +22,7 @@ import {
   proofImageUrls,
 } from "@/lib/community";
 import type { Author, CatalogCard, ReportReason } from "@/types";
+import { countryName, flagOf } from "@/lib/countries";
 import { formatFullDateTime } from "@/lib/format";
 import { inquiryStatus, type Inquiry } from "@/lib/inquiries";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -168,6 +169,7 @@ async function StatsSection() {
       <AdminOnlineCount />
       <SiteStatsSection />
       <MemberVisitsSection />
+      <CountrySection />
       <StorageSection />
       <PushSection />
       <QuizSection />
@@ -242,6 +244,37 @@ async function MemberVisitsSection() {
           로그인해서 들어온 날을 하루 한 번씩 세요(한국 시간). 이 기능 전의 날짜는 글·댓글·추천·퀴즈·포카 인증·문의 기록으로 채워서, 구경만 하고 간 날은 빠져 있어요.
         </p>
       </details>
+    </section>
+  );
+}
+
+/* 나라별 회원 (0042 SQL): 회원이 직접 고른 나라만 */
+async function CountrySection() {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("profiles").select("country");
+  if (error || !Array.isArray(data)) {
+    return <section className="card p-4 text-sm text-ink-soft">🌏 나라별 회원을 불러오지 못했어요. (0042 SQL을 실행했는지 확인)</section>;
+  }
+  const counts = new Map<string, number>();
+  for (const r of data) if (r.country) counts.set(String(r.country), (counts.get(String(r.country)) ?? 0) + 1);
+  const rows = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+  const picked = rows.reduce((n, [, c]) => n + c, 0);
+  const overseas = rows.filter(([c]) => c !== "KR").reduce((n, [, c]) => n + c, 0);
+  return (
+    <section className="space-y-3">
+      <h2 className={sectionTitle}>🌏 나라별 회원</h2>
+      <p className="text-sm text-ink-soft">
+        회원 {data.length}명 중 {picked}명이 나라를 골랐어요 · 해외 {overseas}명
+      </p>
+      {rows.length > 0 && (
+        <ul className="flex flex-wrap gap-2 text-sm">
+          {rows.map(([code, n]) => (
+            <li key={code} className="card px-3 py-1.5">
+              {flagOf(code)} {countryName(code, "ko")} <b className="tabular-nums">{n}</b>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }

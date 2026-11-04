@@ -125,6 +125,8 @@ export type Author = {
   quiz_fame?: boolean;
   /** 리마인 경험치 (0031) */
   exp?: number;
+  /** 본인이 고른 나라 코드 (KR, JP …, 0042) */
+  country?: string | null;
 } | null;
 
 export type PostSummary = {

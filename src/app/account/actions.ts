@@ -7,6 +7,7 @@ import { safeNext } from "@/lib/auth-providers";
 import { fmt, LOCALES } from "@/i18n/config";
 import { dictionaries } from "@/i18n/messages";
 import { getI18n } from "@/i18n/server";
+import { isCountryCode } from "@/lib/countries";
 import { nicknameFormatOk } from "@/lib/nickname";
 import { POST_IMAGE_BUCKET, POST_VIDEO_BUCKET, PROOF_BUCKET } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
@@ -33,6 +34,24 @@ export async function updateNickname(_prev: FormState, formData: FormData): Prom
   const next = formData.get("next");
   if (next) redirect(safeNext(next));
   return { message: m.account.nickChanged };
+}
+
+/** 내 나라 (닉네임 옆 국기). 빈 값이면 지움 */
+export async function updateCountry(_prev: FormState, formData: FormData): Promise<FormState> {
+  const raw = String(formData.get("country") ?? "");
+  const { m } = await getI18n();
+  if (raw && !isCountryCode(raw)) return { error: m.account.countryError };
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) redirect("/login?next=/account");
+
+  const { error } = await supabase.from("profiles").update({ country: raw || null }).eq("id", user.id);
+  if (error) return { error: m.account.countryError };
+  revalidatePath("/", "layout");
+  return { message: m.account.countrySaved };
 }
 
 /**

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PROFILE_COLUMNS } from "@/lib/profile-columns";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { DeleteAccountForm, NicknameForm } from "@/components/AccountForms";
+import { CountryForm, DeleteAccountForm, NicknameForm } from "@/components/AccountForms";
 import PushToggle from "@/components/PushToggle";
 import { PageHeader, SupabaseNotice } from "@/components/ui";
 import { members, nameOf } from "@/data/members";
@@ -54,6 +54,13 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
           </p>
         )}
         <NicknameForm current={nickname} next={needsNickname ? safeNext(next) : undefined} />
+      </section>
+
+      {/* 내 나라: 가입 직후에도 바로 보이게 닉네임 바로 아래 */}
+      <section className="card space-y-3 p-5">
+        <h2 className="font-bold">{m.account.countryTitle}</h2>
+        <p className="text-sm text-ink-soft">{m.account.countryDesc}</p>
+        <CountryForm current={(profile as { country?: string | null } | null)?.country ?? null} />
       </section>
 
       {/* 알림 켜기·끄기 (가입 직후에도 바로 보이게 닉네임 바로 아래) */}
