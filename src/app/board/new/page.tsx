@@ -41,7 +41,7 @@ export default async function NewPostPage({
       ) : (
         <>
           <BoardRulesSummary />
-          <PostForm userId={user.id} defaultMember={member?.slug} defaultCategory={category} />
+          <PostForm userId={user.id} defaultMember={member?.slug} defaultCategory={category} isAdmin={user.isAdmin} />
         </>
       )}
     </div>

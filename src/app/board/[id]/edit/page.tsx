@@ -34,6 +34,7 @@ export default async function EditPostPage({ params }: { params: Promise<{ id: s
       <PageHeader eyebrow="Board" title={m.board.editPost} />
       <PostForm
         userId={user.id}
+        isAdmin={user.isAdmin}
         editing={{
           id: post.id,
           title: post.title,
@@ -43,6 +44,7 @@ export default async function EditPostPage({ params }: { params: Promise<{ id: s
           category: post.category,
           video_path: post.video_path ?? null,
           embed_url: post.embed_url ?? null,
+          is_notice: post.is_notice ?? false,
         }}
       />
     </div>
