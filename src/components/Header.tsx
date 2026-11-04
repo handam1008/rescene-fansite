@@ -7,6 +7,7 @@ import AuthStatus from "./AuthStatus";
 import { ChevronDownIcon } from "./Icons";
 import { LiveStrip } from "./LiveStatus";
 import { useI18n } from "@/i18n/client";
+import { newBadgeText, useNewPostCount } from "@/lib/new-posts";
 import type { Messages } from "@/i18n/messages";
 
 export type NavLink = { label: string; href: string; desc?: string };
@@ -43,6 +44,7 @@ export default function Header() {
   const items = navItems(m);
   const flatItems: NavLink[] = items.flatMap((item) => ("children" in item ? item.children : [item]));
   const mobileNav = useRef<HTMLElement>(null);
+  const newPosts = useNewPostCount();
 
   // 휴대폰 메뉴 줄: 지금 페이지 메뉴가 화면 밖에 있으면 보이게 밀어줌 (예: 게시판)
   useEffect(() => {
@@ -78,7 +80,7 @@ export default function Header() {
                   </li>
                 ) : (
                   <li key={item.label} className="flex">
-                    <TopLink item={item} active={isActive(pathname, item.href)} />
+                    <TopLink item={item} active={isActive(pathname, item.href)} badge={item.href === "/board" ? newPosts : 0} />
                   </li>
                 ),
               )}
@@ -107,6 +109,7 @@ export default function Header() {
                   }`}
                 >
                   {item.label}
+                  {item.href === "/board" && <NewBadge count={newPosts} className="ml-1 align-[2px]" />}
                 </Link>
               </li>
             );
@@ -119,8 +122,22 @@ export default function Header() {
   );
 }
 
+/** 갤러리 메뉴 옆 빨간 숫자 (새 글 수) */
+export function NewBadge({ count, className = "" }: { count: number; className?: string }) {
+  const { m } = useI18n();
+  if (count <= 0) return null;
+  return (
+    <span
+      aria-label={m.nav.newPosts.replace("{n}", String(count))}
+      className={`inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-rose-500 px-1 text-[11px] leading-none font-bold text-white ${className}`}
+    >
+      {newBadgeText(count)}
+    </span>
+  );
+}
+
 /** PC 메뉴 한 칸. 지금 페이지면 보라색 글자 + 헤더 아래 테두리에 굵은 밑줄 */
-function TopLink({ item, active }: { item: NavLink; active: boolean }) {
+function TopLink({ item, active, badge = 0 }: { item: NavLink; active: boolean; badge?: number }) {
   return (
     <Link
       href={item.href}
@@ -130,6 +147,7 @@ function TopLink({ item, active }: { item: NavLink; active: boolean }) {
       }`}
     >
       {item.label}
+      <NewBadge count={badge} className="ml-1" />
       {active && <span className="absolute inset-x-3 -bottom-px h-[3px] bg-lilac-500" />}
     </Link>
   );
