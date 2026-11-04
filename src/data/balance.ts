@@ -29,6 +29,31 @@ export const balanceQuestions: BalanceQuestion[] = [
     { ko: "최애 육성 음성 메시지", ja: "推しの肉声ボイスメッセージ", en: "A voice message from your bias" },
   ),
   q(
+    "bal-song-or-face",
+    { ko: "입덕 계기는 노래", ja: "沼ったきっかけは曲", en: "You became a fan because of the music" },
+    { ko: "입덕 계기는 얼굴", ja: "沼ったきっかけはビジュアル", en: "You became a fan because of the visuals" },
+  ),
+  q(
+    "bal-bias-or-all",
+    { ko: "최애 한 명만 파기", ja: "推し1人だけを推す", en: "Stan only your bias" },
+    { ko: "멤버 전원 올팬", ja: "メンバー全員の箱推し", en: "Stan every member equally" },
+  ),
+  q(
+    "bal-pc-dent",
+    { ko: "최애 포카인데 모서리 찍힘", ja: "推しトレカだけど角が折れてる", en: "Your bias's photocard, but with a bent corner" },
+    { ko: "완벽한 상태인데 차애 포카", ja: "完璧な状態だけど2推しのトレカ", en: "A mint photocard, but of your second favorite" },
+  ),
+  q(
+    "bal-now-or-later",
+    { ko: "새 떡밥 뜨자마자 바로 보기", ja: "新しいコンテンツは即見る", en: "Watch new content the second it drops" },
+    { ko: "아껴뒀다가 자기 전에 몰아 보기", ja: "寝る前にまとめて見る", en: "Save it all for bedtime" },
+  ),
+  q(
+    "bal-lyrics-mood",
+    { ko: "밝은 멜로디에 슬픈 가사", ja: "明るいメロディに切ない歌詞", en: "Upbeat melody, sad lyrics" },
+    { ko: "슬픈 멜로디에 밝은 가사", ja: "切ないメロディに明るい歌詞", en: "Sad melody, hopeful lyrics" },
+  ),
+  q(
     "bal-bubble-live",
     { ko: "버블 매일 짧게", ja: "バブルが毎日少しずつ", en: "Short Bubble messages every day" },
     { ko: "라이브 한 달에 한 번 2시간", ja: "月1回2時間のライブ", en: "A 2-hour live once a month" },
