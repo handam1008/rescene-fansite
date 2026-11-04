@@ -24,6 +24,11 @@ export const balanceQuestions: BalanceQuestion[] = [
     { ko: "1년에 한 번 정규 컴백", ja: "年に1回フルアルバム", en: "One full album a year" },
   ),
   q(
+    "bal-memo-voice",
+    { ko: "최애 손글씨 메모", ja: "推しの手書きメモ", en: "A handwritten note from your bias" },
+    { ko: "최애 육성 음성 메시지", ja: "推しの肉声ボイスメッセージ", en: "A voice message from your bias" },
+  ),
+  q(
     "bal-bubble-live",
     { ko: "버블 매일 짧게", ja: "バブルが毎日少しずつ", en: "Short Bubble messages every day" },
     { ko: "라이브 한 달에 한 번 2시간", ja: "月1回2時間のライブ", en: "A 2-hour live once a month" },
