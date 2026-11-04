@@ -32,6 +32,7 @@ export type EditablePost = {
   category?: string;
   video_path?: string | null;
   embed_url?: string | null;
+  is_notice?: boolean;
 };
 
 /**
@@ -45,11 +46,14 @@ export function PostForm({
   defaultMember = "",
   defaultCategory = "post",
   editing,
+  isAdmin = false,
 }: {
   userId: string;
   defaultMember?: string;
   defaultCategory?: string;
   editing?: EditablePost;
+  /** 운영자면 "공지로 고정" 체크 칸을 보여줌 (안 고르면 일반 글) */
+  isAdmin?: boolean;
 }) {
   const router = useRouter();
   const { locale, m } = useI18n();
@@ -63,6 +67,7 @@ export function PostForm({
   const [video, setVideo] = useState<File | null>(null);
   const [videoPreview, setVideoPreview] = useState<string>();
   const [embedText, setEmbedText] = useState(editing?.embed_url ?? "");
+  const [notice, setNotice] = useState(editing?.is_notice ?? false);
   const embed = parseEmbed(embedText);
 
   useEffect(() => {
@@ -150,7 +155,7 @@ export function PostForm({
     if (editing) {
       const { error: updateError } = await supabase
         .from("posts")
-        .update({ title, content, member: member || null, image_paths: [...kept, ...uploaded], category, video_path: videoPath, embed_url: embedUrl })
+        .update({ title, content, member: member || null, image_paths: [...kept, ...uploaded], category, video_path: videoPath, embed_url: embedUrl, ...(isAdmin ? { is_notice: notice } : {}) })
         .eq("id", editing.id);
       if (updateError) {
         if (uploaded.length) await supabase.storage.from(POST_IMAGE_BUCKET).remove(uploaded);
@@ -173,6 +178,7 @@ export function PostForm({
     if (embedUrl) row.embed_url = embedUrl;
     if (uploaded.length) row.image_paths = uploaded;
     if (member) row.member = member;
+    if (isAdmin && notice) row.is_notice = true;
     const { data, error: insertError } = await supabase.from("posts").insert(row).select("id").single();
     if (insertError) {
       if (uploaded.length) await supabase.storage.from(POST_IMAGE_BUCKET).remove(uploaded);
@@ -365,6 +371,13 @@ export function PostForm({
             </div>
           )}
         </div>
+
+        {isAdmin && (
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" checked={notice} onChange={(e) => setNotice(e.target.checked)} />
+            📌 공지로 맨 위에 고정 (안 고르면 일반 글로 올라가요)
+          </label>
+        )}
 
         <FormMessage error={error} />
 

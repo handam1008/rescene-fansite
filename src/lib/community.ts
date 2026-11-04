@@ -15,8 +15,6 @@ export type BoardTab = "all" | "best";
 
 // 글은 "*" 로 읽음: 새 컬럼(조회수·사진·멤버·칭호)용 SQL이 아직 실행 전이어도 게시판이 깨지지 않게. 글쓴이는 공개 칸만 (0018)
 const POST_SUMMARY_COLUMNS = `*, profiles(${PROFILE_COLUMNS}), comments(count)`;
-/** 글쓴이가 운영자인지로 거를 때 (profiles 가 꼭 있어야 하는 inner join) */
-const POST_NOTICE_COLUMNS = `*, profiles!inner(${PROFILE_COLUMNS}), comments(count)`;
 
 export { catalogImageUrl, postImageUrl, postVideoUrl } from "@/lib/storage-url";
 
@@ -30,7 +28,7 @@ export function cleanSearch(q: string | undefined) {
 const MAX_NOTICES = 5;
 
 /**
- * 게시판 목록. "전체글" 탭(검색 아님)에서는 운영자가 쓴 글을 공지로 맨 위에 고정하고(notices),
+ * 게시판 목록. "전체글" 탭(검색 아님)에서는 운영자가 공지로 올린 글(is_notice)을 맨 위에 고정하고(notices),
  * 아래 일반 목록에서는 빼서 두 번 보이지 않게 함. 인기글 탭·검색 결과에는 운영자 글도 섞여 나옴.
  */
 export async function getPosts(page: number, tab: BoardTab = "all", member?: string, q?: string, category?: string) {
@@ -40,7 +38,7 @@ export async function getPosts(page: number, tab: BoardTab = "all", member?: str
   const pinNotices = tab === "all" && !search && !category;
   const run = (byViews: boolean) => {
     let query = pinNotices
-      ? supabase.from("posts").select(POST_NOTICE_COLUMNS, { count: "exact" }).eq("profiles.is_admin", false)
+      ? supabase.from("posts").select(POST_SUMMARY_COLUMNS, { count: "exact" }).eq("is_notice", false)
       : supabase.from("posts").select(POST_SUMMARY_COLUMNS, { count: "exact" });
     if (member) query = query.eq("member", member);
     if (category) query = query.eq("category", category);
@@ -58,7 +56,7 @@ export async function getPosts(page: number, tab: BoardTab = "all", member?: str
 
   let notices: PostSummary[] = [];
   if (pinNotices) {
-    let nq = supabase.from("posts").select(POST_NOTICE_COLUMNS).eq("profiles.is_admin", true);
+    let nq = supabase.from("posts").select(POST_SUMMARY_COLUMNS).eq("is_notice", true);
     if (member) nq = nq.eq("member", member);
     const { data } = await nq.order("created_at", { ascending: false }).limit(MAX_NOTICES);
     notices = (data ?? []) as unknown as PostSummary[];
@@ -77,8 +75,8 @@ export const getPopularPosts = cache(async (limit = 5): Promise<PostSummary[]> =
     const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
     let byViews = true;
     const base = () => {
-      // 운영자 글(공지 등)은 인기글에 올리지 않음
-      let query = supabase.from("posts").select(POST_NOTICE_COLUMNS).eq("profiles.is_admin", false);
+      // 공지 글은 인기글에 올리지 않음
+      let query = supabase.from("posts").select(POST_SUMMARY_COLUMNS).eq("is_notice", false);
       if (byViews) query = query.order("view_count", { ascending: false });
       return query.order("created_at", { ascending: false }).limit(limit);
     };

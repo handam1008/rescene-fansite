@@ -159,6 +159,8 @@ export type Post = {
   category?: string;
   video_path?: string | null;
   embed_url?: string | null;
+  /** 운영자가 공지로 고정한 글 */
+  is_notice?: boolean;
   member?: string | null;
   /** 추천·비추천·신고 수와 숨김 상태 (0007) */
   like_count?: number;
