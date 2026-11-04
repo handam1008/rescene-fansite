@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { todayBalance } from "@/data/balance";
 import { useI18n } from "@/i18n/client";
@@ -8,6 +7,7 @@ import { fmt } from "@/i18n/config";
 import { pollVoterId } from "@/lib/poll-voter";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+import BalanceComments from "./BalanceComments";
 import { FormMessage } from "./ui";
 
 type Row = { choice: string; votes: number };
@@ -162,12 +162,12 @@ export default function BalanceGame() {
             <button type="button" onClick={share} className="font-semibold text-lilac-700 hover:underline">
               {copied ? t.copied : `🔗 ${t.share}`}
             </button>
-            <Link href="/board" className="font-semibold text-lilac-700 hover:underline">
-              {t.talk}
-            </Link>
           </span>
         </div>
       )}
+
+      {/* 바로 아래 한 줄 댓글 (0043 SQL) */}
+      <BalanceComments question={question} mine={mine} />
     </section>
   );
 }
