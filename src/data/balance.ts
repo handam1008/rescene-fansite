@@ -4,7 +4,8 @@ import type { Locale } from "@/i18n/config";
  * 홈 화면 "오늘의 밸런스 게임". 한국 시간 자정마다 아래 목록에서 다음 질문으로 바뀌고, 끝까지 가면 처음부터 다시.
  * 표는 원클릭 투표(0017 SQL)를 그대로 써서 질문 id 마다 따로 셈 (로그인 없이 기기당 1표, 다시 누르면 바꿈).
  * 순서 = 나오는 날짜 순서 (#1 = 11/4). 결과가 반반으로 갈릴 만한 질문을 앞쪽에.
- * 질문을 추가할 때는 목록 끝에 붙이기 (중간에 넣으면 그날부터 순서가 밀림). id 는 바꾸지 않기 (표가 0부터 다시 시작).
+ * 질문을 추가할 때는 목록 끝에 붙이기 (중간에 넣으면 그날부터 순서가 밀림).
+ * 같은 질문의 id는 유지하고, 내용을 다른 질문으로 교체할 때는 새 id로 표·댓글을 분리하기.
  */
 export type BalanceQuestion = {
   id: string;
@@ -34,29 +35,29 @@ export const balanceQuestions: BalanceQuestion[] = [
     { ko: "입덕 계기는 얼굴", ja: "沼ったきっかけはビジュアル", en: "You became a fan because of the visuals" },
   ),
   q(
-    "bal-bias-or-all",
-    { ko: "최애 한 명만 파기", ja: "推し1人だけを推す", en: "Stan only your bias" },
-    { ko: "멤버 전원 올팬", ja: "メンバー全員の箱推し", en: "Stan every member equally" },
+    "bal-five-year-old-or-five",
+    { ko: "5살 최애 한 명", ja: "5歳の推しが1人", en: "One 5-year-old version of your bias" },
+    { ko: "지금 최애 5명", ja: "今の推しが5人", en: "Five copies of your bias at their current age" },
   ),
   q(
-    "bal-pc-dent",
-    { ko: "최애 포카인데 모서리 찍힘", ja: "推しトレカだけど角が折れてる", en: "Your bias's photocard, but with a bent corner" },
-    { ko: "완벽한 상태인데 차애 포카", ja: "完璧な状態だけど2推しのトレカ", en: "A mint photocard, but of your second favorite" },
+    "bal-reborn-bias-or-favorite",
+    { ko: "최애로 다시 태어나기", ja: "推しに生まれ変わる", en: "Be reborn as your bias" },
+    { ko: "최애의 최애로 태어나기", ja: "推しの最推しに生まれ変わる", en: "Be reborn as your bias’s favorite person" },
   ),
   q(
-    "bal-now-or-later",
-    { ko: "새 떡밥 뜨자마자 바로 보기", ja: "新しいコンテンツは即見る", en: "Watch new content the second it drops" },
-    { ko: "아껴뒀다가 자기 전에 몰아 보기", ja: "寝る前にまとめて見る", en: "Save it all for bedtime" },
+    "bal-concert-seat",
+    { ko: "콘서트 1열 혼자 가기", ja: "コンサート最前列に1人で", en: "Front row at a concert, alone" },
+    { ko: "3층 꼭대기 친구랑 가기", ja: "3階の最後列に友達と", en: "Top of the 3rd floor, with friends" },
   ),
   q(
-    "bal-lyrics-mood",
-    { ko: "밝은 멜로디에 슬픈 가사", ja: "明るいメロディに切ない歌詞", en: "Upbeat melody, sad lyrics" },
-    { ko: "슬픈 멜로디에 밝은 가사", ja: "切ないメロディに明るい歌詞", en: "Sad melody, hopeful lyrics" },
+    "bal-group-or-personal-autograph",
+    { ko: "멤버 전원 사인 앨범", ja: "メンバー全員のサイン入りアルバム", en: "An album signed by every member" },
+    { ko: "최애가 내 이름을 적어준 사인 앨범", ja: "推しが私の名前を書いてくれたサイン入りアルバム", en: "An album signed by your bias with your name on it" },
   ),
   q(
-    "bal-bubble-live",
-    { ko: "버블 매일 짧게", ja: "バブルが毎日少しずつ", en: "Short Bubble messages every day" },
-    { ko: "라이브 한 달에 한 번 2시간", ja: "月1回2時間のライブ", en: "A 2-hour live once a month" },
+    "bal-remember-name-or-hug",
+    { ko: "최애가 내 이름 기억하기", ja: "推しが私の名前を覚えてくれる", en: "Your bias remembers your name" },
+    { ko: "최애에게 안기지만 이후 나를 기억 못 하기", ja: "推しにハグしてもらえるけど、その後は私を覚えていない", en: "A hug from your bias, but they don’t remember you afterward" },
   ),
   q(
     "bal-stage-mistake",
@@ -64,9 +65,9 @@ export const balanceQuestions: BalanceQuestion[] = [
     { ko: "무대에서 안무 틀리기", ja: "ステージで振付を間違える", en: "Mess up the choreo on stage" },
   ),
   q(
-    "bal-concert-seat",
-    { ko: "콘서트 1열 혼자 가기", ja: "コンサート最前列に1人で", en: "Front row at a concert, alone" },
-    { ko: "3층 꼭대기 친구랑 가기", ja: "3階の最後列に友達と", en: "Top of the 3rd floor, with friends" },
+    "bal-pc-dent",
+    { ko: "최애 포카인데 모서리 찍힘", ja: "推しトレカだけど角が折れてる", en: "Your bias's photocard, but with a bent corner" },
+    { ko: "완벽한 상태인데 차애 포카", ja: "完璧な状態だけど2推しのトレカ", en: "A mint photocard, but of your second favorite" },
   ),
   q(
     "bal-name-or-letter",
