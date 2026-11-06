@@ -44,7 +44,7 @@ export default async function PokedexNews({
           {recent.length === 0 ? (
             <p className="text-sm text-ink-soft">
               {m.home.noFilledBefore}
-              <Link href="/photocards?need=image" className="font-semibold text-lilac-700 underline">
+              <Link prefetch={false} href="/photocards?need=image" className="font-semibold text-lilac-700 underline">
                 {m.home.noFilledLink}
               </Link>
               {m.home.noFilledAfter}
@@ -53,7 +53,7 @@ export default async function PokedexNews({
             <ul className="grid grid-cols-3 gap-3 sm:grid-cols-5">
               {recent.map(({ card, nickname }) => (
                 <li key={card.id}>
-                  <Link href={`/photocards/${card.id}`} className="block">
+                  <Link prefetch={false} href={`/photocards/${card.id}`} className="block">
                     <CardImage card={card} />
                     <p className="mt-1 truncate text-xs font-semibold">
                       {card.album} · {pokedexMemberName(card.member, locale)}

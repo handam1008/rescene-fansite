@@ -23,7 +23,7 @@ export default function NewsBanner({ locale }: { locale: Locale }) {
         );
         const cls = "card flex items-center gap-3 border-amber-300 bg-gradient-to-r from-amber-100 via-blush-100 to-lilac-100 px-5 py-3.5 text-ink";
         return n.href ? (
-          <Link key={n.id} href={n.href} className={`btn ${cls}`}>
+          <Link prefetch={false} key={n.id} href={n.href} className={`btn ${cls}`}>
             {body}
           </Link>
         ) : (

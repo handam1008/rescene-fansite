@@ -26,7 +26,7 @@ export default async function MembersPage() {
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {members.map((mem) => (
             <li key={mem.slug} className="card flex flex-col">
-              <Link href={`/members/${mem.slug}`} className="flex flex-1 flex-col items-center gap-3 p-5 text-center hover:bg-lilac-50">
+              <Link prefetch={false} href={`/members/${mem.slug}`} className="flex flex-1 flex-col items-center gap-3 p-5 text-center hover:bg-lilac-50">
                 <MemberAvatar member={mem} size={112} locale={locale} />
                 <div>
                   <p className="text-lg font-extrabold">{nameOf(mem, locale)}</p>
