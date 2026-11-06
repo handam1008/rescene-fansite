@@ -44,7 +44,7 @@ function CardTile({
 }) {
   const badge = entry ? statusBadge[entry.status] : null;
   return (
-    <Link href={`/photocards/${card.id}`} className="group block">
+    <Link href={`/photocards/${card.id}`} prefetch={false} className="group block">
       <div className="relative">
         <CardImage card={card} />
         {badge && (
@@ -80,6 +80,7 @@ function FilterChips({
             <li key={f.key || "all"}>
               <Link
                 href={hrefFor(f.key)}
+                prefetch={false}
                 aria-current={active ? "page" : undefined}
                 className={`block border px-3 py-1 text-sm ${
                   active ? "border-lilac-500 bg-lilac-500 font-semibold text-white" : "border-lilac-200 bg-white hover:bg-lilac-100"
@@ -302,6 +303,7 @@ export default async function PhotocardsPage({
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-soft">
             <Link
               href={hrefWith({ needImage: !needImage })}
+              prefetch={false}
               aria-pressed={needImage}
               className={`border px-2.5 py-1 font-semibold ${
                 needImage ? "border-lilac-500 bg-lilac-500 text-white" : "border-lilac-500 bg-white text-lilac-700 hover:bg-lilac-100"
