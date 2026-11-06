@@ -6,12 +6,28 @@ import { sharePath } from "@/lib/image";
 import { CATALOG_BUCKET, POST_IMAGE_BUCKET, POST_VIDEO_BUCKET, PROOF_BUCKET } from "@/lib/supabase/env";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
 import { missingCatalogCards } from "@/data/catalog-maintenance";
+import { pokedexMembers } from "@/data/members";
 
 // 관리자 기능. 화면에서도 확인하지만, 실제로 막는 건 DB 보안 규칙(public.is_admin())입니다.
 
 async function requireAdmin() {
   const user = await getCurrentUser();
   if (!user?.isAdmin) throw new Error("관리자만 할 수 있어요.");
+}
+
+/** 카드의 멤버 분류만 수정합니다. 이미지·제공자·수집 인증은 그대로 둡니다. */
+export async function updateCatalogMember(formData: FormData) {
+  await requireAdmin();
+  const id = Number(formData.get("id"));
+  const member = String(formData.get("member") ?? "");
+  if (!Number.isSafeInteger(id) || id < 1 || !pokedexMembers.some((entry) => entry.slug === member)) {
+    throw new Error("카드 번호와 멤버를 확인해 주세요.");
+  }
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("photocard_catalog").update({ member }).eq("id", id).select("id").maybeSingle();
+  if (error || !data) throw new Error("멤버 분류를 변경하지 못했습니다. 같은 구분의 카드가 이미 있는지 확인해 주세요.");
+  revalidatePath("/admin");
+  revalidatePath("/photocards", "layout");
 }
 
 /** 사전 확인된 누락 카드만 추가. 기존 이미지·수집 기록은 갱신하지 않습니다. */

@@ -8,7 +8,7 @@ import CatalogForm from "@/components/CatalogForm";
 import CatalogImageButton from "@/components/CatalogImageButton";
 import { missingCatalogCards } from "@/data/catalog-maintenance";
 import { EmptyState, PageHeader, SupabaseNotice, inputClass } from "@/components/ui";
-import { pokedexMemberName } from "@/data/members";
+import { pokedexMemberName, pokedexMembers } from "@/data/members";
 import { cardSourceUrl } from "@/data/pokedex-sets";
 import Link from "next/link";
 import Nickname from "@/components/Nickname";
@@ -41,6 +41,7 @@ import {
   deleteVote,
   closeInquiry,
   clearCatalogImage,
+  updateCatalogMember,
   repairCatalog,
   deleteInquiry,
   deleteLiveLink,
@@ -969,6 +970,16 @@ async function PokedexSection({ move }: { move?: string }) {
                       <CardImage card={c} />
                       <p className="mt-1 truncate font-semibold">{pokedexMemberName(c.member)}</p>
                       {c.label && <p className="truncate text-ink-soft">{c.label}</p>}
+                      <details className="mt-1">
+                        <summary className="cursor-pointer text-lilac-700 underline">멤버 분류 수정</summary>
+                        <form action={updateCatalogMember} className="mt-1 flex gap-1">
+                          <input type="hidden" name="id" value={c.id} />
+                          <select name="member" defaultValue={c.member} aria-label={`멤버 분류 #${c.id}`} className="min-w-0 flex-1 border border-lilac-200 bg-white px-1 py-1">
+                            {pokedexMembers.map((member) => <option key={member.slug} value={member.slug}>{member.name}</option>)}
+                          </select>
+                          <button type="submit" className="border border-lilac-200 px-2 py-1">저장</button>
+                        </form>
+                      </details>
                       {c.image_path && (
                         <details className="mt-0.5">
                           <summary className="cursor-pointer text-lilac-700 underline">다른 카드로 옮기기</summary>
