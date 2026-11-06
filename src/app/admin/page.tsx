@@ -6,6 +6,7 @@ import PushAdmin from "@/components/PushAdmin";
 import CardImage from "@/components/CardImage";
 import CatalogForm from "@/components/CatalogForm";
 import CatalogImageButton from "@/components/CatalogImageButton";
+import { missingCatalogCards } from "@/data/catalog-maintenance";
 import { EmptyState, PageHeader, SupabaseNotice, inputClass } from "@/components/ui";
 import { pokedexMemberName } from "@/data/members";
 import { cardSourceUrl } from "@/data/pokedex-sets";
@@ -40,6 +41,8 @@ import {
   deleteVote,
   closeInquiry,
   deleteCatalogCard,
+  clearCatalogImage,
+  repairCatalog,
   deleteInquiry,
   deleteLiveLink,
   endLiveLink,
@@ -780,12 +783,27 @@ async function MembersSection({ q, myId, note }: { q: string; myId: string; note
 
 async function PokedexSection({ move }: { move?: string }) {
   const [pending, catalog] = await Promise.all([getPendingProofs(), getCatalog()]);
+  const missingCards = missingCatalogCards(catalog);
   const proofUrls = await proofImageUrls(pending.map((p) => p.photo_path));
   const albums = [...new Set([...KNOWN_ALBUMS, ...catalog.map((c) => c.album)])];
   const catalogAlbums = [...new Set(catalog.map((c) => c.album))];
 
   return (
     <div className="space-y-10">
+      {missingCards.length > 0 && (
+        <section className="card space-y-3 p-4">
+          <h2 className="font-bold">확인된 누락 카드 추가·복원 ({missingCards.length}장)</h2>
+          <p className="text-sm text-ink-soft">기존 카드와 이미지는 유지합니다. 삭제된 카드 항목을 복원해도 이미 지워진 사진과 회원 인증 기록은 돌아오지 않습니다.</p>
+          <details><summary className="cursor-pointer text-sm underline">추가할 카드와 출처 보기</summary>
+            <ul className="mt-2 space-y-1 text-xs">{missingCards.map((card) => (
+              <li key={`${card.source}-${card.album}-${card.member}-${card.label}`}>{card.album} · {pokedexMemberName(card.member)} · {card.label}
+                {card.source_url && <a href={card.source_url} target="_blank" rel="noopener noreferrer" className="ml-2 underline">출처</a>}
+              </li>
+            ))}</ul>
+          </details>
+          <form action={repairCatalog}><button type="submit" className="border border-lilac-300 bg-lilac-100 px-3 py-2 text-sm font-semibold">확인된 누락 카드 추가·복원</button></form>
+        </section>
+      )}
       {/* 인증 확인 */}
       <section>
         <h2 className="mb-3 border-b-2 border-lilac-500 pb-1.5 font-bold">
@@ -978,14 +996,29 @@ async function PokedexSection({ move }: { move?: string }) {
                         </details>
                       )}
                       <div className="mt-0.5 flex gap-2">
-                        <CatalogImageButton cardId={c.id} current={c.image_path} />
-                        <form action={deleteCatalogCard}>
-                          <input type="hidden" name="id" value={c.id} />
-                          <button type="submit" className="text-ink-soft underline hover:text-ink">
-                            삭제
-                          </button>
-                        </form>
+                        <CatalogImageButton card={c} />
                       </div>
+                      {c.image_path && (
+                        <details className="mt-2">
+                          <summary className="cursor-pointer text-lilac-700 underline">이미지만 비우기</summary>
+                          <form action={clearCatalogImage} className="mt-2 space-y-2">
+                            <input type="hidden" name="id" value={c.id} />
+                            <label className="block"><input type="checkbox" name="confirmClear" value="yes" required /> 카드 항목과 회원 수집 기록을 유지하고 이미지만 비웁니다.</label>
+                            <button type="submit" className="border border-lilac-200 px-2 py-1">이미지만 비우기</button>
+                          </form>
+                        </details>
+                      )}
+                      <details className="mt-2">
+                        <summary className="cursor-pointer text-red-700 underline">카드 항목 삭제</summary>
+                        <form action={deleteCatalogCard} className="mt-2 space-y-2">
+                          <input type="hidden" name="id" value={c.id} />
+                          <p className="text-red-700">카드·이미지·모든 회원의 해당 수집 인증이 함께 삭제됩니다. 이미지만 없애려면 위의 ‘이미지만 비우기’를 사용하세요.</p>
+                          <label className="block">삭제하려면 DELETE {c.id} 입력
+                            <input name="confirmation" required pattern={`DELETE ${c.id}`} autoComplete="off" className="mt-1 w-full border border-red-200 px-1 py-1" />
+                          </label>
+                          <button type="submit" className="border border-red-300 px-2 py-1 text-red-700">카드 항목 영구 삭제</button>
+                        </form>
+                      </details>
                     </li>
                   ))}
                 </ul>

@@ -7,33 +7,33 @@ import { useEffect, useState } from "react";
 import { sharePath, shrinkImage, storagePath } from "@/lib/image";
 import { createClient } from "@/lib/supabase/client";
 import { PROOF_BUCKET } from "@/lib/supabase/env";
+import CardUploadReview, { uploadText, type UploadCard } from "./CardUploadReview";
 import { buttonClass, FormMessage } from "./ui";
 
 /**
- * 실물 포카 인증 폼. 휴대폰에서는 바로 카메라가 열립니다.
+ * 실물 포카 인증 폼. 카드 정보와 선택한 사진을 확인한 뒤 등록합니다.
  * 사진은 비공개 저장소(본인·관리자만 볼 수 있음)에 올라가고, 관리자가 확인하면 도감에 채워집니다.
  * 공개에 동의하면 작게 줄인 사본(-share)도 함께 올려, 승인 때 그 사본이 도감 이미지로 쓰입니다.
  */
 export default function ProofForm({
   userId,
-  cardId,
+  card,
   previous,
-  cardHasImage,
 }: {
   userId: string;
-  cardId: number;
-  /** 이미 도감 이미지가 있는 카드면 공개 동의 안내를 다르게 */
-  cardHasImage: boolean;
+  card: UploadCard;
   /** 거절된 이전 인증이 있으면 지우고 다시 신청 */
   previous?: { id: number; photo_path: string };
 }) {
   const router = useRouter();
-  const { m } = useI18n();
+  const { m, locale } = useI18n();
+  const t = uploadText[locale];
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [error, setError] = useState<string>();
   const [pending, setPending] = useState(false);
   const [share, setShare] = useState(false);
+  const [confirmed, setConfirmed] = useState(false);
 
   useEffect(() => {
     if (!file) return setPreview(null);
@@ -43,58 +43,62 @@ export default function ProofForm({
   }, [file]);
 
   async function submit() {
+    if (pending) return;
     if (!file) return setError(m.pokedex.errNoFile);
+    if (!confirmed) return setError(t.confirmError);
     setError(undefined);
     setPending(true);
-    const supabase = createClient();
+    try {
+      const supabase = createClient();
 
-    const photo = await shrinkImage(file, 1280);
-    if (!["image/jpeg", "image/png", "image/webp"].includes(photo.type)) {
-      setPending(false);
-      return setError(m.pokedex.errType);
-    }
-    const path = storagePath(userId, photo);
-    const { error: uploadError } = await supabase.storage.from(PROOF_BUCKET).upload(path, photo, { contentType: photo.type });
-    if (uploadError) {
-      setPending(false);
-      return setError(fmt(m.pokedex.errUpload, { msg: uploadError.message }));
-    }
-    // 도감 공개용 사본: 원본 화질은 공개하지 않도록 작게
-    if (share) {
-      const small = await shrinkImage(file, 600, 0.8);
-      const { error: shareError } = await supabase.storage
-        .from(PROOF_BUCKET)
-        .upload(sharePath(path), small, { contentType: "image/jpeg" });
-      if (shareError) {
-        await supabase.storage.from(PROOF_BUCKET).remove([path]);
-        setPending(false);
-        return setError(fmt(m.pokedex.errUpload, { msg: shareError.message }));
+      const photo = await shrinkImage(file, 1280);
+      if (!["image/jpeg", "image/png", "image/webp"].includes(photo.type)) {
+        return setError(m.pokedex.errType);
       }
-    }
+      const path = storagePath(userId, photo);
+      const { error: uploadError } = await supabase.storage.from(PROOF_BUCKET).upload(path, photo, { contentType: photo.type });
+      if (uploadError) {
+        return setError(fmt(m.pokedex.errUpload, { msg: uploadError.message }));
+      }
+      // 도감 공개용 사본: 원본 화질은 공개하지 않도록 작게
+      if (share) {
+        const small = await shrinkImage(file, 600, 0.8);
+        const { error: shareError } = await supabase.storage
+          .from(PROOF_BUCKET)
+          .upload(sharePath(path), small, { contentType: "image/jpeg" });
+        if (shareError) {
+          await supabase.storage.from(PROOF_BUCKET).remove([path]);
+          return setError(fmt(m.pokedex.errUpload, { msg: shareError.message }));
+        }
+      }
 
-    if (previous) {
-      await supabase.from("photocard_collections").delete().eq("id", previous.id);
-      await supabase.storage.from(PROOF_BUCKET).remove([previous.photo_path, sharePath(previous.photo_path)]);
-    }
+      if (previous) {
+        await supabase.from("photocard_collections").delete().eq("id", previous.id);
+        await supabase.storage.from(PROOF_BUCKET).remove([previous.photo_path, sharePath(previous.photo_path)]);
+      }
 
-    const { error: insertError } = await supabase
-      .from("photocard_collections")
-      .insert({ card_id: cardId, photo_path: path, share_image: share });
-    if (insertError) {
-      await supabase.storage.from(PROOF_BUCKET).remove([path, sharePath(path)]);
+      const { error: insertError } = await supabase
+        .from("photocard_collections")
+        .insert({ card_id: card.id, photo_path: path, share_image: share });
+      if (insertError) {
+        await supabase.storage.from(PROOF_BUCKET).remove([path, sharePath(path)]);
+        return setError(m.pokedex.errSubmit);
+      }
+
+      router.refresh();
+    } catch {
+      setError(m.pokedex.errSubmit);
+    } finally {
       setPending(false);
-      return setError(m.pokedex.errSubmit);
     }
-
-    router.refresh();
   }
 
   return (
     <div className="space-y-3">
+      <CardUploadReview card={card} preview={preview} fileName={file?.name} confirmed={confirmed} onConfirm={setConfirmed} disabled={pending} />
       <label className="flex cursor-pointer flex-col items-center justify-center gap-1 border-2 border-dashed border-lilac-300 bg-lilac-50 p-5 text-center hover:bg-lilac-100">
         {preview ? (
-          // eslint-disable-next-line @next/next/no-img-element -- 로컬 미리보기
-          <img src={preview} alt={m.pokedex.previewAlt} className="max-h-64 w-auto" />
+          <span className="text-sm font-semibold">{t.change}</span>
         ) : (
           <>
             <span className="text-3xl" aria-hidden>📷</span>
@@ -106,18 +110,26 @@ export default function ProofForm({
           type="file"
           accept="image/*"
           className="sr-only"
-          onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+          disabled={pending}
+          onChange={(e) => {
+            const selected = e.target.files?.[0];
+            e.target.value = "";
+            if (!selected) return;
+            setFile(selected);
+            setConfirmed(false);
+            setError(undefined);
+          }}
         />
       </label>
       <label className="flex items-start gap-2 text-xs leading-relaxed">
-        <input type="checkbox" checked={share} onChange={(e) => setShare(e.target.checked)} className="mt-0.5" />
+        <input type="checkbox" checked={share} onChange={(e) => setShare(e.target.checked)} disabled={pending} className="mt-0.5" />
         <span>
-          <b>{m.pokedex.consent}</b> {cardHasImage ? m.pokedex.consentReplace : m.pokedex.consentFirst}
+          <b>{m.pokedex.consent}</b> {card.image_path ? m.pokedex.consentReplace : m.pokedex.consentFirst}
           <span className="block text-ink-soft">{m.pokedex.consentOptional}</span>
         </span>
       </label>
       <FormMessage error={error} />
-      <button type="button" onClick={submit} disabled={pending || !file} className={`${buttonClass} w-full`}>
+      <button type="button" onClick={submit} disabled={pending || !file || !confirmed} className={`${buttonClass} w-full`}>
         {pending ? m.pokedex.uploading : previous ? m.pokedex.resubmit : m.pokedex.submit}
       </button>
     </div>

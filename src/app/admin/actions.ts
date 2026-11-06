@@ -5,12 +5,35 @@ import { redirect } from "next/navigation";
 import { sharePath } from "@/lib/image";
 import { CATALOG_BUCKET, POST_IMAGE_BUCKET, POST_VIDEO_BUCKET, PROOF_BUCKET } from "@/lib/supabase/env";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
+import { missingCatalogCards } from "@/data/catalog-maintenance";
 
 // 관리자 기능. 화면에서도 확인하지만, 실제로 막는 건 DB 보안 규칙(public.is_admin())입니다.
 
 async function requireAdmin() {
   const user = await getCurrentUser();
   if (!user?.isAdmin) throw new Error("관리자만 할 수 있어요.");
+}
+
+/** 사전 확인된 누락 카드만 추가. 기존 이미지·수집 기록은 갱신하지 않습니다. */
+export async function repairCatalog() {
+  await requireAdmin();
+  const supabase = await createClient();
+  const { data, error: readError } = await supabase.from("photocard_catalog").select("id,source,album,member,label");
+  if (readError || !data) throw new Error("도감 목록을 확인하지 못했습니다.");
+  const missing = missingCatalogCards(data);
+  if (missing.some((card) => card.id && data.some((existing) => existing.id === card.id))) {
+    throw new Error("복원할 카드 번호가 이미 사용 중입니다. 목록을 다시 확인해 주세요.");
+  }
+  if (missing.length) {
+    // ID는 generated always identity이므로 복원 항목도 새 번호를 발급받습니다.
+    const rows = missing.map((card) => ({ source: card.source, album: card.album, member: card.member,
+      label: card.label, sort: card.sort, source_url: card.source_url }));
+    const { error } = await supabase.from("photocard_catalog").insert(rows);
+    if (error) throw new Error("누락 카드 추가에 실패했습니다. 새로고침 후 다시 확인해 주세요.");
+  }
+  revalidatePath("/admin");
+  revalidatePath("/photocards", "layout");
+  revalidatePath("/");
 }
 
 /**
@@ -124,6 +147,8 @@ export async function rejectProof(formData: FormData) {
 
 export async function deleteCatalogCard(formData: FormData) {
   await requireAdmin();
+  const id = Number(formData.get("id"));
+  if (!id || formData.get("confirmation") !== `DELETE ${id}`) throw new Error("카드 항목 삭제 확인 문구가 일치하지 않습니다.");
   const supabase = await createClient();
   const { data } = await supabase
     .from("photocard_catalog")
@@ -134,6 +159,21 @@ export async function deleteCatalogCard(formData: FormData) {
   if (data?.image_path) await supabase.storage.from(CATALOG_BUCKET).remove([data.image_path]);
   revalidatePath("/admin");
   revalidatePath("/photocards");
+}
+
+/** 카드 항목과 회원 수집 기록은 유지하고 공개 이미지만 비웁니다. */
+export async function clearCatalogImage(formData: FormData) {
+  await requireAdmin();
+  if (formData.get("confirmClear") !== "yes") throw new Error("이미지만 비우기에 동의해 주세요.");
+  const supabase = await createClient();
+  const { error } = await supabase.from("photocard_catalog")
+    .update({ image_path: null, image_contributor: null })
+    .eq("id", Number(formData.get("id")));
+  if (error) throw new Error("이미지를 비우지 못했습니다. 다시 시도해 주세요.");
+  // 저장 파일을 지우지 않아 운영 백업에서 복구할 여지를 남깁니다.
+  revalidatePath("/admin");
+  revalidatePath("/photocards", "layout");
+  revalidatePath("/");
 }
 
 /** 세트 전체(같은 출처·세트 이름) 카드의 출처 링크 바꾸기. 비우면 링크 없앰 */

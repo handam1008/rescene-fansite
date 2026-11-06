@@ -54,7 +54,7 @@ function CardTile({
         )}
       </div>
       <p className="mt-1 truncate text-xs font-semibold">{pokedexMemberName(card.member, locale)}</p>
-      {card.label && <p className="truncate text-[11px] text-ink-soft">{cardLabel(card.label, locale)}</p>}
+      {card.label && <p className="mt-0.5 text-[11px] leading-relaxed break-keep text-ink-soft">{cardLabel(card.label, locale)}</p>}
       {contributor && <p className="truncate text-[11px] text-lilac-700">📷 {contributor}</p>}
     </Link>
   );

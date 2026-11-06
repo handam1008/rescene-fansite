@@ -18,24 +18,51 @@ export type PokedexSet = {
 };
 
 /** 도감 위쪽 출처 탭 순서 (여기 없는 출처는 맨 뒤에 붙음) */
-export const pokedexSources = ["앨범", "CU 콜라보", "나랑드사이다", "할리스", "MLB", "도미노피자"];
+export const pokedexSources = ["앨범", "CU 콜라보", "나랑드사이다", "할리스", "MLB", "도미노피자", "그레인온", "팬클럽"];
 
 export const pokedexSets: Record<string, PokedexSet> = {
+  "REMINE 얼리버드 팬클럽": {
+    how: "글로벌 공식 팬클럽 REMINE 얼리버드 가입자 실물 특전 · 멤버 포토카드 5종 세트",
+    note: "일반 멤버십의 디지털 혜택과 구분한 얼리버드 실물 구성품이에요. 멤버별 1장씩이에요.",
+    link: "https://artist.mnetplus.world/main/stg/rescene-official/contents/67fc67ab205cc42cacb7f636",
+    i18n: {
+      ja: { how: "公式グローバルファンクラブREMINE・早期入会特典・メンバートレカ5種セット", note: "通常会員のデジタル特典とは別の、早期入会者向け実物特典です。各メンバー1枚。" },
+      en: { how: "Official global fanclub REMINE early-bird membership gift · 5 member photocards", note: "A physical early-bird gift, separate from regular digital membership benefits. One card per member." },
+    },
+  },
+  "할리스몰 오픈 기념 증정": {
+    how: "할리스몰 · 2026.10.23~소진 시 · 증정 대상 상품 실결제 2만원 이상 1장, 3만원 이상 2장 · 멤버별 1종, 총 5종 중 랜덤",
+    note: "매장 리센느 세트 특전과 다른 포즈의 카드예요. 9월 스페셜 기프트와는 같은 미리보기여서 별도 세트로 중복 등록하지 않았어요. 컵커피·베이커리 단독 구매는 제외돼요.",
+    link: "https://hollysmall.co.kr/photocard",
+    i18n: {
+      ja: { how: "HOLLYSモール・2026.10.23〜なくなり次第終了・対象商品2万ウォン以上で1枚、3万ウォン以上で2枚・各メンバー1種、全5種からランダム", note: "店舗セット特典とは別ポーズです。9月の抽選特典と同じプレビューのため、重複登録していません。カップコーヒー・ベーカリーのみの購入は対象外です。" },
+      en: { how: "HOLLYS Mall · from Oct 23, 2026 while supplies last · eligible orders of ₩20,000: 1 card; ₩30,000: 2 cards · 5 types, one per member", note: "Different poses from the store set gift. The September prize uses the same preview, so it is not listed again. Cup coffee/bakery-only orders are excluded." },
+    },
+  },
+  "그레인온 리센느 에디션": {
+    how: "그레인온 리센느 에디션 효소 2박스 구매 특전 · 선택한 맛의 멤버 포토카드 2장 · 네이버 스마트스토어·카카오톡 선물하기 각 10종",
+    note: "공식 9월 30일 공지에서 멤버별 2장을 확인했어요. 판매처별 이미지 차이는 출시 보도로 교차 확인했어요. 1·2는 공식 번호가 아닌 도감 구분용이에요. 엽서카드는 판매처 간 동일 여부를 더 확인한 뒤 추가할게요.",
+    link: "https://www.instagram.com/p/Dd7rdvADzNe/",
+    i18n: {
+      ja: { how: "GRAINON RESCENEエディション酵素2箱購入特典・選んだ味のメンバーのトレカ2枚・NAVERとKakao各10種", note: "9月30日の公式告知で各メンバー2枚を確認。店舗ごとの画像差は発売報道でも照合しました。1・2は図鑑用の識別で、公式番号ではありません。ポストカードは店舗間の重複確認後に追加します。" },
+      en: { how: "Buy 2 boxes of GRAINON RESCENE edition enzymes for 2 cards of the selected flavor's member · 10 Naver and 10 Kakao cards", note: "The Sep 30 official notice confirms 2 cards per member; launch reporting confirms different images by retailer. 1 and 2 are catalog identifiers, not official numbers. Postcards await retailer duplication checks." },
+    },
+  },
   "Re:Scene": {
     i18n: { ja: {"how": "1stシングル・2024.03.26・フォトブック2種（トレカA・B各5種からランダム1枚＋ハート型ムエット5種からランダム1枚）、PLVE 2種（セルカトレカ5種からランダム1枚）"}, en: {"how": "1st single · 2024.03.26 · 2 photobook versions (1 random of 5 photocards each for A and B + 1 random of 5 heart-shaped scent blotters), 2 PLVE versions (1 random of 5 selfie photocards)"} },
     how: "싱글 1집 · 2024.03.26 · 포토북 2종(포토카드 A·B 각 5종 중 랜덤 1장 + 하트 모양 시향지 5종 중 랜덤 1장), PLVE 2종(셀카 포토카드 5종 중 랜덤 1장)",
     link: "https://rescene.fandom.com/wiki/Re:Scene",
   },
   SCENEDROME: {
-    i18n: { ja: {"how": "1stミニアルバム・2024.08.27・フォトブック Ver.1／Ver.2（トレカ10種からランダム2枚）、PLVE Ver.1／Ver.2（トレカ各5種からランダム1枚）", "note": "販売店の構成表に基づき、メンバーごとに同じ枚数で分けた推定構成です。初回特典・予約特典のトレカは含めていません。"}, en: {"how": "1st mini album · 2024.08.27 · Photobook Ver.1 / Ver.2 (2 random of 10 photocards), PLVE Ver.1 / Ver.2 (1 random of 5 photocards each)", "note": "Based on retailers' lists, split evenly per member as an estimate. First-press and pre-order photocards are not included."} },
+    i18n: { ja: {"how": "1stミニアルバム・2024.08.27・フォトブック Ver.1／Ver.2（トレカ10種からランダム2枚）、PLVE Ver.1／Ver.2（トレカ各5種からランダム1枚）", "note": "販売店の構成表に基づき、メンバーごとに同じ枚数で分けた推定構成です。追加した店舗・イベント特典は各カードの公式出典リンクをご確認ください。"}, en: {"how": "1st mini album · 2024.08.27 · Photobook Ver.1 / Ver.2 (2 random of 10 photocards), PLVE Ver.1 / Ver.2 (1 random of 5 photocards each)", "note": "Based on retailers' lists, split evenly per member as an estimate. Added retailer/event gifts link to their official sources on each card."} },
     how: "미니 1집 · 2024.08.27 · 포토북 Ver.1·Ver.2(포토카드 10종 중 랜덤 2장), PLVE Ver.1·Ver.2(버전별 포토카드 5종 중 랜덤 1장)",
-    note: "판매처 구성표 기준으로 멤버별 같은 장수로 나눈 추정 구성이에요. 초도·예약 특전 포카는 넣지 않았어요.",
+    note: "판매처 구성표 기준으로 멤버별 같은 장수로 나눈 추정 구성이에요. 추가한 판매처·이벤트 특전은 카드별 공식 출처 링크에서 확인할 수 있어요.",
     link: "https://www.allkpopmag.com/products/rescene-mini-album-1-scenedrome-random-version",
   },
   "Glow Up": {
-    i18n: { ja: {"how": "2ndミニアルバム・2025.02.05・WE／ME（フォトブック、トレカ・両面トレカ・ユニットトレカ各5種からランダム1枚）、QR WE／ME（トレカ5種から1枚＋セルカ10種からランダム2枚＋ユニット・団体トレカ）", "note": "販売店の構成表に基づき、メンバーごとに同じ枚数で分けた推定構成です。ユニット・団体トレカはメンバーの組み合わせが未確認のため「グループ」に入れています。予約特典は含めていません。"}, en: {"how": "2nd mini album · 2025.02.05 · WE / ME (photobook, 1 random each of 5 photocards, 5 double-sided photocards and 5 unit photocards), QR WE / ME (1 of 5 photocards + 2 random of 10 selfies + unit and group photocards)", "note": "Based on retailers' lists, split evenly per member as an estimate. Unit and group photocards are listed under Group since the member pairings aren't confirmed. Pre-order gifts are not included."} },
+    i18n: { ja: {"how": "2ndミニアルバム・2025.02.05・WE／ME（フォトブック、トレカ・両面トレカ・ユニットトレカ各5種からランダム1枚）、QR WE／ME（トレカ5種から1枚＋セルカ10種からランダム2枚＋ユニット・団体トレカ）", "note": "販売店の構成表に基づき、メンバーごとに同じ枚数で分けた推定構成です。ユニット・団体トレカはメンバーの組み合わせが未確認のため「グループ」に入れています。追加した店舗・イベント特典は各カードの公式出典リンクをご確認ください。"}, en: {"how": "2nd mini album · 2025.02.05 · WE / ME (photobook, 1 random each of 5 photocards, 5 double-sided photocards and 5 unit photocards), QR WE / ME (1 of 5 photocards + 2 random of 10 selfies + unit and group photocards)", "note": "Based on retailers' lists, split evenly per member as an estimate. Unit and group photocards are listed under Group since the member pairings aren't confirmed. Added retailer/event gifts link to their official sources on each card."} },
     how: "미니 2집 · 2025.02.05 · WE·ME(포토북, 포토카드·양면 포토카드·유닛 포토카드 각 5종 중 랜덤 1장), QR WE·ME(포토카드 5종 중 1장 + 셀카 10종 중 랜덤 2장 + 유닛·단체 포토카드)",
-    note: "판매처 구성표 기준으로 멤버별 같은 장수로 나눈 추정 구성이에요. 유닛·단체 포토카드는 멤버 조합이 확인되지 않아 '단체'에 넣었어요. 예약 특전은 넣지 않았어요.",
+    note: "판매처 구성표 기준으로 멤버별 같은 장수로 나눈 추정 구성이에요. 유닛·단체 포토카드는 멤버 조합이 확인되지 않아 '단체'에 넣었어요. 추가한 판매처·이벤트 특전은 카드별 공식 출처 링크에서 확인할 수 있어요.",
     link: "https://www.kpopalbums.com/products/rescene-glow-up-2nd-mini-album-me-version",
   },
   Dearest: {
@@ -45,15 +72,15 @@ export const pokedexSets: Record<string, PokedexSet> = {
     link: "https://rescene.fandom.com/wiki/Dearest",
   },
   "lip bomb": {
-    i18n: { ja: {"how": "3rdミニアルバム・2025.11.25・Tint／Balm（フォトブック、トレカ20種からランダム2枚・両バージョン共通）、lip balm（QR・缶ケース、トレカ10種からランダム2枚）、Photocard（QR、セルカ15種からランダム3枚）", "note": "販売店の構成表に基づき、メンバーごとに同じ枚数で分けた推定構成です。予約特典の未公開トレカは含めていません。"}, en: {"how": "3rd mini album · 2025.11.25 · Tint / Balm (photobook, 2 random of 20 photocards, same for both), lip balm (QR, tin case, 2 random of 10), Photocard (QR, 3 random of 15 selfies)", "note": "Based on retailers' lists, split evenly per member as an estimate. Pre-order unreleased photocards are not included."} },
+    i18n: { ja: {"how": "3rdミニアルバム・2025.11.25・Tint／Balm（フォトブック、トレカ20種からランダム2枚・両バージョン共通）、lip balm（QR・缶ケース、トレカ10種からランダム2枚）、Photocard（QR、セルカ15種からランダム3枚）", "note": "販売店の構成表に基づき、メンバーごとに同じ枚数で分けた推定構成です。追加した店舗・イベント特典は各カードの公式出典リンクをご確認ください。"}, en: {"how": "3rd mini album · 2025.11.25 · Tint / Balm (photobook, 2 random of 20 photocards, same for both), lip balm (QR, tin case, 2 random of 10), Photocard (QR, 3 random of 15 selfies)", "note": "Based on retailers' lists, split evenly per member as an estimate. Added retailer/event gifts link to their official sources on each card."} },
     how: "미니 3집 · 2025.11.25 · Tint·Balm(포토북, 포토카드 20종 중 랜덤 2장 · 두 버전 같은 카드), lip balm(QR·틴케이스, 포토카드 10종 중 랜덤 2장), Photocard(QR, 셀카 15종 중 랜덤 3장)",
-    note: "판매처 구성표 기준으로 멤버별 같은 장수로 나눈 추정 구성이에요. 예약 특전 미공개 포카는 넣지 않았어요.",
+    note: "판매처 구성표 기준으로 멤버별 같은 장수로 나눈 추정 구성이에요. 추가한 판매처·이벤트 특전은 카드별 공식 출처 링크에서 확인할 수 있어요.",
     link: "https://www.ktown4u.com/iteminfo?goods_no=150776",
   },
   PULSE: {
-    i18n: { ja: {"how": "4thミニアルバム・2026.11.03・Standard（トレカ10種から2枚＋ユニット5種から1枚）、Limited（10種から2枚）、Wappen（5種から1枚）、QR（セルカ15種から3枚）", "note": "発売前の販売店の構成表に基づいています。Guardianバージョンのトレカセット、QRランダムトレカは構成が公開され次第追加します。"}, en: {"how": "4th mini album · 2026.11.03 · Standard (2 of 10 photocards + 1 of 5 unit cards), Limited (2 of 10), Wappen (1 of 5), QR (3 of 15 selfies)", "note": "Based on retailers' pre-release lists. Guardian version photocard sets and QR random photocards will be added once announced."} },
-    how: "미니 4집 · 2026.11.03 · Standard(포토카드 10종 중 2장 + 유닛 5종 중 1장), Limited(10종 중 2장), Wappen(5종 중 1장), QR(셀카 15종 중 3장)",
-    note: "발매 전 판매처 구성표 기준이에요. Guardian 버전 포토카드 세트, QR 랜덤 포토카드는 구성이 공개되면 추가할게요.",
+    i18n: { ja: {"how": "4thミニアルバム・2026.11.03・Standard（トレカ10種から2枚＋ユニット2種から1枚）、Limited（10種から2枚）、Wappen（5種から1枚）、QR（セルカ15種から3枚）、Guardian（トレカ5種セット）", "note": "発売前の販売店の構成表に基づいています。Guardianのトレカ5種とYES24特典は公式画像で確認して追加しました。Standardユニットは最新公式画像では2種ですが、既存5枠は確認用に維持しています。QRランダムトレカのメンバー構成は確認中です。"}, en: {"how": "4th mini album · 2026.11.03 · Standard (2 of 10 photocards + 1 of 2 unit cards), Limited (2 of 10), Wappen (1 of 5), QR (3 of 15 selfies), Guardian (5-card set)", "note": "Based on retailers' pre-release lists. Guardian has 5 confirmed cards; YES24 gifts are also added. Current official artwork shows 2 Standard unit cards; the existing 5 slots remain pending review. QR random member layouts are still being checked."} },
+    how: "미니 4집 · 2026.11.03 · Standard(포토카드 10종 중 2장 + 유닛 2종 중 1장), Limited(10종 중 2장), Wappen(5종 중 1장), QR(셀카 15종 중 3장), Guardian(포토카드 5종 세트)",
+    note: "발매 전 판매처 구성표 기준이에요. Guardian 포토카드 세트 5종과 YES24 특전을 공식 이미지로 확인해 추가했어요. Standard 유닛은 최신 공식 이미지에서 2종으로 확인되지만 기존 5칸은 검토를 위해 유지했어요. QR 랜덤 포토카드는 멤버별 구성을 확인 중이에요.",
     link: "https://www.kpoptown.com/brand/147-rescene",
   },
   "CU 리센느빵 1탄": {
@@ -105,6 +132,8 @@ export function cardSourceUrl(card: Pick<CatalogCard, "album" | "source_url">) {
 /* ───────── 번역 (도감 카드 이름은 DB 에 한국어로 있어서, 낱말을 바꿔 보여줌) ───────── */
 
 const SOURCE_NAMES: Record<string, Record<"ja" | "en", string>> = {
+  그레인온: { ja: "GRAINON", en: "GRAINON" },
+  팬클럽: { ja: "ファンクラブ", en: "Fanclub" },
   앨범: { ja: "アルバム", en: "Album" },
   "CU 콜라보": { ja: "CUコラボ", en: "CU collab" },
   나랑드사이다: { ja: "ナランドサイダー", en: "Narangd Cider" },
@@ -113,6 +142,9 @@ const SOURCE_NAMES: Record<string, Record<"ja" | "en", string>> = {
 };
 
 const SET_NAMES: Record<string, Record<"ja" | "en", string>> = {
+  "할리스몰 오픈 기념 증정": { ja: "HOLLYSモール オープン特典", en: "HOLLYS Mall opening gift" },
+  "그레인온 리센느 에디션": { ja: "GRAINON RESCENEエディション", en: "GRAINON RESCENE edition" },
+  "REMINE 얼리버드 팬클럽": { ja: "REMINE 早期入会特典", en: "REMINE early-bird fanclub" },
   "CU 리센느빵 1탄": { ja: "CU RESCENEパン 第1弾", en: "CU RESCENE Bread vol.1" },
   "CU 리센느빵 2탄": { ja: "CU RESCENEパン 第2弾", en: "CU RESCENE Bread vol.2" },
   "CU 원이 도시락": { ja: "CU ウォニ弁当", en: "CU Wonee lunch box" },

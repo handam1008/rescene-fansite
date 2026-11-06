@@ -9,7 +9,7 @@ import { pokedexMemberName } from "@/data/members";
 import { cardLabel, cardSourceUrl, setInfo, setName, sourceName } from "@/data/pokedex-sets";
 import { fmt } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
-import { getCatalogCard, getMyCollections, getNicknames, proofImageUrls } from "@/lib/community";
+import { getCatalog, getCatalogCard, getMyCollections, getNicknames, proofImageUrls } from "@/lib/community";
 import { formatFullDateTime } from "@/lib/format";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { getCurrentUser } from "@/lib/supabase/server";
@@ -32,9 +32,10 @@ export default async function PhotocardPage({ params }: { params: Promise<{ id: 
   const [card, user] = await Promise.all([getCatalogCard(id), getCurrentUser()]);
   if (!card) notFound();
 
-  const [collections, names] = await Promise.all([
+  const [collections, names, catalog] = await Promise.all([
     getMyCollections(user?.id),
     getNicknames([card.first_contributor, card.image_contributor]),
+    getCatalog(),
   ]);
   const firstName = card.first_contributor ? names.get(card.first_contributor) : undefined;
   // 사진이 교체돼 지금 사진을 찍은 사람이 첫 제공자와 다를 때
@@ -48,6 +49,13 @@ export default async function PhotocardPage({ params }: { params: Promise<{ id: 
   const memberName = pokedexMemberName(card.member, locale);
   const setDesc = setInfo(card.album, locale);
   const sourceUrl = cardSourceUrl(card);
+  const siblings = catalog.filter((other) => other.album === card.album && other.member === card.member &&
+    (other.source || "앨범") === (card.source || "앨범"));
+  const compareText = {
+    ko: { title: "같은 멤버·세트의 카드 비교", hint: "사진과 버전을 비교하고, 맞는 카드를 눌러 이동하세요. 사진이 없는 카드는 출처 자료로 확인해 주세요.", current: "현재 카드" },
+    ja: { title: "同じメンバー・セットのカードを比較", hint: "写真とバージョンを比較し、該当するカードを選んでください。画像がないカードは出典資料で確認してください。", current: "現在のカード" },
+    en: { title: "Compare cards from this member and set", hint: "Compare photos and versions, then open the matching card. Use source references for cards without images.", current: "Current card" },
+  }[locale];
 
   return (
     <div className="space-y-5">
@@ -85,6 +93,25 @@ export default async function PhotocardPage({ params }: { params: Promise<{ id: 
                 </a>
               )}
             </p>
+          )}
+
+          {siblings.length > 1 && (
+            <details className="mt-4 border border-lilac-200 bg-white p-3">
+              <summary className="cursor-pointer text-sm font-semibold text-lilac-700">{compareText.title} ({siblings.length})</summary>
+              <p className="mt-2 text-xs leading-relaxed text-ink-soft">{compareText.hint}</p>
+              <ul className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4">
+                {siblings.map((other) => (
+                  <li key={other.id}>
+                    <Link href={`/photocards/${other.id}`} prefetch={false} aria-current={other.id === card.id ? "page" : undefined}
+                      className={`block h-full border p-1.5 text-xs hover:bg-lilac-50 ${other.id === card.id ? "border-lilac-500 bg-lilac-50 ring-1 ring-lilac-500" : "border-lilac-200"}`}>
+                      <CardImage card={other} />
+                      <span className="mt-1 block break-words leading-relaxed">{other.label ? cardLabel(other.label, locale) : "—"}</span>
+                      {other.id === card.id && <span className="mt-1 block font-semibold text-lilac-700">{compareText.current}</span>}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
           )}
 
           {!card.image_path && entry?.status !== "approved" && (
@@ -136,9 +163,8 @@ export default async function PhotocardPage({ params }: { params: Promise<{ id: 
                 <p className="text-sm font-semibold">{m.pokedex.haveIt}</p>
                 <ProofForm
                   userId={user.id}
-                  cardId={card.id}
+                  card={card}
                   previous={entry ? { id: entry.id, photo_path: entry.photo_path } : undefined}
-                  cardHasImage={!!card.image_path}
                 />
                 <p className="text-xs text-ink-soft">{m.pokedex.privacyNote}</p>
               </div>
