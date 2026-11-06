@@ -13,7 +13,7 @@ import type { Messages } from "@/i18n/messages";
 export type NavLink = { label: string; href: string; desc?: string };
 type NavItem = NavLink | { label: string; children: NavLink[] };
 
-/** PC 에서는 컴백·신곡·투표·LIVE 를 "소식" 아래로 묶어 메뉴를 6개로 줄임 (휴대폰은 전부 펼쳐서 가로 스크롤) */
+/** PC 에서는 신곡·투표·LIVE 등을 "소식" 아래로 묶음 (휴대폰 전체 메뉴도 같은 목록 사용) */
 export function navItems(m: Messages): NavItem[] {
   return [
     { label: m.nav.home, href: "/" },
@@ -23,7 +23,6 @@ export function navItems(m: Messages): NavItem[] {
       label: m.nav.news,
       children: [
         { label: m.nav.guide, href: "/guide", desc: m.nav.guideDesc },
-        { label: m.nav.comeback, href: "/comeback", desc: m.nav.comebackDesc },
         { label: m.nav.songs, href: "/songs", desc: m.nav.songsDesc },
         { label: m.nav.votes, href: "/votes", desc: m.nav.votesDesc },
         { label: m.nav.live, href: "/live", desc: m.nav.liveDesc },
