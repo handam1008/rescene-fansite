@@ -15,6 +15,7 @@ import type { MemberSlug } from "./members";
  *
  * 2026-10-27 기준. 공식 SNS·유튜브 업로드 기록과 출연 확정 보도로 확인한 일정만 넣었습니다(link 가 출처).
  * 2026-10-31 디시 리센느 갤러리 일정표 공지(261028 ver.)로 11월~1월 일정을 보강했습니다.
+ * 2026-11-06 Mnet Plus 공식 참여 공지로 11/5~11/7 음악방송 일정을 추가했습니다.
  * 음악방송·쇼케이스·팬사인회·연말 가요제는 공식 발표가 나오면 추가해 주세요.
  * 곡 발매일은 src/data/songs.ts 에서 자동으로 달력에 들어갑니다.
  */
@@ -40,6 +41,9 @@ export type ScheduleEvent = {
 /** 장소 번역 (한국어 장소 이름 그대로를 열쇠로) */
 export const placeI18n: Record<string, { ja: string; en: string }> = {
   "유튜브 KBS Kpop": { ja: "YouTube KBS Kpop", en: "YouTube: KBS Kpop" },
+  "KBS 별관": { ja: "KBS別館", en: "KBS Annex" },
+  "상암 MBC 신사옥 공개홀 앞": { ja: "上岩MBC新社屋 公開ホール前", en: "In front of the public hall, MBC Sangam headquarters" },
+  "상암 SBS 프리즘타워": { ja: "上岩SBSプリズムタワー", en: "SBS Prism Tower, Sangam" },
   "경주 엑스포대공원 신라광장": { ja: "慶州エキスポ大公園 新羅広場", en: "Silla Plaza, Gyeongju Expo Park" },
   "블루스퀘어 우리WON뱅킹홀": { ja: "BLUE SQUARE ウリWONバンキングホール", en: "Blue Square Woori WON Banking Hall, Seoul" },
   "엠넷플러스": { ja: "Mnet Plus", en: "Mnet Plus" },
@@ -158,6 +162,55 @@ export const schedule: ScheduleEvent[] = [
   },
 
   // ── 방송 출연 ──
+  // 2026-11-06 확인: Mnet Plus RESCENE 공식 참여 신청 공지.
+  // date는 인원 체크·재모임이 아닌 녹화/생방송 시작 시간(KST). 종료 시간은 추정하지 않음.
+  // 현장 상황에 따라 시간이 변경될 수 있으므로 참여 전 링크의 공지와 공식 SNS를 확인.
+  {
+    id: "2026-11-05-musiccore-prerecording",
+    date: "2026-11-05T06:00:00+09:00",
+    title: "MBC 쇼! 음악중심 사전녹화",
+    i18n: { ja: "MBC『ショー！音楽中心』事前収録", en: "MBC Show! Music Core pre-recording" },
+    type: "broadcast",
+    place: "상암 MBC 신사옥 공개홀 앞",
+    link: "https://artist.mnetplus.world/main/stg/rescene-official/surveys/6ae950c0da3bdb578b518241",
+  },
+  {
+    id: "2026-11-05-inkigayo-prerecording",
+    date: "2026-11-05T10:30:00+09:00",
+    title: "SBS 인기가요 사전녹화",
+    i18n: { ja: "SBS『人気歌謡』事前収録", en: "SBS Inkigayo pre-recording" },
+    type: "broadcast",
+    place: "상암 SBS 프리즘타워",
+    link: "https://artist.mnetplus.world/main/stg/rescene-official/surveys/6ae9537bda3bdb578b51824e",
+  },
+  {
+    id: "2026-11-06-musicbank-prerecording",
+    date: "2026-11-06T06:00:00+09:00",
+    title: "KBS2 뮤직뱅크 사전녹화",
+    i18n: { ja: "KBS2『ミュージックバンク』事前収録", en: "KBS2 Music Bank pre-recording" },
+    type: "broadcast",
+    place: "KBS 별관",
+    link: "https://artist.mnetplus.world/main/stg/rescene-official/surveys/6aeae425da3bdb578b518262",
+  },
+  {
+    id: "2026-11-06-musicbank-live",
+    date: "2026-11-06T16:45:00+09:00",
+    title: "KBS2 뮤직뱅크 생방송 출연",
+    i18n: { ja: "KBS2『ミュージックバンク』生放送出演", en: "KBS2 Music Bank live broadcast" },
+    type: "broadcast",
+    place: "KBS 별관",
+    link: "https://artist.mnetplus.world/main/stg/rescene-official/surveys/6aeae425da3bdb578b518262",
+  },
+  {
+    id: "2026-11-07-musiccore-inside-out-prerecording",
+    date: "2026-11-07T06:45:00+09:00",
+    title: "MBC 쇼! 음악중심 '백화요란 (Inside Out)' 사전녹화",
+    i18n: { ja: "MBC『ショー！音楽中心』「백화요란 (Inside Out)」事前収録", en: "MBC Show! Music Core 'Inside Out' pre-recording" },
+    type: "broadcast",
+    place: "상암 MBC 신사옥 공개홀 앞",
+    link: "https://artist.mnetplus.world/main/stg/rescene-official/surveys/6aec29801d4ce87613caca62",
+  },
+
   // 리센느 유튜브 커뮤니티 공지(2026-10-30): 리무진서비스 240회 리브 출연, 맛보기 쇼츠 2개
   {
     id: "2026-11-04-limousine-liv",

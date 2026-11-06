@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/config";
 
 /**
- * 홈 맨 위 소식 띠 (초동·1위 같은 큰 소식). until 이 지나면 저절로 안 보임.
+ * 홈 맨 위 소식 띠. until 이 지나면 저절로 안 보임 (생략하면 계속 표시).
  * 숫자는 공식 집계가 아니면 "집계 중"이라고 꼭 적기
  */
 export type NewsItem = {
@@ -11,25 +11,24 @@ export type NewsItem = {
   /** 작게 덧붙이는 말 (출처·집계 중 등) */
   note?: Record<Locale, string>;
   href?: string;
-  until: string;
+  until?: string;
 };
 
 export const news: NewsItem[] = [
   {
-    id: "pulse-melon-4m",
-    emoji: "🎧",
+    id: "2026-11-06-service-recovery",
+    emoji: "📢",
     text: {
-      ko: "리센느, 걸그룹 역대 멜론 24시간 스트리밍 1위! 🎉",
-      ja: "RESCENE、ガールズグループ歴代Melon 24時間ストリーミング1位！🎉",
-      en: "RESCENE sets the all-time girl group record for Melon streams in 24 hours! 🎉",
+      ko: "사이트 이용에 불편을 드려 죄송합니다",
+      ja: "サイトのご利用にご不便をおかけし、申し訳ございません",
+      en: "We apologize for the disruption to the site",
     },
     note: {
-      ko: "PULSE 발매 하루 만에 멜론 스트리밍 418만 돌파 (11/4 17:20 기준)",
-      ja: "PULSE、リリース1日でMelonストリーミング418万突破（11/4 17:20基準）",
-      en: "PULSE passed 4.18M Melon streams within a day (as of Nov 4, 5:20 PM KST)",
+      ko: "11/6 서버 장애·Vercel Pro 전환 및 복구 안내 · 후원은 자율이며 이용에 차별이 없습니다",
+      ja: "11/6 障害・Vercel Proへの移行と復旧のお知らせ · 支援は任意で、利用に差はありません",
+      en: "Nov 6 outage, Vercel Pro upgrade and recovery · Donations are optional and do not affect access",
     },
-    href: "/guide",
-    until: "2026-11-11T00:00:00+09:00",
+    href: "/notices/2026-11-06-service-recovery",
   },
   {
     id: "with-melon-1",
@@ -47,24 +46,8 @@ export const news: NewsItem[] = [
     href: "/guide",
     until: "2026-11-05T00:00:00+09:00",
   },
-  {
-    id: "pulse-day1-sales",
-    emoji: "🎉",
-    text: {
-      ko: "PULSE 첫날 판매량 13만 장 돌파! 리센느 커리어 하이",
-      ja: "PULSE初日販売13万枚突破！RESCENEキャリアハイ",
-      en: "PULSE sold over 130K copies on day one — RESCENE's career high!",
-    },
-    note: {
-      ko: "한터차트 집계 중 · 초동은 11/9까지",
-      ja: "Hanteo集計中・初動は11/9まで",
-      en: "Hanteo count in progress · first week ends Nov 9",
-    },
-    href: "/comeback",
-    until: "2026-11-10T00:00:00+09:00",
-  },
 ];
 
 export function currentNews(now: Date = new Date()) {
-  return news.filter((n) => new Date(n.until) > now);
+  return news.filter((n) => !n.until || new Date(n.until) > now);
 }
