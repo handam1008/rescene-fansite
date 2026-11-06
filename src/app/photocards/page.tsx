@@ -200,7 +200,7 @@ export default async function PhotocardsPage({
                 {m.pokedex.missingBefore}
                 <b className="text-ink">{fmt(m.pokedex.missingCount, { n: missingImages })}</b>
                 {m.pokedex.missingAfter}
-                <Link href={hrefWith({ needImage: true })} className="font-semibold text-lilac-700 underline">
+                <Link prefetch={false} href={hrefWith({ needImage: true })} className="font-semibold text-lilac-700 underline">
                   {m.pokedex.seeEmpty}
                 </Link>
               </>

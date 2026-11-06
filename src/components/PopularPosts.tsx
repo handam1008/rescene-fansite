@@ -23,7 +23,7 @@ export default async function PopularPosts({ posts, compact = false }: { posts: 
       {posts.length === 0 ? (
         <p className="mt-4 text-sm text-ink-soft">
           {m.home.noPostsBefore}
-          <Link href="/board" className="font-semibold text-lilac-700 underline">
+          <Link prefetch={false} href="/board" className="font-semibold text-lilac-700 underline">
             {m.home.noPostsLink}
           </Link>
           {m.home.noPostsAfter}
@@ -34,7 +34,7 @@ export default async function PopularPosts({ posts, compact = false }: { posts: 
             const comments = post.comments[0]?.count ?? 0;
             return (
               <li key={post.id}>
-                <Link
+                <Link prefetch={false}
                   href={`/board/${post.id}`}
                   className={`flex gap-3 hover:bg-lilac-50 ${compact ? "items-start gap-2 py-2" : "items-center py-2.5"}`}
                 >

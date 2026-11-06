@@ -48,7 +48,7 @@ export default async function MemberHeader({ member, active }: { member: Member;
         <ul className="flex gap-1.5 whitespace-nowrap">
           {members.map((mem) => (
             <li key={mem.slug}>
-              <Link
+              <Link prefetch={false}
                 href={active === "board" ? `/members/${mem.slug}/board` : `/members/${mem.slug}`}
                 aria-current={mem.slug === member.slug ? "page" : undefined}
                 className={`flex items-center gap-1.5 border px-2.5 py-1 text-sm ${
@@ -78,7 +78,7 @@ export default async function MemberHeader({ member, active }: { member: Member;
 
       <div className="mt-5 flex border-b-2 border-lilac-500">
         {tabs.map((t) => (
-          <Link
+          <Link prefetch={false}
             key={t.key}
             href={t.href}
             aria-current={t.key === active ? "page" : undefined}

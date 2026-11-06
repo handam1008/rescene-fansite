@@ -3,6 +3,7 @@
  * 쓰기·삭제는 각 페이지 폴더의 actions.ts 와 폼 컴포넌트에 있습니다.
  */
 import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { PROOF_BUCKET } from "@/lib/supabase/env";
 import { createPublicClient } from "@/lib/supabase/public";
 import { createClient } from "@/lib/supabase/server";
@@ -69,7 +70,7 @@ export async function getPosts(page: number, tab: BoardTab = "all", member?: str
  * 쿠키 없는 클라이언트를 써서 홈 페이지를 정적으로 유지하고, 실패해도 홈이 깨지지 않게 빈 배열을 돌려줍니다.
  * cache: 홈 본문과 사이드바가 한 화면에서 같이 불러도 DB 조회는 한 번만
  */
-export const getPopularPosts = cache(async (limit = 5): Promise<PostSummary[]> => {
+const getPopularPostsCached = unstable_cache(async (limit = 5): Promise<PostSummary[]> => {
   try {
     const supabase = createPublicClient();
     const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
@@ -100,7 +101,8 @@ export const getPopularPosts = cache(async (limit = 5): Promise<PostSummary[]> =
   } catch {
     return [];
   }
-});
+}, ["public-popular-posts-v1"], { revalidate: 120 });
+export const getPopularPosts = cache(getPopularPostsCached);
 
 /** 공유 미리보기용 글 제목·내용·글쓴이 (쿠키 없는 공개 조회라 숨긴 글은 안 나옴) */
 export async function getPostPreview(id: number) {
@@ -168,13 +170,13 @@ export async function getModerationQueue(): Promise<ModerationPost[]> {
 /* ───────────────────────── 포카 도감 ───────────────────────── */
 
 /** 도감 전체 카드. 도감 SQL(0003) 실행 전이면 빈 배열 */
-export async function getCatalog(): Promise<CatalogCard[]> {
-  const supabase = await createClient();
+export const getCatalog = unstable_cache(async (): Promise<CatalogCard[]> => {
+  const supabase = createPublicClient();
   // "*" : 출처 칸(0004 SQL)이 없어도 동작하도록
   const { data, error } = await supabase.from("photocard_catalog").select("*").order("sort").order("id");
   if (error) return [];
   return sortByMember((data ?? []) as CatalogCard[]);
-}
+ }, ["public-photocard-catalog-v1"], { revalidate: 60 });
 
 /** 앨범은 나온 순서대로 (나중에 등록해도 제자리에). 여기 없는 세트는 처음 나온 순 */
 const RELEASE_ORDER = ["Re:Scene", "SCENEDROME", "Glow Up", "Dearest", "lip bomb", "PULSE"];
@@ -196,11 +198,11 @@ function sortByMember(cards: CatalogCard[]) {
   );
 }
 
-export async function getCatalogCard(id: number): Promise<CatalogCard | null> {
-  const supabase = await createClient();
+export const getCatalogCard = unstable_cache(async (id: number): Promise<CatalogCard | null> => {
+  const supabase = createPublicClient();
   const { data } = await supabase.from("photocard_catalog").select("*").eq("id", id).maybeSingle();
   return (data as CatalogCard | null) ?? null;
-}
+ }, ["public-photocard-card-v1"], { revalidate: 60 });
 
 /* 아래 셋은 공개 데이터라 쿠키 없는 클라이언트로 읽음 (홈 화면을 정적으로 유지). 실패하면 빈 값 */
 
@@ -219,7 +221,7 @@ export async function getNicknames(ids: (string | null | undefined)[]) {
 export type ContributorRank = { id: string; nickname: string; contributed_count: number; contributor_rank: number };
 
 /** 도감 기여 랭킹 (첫 제공 장수 순). 0006 SQL 전이면 빈 배열 */
-export async function getContributorRanking(limit = 10): Promise<ContributorRank[]> {
+export const getContributorRanking = unstable_cache(async (limit = 10): Promise<ContributorRank[]> => {
   try {
     const { data, error } = await createPublicClient()
       .from("profiles")
@@ -232,10 +234,10 @@ export async function getContributorRanking(limit = 10): Promise<ContributorRank
   } catch {
     return [];
   }
-}
+ }, ["public-contributor-ranking-v1"], { revalidate: 60 });
 
 /** 홈 화면 도감 소식: 전체·채워진 장수와 최근 채워진 카드 */
-export async function getPokedexNews(limit = 5) {
+export const getPokedexNews = unstable_cache(async (limit = 5) => {
   try {
     const supabase = createPublicClient();
     const [all, recent] = await Promise.all([
@@ -253,7 +255,7 @@ export async function getPokedexNews(limit = 5) {
   } catch {
     return null;
   }
-}
+ }, ["public-pokedex-news-v1"], { revalidate: 60 });
 
 /** 로그인한 사람의 인증 기록 (보안 규칙상 본인 것만 읽힘). card_id → 기록 */
 export async function getMyCollections(userId: string | undefined) {

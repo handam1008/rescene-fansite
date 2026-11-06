@@ -62,7 +62,7 @@ export default function Header() {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 xl:h-[72px] xl:gap-8 xl:px-6 wide:max-w-[1520px]">
         <div className="flex min-w-0 items-center gap-6 xl:h-full">
           {/* 좁은 휴대폰에서는 "팬사이트"를 작게 아랫줄로 (오른쪽 버튼 자리 확보) */}
-          <Link
+          <Link prefetch={false}
             href="/"
             className="text-dreamy font-display shrink-0 py-1.5 text-xl leading-[1.1] font-extrabold tracking-wide whitespace-nowrap sm:py-3 xl:py-0 xl:text-2xl"
           >
@@ -101,7 +101,7 @@ export default function Header() {
             const active = isActive(pathname, item.href);
             return (
               <li key={item.href}>
-                <Link
+                <Link prefetch={false}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={`block border-b-[3px] px-3 py-2.5 text-[15px] font-semibold ${
@@ -139,7 +139,7 @@ export function NewBadge({ count, className = "" }: { count: number; className?:
 /** PC 메뉴 한 칸. 지금 페이지면 보라색 글자 + 헤더 아래 테두리에 굵은 밑줄 */
 function TopLink({ item, active, badge = 0 }: { item: NavLink; active: boolean; badge?: number }) {
   return (
-    <Link
+    <Link prefetch={false}
       href={item.href}
       aria-current={active ? "page" : undefined}
       className={`relative flex items-center px-3.5 text-[17px] font-bold transition-colors ${
@@ -211,7 +211,7 @@ function NavGroup({ label, items, pathname }: { label: string; items: NavLink[];
             const here = isActive(pathname, item.href);
             return (
               <li key={item.href}>
-                <Link
+                <Link prefetch={false}
                   href={item.href}
                   aria-current={here ? "page" : undefined}
                   className={`block px-4 py-2.5 hover:bg-lilac-50 ${here ? "bg-lilac-50" : ""}`}

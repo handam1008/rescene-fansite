@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { cache } from "react";
 import { supabaseAnonKey, supabaseUrl } from "./env";
 import { PROFILE_COLUMNS } from "@/lib/profile-columns";
 
@@ -26,7 +27,7 @@ export async function createClient() {
 }
 
 /** 로그인한 사용자와 닉네임·관리자 여부·수집 개수. 로그인하지 않았으면 null */
-export async function getCurrentUser() {
+export const getCurrentUser = cache(async function getCurrentUser() {
   const supabase = await createClient();
   const {
     data: { user },
@@ -55,4 +56,4 @@ export async function getCurrentUser() {
       ban?.banned_until && new Date(ban.banned_until) > new Date() ? ban.banned_until : null,
     banReason: ban?.ban_reason ?? null,
   };
-}
+});

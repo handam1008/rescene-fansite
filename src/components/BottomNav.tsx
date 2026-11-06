@@ -80,7 +80,7 @@ export default function BottomNav() {
                 const here = isActive(pathname, item.href);
                 return (
                   <li key={item.href}>
-                    <Link
+                    <Link prefetch={false}
                       href={item.href}
                       aria-current={here ? "page" : undefined}
                       className={`block h-full border-2 px-3 py-2.5 ${here ? "border-lilac-300 bg-lilac-50" : "border-lilac-100"}`}
@@ -103,7 +103,7 @@ export default function BottomNav() {
         {main.map((t) => {
           const here = !open && isActive(pathname, t.href);
           return (
-            <Link key={t.href} href={t.href} aria-current={here ? "page" : undefined} className={`${tab} ${here ? "text-lilac-700" : "text-ink-soft"}`}>
+            <Link prefetch={false} key={t.href} href={t.href} aria-current={here ? "page" : undefined} className={`${tab} ${here ? "text-lilac-700" : "text-ink-soft"}`}>
               <span className="relative">
                 {t.icon}
                 {t.href === "/board" && <NewBadge count={newPosts} className="absolute -top-1.5 left-4" />}

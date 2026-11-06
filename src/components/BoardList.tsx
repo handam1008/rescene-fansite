@@ -95,7 +95,7 @@ function GalleryGrid({ posts, m, titles }: { posts: PostSummary[]; m: Messages; 
         const category = getCategory(post.category);
         return (
           <li key={post.id}>
-            <Link href={`/board/${post.id}`} className="group block border border-lilac-100 bg-white hover:border-lilac-400">
+            <Link prefetch={false} href={`/board/${post.id}`} className="group block border border-lilac-100 bg-white hover:border-lilac-400">
               <div className="relative aspect-square overflow-hidden bg-lilac-50">
                 {image ? (
                   // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage 이미지
@@ -150,8 +150,8 @@ function Pagination({ page, lastPage, href, m }: { page: number; lastPage: numbe
     <nav aria-label={m.board.pages} className="mt-4 flex flex-wrap items-center justify-center gap-0.5 text-sm">
       {start > 1 && (
         <>
-          <Link href={href(1)} className={linkClass} aria-label={m.board.first}>«</Link>
-          <Link href={href(start - 1)} className={linkClass} aria-label={m.board.prev10}>‹</Link>
+          <Link prefetch={false} href={href(1)} className={linkClass} aria-label={m.board.first}>«</Link>
+          <Link prefetch={false} href={href(start - 1)} className={linkClass} aria-label={m.board.prev10}>‹</Link>
         </>
       )}
       {pages.map((p) =>
@@ -160,15 +160,15 @@ function Pagination({ page, lastPage, href, m }: { page: number; lastPage: numbe
             {p}
           </span>
         ) : (
-          <Link key={p} href={href(p)} className={`${linkClass} text-ink-soft`}>
+          <Link prefetch={false} key={p} href={href(p)} className={`${linkClass} text-ink-soft`}>
             {p}
           </Link>
         ),
       )}
       {end < lastPage && (
         <>
-          <Link href={href(end + 1)} className={linkClass} aria-label={m.board.next10}>›</Link>
-          <Link href={href(lastPage)} className={linkClass} aria-label={m.board.last}>»</Link>
+          <Link prefetch={false} href={href(end + 1)} className={linkClass} aria-label={m.board.next10}>›</Link>
+          <Link prefetch={false} href={href(lastPage)} className={linkClass} aria-label={m.board.last}>»</Link>
         </>
       )}
     </nav>
@@ -231,7 +231,7 @@ export default async function BoardList({
       {showCategories && (
         <nav aria-label={m.board.categoryAria} className="-mx-4 mb-3 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
           {[{ key: "", emoji: "🌈", label: m.board.catAll }, ...boardCategories.map((c) => ({ key: c.key, emoji: c.emoji, label: c.label[locale] }))].map((c) => (
-            <Link
+            <Link prefetch={false}
               key={c.key || "all"}
               href={boardHref(basePath, tab, 1, q, c.key)}
               aria-current={c.key === cat ? "page" : undefined}
@@ -247,7 +247,7 @@ export default async function BoardList({
       <div className="flex items-end justify-between border-b-2 border-lilac-500">
         <div className="flex">
           {tabs.map((t) => (
-            <Link
+            <Link prefetch={false}
               key={t.key}
               href={boardHref(basePath, t.key, 1, q, cat)}
               aria-current={t.key === tab ? "page" : undefined}
@@ -260,10 +260,10 @@ export default async function BoardList({
           ))}
         </div>
         <div className="mb-1.5 flex items-center gap-3">
-          <Link href="/board/rules" className="text-xs text-ink-soft underline hover:text-ink">
+          <Link prefetch={false} href="/board/rules" className="text-xs text-ink-soft underline hover:text-ink">
             {m.board.rules}
           </Link>
-          <Link
+          <Link prefetch={false}
             href={writeHref}
             className="btn border border-lilac-500 bg-lilac-500 px-3 py-1.5 text-sm font-bold text-white hover:bg-lilac-700"
           >
@@ -275,7 +275,7 @@ export default async function BoardList({
       {q && (
         <p className="flex items-center justify-between border-b border-lilac-200 bg-lilac-50 px-3 py-2 text-sm">
           <span className="font-semibold">{fmt(m.board.searchResult, { q, n: total })}</span>
-          <Link href={boardHref(basePath, tab, 1, "", cat)} className="text-xs text-ink-soft underline hover:text-ink">
+          <Link prefetch={false} href={boardHref(basePath, tab, 1, "", cat)} className="text-xs text-ink-soft underline hover:text-ink">
             {m.board.searchCancel}
           </Link>
         </p>
@@ -308,7 +308,7 @@ export default async function BoardList({
                     <span className="bg-lilac-500 px-1.5 py-0.5 text-[11px] font-bold text-white">{m.board.notice}</span>
                   </td>
                   <td className="py-2 pr-3 font-bold">
-                    <Link href={`/board/${post.id}`} className="block hover:underline">
+                    <Link prefetch={false} href={`/board/${post.id}`} className="block hover:underline">
                       <PostTitle post={post} now={now} showMember={showMember} m={m} locale={locale} translated={titles.get(post.id)} />
                     </Link>
                   </td>
@@ -324,7 +324,7 @@ export default async function BoardList({
                 <tr key={post.id} className={`border-b border-lilac-100 last:border-0 ${rowClass(post.id)}`}>
                   <td className="py-2 text-center text-xs text-ink-soft tabular-nums">{post.id}</td>
                   <td className="py-2 pr-3">
-                    <Link href={`/board/${post.id}`} className="block hover:underline">
+                    <Link prefetch={false} href={`/board/${post.id}`} className="block hover:underline">
                       <PostTitle post={post} now={now} showMember={showMember} m={m} locale={locale} translated={titles.get(post.id)} />
                     </Link>
                   </td>
@@ -343,7 +343,7 @@ export default async function BoardList({
           <ul className="border-b border-lilac-200 bg-white sm:hidden">
             {notices.map((post) => (
               <li key={`notice-${post.id}`} className={`border-b border-lilac-100 ${post.id === currentPostId ? "bg-lilac-100" : "bg-lilac-50"}`}>
-                <Link href={`/board/${post.id}`} className="block px-3 py-2.5">
+                <Link prefetch={false} href={`/board/${post.id}`} className="block px-3 py-2.5">
                   <span className="flex items-center gap-1.5 text-[15px] font-bold">
                     <span className="shrink-0 bg-lilac-500 px-1.5 py-0.5 text-[11px] text-white">{m.board.notice}</span>
                     <PostTitle post={post} now={now} showMember={showMember} m={m} locale={locale} translated={titles.get(post.id)} />
@@ -353,7 +353,7 @@ export default async function BoardList({
             ))}
             {posts.map((post) => (
               <li key={post.id} className={`border-b border-lilac-100 last:border-0 ${rowClass(post.id)}`}>
-                <Link href={`/board/${post.id}`} className="block px-3 py-2.5">
+                <Link prefetch={false} href={`/board/${post.id}`} className="block px-3 py-2.5">
                   <span className="text-[15px]">
                     <PostTitle post={post} now={now} showMember={showMember} m={m} locale={locale} translated={titles.get(post.id)} />
                   </span>
