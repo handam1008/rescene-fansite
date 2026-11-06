@@ -146,29 +146,21 @@ export async function rejectProof(formData: FormData) {
 }
 
 export async function deleteCatalogCard(formData: FormData) {
-  await requireAdmin();
-  const id = Number(formData.get("id"));
-  if (!id || formData.get("confirmation") !== `DELETE ${id}`) throw new Error("카드 항목 삭제 확인 문구가 일치하지 않습니다.");
-  const supabase = await createClient();
-  const { data } = await supabase
-    .from("photocard_catalog")
-    .delete()
-    .eq("id", Number(formData.get("id")))
-    .select("image_path")
-    .maybeSingle();
-  if (data?.image_path) await supabase.storage.from(CATALOG_BUCKET).remove([data.image_path]);
-  revalidatePath("/admin");
-  revalidatePath("/photocards");
+  // 오래된 화면에서 삭제를 눌러도 카드 항목·회원 인증을 삭제하지 않습니다.
+  formData.set("confirmClear", "yes");
+  await clearCatalogImage(formData);
 }
 
 /** 카드 항목과 회원 수집 기록은 유지하고 공개 이미지만 비웁니다. */
 export async function clearCatalogImage(formData: FormData) {
   await requireAdmin();
   if (formData.get("confirmClear") !== "yes") throw new Error("이미지만 비우기에 동의해 주세요.");
+  const id = Number(formData.get("id"));
+  if (!Number.isSafeInteger(id) || id < 1) throw new Error("카드 번호를 확인해 주세요.");
   const supabase = await createClient();
   const { error } = await supabase.from("photocard_catalog")
     .update({ image_path: null, image_contributor: null })
-    .eq("id", Number(formData.get("id")));
+    .eq("id", id);
   if (error) throw new Error("이미지를 비우지 못했습니다. 다시 시도해 주세요.");
   // 저장 파일을 지우지 않아 운영 백업에서 복구할 여지를 남깁니다.
   revalidatePath("/admin");

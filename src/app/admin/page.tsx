@@ -40,7 +40,6 @@ import {
   clearReports,
   deleteVote,
   closeInquiry,
-  deleteCatalogCard,
   clearCatalogImage,
   repairCatalog,
   deleteInquiry,
@@ -999,26 +998,13 @@ async function PokedexSection({ move }: { move?: string }) {
                         <CatalogImageButton card={c} />
                       </div>
                       {c.image_path && (
-                        <details className="mt-2">
-                          <summary className="cursor-pointer text-lilac-700 underline">이미지만 비우기</summary>
-                          <form action={clearCatalogImage} className="mt-2 space-y-2">
+                          <form action={clearCatalogImage} className="mt-2 space-y-1">
                             <input type="hidden" name="id" value={c.id} />
-                            <label className="block"><input type="checkbox" name="confirmClear" value="yes" required /> 카드 항목과 회원 수집 기록을 유지하고 이미지만 비웁니다.</label>
-                            <button type="submit" className="border border-lilac-200 px-2 py-1">이미지만 비우기</button>
+                            <input type="hidden" name="confirmClear" value="yes" />
+                            <button type="submit" className="border border-lilac-200 px-2 py-1 text-ink-soft">삭제 (이미지만 제거)</button>
+                            <p className="text-ink-soft">카드 항목과 회원 수집 기록은 유지됩니다.</p>
                           </form>
-                        </details>
                       )}
-                      <details className="mt-2">
-                        <summary className="cursor-pointer text-red-700 underline">카드 항목 삭제</summary>
-                        <form action={deleteCatalogCard} className="mt-2 space-y-2">
-                          <input type="hidden" name="id" value={c.id} />
-                          <p className="text-red-700">카드·이미지·모든 회원의 해당 수집 인증이 함께 삭제됩니다. 이미지만 없애려면 위의 ‘이미지만 비우기’를 사용하세요.</p>
-                          <label className="block">삭제하려면 DELETE {c.id} 입력
-                            <input name="confirmation" required pattern={`DELETE ${c.id}`} autoComplete="off" className="mt-1 w-full border border-red-200 px-1 py-1" />
-                          </label>
-                          <button type="submit" className="border border-red-300 px-2 py-1 text-red-700">카드 항목 영구 삭제</button>
-                        </form>
-                      </details>
                     </li>
                   ))}
                 </ul>

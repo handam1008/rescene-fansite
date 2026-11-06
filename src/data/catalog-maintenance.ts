@@ -49,7 +49,11 @@ const verifiedMemberSets: Omit<CatalogAddition, "member">[] = [
 export const verifiedCatalogCards: CatalogAddition[] = verifiedMemberSets.flatMap((set) =>
   verifiedMembers.map((member, index) => ({ ...set, member, sort: set.sort + index })));
 
-export const catalogMaintenanceCards = [...recoveredCatalogCards, ...verifiedCatalogCards];
+export const catalogMaintenanceCards: CatalogAddition[] = [...recoveredCatalogCards,
+  // 2026-11-06 사용자 요청: 잘못 등록된 2탄 이미지는 되살리지 않고 1탄의 빈 항목만 복원.
+  { id: 121, source: "CU 콜라보", album: "CU 리센느빵 1탄", member: "woni", label: "투명 포토카드 #3", sort: 10,
+    source_url: "https://zdnet.co.kr/view/?no=20260915091011" },
+  ...verifiedCatalogCards];
 
 export function missingCatalogCards(catalog: Pick<CatalogCard, "source" | "album" | "member" | "label">[]) {
   return catalogMaintenanceCards.filter((card) => !catalog.some((existing) =>
