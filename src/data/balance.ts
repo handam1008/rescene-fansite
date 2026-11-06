@@ -35,11 +35,6 @@ export const balanceQuestions: BalanceQuestion[] = [
     { ko: "입덕 계기는 얼굴", ja: "沼ったきっかけはビジュアル", en: "You became a fan because of the visuals" },
   ),
   q(
-    "bal-five-year-old-or-five",
-    { ko: "5살 최애 한 명", ja: "5歳の推しが1人", en: "One 5-year-old version of your bias" },
-    { ko: "지금 최애 5명", ja: "今の推しが5人", en: "Five copies of your bias at their current age" },
-  ),
-  q(
     "bal-reborn-bias-or-favorite",
     { ko: "최애로 다시 태어나기", ja: "推しに生まれ変わる", en: "Be reborn as your bias" },
     { ko: "최애의 최애로 태어나기", ja: "推しの最推しに生まれ変わる", en: "Be reborn as your bias’s favorite person" },
