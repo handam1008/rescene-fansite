@@ -94,7 +94,10 @@ function forMember(member: MemberSlug | "group" | undefined) {
 }
 
 const byDate = (a: ScheduleEvent, b: ScheduleEvent) => new Date(a.date).getTime() - new Date(b.date).getTime();
-const endTime = (e: ScheduleEvent) => new Date(e.endDate ?? e.date).getTime() + (e.allDay ? DAY : 0);
+const endTime = (e: ScheduleEvent) =>
+  e.allDay
+    ? new Date(`${kstDateKey(e.endDate ?? e.date)}T00:00:00+09:00`).getTime() + DAY
+    : new Date(e.endDate ?? e.date).getTime();
 
 /**
  * member 를 주면 그 멤버 개인 일정 + 단체 일정, "group" 이면 단체 일정만.
@@ -120,11 +123,12 @@ export async function getSchedule(member?: MemberSlug | "group", now: Date = new
   };
 }
 
-/** 달력용: year 년 month 월(1~12)에 하루라도 걸친 일정 */
+/** 달력용: year 년 month 월(1~12)에 걸친 일정 중 진행 중이거나 앞으로 남은 일정 */
 export async function getMonthSchedule(year: number, month: number, now: Date = new Date()) {
   const first = `${year}-${String(month).padStart(2, "0")}-01`;
   const last = `${year}-${String(month).padStart(2, "0")}-${new Date(year, month, 0).getDate()}`;
   return [...schedule, ...releaseEvents(), ...birthdayEvents([year]), ...anwonjalbuEstimates(now)]
+    .filter((e) => endTime(e) > now.getTime())
     .filter((e) => kstDateKey(e.date) <= last && kstDateKey(e.endDate ?? e.date) >= first)
     .sort(byDate);
 }

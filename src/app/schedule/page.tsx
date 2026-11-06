@@ -75,19 +75,6 @@ export default async function SchedulePage({
 }
 
 async function ListView() {
-  const { upcoming, past } = await getSchedule(undefined, new Date(), true);
-  const { m } = await getI18n();
-  return (
-    <>
-      <ScheduleList events={upcoming} />
-      {past.length > 0 && (
-        <details className="mt-8">
-          <summary className="cursor-pointer text-sm font-semibold text-ink-soft">{m.schedule.pastToggle}</summary>
-          <div className="mt-3 opacity-70">
-            <ScheduleList events={past} />
-          </div>
-        </details>
-      )}
-    </>
-  );
+  const { upcoming } = await getSchedule(undefined, new Date(), true);
+  return <ScheduleList events={upcoming} />;
 }
