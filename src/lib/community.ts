@@ -66,43 +66,41 @@ export async function getPosts(page: number, tab: BoardTab = "all", member?: str
 }
 
 /**
- * 홈 화면 인기글: 최근 7일 글 중 조회수 높은 순 (운영자 글 제외). 최근 글이 부족하면 전체 기간에서 채웁니다.
+ * 오늘의 인기글: 한국 시간 오늘 작성된 일반 글만 조회수 높은 순. 부족해도 다른 날짜 글로 채우지 않음.
  * 쿠키 없는 클라이언트를 써서 홈 페이지를 정적으로 유지하고, 실패해도 홈이 깨지지 않게 빈 배열을 돌려줍니다.
  * cache: 홈 본문과 사이드바가 한 화면에서 같이 불러도 DB 조회는 한 번만
  */
-const getPopularPostsCached = unstable_cache(async (limit = 5): Promise<PostSummary[]> => {
+const getPopularPostsCached = unstable_cache(async (limit: number, day: string): Promise<PostSummary[]> => {
   try {
     const supabase = createPublicClient();
-    const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+    const start = new Date(`${day}T00:00:00+09:00`);
+    const end = new Date(start.getTime() + 24 * 60 * 60 * 1000);
     let byViews = true;
     const base = () => {
       // 공지 글은 인기글에 올리지 않음
-      let query = supabase.from("posts").select(POST_SUMMARY_COLUMNS).eq("is_notice", false);
+      let query = supabase.from("posts").select(POST_SUMMARY_COLUMNS).eq("is_notice", false)
+        .gte("created_at", start.toISOString()).lt("created_at", end.toISOString());
       if (byViews) query = query.order("view_count", { ascending: false });
       return query.order("created_at", { ascending: false }).limit(limit);
     };
 
-    let recent = await base().gte("created_at", weekAgo);
+    let recent = await base();
     if (recent.error) {
       // 조회수 컬럼(0002 SQL)이 아직 없으면 최신순으로 대신 보여줌
       byViews = false;
-      recent = await base().gte("created_at", weekAgo);
+      recent = await base();
     }
     if (recent.error) throw recent.error;
-    let posts = (recent.data ?? []) as unknown as PostSummary[];
-
-    if (posts.length < limit) {
-      const all = await base();
-      if (all.error) throw all.error;
-      const seen = new Set(posts.map((p) => p.id));
-      posts = posts.concat(((all.data ?? []) as unknown as PostSummary[]).filter((p) => !seen.has(p.id)));
-    }
-    return posts.slice(0, limit);
+    return (recent.data ?? []) as unknown as PostSummary[];
   } catch {
     return [];
   }
-}, ["public-popular-posts-v1"], { revalidate: 120 });
-export const getPopularPosts = cache(getPopularPostsCached);
+}, ["public-today-popular-posts-v2"], { revalidate: 120 });
+export const getPopularPosts = cache((limit = 5) => {
+  // 날짜도 캐시 키에 포함해서 한국 시간 자정 이후 전날 결과를 재사용하지 않음.
+  const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
+  return getPopularPostsCached(limit, day);
+});
 
 /** 공유 미리보기용 글 제목·내용·글쓴이 (쿠키 없는 공개 조회라 숨긴 글은 안 나옴) */
 export async function getPostPreview(id: number) {

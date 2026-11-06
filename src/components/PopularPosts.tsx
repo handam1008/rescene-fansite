@@ -7,7 +7,7 @@ import type { PostSummary } from "@/types";
 import { MoreLink } from "./ui";
 
 /**
- * 인기글: 최근 일주일 조회수 순위.
+ * 오늘의 인기글: 한국 시간 오늘 작성된 글의 조회수 순위.
  * compact: 넓은 PC 화면 왼쪽 사이드바용 (제목 한 줄 + 정보 한 줄)
  */
 export default async function PopularPosts({ posts, compact = false }: { posts: PostSummary[]; compact?: boolean }) {
