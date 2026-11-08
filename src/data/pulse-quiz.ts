@@ -106,4 +106,58 @@ export const pulseQuiz: PulseQuestion[] = [
     ja: ["公式紹介でDragonが伝える約束は？", "厳しい世界で互いの味方になる", "昨日の記憶をすべて忘れる", "一人だけで頂点に立つ", "これからの出会いを避ける"],
     en: ["What promise does Dragon convey in its official description?", "Stand by each other in a harsh world", "Forget every memory of yesterday", "Reach the top alone", "Avoid future encounters"],
   },
+  {
+    id: "pulse-label",
+    ko: ["PULSE를 기획한 리센느의 소속사는?", "더뮤즈엔터테인먼트", "SM엔터테인먼트", "JYP엔터테인먼트", "스타쉽엔터테인먼트"],
+    ja: ["PULSEを制作したRESCENEの所属事務所は？", "The Muze Entertainment", "SM Entertainment", "JYP Entertainment", "Starship Entertainment"],
+    en: ["Which RESCENE agency produced PULSE?", "The Muze Entertainment", "SM Entertainment", "JYP Entertainment", "Starship Entertainment"],
+  },
+  {
+    id: "pulse-distribution",
+    ko: ["PULSE 앨범 정보에 표기된 발매사는?", "지니뮤직 · STONE MUSIC", "카카오엔터테인먼트", "워너뮤직", "소니뮤직"],
+    ja: ["PULSEのアルバム情報に記載された流通会社は？", "GENIE MUSIC · STONE MUSIC", "Kakao Entertainment", "Warner Music", "Sony Music"],
+    en: ["Who is listed as the distributor of PULSE?", "GENIE MUSIC · STONE MUSIC", "Kakao Entertainment", "Warner Music", "Sony Music"],
+  },
+  {
+    id: "pulse-finest-theme",
+    ko: ["공식 소개에서 Finest Thing이 노래하는 가치는?", "시간과 정성으로 깊어지는 가치", "순간적인 화려함만 좇는 삶", "남보다 앞서야 하는 경쟁", "모든 관계에서 벗어나는 자유"],
+    ja: ["公式紹介でFinest Thingが歌う価値は？", "時間と真心で深まる価値", "一瞬の華やかさだけを追う人生", "誰よりも先を目指す競争", "すべての関係から離れる自由"],
+    en: ["What kind of value does Finest Thing celebrate in its official description?", "Value that deepens with time and care", "Chasing only fleeting glamour", "Competing to get ahead of everyone", "Freedom from every relationship"],
+  },
+  {
+    id: "pulse-with-theme",
+    ko: ["공식 소개에서 타이틀곡 With가 그리는 순간은?", "부르는 목소리를 따라 달려가 너와 만나는 순간", "아무도 없는 도시를 떠나는 순간", "지난 기억을 지워 버리는 순간", "서로 다른 길로 헤어지는 순간"],
+    ja: ["公式紹介でタイトル曲Withが描く瞬間は？", "呼ぶ声に向かって走り、君と出会う瞬間", "誰もいない街を離れる瞬間", "過去の記憶を消す瞬間", "別々の道へ別れる瞬間"],
+    en: ["What moment does the title track With depict in its official description?", "Running toward a calling voice and meeting you", "Leaving a deserted city", "Erasing memories of the past", "Parting ways on different paths"],
+  },
+  {
+    id: "pulse-bloom-song",
+    ko: ["공식 소개에서 기다린 계절에 감정과 향기가 만개하는 곡은?", "백화요란 (Inside Out)", "With", "MEME", "Dragon"],
+    ja: ["公式紹介で待ち望んだ季節に感情と香りが満開になる曲は？", "백화요란 (Inside Out)", "With", "MEME", "Dragon"],
+    en: ["Which song's official description features feelings and fragrance blooming in a long-awaited season?", "백화요란 (Inside Out)", "With", "MEME", "Dragon"],
+  },
+  {
+    id: "pulse-laughter-song",
+    ko: ["공식 소개에서 취향은 달라도 웃음이 통하는 너를 만나는 곡은?", "MEME", "With", "Finest Thing", "Dragon"],
+    ja: ["公式紹介で好みが違っても笑い合える君に出会う曲は？", "MEME", "With", "Finest Thing", "Dragon"],
+    en: ["Which song describes meeting someone who shares your laughter despite different tastes?", "MEME", "With", "Finest Thing", "Dragon"],
+  },
+  {
+    id: "pulse-with-mixing",
+    ko: ["타이틀곡 With의 믹싱을 맡은 사람은?", "Alawn", "Simon Bergseth", "권남우", "Moonshine"],
+    ja: ["タイトル曲Withのミキシング担当は？", "Alawn", "Simon Bergseth", "Kwon Namwoo", "Moonshine"],
+    en: ["Who mixed the title track With?", "Alawn", "Simon Bergseth", "Kwon Namwoo", "Moonshine"],
+  },
+  {
+    id: "pulse-mastering",
+    ko: ["PULSE 전곡의 마스터링 크레딧에 적힌 이름은?", "권남우", "Alawn", "Moonshine", "Gusten Dahlqvist"],
+    ja: ["PULSEの全曲のマスタリング担当は？", "Kwon Namwoo", "Alawn", "Moonshine", "Gusten Dahlqvist"],
+    en: ["Who is credited with mastering every track on PULSE?", "Kwon Namwoo", "Alawn", "Moonshine", "Gusten Dahlqvist"],
+  },
+  {
+    id: "pulse-ejae-credit",
+    ko: ["EJAE가 작곡에 참여한 PULSE 수록곡은?", "백화요란 (Inside Out)", "With", "MEME", "Dragon"],
+    ja: ["EJAEが作曲に参加したPULSEの収録曲は？", "백화요란 (Inside Out)", "With", "MEME", "Dragon"],
+    en: ["Which PULSE track has EJAE among its composers?", "백화요란 (Inside Out)", "With", "MEME", "Dragon"],
+  },
 ];

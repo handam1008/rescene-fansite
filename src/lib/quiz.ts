@@ -8,7 +8,7 @@ import type { Locale } from "@/i18n/config";
 
 /** 실시간 대기실 채널 이름 (배틀 화면과 홈 배너가 같이 씀) */
 // 로컬 테스트 때는 NEXT_PUBLIC_BATTLE_LOBBY 로 다른 채널을 써서 실제 사이트 대기실과 섞이지 않게
-export const BATTLE_LOBBY = `${process.env.NEXT_PUBLIC_BATTLE_LOBBY || "battle-lobby-v1"}-pulse-v1`;
+export const BATTLE_LOBBY = `${process.env.NEXT_PUBLIC_BATTLE_LOBBY || "battle-lobby-v1"}-pulse-v2`;
 /**
  * 대기실 한 사람의 presence 기록 중 가장 최근 것. 상태를 바꾸면 잠깐 옛 기록과 새 기록이 같이 있어서
  * 배열 순서가 아니라 since(시각)로 고름

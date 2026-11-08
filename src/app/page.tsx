@@ -62,10 +62,10 @@ export default async function HomePage() {
     <div className="space-y-8">
       {/* 직접 만든 고정 JSON (사용자 입력 없음) */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: SITE_JSON_LD }} />
-      {/* 최신 컴백 퀴즈 배틀을 홈 첫 번째 콘텐츠로 표시 */}
-      <BattleBanner />
-
       <HomeHero />
+
+      {/* 단체 사진 바로 아래에 최신 컴백 퀴즈 배틀 표시 */}
+      <BattleBanner />
 
       {/* 오늘의 밸런스 게임: 매일 자정 새 질문, 로그인 없이 원클릭 (data/balance.ts) */}
       <BalanceGame />

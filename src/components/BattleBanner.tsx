@@ -35,6 +35,7 @@ export default function BattleBanner() {
       className="group relative block overflow-hidden border-2 border-lilac-400 bg-gradient-to-br from-lilac-500 via-lilac-400 to-blush-400 p-5 text-white shadow-lg shadow-lilac-200/60 sm:p-6"
     >
       <span aria-hidden className="absolute -top-6 -right-4 text-8xl opacity-20 transition-transform group-hover:rotate-12">⚔️</span>
+      <span className="relative mb-2 inline-block bg-white px-3 py-1 text-sm font-extrabold text-lilac-700">{b.updatedBadge}</span>
       <span className="relative block text-xl font-extrabold sm:text-2xl">{b.homeLink}</span>
       <span className="relative mt-1 block text-sm text-white/90">{b.bannerDesc}</span>
       <span className="relative mt-3 flex flex-wrap items-center justify-between gap-3">
