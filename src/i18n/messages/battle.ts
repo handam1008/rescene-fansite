@@ -3,10 +3,10 @@
 const ko = {
   battle: {
     title: "리센느 퀴즈 배틀",
-    desc: "누가 더 리센느를 잘 알까? 대기 중인 리마인과 실시간 1대1로 10문제 대결!",
+    desc: "최신 컴백 PULSE 특집! 리마인과 실시간 1대1로 10문제 대결!",
     homeLink: "⚔️ 리센느 퀴즈 배틀",
-    homeDesc: "실시간 1대1 리센느 퀴즈 대결",
-    bannerDesc: "누가 더 리센느를 잘 알까? 리마인과 실시간 1대1 퀴즈 대결!",
+    homeDesc: "PULSE 특집 · 실시간 1대1 퀴즈 대결",
+    bannerDesc: "PULSE 얼마나 알고 있어요? 최신 컴백 퀴즈 10문제로 대결해요!",
     bannerWaiting: "지금 {n}명이 대결 상대를 기다리는 중!",
     bannerNone: "지금 바로 대결할 수 있어요! 상대가 없으면 🤖 AI가 상대해요",
     bannerCta: "바로 대결하기",
@@ -118,10 +118,10 @@ export type BattleMessages = typeof ko;
 const ja: BattleMessages = {
   battle: {
     title: "RESCENEクイズバトル",
-    desc: "誰がいちばんRESCENEに詳しい？待機中のREMINEとリアルタイム1対1で10問勝負！",
+    desc: "最新カムバックPULSE特集！REMINEとリアルタイム1対1で10問勝負！",
     homeLink: "⚔️ RESCENEクイズバトル",
-    homeDesc: "リアルタイム1対1のRESCENEクイズ対決",
-    bannerDesc: "誰がいちばんRESCENEに詳しい？REMINEとリアルタイム1対1クイズ対決！",
+    homeDesc: "PULSE特集 · リアルタイム1対1クイズ対決",
+    bannerDesc: "PULSEをどれだけ知っている？最新カムバックのクイズ10問で対決！",
     bannerWaiting: "今{n}人が対戦相手を待っています！",
     bannerNone: "今すぐ対決できます！相手がいなければ🤖 AIが相手をします",
     bannerCta: "今すぐ対決",
@@ -230,10 +230,10 @@ const ja: BattleMessages = {
 const en: BattleMessages = {
   battle: {
     title: "RESCENE Quiz Battle",
-    desc: "Who knows RESCENE best? Get matched with a waiting REMINE for a live 1-on-1, 10-question battle!",
+    desc: "PULSE comeback edition! Battle a REMINE live, 1-on-1, over 10 questions!",
     homeLink: "⚔️ RESCENE Quiz Battle",
-    homeDesc: "Live 1-on-1 RESCENE quiz battle",
-    bannerDesc: "Who knows RESCENE best? Battle another REMINE live, 1-on-1!",
+    homeDesc: "PULSE edition · Live 1-on-1 quiz battle",
+    bannerDesc: "How well do you know PULSE? Battle over 10 questions about the latest comeback!",
     bannerWaiting: "{n} {n|person is|people are} waiting for an opponent right now!",
     bannerNone: "Battle right now! If no one's around, 🤖 AI will play you",
     bannerCta: "Battle now",

@@ -62,6 +62,9 @@ export default async function HomePage() {
     <div className="space-y-8">
       {/* 직접 만든 고정 JSON (사용자 입력 없음) */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: SITE_JSON_LD }} />
+      {/* 최신 컴백 퀴즈 배틀을 홈 첫 번째 콘텐츠로 표시 */}
+      <BattleBanner />
+
       <HomeHero />
 
       {/* 오늘의 밸런스 게임: 매일 자정 새 질문, 로그인 없이 원클릭 (data/balance.ts) */}
@@ -75,9 +78,6 @@ export default async function HomePage() {
 
       {/* 오늘의 투표: 매일 들어올 이유 (체크·연속 기록·경험치, 안에 투표 알림 켜기) */}
       {dailyVotes.length > 0 && <VoteChecklist votes={dailyVotes} />}
-
-      {/* 방문자가 가장 많이 쓰는 퀴즈 배틀 (실시간 대기 인원) */}
-      <BattleBanner />
 
       <div className="grid gap-5 md:grid-cols-2">
         {/* 컴백 */}

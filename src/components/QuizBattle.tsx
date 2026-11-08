@@ -85,7 +85,7 @@ export default function QuizBattle() {
     setPhaseState(p);
   }, []);
 
-  const quiz = useMemo(() => (seed ? buildQuiz(seed, locale, m) : []), [seed, locale, m]);
+  const quiz = useMemo(() => (seed ? buildQuiz(seed, locale) : []), [seed, locale]);
   // 회원은 회원 닉네임으로 고정 (랭킹·상대 화면·기록 모두 같은 이름), 비회원만 직접 정함
   const displayName = (me ? me.nickname : cleanName(name)) || b.nicknamePlaceholder;
 
