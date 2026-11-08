@@ -2,7 +2,7 @@
  * 사이트를 소개해 준 채널 (넓은 PC 화면 왼쪽 사이드바 "고마운 분들").
  * 실제로 소개 글·링크를 올려준 곳만 넣어요. 위에 있을수록 먼저 소개해 준 곳
  */
-export const supporters: { name: string; url: string }[] = [
+export const supporters: { name: string; url: string; userId?: string }[] = [
   // 2026-10-30 유튜브 커뮤니티 글
   { name: "리센느도감", url: "https://www.youtube.com/@rescene_dex" },
   // 2026-10-31 유튜브 커뮤니티 글
@@ -17,4 +17,6 @@ export const supporters: { name: string; url: string }[] = [
   { name: "리센느닷없이", url: "https://www.youtube.com/channel/UC8e-MnpGsQrWgkGVrZxH8Zg" },
   // 2026-11-03
   { name: "리브한입", url: "https://www.youtube.com/@LivBite-RESCENE" },
+  // 2026-11-08 사이트 소개 및 운영 후원 (공개 이름: 산기거)
+  { name: "산기거", url: "https://www.youtube.com/@2003ccccccccccc/shorts", userId: "ac2619ec-0a59-4063-8ede-3632c1910816" },
 ];

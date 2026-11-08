@@ -1,3 +1,5 @@
+import { supporters } from "@/data/supporters";
+
 /**
  * 포카 도감 칭호. 관리자가 승인한 카드 수(collected_count)로 정해집니다.
  * 기준 숫자·이름은 자유롭게 바꿔도 돼요. 위에서부터 높은 단계 순서로 적어주세요.
@@ -27,6 +29,18 @@ export const contributorTitles = [
 ] as const;
 
 export type ContributorTitle = { name: string; ja: string; en: string; className: string };
+
+const supporterTitle: ContributorTitle = {
+  name: "💜 후원자",
+  ja: "💜 サポーター",
+  en: "💜 Supporter",
+  className: "border border-blush-400 bg-blush-100 text-ink",
+};
+
+/** 운영자가 등록한 회원 ID로만 부여하며, 닉네임 변경·동명이인과 무관합니다. */
+export function supporterTitleFor(userId: string | null | undefined): ContributorTitle | undefined {
+  return userId && supporters.some((s) => s.userId === userId) ? supporterTitle : undefined;
+}
 
 export function contributorTitleFor(rank: number | null | undefined, count: number | null | undefined): ContributorTitle | undefined {
   if (!count) return undefined;

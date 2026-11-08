@@ -112,6 +112,7 @@ export type VoteStatus = "upcoming" | "ongoing" | "ended";
 /* ───────── 2단계: Supabase 테이블 (supabase/migrations/0001_init.sql) ───────── */
 
 export type Author = {
+  id?: string;
   nickname: string;
   /** supabase/migrations/0003 실행 전에는 없을 수 있음 */
   collected_count?: number;
