@@ -1,0 +1,76 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+Unofficial RESCENE (리센느) fan site at https://www.rescene-fans.site (`SITE_URL` in `src/lib/site-url.ts`). It is not affiliated with the agency. Code comments, commit messages and UI copy are in Korean. Every user-facing string exists in ko / ja / en.
+
+## Commands
+
+```bash
+npm run dev            # dev server, http://localhost:3000
+npm run build          # production build (also type-checks)
+npm start              # serve the build (PORT=3311 npm start to pick a port)
+npm run lint           # eslint (flat config, eslint-config-next)
+npx tsc --noEmit -p .  # type-check only, much faster than a build
+npx eslint <file>      # lint one file
+```
+
+There is no test suite. Verify changes with `tsc`, `eslint` and `npm run build`. For UI changes, run the build and take a Playwright screenshot. Playwright is preinstalled in the cloud container; mock the `**/rest/v1/rpc/**` requests when you don't want to hit the real DB.
+
+Stack: Next.js 15 App Router, React 19, Tailwind v4, Supabase, Vercel. Vercel deploys `main` automatically on merge. The region is `hnd1`, and the crons are in `vercel.json`.
+
+## Architecture
+
+### Two kinds of content
+- **Editorial data lives in code** under `src/data/*.ts`: comeback, songs, votes, schedule, members, news banner, balance-game questions, quick poll, pokedex set descriptions, supporters, titles. Editing these files and deploying is how site content changes. `README.md` has a table of what each file holds.
+  - Dates are always written as `"YYYY-MM-DDTHH:mm:ss+09:00"`.
+  - "Today" logic (daily votes, balance game, attendance) is computed in KST with `Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" })`.
+  - Items expire on their own through `until` or end dates. Don't delete them by hand.
+- **Community data lives in Supabase**: profiles, posts, comments, photocard catalog and collections, notifications, quiz, attendance and EXP, push subscriptions, balance comments, and more. Read it through `src/lib/*.ts` helpers, e.g. `community.ts`.
+
+### Supabase
+- Three clients:
+  - `src/lib/supabase/server.ts`: cookie session for server components and actions. `getCurrentUser()` returns `isAdmin`, ban info and more.
+  - `client.ts`: the browser client.
+  - `public.ts`: cookieless, for statically cached pages such as the home page.
+- `src/middleware.ts` refreshes the session only on the routes listed in its matcher.
+- **Schema changes are numbered SQL files** in `supabase/migrations/NNNN_name.sql`. Each must be idempotent: `if not exists`, `create or replace`, `drop policy if exists`. Each starts with a Korean header comment. Number new files sequentially.
+  - Production is changed only by running that file. Test it first inside `begin; … rollback`.
+  - Deploy order: apply the migration **before** merging code that reads new columns, or pages that select the column will error.
+- Security model:
+  - RLS is on everywhere.
+  - Writes that need validation go through `security definer` RPCs with `set search_path = ''`. They check `public.is_admin()`, `public.is_banned()` and rate limits, then `revoke ... from public, anon` and `grant` to the needed roles.
+  - New tables get Supabase default grants. Revoke what isn't needed.
+- `profiles` has **column-level select grants**. Always select `PROFILE_COLUMNS` from `src/lib/profile-columns.ts`. `select("*")` on profiles fails because ban fields are hidden. A new public profile column needs a `grant select (col)` and an addition to `PROFILE_COLUMNS`.
+- EXP is awarded only through `public.add_exp(user, kind, amount, ref, day)`. It is idempotent on `(kind, ref)` and limited by the `exp_events_kind_check` constraint. Adding a kind means updating that constraint.
+- Storage buckets are named in `src/lib/supabase/env.ts`:
+  - `pc-catalog` (public catalog images)
+  - `pc-proofs` (private proof photos)
+  - `post-images`, `post-videos`
+
+### i18n
+- The locale comes from the `lang` cookie (`src/i18n/config.ts`).
+- Messages are split by screen area in `src/i18n/messages/*.ts`. Each file exports `{ ko, ja, en }`, typed as `typeof ko`, so a missing key fails type-checking. All files are spread into one dictionary in `messages/index.ts`, so register new files there.
+- Server components use `await getI18n()` → `{ m, locale }`. Client components use `useI18n()`. Interpolation uses `fmt(str, { n })` from `@/i18n/config`.
+- Admin-only screens (`/admin`) are Korean-only.
+
+### Notable cross-cutting pieces
+- **Push notifications**
+  - Pieces: `src/lib/push.ts` (web-push and a service-role client), `public/sw.js` and `PushToggle`.
+  - `/api/cron/vote-reminder` runs morning (`?slot=morning`) and evening, authenticated with `CRON_SECRET`.
+  - `/api/push/notify` is called by a pg_net trigger on `notifications` insert (migration 0040). It sends each notification once, only if it is less than 10 minutes old.
+  - Required env vars: `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `CRON_SECRET`.
+- **Board** (`/board`, labeled "갤러리" in the UI)
+  - Notices are posts with `is_notice = true`. Only admins can set it; a trigger enforces this.
+  - Categories live in `src/data/board-categories.ts`.
+  - Titles are auto-translated (`src/lib/translate.ts`).
+- **Nickname rendering** goes through `components/Nickname.tsx`, which shows the admin badge, titles from `profile-titles`/`titles.ts` (including 💎 supporter from `data/supporters.ts`), and the country flag.
+- **Anonymous one-tap votes**: the home balance game uses `cast_quick_vote` / `quick_poll_results` (migration 0017), keyed by question id with a per-browser voter UUID (`lib/poll-voter.ts`). Balance-game question order equals date order from `BALANCE_START`. Insert at the right position and never change an existing `id`.
+- **Per-browser state** (read posts, new-post badge, poll choices, prompts) uses `localStorage`. Every access is wrapped in try/catch.
+
+## Content rules
+
+- **Numbers:** don't present unverified numbers or records as fact. Keep the wording of a record as its source states it, e.g. a "girl group" record is not an "idol" record.
+- **Lyrics:** never add full song lyrics. Fanchant pages carry only the chant calls with short cues.
+- **Images:** no copyrighted photos uploaded without permission. Pokedex images are member uploads with consent.
+- **Privacy:** when a feature stores new user data, update `src/app/privacy/page.tsx` in the same change.
