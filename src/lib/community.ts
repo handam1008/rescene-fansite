@@ -8,14 +8,19 @@ import { PROOF_BUCKET } from "@/lib/supabase/env";
 import { createPublicClient } from "@/lib/supabase/public";
 import { createClient } from "@/lib/supabase/server";
 import { PROFILE_COLUMNS } from "@/lib/profile-columns";
+import { dateFormatter } from "@/lib/date-formatter";
 import type { CatalogCard, CollectionEntry, Post, PostComment, PostSummary } from "@/types";
 
 export const POSTS_PER_PAGE = 20;
 
 export type BoardTab = "all" | "best";
 
-// 글은 "*" 로 읽음: 새 컬럼(조회수·사진·멤버·칭호)용 SQL이 아직 실행 전이어도 게시판이 깨지지 않게. 글쓴이는 공개 칸만 (0018)
-const POST_SUMMARY_COLUMNS = `*, profiles(${PROFILE_COLUMNS}), comments(count)`;
+// 목록에서는 본문·신고 상세를 읽지 않음. 글쓴이는 공개 칸만 (0018).
+const POST_SUMMARY_COLUMNS = `id, title, created_at, view_count, image_paths, category, video_path, embed_url, member, like_count, hidden_at, profiles(${PROFILE_COLUMNS}), comments(count)`;
+const POPULAR_POST_COLUMNS = `id, title, created_at, view_count, profiles(${PROFILE_COLUMNS}), comments(count)`;
+// 컬럼 추가 SQL 실행 전의 DB에서도 기존 목록을 유지하기 위한 예외 경로.
+const LEGACY_POST_COLUMNS = `*, profiles(${PROFILE_COLUMNS}), comments(count)`;
+const missingColumn = (error: { code?: string } | null) => error?.code === "42703" || error?.code === "PGRST204";
 
 export { catalogImageUrl, postImageUrl, postVideoUrl } from "@/lib/storage-url";
 
@@ -37,10 +42,11 @@ export async function getPosts(page: number, tab: BoardTab = "all", member?: str
   const supabase = await createClient();
   const from = (page - 1) * POSTS_PER_PAGE;
   const pinNotices = tab === "all" && !search && !category;
+  let columns = POST_SUMMARY_COLUMNS;
   const run = (byViews: boolean) => {
     let query = pinNotices
-      ? supabase.from("posts").select(POST_SUMMARY_COLUMNS, { count: "exact" }).eq("is_notice", false)
-      : supabase.from("posts").select(POST_SUMMARY_COLUMNS, { count: "exact" });
+      ? supabase.from("posts").select(columns, { count: "exact" }).eq("is_notice", false)
+      : supabase.from("posts").select(columns, { count: "exact" });
     if (member) query = query.eq("member", member);
     if (category) query = query.eq("category", category);
     if (search) query = query.or(`title.ilike.*${search}*,content.ilike.*${search}*`);
@@ -49,15 +55,18 @@ export async function getPosts(page: number, tab: BoardTab = "all", member?: str
   };
 
   let result = await run(tab === "best");
-  // 조회수 컬럼(0002 SQL)이 아직 없으면 최신순으로 대신 보여줌
-  if (result.error && tab === "best") result = await run(false);
+  // 컬럼 추가 SQL 전에는 종전 조회로, 조회수 정렬 오류는 최신순으로 대신 표시.
+  if (missingColumn(result.error)) {
+    columns = LEGACY_POST_COLUMNS;
+    result = await run(false);
+  } else if (result.error && tab === "best") result = await run(false);
   // 멤버 칸(0003 SQL)이 아직 없으면 멤버 게시판은 빈 목록으로
   if (result.error && member) return { posts: [] as PostSummary[], total: 0, notices: [] as PostSummary[] };
   if (result.error) throw new Error(result.error.message);
 
   let notices: PostSummary[] = [];
   if (pinNotices) {
-    let nq = supabase.from("posts").select(POST_SUMMARY_COLUMNS).eq("is_notice", true);
+    let nq = supabase.from("posts").select(columns).eq("is_notice", true);
     if (member) nq = nq.eq("member", member);
     const { data } = await nq.order("created_at", { ascending: false }).limit(MAX_NOTICES);
     notices = (data ?? []) as unknown as PostSummary[];
@@ -76,9 +85,10 @@ const getPopularPostsCached = unstable_cache(async (limit: number, day: string):
     const start = new Date(`${day}T00:00:00+09:00`);
     const end = new Date(start.getTime() + 24 * 60 * 60 * 1000);
     let byViews = true;
+    let columns = POPULAR_POST_COLUMNS;
     const base = () => {
       // 공지 글은 인기글에 올리지 않음
-      let query = supabase.from("posts").select(POST_SUMMARY_COLUMNS).eq("is_notice", false)
+      let query = supabase.from("posts").select(columns).eq("is_notice", false)
         .gte("created_at", start.toISOString()).lt("created_at", end.toISOString());
       if (byViews) query = query.order("view_count", { ascending: false });
       return query.order("created_at", { ascending: false }).limit(limit);
@@ -88,6 +98,7 @@ const getPopularPostsCached = unstable_cache(async (limit: number, day: string):
     if (recent.error) {
       // 조회수 컬럼(0002 SQL)이 아직 없으면 최신순으로 대신 보여줌
       byViews = false;
+      if (missingColumn(recent.error)) columns = LEGACY_POST_COLUMNS;
       recent = await base();
     }
     if (recent.error) throw recent.error;
@@ -95,10 +106,10 @@ const getPopularPostsCached = unstable_cache(async (limit: number, day: string):
   } catch {
     return [];
   }
-}, ["public-today-popular-posts-v2"], { revalidate: 120 });
+}, ["public-today-popular-posts-v3"], { revalidate: 120 });
 export const getPopularPosts = cache((limit = 5) => {
   // 날짜도 캐시 키에 포함해서 한국 시간 자정 이후 전날 결과를 재사용하지 않음.
-  const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
+  const day = dateFormatter("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
   return getPopularPostsCached(limit, day);
 });
 
@@ -238,22 +249,23 @@ export const getContributorRanking = unstable_cache(async (limit = 10): Promise<
 export const getPokedexNews = unstable_cache(async (limit = 5) => {
   try {
     const supabase = createPublicClient();
-    const [all, recent] = await Promise.all([
-      supabase.from("photocard_catalog").select("image_path"),
+    const [all, filled, recent] = await Promise.all([
+      supabase.from("photocard_catalog").select("id", { count: "exact", head: true }),
+      supabase.from("photocard_catalog").select("id", { count: "exact", head: true }).not("image_path", "is", null).neq("image_path", ""),
       supabase.from("photocard_catalog").select("*").not("filled_at", "is", null).order("filled_at", { ascending: false }).limit(limit),
     ]);
-    if (all.error) return null;
+    if (all.error || filled.error) return null;
     const cards = (recent.data ?? []) as CatalogCard[];
     const names = await getNicknames(cards.map((c) => c.first_contributor));
     return {
-      total: all.data.length,
-      filled: all.data.filter((c) => c.image_path).length,
+      total: all.count ?? 0,
+      filled: filled.count ?? 0,
       recent: cards.map((card) => ({ card, nickname: card.first_contributor ? names.get(card.first_contributor) : undefined })),
     };
   } catch {
     return null;
   }
- }, ["public-pokedex-news-v1"], { revalidate: 60 });
+ }, ["public-pokedex-news-v2"], { revalidate: 60 });
 
 /** 로그인한 사람의 인증 기록 (보안 규칙상 본인 것만 읽힘). card_id → 기록 */
 export async function getMyCollections(userId: string | undefined) {

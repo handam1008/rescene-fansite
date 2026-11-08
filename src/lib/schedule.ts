@@ -1,3 +1,4 @@
+import { dateFormatter } from "@/lib/date-formatter";
 /**
  * 일정 조회. data/schedule.ts 의 일정에 멤버 생일과 곡 발매일(data/songs.ts)을 더해 날짜순으로 돌려줍니다.
  * 나중에 Supabase로 옮길 때 이 파일 안쪽만 바꾸면 됩니다.
@@ -12,7 +13,7 @@ const DAY = 24 * 60 * 60 * 1000;
 
 /** 한국 시간 기준 날짜 "YYYY-MM-DD" */
 export function kstDateKey(iso: string | Date) {
-  return new Date(iso).toLocaleDateString("en-CA", { timeZone: "Asia/Seoul" });
+  return dateFormatter("en-CA", { timeZone: "Asia/Seoul" }).format(new Date(iso));
 }
 
 /** 주어진 해들의 멤버 생일 일정 */

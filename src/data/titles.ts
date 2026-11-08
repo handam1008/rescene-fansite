@@ -31,10 +31,10 @@ export const contributorTitles = [
 export type ContributorTitle = { name: string; ja: string; en: string; className: string };
 
 const supporterTitle: ContributorTitle = {
-  name: "💜 후원자",
-  ja: "💜 サポーター",
-  en: "💜 Supporter",
-  className: "border border-blush-400 bg-blush-100 text-ink",
+  name: "💎 후원자",
+  ja: "💎 サポーター",
+  en: "💎 Supporter",
+  className: "border border-sky-300 bg-sky-dream-100 text-sky-700",
 };
 
 /** 운영자가 등록한 회원 ID로만 부여하며, 닉네임 변경·동명이인과 무관합니다. */
