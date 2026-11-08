@@ -21,6 +21,10 @@ const verifiedMembers = ["woni", "liv", "minami", "may", "zena"] as const;
 
 // 공식 공지·구성표에서 멤버별 구성을 확인한 5장 단위 목록입니다.
 const verifiedMemberSets: Omit<CatalogAddition, "member">[] = [
+  // 포토북은 Ver.1·Ver.2 각각 10종(멤버별 2장), 총 20종. 기존 #1·#2의 ID·사진은 유지.
+  // 기존 포토북 sort 0~9 다음, PLVE sort 10~19 앞에 표시하며 #번호는 도감 구분용.
+  { source: "앨범", album: "SCENEDROME", label: "포토북 · 포토카드 #3", sort: 9, source_url: "https://www.makestar.com/product/1616" },
+  { source: "앨범", album: "SCENEDROME", label: "포토북 · 포토카드 #4", sort: 9, source_url: "https://www.makestar.com/product/1616" },
   {"source": "할리스", "album": "할리스몰 오픈 기념 증정", "label": "할리스몰 구매 특전 포토카드", "sort": 0, "source_url": "https://hollysmall.co.kr/photocard"},
   {"source": "그레인온", "album": "그레인온 리센느 에디션", "label": "네이버 구매 특전 포토카드 1", "sort": 0, "source_url": "https://www.instagram.com/p/Dd7rdvADzNe/"},
   {"source": "그레인온", "album": "그레인온 리센느 에디션", "label": "네이버 구매 특전 포토카드 2", "sort": 5, "source_url": "https://www.instagram.com/p/Dd7rdvADzNe/"},

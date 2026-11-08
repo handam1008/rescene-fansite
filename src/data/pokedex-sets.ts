@@ -54,10 +54,19 @@ export const pokedexSets: Record<string, PokedexSet> = {
     link: "https://rescene.fandom.com/wiki/Re:Scene",
   },
   SCENEDROME: {
-    i18n: { ja: {"how": "1stミニアルバム・2024.08.27・フォトブック Ver.1／Ver.2（トレカ10種からランダム2枚）、PLVE Ver.1／Ver.2（トレカ各5種からランダム1枚）", "note": "販売店の構成表に基づき、メンバーごとに同じ枚数で分けた推定構成です。追加した店舗・イベント特典は各カードの公式出典リンクをご確認ください。"}, en: {"how": "1st mini album · 2024.08.27 · Photobook Ver.1 / Ver.2 (2 random of 10 photocards), PLVE Ver.1 / Ver.2 (1 random of 5 photocards each)", "note": "Based on retailers' lists, split evenly per member as an estimate. Added retailer/event gifts link to their official sources on each card."} },
-    how: "미니 1집 · 2024.08.27 · 포토북 Ver.1·Ver.2(포토카드 10종 중 랜덤 2장), PLVE Ver.1·Ver.2(버전별 포토카드 5종 중 랜덤 1장)",
-    note: "판매처 구성표 기준으로 멤버별 같은 장수로 나눈 추정 구성이에요. 추가한 판매처·이벤트 특전은 카드별 공식 출처 링크에서 확인할 수 있어요.",
-    link: "https://www.allkpopmag.com/products/rescene-mini-album-1-scenedrome-random-version",
+    how: "미니 1집 · 2024.08.27 · 포토북 Ver.1·Ver.2(각 버전 10종 중 랜덤 2장 · 총 20종), PLVE Ver.1·Ver.2(버전별 5종 중 랜덤 1장)",
+    note: "포토북은 멤버별 4종이며 #1~#4는 공식 번호가 아닌 도감 구분용이에요. 기존 사진·카드 번호는 유지하고 누락된 #3·#4 자리를 추가해요. 추가한 판매처·이벤트 특전은 카드별 출처 링크에서 확인할 수 있어요.",
+    link: "https://www.makestar.com/product/1616",
+    i18n: {
+      ja: {
+        how: "1stミニアルバム・2024.08.27・フォトブックVer.1／Ver.2（各10種からランダム2枚・計20種）、PLVE Ver.1／Ver.2（各5種からランダム1枚）",
+        note: "フォトブックは各メンバー4種。#1〜#4は公式番号ではなく図鑑用の識別です。既存の写真・カードIDを維持し、不足していた#3・#4の枠を追加します。店舗・イベント特典は各カードの出典リンクをご確認ください。",
+      },
+      en: {
+        how: "1st mini album · 2024.08.27 · Photobook Ver.1 / Ver.2 (2 random of 10 per version · 20 total), PLVE Ver.1 / Ver.2 (1 random of 5 per version)",
+        note: "Four photobook cards per member. #1–#4 are catalog labels, not official numbers. Existing photos and card IDs stay in place; missing #3/#4 slots are added. Retailer/event gifts have source links on each card.",
+      },
+    },
   },
   "Glow Up": {
     i18n: { ja: {"how": "2ndミニアルバム・2025.02.05・WE／ME（フォトブック、トレカ・両面トレカ・ユニットトレカ各5種からランダム1枚）、QR WE／ME（トレカ5種から1枚＋セルカ10種からランダム2枚＋ユニット・団体トレカ）", "note": "販売店の構成表に基づき、メンバーごとに同じ枚数で分けた推定構成です。ユニット・団体トレカはメンバーの組み合わせが未確認のため「グループ」に入れています。追加した店舗・イベント特典は各カードの公式出典リンクをご確認ください。"}, en: {"how": "2nd mini album · 2025.02.05 · WE / ME (photobook, 1 random each of 5 photocards, 5 double-sided photocards and 5 unit photocards), QR WE / ME (1 of 5 photocards + 2 random of 10 selfies + unit and group photocards)", "note": "Based on retailers' lists, split evenly per member as an estimate. Unit and group photocards are listed under Group since the member pairings aren't confirmed. Added retailer/event gifts link to their official sources on each card."} },
