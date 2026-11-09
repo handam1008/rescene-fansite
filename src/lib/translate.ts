@@ -42,6 +42,28 @@ async function callDeepL(text: string, locale: Locale): Promise<string> {
 }
 
 /**
+ * 이번 달 DeepL 사용량 (관리자 화면용). 키가 없거나 실패하면 null.
+ * Free 플랜은 한 달 50만 자까지
+ */
+export async function getTranslationUsage(): Promise<{ used: number; limit: number } | null> {
+  if (!isTranslationEnabled) return null;
+  const host = API_KEY.endsWith(":fx") ? "https://api-free.deepl.com" : "https://api.deepl.com";
+  try {
+    const res = await fetch(`${host}/v2/usage`, {
+      headers: { Authorization: `DeepL-Auth-Key ${API_KEY}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { character_count?: number; character_limit?: number };
+    if (typeof data.character_count !== "number" || typeof data.character_limit !== "number") return null;
+    return { used: data.character_count, limit: data.character_limit };
+  } catch {
+    return null;
+  }
+}
+
+/**
  * DeepL 이 그룹·팬덤 이름을 소리 나는 대로 옮기지 않게 (리센느 → "Lisenne" 같은 오역) 공식 영문 이름으로 바꿔서 보냄.
  * 다른 낱말에 섞일 일이 없는 이름만. 멤버 이름(메이·리브 등)은 "메이크업"처럼 다른 말에 들어 있어서 건드리지 않음
  */

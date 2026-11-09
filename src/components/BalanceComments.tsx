@@ -7,6 +7,8 @@ import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/config";
 import { countryName, flagOf } from "@/lib/countries";
 import { createClient } from "@/lib/supabase/client";
+import { needsTranslation } from "@/lib/translate-detect";
+import TranslateButton from "./TranslateButton";
 
 type Comment = {
   id: number;
@@ -135,6 +137,7 @@ export default function BalanceComments({ question, mine }: { question: BalanceQ
                   )}
                 </p>
                 <p className="mt-0.5 break-words whitespace-pre-wrap">{c.content}</p>
+                {needsTranslation(c.content, locale) && <TranslateButton kind="balance" id={c.id} />}
               </div>
               {me && (me.id === c.user_id || me.admin) && (
                 <button type="button" onClick={() => remove(c.id)} className="shrink-0 text-xs text-ink-soft hover:text-ink">

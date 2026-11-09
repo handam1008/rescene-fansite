@@ -8,7 +8,7 @@ import { useI18n } from "@/i18n/client";
  * 글·댓글 아래 "日本語に翻訳" 버튼. 누르면 번역을 아래에 보여주고, 다시 누르면 접음.
  * 한 번 받은 번역은 기억해서 다시 펼칠 때 서버에 또 묻지 않음
  */
-export default function TranslateButton({ kind, id }: { kind: "post" | "comment"; id: number }) {
+export default function TranslateButton({ kind, id }: { kind: "post" | "comment" | "balance"; id: number }) {
   const { m } = useI18n();
   const [result, setResult] = useState<TranslateResult | null>(null);
   const [open, setOpen] = useState(false);
