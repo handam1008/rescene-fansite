@@ -83,7 +83,7 @@ export default async function RootLayout({
           <TopBar />
           <Header />
           {/* 넓은 PC 화면: 왼쪽 인기글 | 본문 | 오른쪽 다가오는 일정 */}
-          <div className="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 sm:pt-10 wide:grid wide:max-w-[1600px] wide:grid-cols-[304px_minmax(0,1fr)_224px] wide:items-start wide:gap-6">
+          <div className="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 sm:pt-10 wide:grid wide:max-w-[1600px] wide:grid-cols-[256px_minmax(0,1fr)_208px] wide:items-start wide:gap-5 min-[1400px]:grid-cols-[304px_minmax(0,1fr)_224px] min-[1400px]:gap-6">
             <LeftRail />
             <main className="min-w-0">{children}</main>
             <RightRail />
