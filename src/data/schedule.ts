@@ -384,10 +384,10 @@ export const schedule: ScheduleEvent[] = [
   {
     id: "2026-12-24-sbs-gayo",
     date: "2026-12-24T00:00:00+09:00",
-    endDate: "2026-12-25T23:59:00+09:00",
     allDay: true,
-    title: "SBS 가요대전 (양일)",
-    i18n: { ja: "SBS歌謡大戦（両日）", en: "SBS Gayo Daejeon (both days)" },
+    // 11/9 공개된 최종 라인업: 리센느는 DAY 1(12/24) 출연
+    title: "2026 SBS 가요대전 1일 차 출연",
+    i18n: { ja: "2026 SBS歌謡大戦 1日目 出演", en: "2026 SBS Gayo Daejeon · Day 1" },
     type: "event",
     place: "킨텍스",
     link: "https://gall.dcinside.com/mgallery/board/view/?id=rescene1&no=781241",
