@@ -28,6 +28,7 @@ import { countryName, flagOf } from "@/lib/countries";
 import { formatFullDateTime } from "@/lib/format";
 import { inquiryStatus, type Inquiry } from "@/lib/inquiries";
 import { CATALOG_FOLDER } from "@/lib/image";
+import { getTranslationUsage } from "@/lib/translate";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
 import {
@@ -176,6 +177,7 @@ async function StatsSection() {
       <MemberVisitsSection />
       <CountrySection />
       <StorageSection />
+      <TranslationUsageSection />
       <PushSection />
       <QuizSection />
     </div>
@@ -317,6 +319,31 @@ function bytesText(n: number) {
   if (n >= 1024 ** 3) return `${(n / 1024 ** 3).toFixed(2)}GB`;
   if (n >= 1024 ** 2) return `${(n / 1024 ** 2).toFixed(1)}MB`;
   return `${Math.round(n / 1024)}KB`;
+}
+
+/** 🌐 번역(DeepL) 이번 달 사용량 */
+async function TranslationUsageSection() {
+  const usage = await getTranslationUsage();
+  if (!usage) return null;
+  const pct = usage.limit ? Math.min(100, (usage.used / usage.limit) * 100) : 0;
+  return (
+    <section className="space-y-3">
+      <h2 className={sectionTitle}>🌐 번역 사용량 (이번 달)</h2>
+      <div className="card p-4 text-sm">
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="font-bold">
+            {usage.used.toLocaleString("ko-KR")}자{" "}
+            <span className="font-normal text-ink-soft">/ {usage.limit.toLocaleString("ko-KR")}자</span>
+          </span>
+          <span className={`font-extrabold tabular-nums ${pct >= 80 ? "text-red-600" : "text-lilac-700"}`}>{pct.toFixed(1)}%</span>
+        </div>
+        <div className="mt-2 h-2.5 bg-lilac-100" aria-hidden>
+          <div className={`h-full ${pct >= 80 ? "bg-red-500" : "bg-lilac-500"}`} style={{ width: `${pct}%` }} />
+        </div>
+        <p className="mt-2 text-xs text-ink-soft">한도를 다 쓰면 다음 달 초기화 전까지 번역 버튼이 &quot;한도 초과&quot;로 나와요. 같은 문장은 한 번만 번역해요.</p>
+      </div>
+    </section>
+  );
 }
 
 async function StorageSection() {
