@@ -16,6 +16,23 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    // 이투데이 보도(한터차트 11/8 기준 462,605장). 초동 집계는 11/9까지라 "집계 중"으로 표시
+    id: "pulse-first-week-46",
+    emoji: "💿",
+    text: {
+      ko: "리센느 'PULSE' 초동 46만 장 돌파! 자체 최고 기록 🎉",
+      ja: "RESCENE『PULSE』初動46万枚突破！自己最高記録 🎉",
+      en: "RESCENE 'PULSE' tops 460K first-week sales — a new career high! 🎉",
+    },
+    note: {
+      ko: "한터차트 11/8 기준 462,605장 · 초동 집계는 11/9까지 (집계 중)",
+      ja: "Hanteoチャート 11/8基準 462,605枚・初動集計は11/9まで（集計中）",
+      en: "Hanteo Chart, 462,605 copies as of Nov 8 · First-week count runs through Nov 9 (still counting)",
+    },
+    href: "/guide",
+    until: "2026-11-16T00:00:00+09:00",
+  },
+  {
     id: "2026-11-06-service-recovery",
     emoji: "📢",
     text: {
