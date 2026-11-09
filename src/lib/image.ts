@@ -36,6 +36,15 @@ export async function shrinkImage(file: File, maxSize = 1600, quality = 0.85): P
   return new File([blob], name, { type: "image/jpeg" });
 }
 
+/**
+ * 저장소 사진·영상의 브라우저 캐시 기간(초). 파일 이름이 매번 새로 만들어져 같은 주소의 내용이 바뀌지 않으므로
+ * 1년 동안 다시 받지 않게 합니다. (Supabase 무료 전송량 절약)
+ */
+export const LONG_CACHE = "31536000";
+
+/** 도감 이미지 폴더. 1년 캐시·작은 크기로 올린 사진은 이 폴더에 둡니다 (예전 "cards/" 사진은 관리자 화면에서 최적화). */
+export const CATALOG_FOLDER = "c";
+
 /** 인증 사진의 공개용(작게 줄인) 사본 경로: "<폴더>/<랜덤>-share.jpg" */
 export function sharePath(photoPath: string) {
   return photoPath.replace(/\.[^./]+$/, "-share.jpg");

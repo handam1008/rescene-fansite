@@ -9,7 +9,7 @@ import { members, nameOf } from "@/data/members";
 import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/config";
 import { parseEmbed } from "@/lib/embed";
-import { shrinkImage, storagePath } from "@/lib/image";
+import { LONG_CACHE, shrinkImage, storagePath } from "@/lib/image";
 import { createClient } from "@/lib/supabase/client";
 import { POST_IMAGE_BUCKET, POST_VIDEO_BUCKET } from "@/lib/supabase/env";
 import { postImageUrl, postVideoUrl } from "@/lib/storage-url";
@@ -127,7 +127,7 @@ export function PostForm({
       const path = storagePath(userId, file);
       const { error: uploadError } = await supabase.storage
         .from(POST_IMAGE_BUCKET)
-        .upload(path, file, { contentType: file.type });
+        .upload(path, file, { contentType: file.type, cacheControl: LONG_CACHE });
       if (uploadError) {
         if (uploaded.length) await supabase.storage.from(POST_IMAGE_BUCKET).remove(uploaded);
         setPending(false);
@@ -140,7 +140,7 @@ export function PostForm({
     let videoPath: string | null = keptVideo;
     if (video) {
       const path = storagePath(userId, video);
-      const { error: videoError } = await supabase.storage.from(POST_VIDEO_BUCKET).upload(path, video, { contentType: video.type });
+      const { error: videoError } = await supabase.storage.from(POST_VIDEO_BUCKET).upload(path, video, { contentType: video.type, cacheControl: LONG_CACHE });
       if (videoError) {
         if (uploaded.length) await supabase.storage.from(POST_IMAGE_BUCKET).remove(uploaded);
         setPending(false);
