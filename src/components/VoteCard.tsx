@@ -38,7 +38,7 @@ export default async function VoteCard({ vote: raw }: { vote: VoteWithStatus }) 
 
       <p className="mt-3 bg-lilac-50 px-3 py-2 text-sm">
         <span className="font-semibold">{m.vote.period} </span>
-        {formatDateTime(vote.startDate, locale)} ~ {formatDateTime(vote.endDate, locale)}
+        {vote.startUnknown ? "" : `${formatDateTime(vote.startDate, locale)} `}~ {formatDateTime(vote.endDate, locale)}
       </p>
 
       {vote.steps.length > 0 && (

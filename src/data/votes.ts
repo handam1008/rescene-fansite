@@ -6,6 +6,66 @@ import type { Vote } from "@/types";
  * 2026-10-26 기준 리센느 공식 X·MAMA 공식 X·언론 보도로 채웠습니다.
  */
 export const votes: Vote[] = [
+  // ── 'With' 음악방송 사전투표 (리센느 음원총공팀 @ResceneStream 통합 공지, 2026-11-09 기준) ──
+  {
+    id: "musicbank-prevote-with",
+    i18n: {
+      ja: { awardName: "ミュージックバンク 事前投票", category: "'With' 1位候補", steps: ["Coogoongアプリをインストールしてログインします。", "無料のコインをできるだけ集めておきます。", "投票が始まってもすぐには投票せず、総攻撃チームのお知らせがあるまで待ちます。", "お知らせが出たら、指示どおりの時間にRESCENEへ投票します。"], note: "無制限投票ですが、1回500票まで・次の投票まで10分のクールタイムがあります。そのため締切直前にまとめて投票するのが難しく、総攻撃チームは複数アカウントに分けてチャージしておくことを勧めています。有料チャージはストア → パッケージタブの月間パッケージ（月1回限定）が一番お得です。", alert: "予測2位です！投票が開いてもすぐ投票せず、総攻撃チームのお知らせまで待ってください。事前投票は1位2000点、それ以下は比率で点数が付くので、1位を狙うには事前投票に集中する必要があります。" },
+      en: { awardName: "Music Bank pre-vote", category: "'With' for No.1", steps: ["Install the Coogoong app and log in.", "Collect as many free coins as you can.", "Don't vote as soon as voting opens — wait for the streaming team's notice.", "When the notice comes, vote for RESCENE at the time it says."], note: "Voting is unlimited, but each vote is capped at 500 with a 10-minute cooldown, so it's hard to pour in votes right before the deadline. The streaming team suggests spreading your charges across multiple accounts. For paid charges, the monthly package (once a month) under Store → Package is the cheapest.", alert: "We're predicted 2nd! Don't vote right away when it opens — wait for the streaming team's notice. The No.1 in the pre-vote gets 2,000 points and the rest get points by ratio, so we need to focus on this pre-vote to aim for No.1." },
+    },
+    awardName: "뮤직뱅크 사전투표",
+    category: "'With' 1위 후보",
+    alert: "예측 2위예요! 투표가 열려도 바로 투표하지 말고 총공팀 공지가 있을 때까지 기다려 주세요. 사전투표는 1위 2000점, 그 아래는 비율로 점수를 받아서 1위를 노리려면 사전투표에 화력을 모아야 해요.",
+    startDate: "2026-11-08T15:00:00+09:00",
+    endDate: "2026-11-11T11:00:00+09:00",
+    links: [
+      { label: "쿠궁 (Coogoong)", url: "https://coogoong.com/" },
+      { label: "음원총공팀 X", url: "https://x.com/ResceneStream" },
+    ],
+    steps: [
+      "쿠궁(Coogoong) 앱을 설치하고 로그인해요.",
+      "무료 재화를 최대한 모아 둬요.",
+      "투표가 열려도 바로 투표하지 말고 총공팀 공지가 나올 때까지 기다려요.",
+      "공지가 나오면 안내한 시간에 RESCENE(리센느)에 투표해요.",
+    ],
+    note: "무제한 투표지만 1회 500표 제한, 다음 투표까지 10분 쿨타임이 있어요. 그래서 마감 직전에 몰아서 투표하기 어려워, 총공팀은 여러 계정에 나눠 충전해 두기를 권해요. 유료 충전은 스토어 → 패키지 탭의 월간 패키지(월 1회 한정)가 가장 저렴해요.",
+  },
+  {
+    id: "showchampion-prevote-with",
+    i18n: {
+      ja: { awardName: "SHOW CHAMPION 事前投票", category: "'With'", steps: ["IdolChampアプリでRESCENEに投票します。", "期間のあるチャムシム（タイムチャムシムなど）を中心に使います。"], note: "総攻撃チームによると、音源・音盤・MV再生数などの事前集計点数は十分に確保されていて、無理な課金をしてまで投票1位を取る必要はありません。他の候補との差が開きすぎないようにだけ維持してください。" },
+      en: { awardName: "Show Champion pre-vote", category: "'With'", steps: ["Vote for RESCENE in the IdolChamp app.", "Mainly use time-limited currency such as Time ChamSim."], note: "According to the streaming team, RESCENE already has enough pre-tallied points (streaming, album sales, MV views), so there's no need to spend money to win the vote. Just keep the gap with other candidates from getting too big." },
+    },
+    awardName: "쇼챔피언 사전투표",
+    category: "'With'",
+    startDate: "2026-11-08T00:00:00+09:00",
+    startUnknown: true,
+    endDate: "2026-11-09T14:59:00+09:00",
+    links: [{ label: "아이돌챔프 (IdolChamp)", url: "https://idolchamp.co.kr/" }],
+    steps: [
+      "아이돌챔프(IdolChamp) 앱에서 RESCENE(리센느)에 투표해요.",
+      "타임챔심처럼 기간이 있는 재화를 위주로 써요.",
+    ],
+    note: "총공팀 공지에 따르면 음원·음반·뮤비 조회수 등 사전 집계 점수가 충분히 확보돼 있어서, 무리한 현질로 투표 1위를 할 필요는 없어요. 다른 후보와 격차가 너무 크게 나지 않게만 유지해 주세요.",
+  },
+  {
+    id: "theshow-prevote-with",
+    i18n: {
+      ja: { awardName: "THE SHOW 事前投票", category: "'With'", steps: ["BIGCアプリでRESCENEに投票します。", "すでに持っているコインと無料でもらえるコインだけを使います。"], note: "総攻撃チームによると、音源・音盤・ファンエンゲージメントなどの事前集計点数が十分に確保されているので、今回は無理な課金を控えて最小限の参加だけ維持してください。" },
+      en: { awardName: "THE SHOW pre-vote", category: "'With'", steps: ["Vote for RESCENE in the BIGC app.", "Only use coins you already have and free coins."], note: "According to the streaming team, RESCENE already has enough pre-tallied points (streaming, album sales, fan engagement), so skip paid charges this time and just keep a minimal level of participation." },
+    },
+    awardName: "더쇼 사전투표",
+    category: "'With'",
+    startDate: "2026-11-08T00:00:00+09:00",
+    startUnknown: true,
+    endDate: "2026-11-09T10:00:00+09:00",
+    links: [{ label: "빅크 (BIGC)", url: "https://www.bigc.im/" }],
+    steps: [
+      "빅크(BIGC) 앱에서 RESCENE(리센느)에 투표해요.",
+      "이미 가진 재화와 무료로 얻을 수 있는 재화만 써요.",
+    ],
+    note: "총공팀 공지에 따르면 음원·음반·팬 인게이지먼트 등 사전 집계 점수가 충분히 확보돼 있어서, 이번에는 무리한 현질은 하지 말고 최소한의 참여만 유지해 주세요.",
+  },
   {
     id: "mma2026-top10",
     i18n: { ja: {"awardName": "MMA 2026（メロンミュージックアワード）", "steps": ["Melonアプリをインストールしてログインします。（本人認証済みのアカウントのみ投票可能）", "画面下部または上部のMMAタブに入ります。", "「TOP10投票する」を押します。", "RESCENEを選んで投票します。"], "note": "1人1アカウント。TOP10は音源60%＋審査20%＋投票20%で決まります。"}, en: {"awardName": "MMA 2026 (Melon Music Awards)", "steps": ["Install the Melon app and log in. (Only identity-verified accounts can vote)", "Open the MMA tab at the bottom or top.", "Tap 'Vote TOP10'.", "Choose RESCENE and vote."], "note": "One account per person. TOP10 is decided by streaming 60% + judges 20% + votes 20%."} },
