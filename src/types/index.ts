@@ -84,6 +84,8 @@ export type Vote = SampleFlag & {
   category?: string;
   /** 투표 시작/마감 일시 (ISO 8601) */
   startDate: string;
+  /** 시작 시각을 모르면 true: 기간에 "~ 마감"만 표시 (startDate는 정렬·상태 계산용) */
+  startUnknown?: boolean;
   endDate: string;
   links: VoteLink[];
   /** 투표 방법을 순서대로 */
