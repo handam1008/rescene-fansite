@@ -14,7 +14,7 @@ export const supporters: { name: string; url: string; userId?: string }[] = [
   // 2026-11-02 유튜브 커뮤니티 글
   { name: "리센느 로그", url: "https://www.youtube.com/@RESCENE_log" },
   // 2026-11-03 쇼츠 댓글로 링크 (메일)
-  { name: "리센느닷없이", url: "https://www.youtube.com/channel/UC8e-MnpGsQrWgkGVrZxH8Zg" },
+  { name: "리센느닷없이", url: "https://www.youtube.com/@RESCENE_fan2026" },
   // 2026-11-03
   { name: "리브한입", url: "https://www.youtube.com/@LivBite-RESCENE" },
   // 2026-11-08 사이트 소개 및 운영 후원 (공개 이름: 산기거)
