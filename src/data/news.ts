@@ -16,18 +16,18 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
-    // 초동(11/3~11/9) 50만 장 돌파: 운영자가 공식 발표로 확인 (2026-11-09)
-    id: "pulse-first-week-50",
+    // 초동 최종 602,686장: 팬 계정(onrescene) 집계 이미지 기준 (2026-11-10 01:18 KST)
+    id: "pulse-first-week-60",
     emoji: "💿",
     text: {
-      ko: "리센느 'PULSE' 초동 50만 장 돌파! 하프 밀리언셀러 🎉",
-      ja: "RESCENE『PULSE』初動50万枚突破！ハーフミリオンセラー 🎉",
-      en: "RESCENE 'PULSE' tops 500K first-week sales — half-million seller! 🎉",
+      ko: "리센느 'PULSE' 초동 60만 장 돌파! 🎉",
+      ja: "RESCENE『PULSE』初動60万枚突破！🎉",
+      en: "RESCENE 'PULSE' tops 600K first-week sales! 🎉",
     },
     note: {
-      ko: "초동(11/3~11/9) 공식 집계 기준 · 자체 최고 기록",
-      ja: "初動（11/3〜11/9）公式集計基準・自己最高記録",
-      en: "Official first-week count (Nov 3–9) · New career high",
+      ko: "초동(11/3~11/9) 602,686장 · 11/10 01:18 팬 집계 기준 · 자체 최고 기록",
+      ja: "初動（11/3〜11/9）602,686枚・11/10 01:18 ファン集計基準・自己最高記録",
+      en: "602,686 copies, Nov 3–9 · Fan tally as of Nov 10, 1:18 AM KST · New career high",
     },
     href: "/guide",
     until: "2026-11-16T00:00:00+09:00",

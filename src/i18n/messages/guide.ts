@@ -34,6 +34,7 @@ const ko = {
       "곡 오른쪽 ⋮(더보기)를 누르고 '다운로드'를 눌러요. 곡 상세 화면의 다운로드 버튼도 돼요.",
       "다운로드 이용권이 있으면 바로 받아지고, 없으면 곡 단위로 결제(MP3 구매)해요.",
       "PC는 멜론 웹·멜론 플레이어에서 곡을 체크하고 '다운' 버튼을 눌러요.",
+      "다운로드가 끝나면 받은 파일은 삭제하고 스트리밍으로 들어요. 기기에 파일이 남아 있으면 그 파일이 재생돼서 스밍으로 안 칠 수 있어요.",
     ],
     dlWhyTitle: "다운로드하면 뭐가 좋아요?",
     dlWhy: [
@@ -104,6 +105,7 @@ const ja: GuideMessages = {
       "曲の右の⋮（その他）→「ダウンロード」を押します。曲の詳細画面のダウンロードボタンでもOK。",
       "ダウンロード利用券があればそのまま、なければ曲ごとに購入（MP3購入）します。",
       "PCはMelonウェブ・Melonプレーヤーで曲を選んで「ダウン」を押します。",
+      "ダウンロードが終わったら、そのファイルは削除してストリーミングで聴きます。端末にファイルが残っているとそのファイルが再生され、ストリーミングとして数えられないことがあります。",
     ],
     dlWhyTitle: "ダウンロードすると何がいいの？",
     dlWhy: [
@@ -172,6 +174,7 @@ const en: GuideMessages = {
       "Tap ⋮ (more) next to the song → 'Download'. The download button on the song page works too.",
       "With a download pass it downloads right away; otherwise buy the song (MP3 purchase).",
       "On PC, check the song on the Melon website or Melon Player and press 'Download'.",
+      "After downloading, delete the downloaded file and listen by streaming. If the file stays on your device, it plays instead and may not count as a stream.",
     ],
     dlWhyTitle: "Why download?",
     dlWhy: [
