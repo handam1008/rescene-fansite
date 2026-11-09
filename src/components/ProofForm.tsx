@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/config";
 import { useEffect, useState } from "react";
-import { sharePath, shrinkImage, storagePath } from "@/lib/image";
+import { LONG_CACHE, sharePath, shrinkImage, storagePath } from "@/lib/image";
 import { createClient } from "@/lib/supabase/client";
 import { PROOF_BUCKET } from "@/lib/supabase/env";
 import CardUploadReview, { uploadText, type UploadCard } from "./CardUploadReview";
@@ -65,7 +65,7 @@ export default function ProofForm({
         const small = await shrinkImage(file, 600, 0.8);
         const { error: shareError } = await supabase.storage
           .from(PROOF_BUCKET)
-          .upload(sharePath(path), small, { contentType: "image/jpeg" });
+          .upload(sharePath(path), small, { contentType: "image/jpeg", cacheControl: LONG_CACHE });
         if (shareError) {
           await supabase.storage.from(PROOF_BUCKET).remove([path]);
           return setError(fmt(m.pokedex.errUpload, { msg: shareError.message }));

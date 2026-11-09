@@ -6,6 +6,7 @@ import PushAdmin from "@/components/PushAdmin";
 import CardImage from "@/components/CardImage";
 import CatalogForm from "@/components/CatalogForm";
 import CatalogImageButton from "@/components/CatalogImageButton";
+import CatalogOptimizeButton from "@/components/CatalogOptimizeButton";
 import { missingCatalogCards } from "@/data/catalog-maintenance";
 import { EmptyState, PageHeader, SupabaseNotice, inputClass } from "@/components/ui";
 import { pokedexMemberName, pokedexMembers } from "@/data/members";
@@ -26,6 +27,7 @@ import type { Author, CatalogCard, ReportReason } from "@/types";
 import { countryName, flagOf } from "@/lib/countries";
 import { formatFullDateTime } from "@/lib/format";
 import { inquiryStatus, type Inquiry } from "@/lib/inquiries";
+import { CATALOG_FOLDER } from "@/lib/image";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
 import {
@@ -784,6 +786,8 @@ async function MembersSection({ q, myId, note }: { q: string; myId: string; note
 async function PokedexSection({ move }: { move?: string }) {
   const [pending, catalog] = await Promise.all([getPendingProofs(), getCatalog()]);
   const missingCards = missingCatalogCards(catalog);
+  // 예전 방식(캐시 1시간·큰 사진)으로 저장된 도감 사진 수
+  const unoptimized = catalog.filter((c) => c.image_path && !c.image_path.startsWith(`${CATALOG_FOLDER}/`)).length;
   const proofUrls = await proofImageUrls(pending.map((p) => p.photo_path));
   const albums = [...new Set([...KNOWN_ALBUMS, ...catalog.map((c) => c.album)])];
   const catalogAlbums = [...new Set(catalog.map((c) => c.album))];
@@ -928,6 +932,17 @@ async function PokedexSection({ move }: { move?: string }) {
         <h2 className="mb-3 border-b-2 border-lilac-500 pb-1.5 font-bold">도감에 카드 등록</h2>
         <div className="card p-5">
           <CatalogForm albums={albums} />
+        </div>
+      </section>
+
+      {/* 도감 사진 최적화 (Supabase 전송량 절약) */}
+      <section>
+        <h2 className="mb-3 border-b-2 border-lilac-500 pb-1.5 font-bold">도감 사진 최적화</h2>
+        <div className="card space-y-2 p-5">
+          <p className="text-sm text-ink-soft">
+            예전에 올린 사진을 작게 다시 저장하고, 방문자 브라우저가 1년 동안 다시 받지 않게 합니다. 한 번만 누르면 돼요.
+          </p>
+          <CatalogOptimizeButton remaining={unoptimized} />
         </div>
       </section>
 

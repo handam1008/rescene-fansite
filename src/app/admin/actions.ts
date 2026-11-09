@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { sharePath } from "@/lib/image";
+import { CATALOG_FOLDER, sharePath } from "@/lib/image";
 import { CATALOG_BUCKET, POST_IMAGE_BUCKET, POST_VIDEO_BUCKET, PROOF_BUCKET } from "@/lib/supabase/env";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
 import { missingCatalogCards } from "@/data/catalog-maintenance";
@@ -76,7 +76,7 @@ export async function approveProof(formData: FormData) {
     const replace = formData.get("useAsImage") === "1";
     if (card && (!card.image_path || replace)) {
       // 공개 동의 때 함께 올린 작은 사본을 씀 (원본 화질은 공개하지 않음)
-      const dest = `cards/${crypto.randomUUID()}.jpg`;
+      const dest = `${CATALOG_FOLDER}/${crypto.randomUUID()}.jpg`;
       const { error } = await supabase.storage
         .from(PROOF_BUCKET)
         .copy(sharePath(entry.photo_path), dest, { destinationBucket: CATALOG_BUCKET });

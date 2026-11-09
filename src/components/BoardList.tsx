@@ -5,7 +5,7 @@ import { getMember, nameOf } from "@/data/members";
 import { fmt, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
 import { getI18n } from "@/i18n/server";
-import { POSTS_PER_PAGE, postImageUrl, postVideoUrl, type BoardTab } from "@/lib/community";
+import { POSTS_PER_PAGE, postImageUrl, type BoardTab } from "@/lib/community";
 import { parseEmbed } from "@/lib/embed";
 import { formatBoardDate } from "@/lib/format";
 import { translateTitles } from "@/lib/translate";
@@ -101,7 +101,10 @@ function GalleryGrid({ posts, m, titles }: { posts: PostSummary[]; m: Messages; 
                   // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage 이미지
                   <img src={postImageUrl(image)} alt="" loading="lazy" className="h-full w-full object-cover transition group-hover:scale-105" />
                 ) : post.video_path ? (
-                  <video src={`${postVideoUrl(post.video_path)}#t=0.1`} muted playsInline preload="metadata" className="h-full w-full object-cover" />
+                  // 목록에서는 영상을 받지 않음 (미리보기만 해도 영상 일부를 내려받아 전송량이 큼)
+                  <span className="flex h-full items-center justify-center bg-ink text-4xl text-white" aria-hidden>
+                    ▶
+                  </span>
                 ) : embed?.kind === "youtube" ? (
                   // eslint-disable-next-line @next/next/no-img-element -- 유튜브 썸네일
                   <img src={`https://i.ytimg.com/vi/${embed.id}/hqdefault.jpg`} alt="" loading="lazy" className="h-full w-full object-cover" />

@@ -157,7 +157,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
               src={postVideoUrl(post.video_path)}
               controls
               playsInline
-              preload="metadata"
+              preload="none"
               className="mx-auto mb-5 block max-h-[80vh] max-w-full bg-black"
             />
           )}

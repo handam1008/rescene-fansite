@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { pokedexMembers } from "@/data/members";
 import { pokedexSources } from "@/data/pokedex-sets";
-import { shrinkImage, storagePath } from "@/lib/image";
+import { CATALOG_FOLDER, LONG_CACHE, shrinkImage, storagePath } from "@/lib/image";
 import { createClient } from "@/lib/supabase/client";
 import { CATALOG_BUCKET } from "@/lib/supabase/env";
 import { buttonClass, FormMessage, inputClass } from "./ui";
@@ -34,9 +34,9 @@ export default function CatalogForm({ albums }: { albums: string[] }) {
     // 이미지는 없어도 됨 (나중에 올리거나, 회원 인증 사진으로 채움)
     let path: string | null = null;
     if (file instanceof File && file.size > 0) {
-      const image = await shrinkImage(file, 1000, 0.9);
-      path = storagePath("cards", image);
-      const { error: uploadError } = await supabase.storage.from(CATALOG_BUCKET).upload(path, image, { contentType: image.type });
+      const image = await shrinkImage(file, 700, 0.82);
+      path = storagePath(CATALOG_FOLDER, image);
+      const { error: uploadError } = await supabase.storage.from(CATALOG_BUCKET).upload(path, image, { contentType: image.type, cacheControl: LONG_CACHE });
       if (uploadError) {
         setPending(false);
         return setError(`이미지를 올리지 못했어요: ${uploadError.message}`);

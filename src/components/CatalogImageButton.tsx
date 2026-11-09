@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/i18n/client";
-import { shrinkImage, storagePath } from "@/lib/image";
+import { CATALOG_FOLDER, LONG_CACHE, shrinkImage, storagePath } from "@/lib/image";
 import { createClient } from "@/lib/supabase/client";
 import { CATALOG_BUCKET } from "@/lib/supabase/env";
 import CardUploadReview, { uploadText, type UploadCard } from "./CardUploadReview";
@@ -40,13 +40,13 @@ export default function CatalogImageButton({ card }: { card: UploadCard }) {
     setError(undefined);
     try {
       const supabase = createClient();
-      const image = await shrinkImage(file, 1000, 0.9);
+      const image = await shrinkImage(file, 700, 0.82);
       if (!["image/jpeg", "image/png", "image/webp"].includes(image.type)) {
         setError(m.pokedex.errType);
         return;
       }
-      const path = storagePath("cards", image);
-      const { error } = await supabase.storage.from(CATALOG_BUCKET).upload(path, image, { contentType: image.type });
+      const path = storagePath(CATALOG_FOLDER, image);
+      const { error } = await supabase.storage.from(CATALOG_BUCKET).upload(path, image, { contentType: image.type, cacheControl: LONG_CACHE });
       if (error) return setError(t.error);
       const { error: updateError } = await supabase.from("photocard_catalog").update({ image_path: path, image_contributor: null }).eq("id", card.id);
       if (updateError) {
