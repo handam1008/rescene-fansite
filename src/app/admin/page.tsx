@@ -56,6 +56,7 @@ import {
   setAdmin,
   unbanMember,
   updateSetSourceUrl,
+  reviewBalanceSuggestion,
 } from "./actions";
 
 export const metadata: Metadata = { title: "운영자", robots: { index: false } };
@@ -82,6 +83,7 @@ const TABS = [
   { key: "pokedex", label: "포카 도감" },
   { key: "live", label: "라이브" },
   { key: "inquiries", label: "문의" },
+  { key: "balance", label: "밸런스 추천" },
 ] as const;
 type AdminTab = (typeof TABS)[number]["key"];
 
@@ -123,6 +125,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       {tab === "pokedex" && <PokedexSection move={move} />}
       {tab === "live" && <LiveSection />}
       {tab === "inquiries" && <InquiriesSection />}
+      {tab === "balance" && <BalanceSuggestionsSection />}
       {tab === "stats" && <StatsSection />}
     </div>
   );
@@ -1197,6 +1200,100 @@ const inquiryCategoryLabels: Record<Inquiry["category"], string> = {
 };
 
 type AdminInquiry = Inquiry & { profiles: Author };
+
+type AdminBalanceSuggestion = {
+  id: number;
+  option_a: string;
+  option_b: string;
+  note: string | null;
+  status: "pending" | "accepted" | "rejected";
+  created_at: string;
+  profiles: Author | null;
+};
+
+/** 밸런스 게임 질문 추천 (0044 SQL): 채택하면 추천한 회원에게 경험치 50 */
+async function BalanceSuggestionsSection() {
+  const supabase = await createClient();
+  const [{ data: open }, { data: done }] = await Promise.all([
+    supabase
+      .from("balance_suggestions")
+      .select(`id, option_a, option_b, note, status, created_at, profiles(${PROFILE_COLUMNS})`)
+      .eq("status", "pending")
+      .order("created_at", { ascending: true }),
+    supabase
+      .from("balance_suggestions")
+      .select(`id, option_a, option_b, note, status, created_at, profiles(${PROFILE_COLUMNS})`)
+      .neq("status", "pending")
+      .order("reviewed_at", { ascending: false })
+      .limit(30),
+  ]);
+  const openRows = (open ?? []) as unknown as AdminBalanceSuggestion[];
+  const doneRows = (done ?? []) as unknown as AdminBalanceSuggestion[];
+
+  return (
+    <div className="space-y-8">
+      <section>
+        <h2 className={sectionTitle}>
+          검토할 추천 <span className="text-lilac-500">{openRows.length}</span>개
+        </h2>
+        <p className="mb-3 text-sm text-ink-soft">
+          채택하면 추천한 회원에게 경험치 50이 들어가요. 채택한 질문은 src/data/balance.ts 맨 뒤에 직접 넣어 주세요.
+        </p>
+        {openRows.length === 0 ? (
+          <EmptyState>검토할 추천이 없어요.</EmptyState>
+        ) : (
+          <ul className="space-y-3">
+            {openRows.map((s) => (
+              <li key={s.id} className="card p-4">
+                <p className="font-bold break-words">
+                  {s.option_a} <span className="text-ink-soft">vs</span> {s.option_b}
+                </p>
+                {s.note && <p className="mt-1 text-sm break-words text-ink-soft">“{s.note}”</p>}
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-soft">
+                  <span className="flex items-center gap-2">
+                    {s.profiles ? <Nickname author={s.profiles} /> : "탈퇴한 회원"}
+                    <span>{formatFullDateTime(s.created_at)}</span>
+                  </span>
+                  <span className="flex gap-2">
+                    <form action={reviewBalanceSuggestion}>
+                      <input type="hidden" name="id" value={s.id} />
+                      <input type="hidden" name="accept" value="1" />
+                      <button className="border border-lilac-500 bg-lilac-500 px-3 py-1 font-bold text-white">채택 (+50)</button>
+                    </form>
+                    <form action={reviewBalanceSuggestion}>
+                      <input type="hidden" name="id" value={s.id} />
+                      <input type="hidden" name="accept" value="0" />
+                      <button className="border border-lilac-200 px-3 py-1 font-bold">반려</button>
+                    </form>
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      {doneRows.length > 0 && (
+        <section>
+          <h2 className={sectionTitle}>처리한 추천 (최근 30개)</h2>
+          <ul className="divide-y divide-lilac-100 text-sm">
+            {doneRows.map((s) => (
+              <li key={s.id} className="flex items-center justify-between gap-3 py-2">
+                <span className="min-w-0 break-words">
+                  {s.option_a} <span className="text-ink-soft">vs</span> {s.option_b}
+                  <span className="ml-2 text-xs text-ink-soft">{s.profiles?.nickname ?? "탈퇴한 회원"}</span>
+                </span>
+                <span className={`shrink-0 text-xs font-bold ${s.status === "accepted" ? "text-emerald-700" : "text-ink-soft"}`}>
+                  {s.status === "accepted" ? "채택" : "반려"}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  );
+}
 
 async function InquiriesSection() {
   const supabase = await createClient();

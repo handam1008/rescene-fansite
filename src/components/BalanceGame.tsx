@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { todayBalance } from "@/data/balance";
 import { useI18n } from "@/i18n/client";
@@ -9,6 +8,7 @@ import { pollVoterId } from "@/lib/poll-voter";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import BalanceComments from "./BalanceComments";
+import BalanceSuggest from "./BalanceSuggest";
 import { FormMessage } from "./ui";
 
 type Row = { choice: string; votes: number };
@@ -21,6 +21,7 @@ const SIDES = ["a", "b"] as const;
 export default function BalanceGame() {
   const { m, locale } = useI18n();
   const t = m.balance;
+  const [suggestOpen, setSuggestOpen] = useState(false);
   const { question, number } = todayBalance();
   const choiceKey = `rescene-balance-${question.id}`;
   const [mine, setMine] = useState<string | null>(null);
@@ -160,20 +161,18 @@ export default function BalanceGame() {
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm">
           <span className="text-ink-soft">{fmt(t.count, { n: total })}</span>
           <span className="flex flex-wrap items-center gap-3">
-            {/* 질문 추천: 제목이 채워진 갤러리 글쓰기로 (다른 회원도 보고 추천할 수 있게) */}
-            <Link
-              prefetch={false}
-              href={`/board/new?cat=post&title=${encodeURIComponent(t.suggestTitle)}`}
-              className="font-semibold text-lilac-700 hover:underline"
-            >
+            {/* 질문 추천: 운영자에게만 보이고, 채택되면 경험치 (0044 SQL) */}
+            <button type="button" onClick={() => setSuggestOpen((v) => !v)} aria-expanded={suggestOpen} className="font-semibold text-lilac-700 hover:underline">
               💡 {t.suggest}
-            </Link>
+            </button>
             <button type="button" onClick={share} className="font-semibold text-lilac-700 hover:underline">
               {copied ? t.copied : `🔗 ${t.share}`}
             </button>
           </span>
         </div>
       )}
+
+      {showResults && suggestOpen && <BalanceSuggest />}
 
       {/* 바로 아래 한 줄 댓글 (0043 SQL) */}
       <BalanceComments question={question} mine={mine} />
