@@ -6,6 +6,24 @@ import type { Vote } from "@/types";
  * 2026-10-26 기준 리센느 공식 X·MAMA 공식 X·언론 보도로 채웠습니다.
  */
 export const votes: Vote[] = [
+  {
+    // 해외 팬 디스코드 공지(2026-11-10): 인기가요 사전투표 LiNC, 방송 중 실시간 투표 Higher
+    id: "inkigayo-prevote-with-1115",
+    i18n: {
+      ja: { awardName: "SBS人気歌謡 事前投票", category: "'With'（11/15放送）", steps: ["LiNCアプリでSBS人気歌謡の事前投票を開き、RESCENE『With』に投票します。", "1アカウント1日10票。毎日投票してください。"], note: "放送中のリアルタイム投票：11/15（日）15:30ごろ、Higherアプリで1アカウント5票。" },
+      en: { awardName: "SBS Inkigayo pre-vote", category: "'With' (Nov 15 show)", steps: ["Open the SBS Inkigayo pre-vote in the LiNC app and vote for RESCENE 'With'.", "10 votes per account per day — vote every day."], note: "Live vote during the show: Sun Nov 15 around 3:30 PM KST, 5 votes per account in the Higher app." },
+    },
+    awardName: "SBS 인기가요 사전투표",
+    category: "'With' (11/15 방송)",
+    startDate: "2026-11-09T12:00:00+09:00",
+    endDate: "2026-11-13T23:59:00+09:00",
+    links: [{ label: "LiNC", url: "https://www.stayge.io/linc" }],
+    steps: [
+      "LiNC 앱에서 SBS 인기가요 사전투표를 열고 RESCENE(리센느) 'With'에 투표해요.",
+      "계정당 하루 10표. 매일 투표해 주세요.",
+    ],
+    note: "방송 중 실시간 투표: 11/15(일) 오후 3시 30분쯤, Higher 앱에서 계정당 5표.",
+  },
   // ── 'With' 음악방송 사전투표 (리센느 음원총공팀 @ResceneStream 통합 공지, 2026-11-09 기준) ──
   {
     id: "musicbank-prevote-with",
@@ -17,7 +35,7 @@ export const votes: Vote[] = [
     category: "'With' 1위 후보",
     alert: "예측 2위예요! 투표가 열려도 바로 투표하지 말고 총공팀 공지가 있을 때까지 기다려 주세요. 사전투표는 1위 2000점, 그 아래는 비율로 점수를 받아서 1위를 노리려면 사전투표에 화력을 모아야 해요.",
     startDate: "2026-11-08T15:00:00+09:00",
-    endDate: "2026-11-11T11:00:00+09:00",
+    endDate: "2026-11-11T10:59:00+09:00",
     links: [
       { label: "쿠궁 (Coogoong)", url: "https://coogoong.com/" },
       { label: "음원총공팀 X", url: "https://x.com/ResceneStream" },
