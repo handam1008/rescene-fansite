@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { todayBalance } from "@/data/balance";
 import { useI18n } from "@/i18n/client";
@@ -159,6 +160,14 @@ export default function BalanceGame() {
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm">
           <span className="text-ink-soft">{fmt(t.count, { n: total })}</span>
           <span className="flex flex-wrap items-center gap-3">
+            {/* 질문 추천: 제목이 채워진 갤러리 글쓰기로 (다른 회원도 보고 추천할 수 있게) */}
+            <Link
+              prefetch={false}
+              href={`/board/new?cat=post&title=${encodeURIComponent(t.suggestTitle)}`}
+              className="font-semibold text-lilac-700 hover:underline"
+            >
+              💡 {t.suggest}
+            </Link>
             <button type="button" onClick={share} className="font-semibold text-lilac-700 hover:underline">
               {copied ? t.copied : `🔗 ${t.share}`}
             </button>
