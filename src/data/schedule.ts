@@ -297,6 +297,16 @@ export const schedule: ScheduleEvent[] = [
     link: "https://gall.dcinside.com/mgallery/board/view/?id=rescene1&no=781241",
   },
   {
+    // 해외 팬 디스코드 공지(2026-11-10): 쇼챔피언 생방송 출연, 트로피
+    id: "2026-11-11-showchampion",
+    date: "2026-11-11T17:00:00+09:00",
+    title: "쇼챔피언 생방송 출연 🏆",
+    i18n: { ja: "SHOW CHAMPION 生放送出演 🏆", en: "Show Champion live broadcast 🏆" },
+    type: "broadcast",
+    place: "MBC M · MBC every1",
+    link: "https://www.youtube.com/live/3CNv-awCE_Y",
+  },
+  {
     id: "2026-11-12-biodance",
     date: "2026-11-12T00:00:00+09:00",
     allDay: true,
