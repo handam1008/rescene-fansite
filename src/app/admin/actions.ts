@@ -402,13 +402,3 @@ export async function deleteInquiry(formData: FormData) {
   await supabase.from("inquiries").delete().eq("id", Number(formData.get("id")));
   revalidateInquiries();
 }
-
-/** 밸런스 게임 질문 추천 채택(경험치 50) 또는 반려 (0044 SQL) */
-export async function reviewBalanceSuggestion(formData: FormData) {
-  await requireAdmin();
-  const id = Number(formData.get("id"));
-  if (!id) return;
-  const supabase = await createClient();
-  await supabase.rpc("review_balance_suggestion", { p_id: id, p_accept: formData.get("accept") === "1" });
-  revalidatePath("/admin");
-}
