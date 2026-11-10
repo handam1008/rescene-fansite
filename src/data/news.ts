@@ -16,37 +16,37 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
-    // 초동 최종 602,686장: 팬 계정(onrescene) 집계 이미지 기준 (2026-11-10 01:18 KST)
-    id: "pulse-first-week-60",
-    emoji: "💿",
+    // 11/10 더쇼 1위 ('With' 첫 음악방송 1위)
+    id: "with-theshow-1st-win",
+    emoji: "🏆",
     text: {
-      ko: "리센느 'PULSE' 초동 60만 장 돌파! 🎉",
-      ja: "RESCENE『PULSE』初動60万枚突破！🎉",
-      en: "RESCENE 'PULSE' tops 600K first-week sales! 🎉",
+      ko: "리센느 'With' 더쇼 1위! 첫 1위 축하해요 🎉",
+      ja: "RESCENE『With』THE SHOWで1位！初1位おめでとう 🎉",
+      en: "RESCENE 'With' wins #1 on THE SHOW — its first win! 🎉",
     },
     note: {
-      ko: "초동(11/3~11/9) 602,686장 · 11/10 01:18 팬 집계 기준 · 자체 최고 기록",
-      ja: "初動（11/3〜11/9）602,686枚・11/10 01:18 ファン集計基準・自己最高記録",
-      en: "602,686 copies, Nov 3–9 · Fan tally as of Nov 10, 1:18 AM KST · New career high",
+      ko: "11/10 더쇼 · #RESCENE1stWin #With1stWin",
+      ja: "11/10 THE SHOW · #RESCENE1stWin #With1stWin",
+      en: "THE SHOW, Nov 10 · #RESCENE1stWin #With1stWin",
     },
-    href: "/guide",
-    until: "2026-11-16T00:00:00+09:00",
+    until: "2026-11-17T00:00:00+09:00",
   },
-
   {
-    id: "2026-11-06-service-recovery",
-    emoji: "📢",
+    // 텐아시아 단독 보도(2026-11-10). 공식 발표 전이라 "보도"로 표시. 공식 공지가 나오면 날짜·장소·예매 갱신
+    id: "2027-02-concert-report",
+    emoji: "🎤",
     text: {
-      ko: "사이트 이용에 불편을 드려 죄송합니다",
-      ja: "サイトのご利用にご不便をおかけし、申し訳ございません",
-      en: "We apologize for the disruption to the site",
+      ko: "리센느, 내년 2월 서울 단독 콘서트 연다!",
+      ja: "RESCENE、来年2月にソウルで単独コンサート開催へ！",
+      en: "RESCENE to hold a solo concert in Seoul next February!",
     },
     note: {
-      ko: "11/6 서버 장애·Vercel Pro 전환 및 복구 안내 · 후원은 자율이며 이용에 차별이 없습니다",
-      ja: "11/6 障害・Vercel Proへの移行と復旧のお知らせ · 支援は任意で、利用に差はありません",
-      en: "Nov 6 outage, Vercel Pro upgrade and recovery · Donations are optional and do not affect access",
+      ko: "텐아시아 단독 보도 (공식 발표 전) · 예매는 12월 시작 예상",
+      ja: "TENASIA単独報道（公式発表前）・チケット販売は12月開始の見込み",
+      en: "Reported by TENASIA (not yet official) · Ticketing expected to open in December",
     },
-    href: "/notices/2026-11-06-service-recovery",
+    href: "https://www.tenasia.co.kr/article/2026111075474",
+    until: "2026-12-01T00:00:00+09:00",
   },
   {
     id: "with-melon-1",
