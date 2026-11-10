@@ -8,6 +8,8 @@ import type { Author } from "@/types";
  * max 개만 보여주고 나머지는 "+n" (마우스를 올리면 전부 보임). 목록에서는 1개, 글 본문에서는 전부
  */
 export default function TitleBadges({ author, locale, max = Infinity }: { author: NonNullable<Author>; locale: Locale; max?: number }) {
+  // 운영자는 운영자 칭호(AdminBadge)만 보여주고 레벨·퀴즈·도감·후원 칭호는 빼요
+  if (author.is_admin) return null;
   const lv = author.exp ? levelFor(author.exp) : undefined;
   const supporter = supporterTitleFor(author.id);
   const list = [
