@@ -323,7 +323,7 @@ export function PostForm({
           />
           {embedText.trim() && (
             <span className={`mt-1 block text-xs font-semibold ${embed ? "text-emerald-700" : "text-red-600"}`}>
-              {embed ? (embed.kind === "x" ? m.board.embedX : embed.kind === "instagram" ? m.board.embedInstagram : m.board.embedYoutube) : m.board.errEmbed}
+              {embed ? (embed.kind === "x" ? m.board.embedX : m.board.embedYoutube) : m.board.errEmbed}
             </span>
           )}
         </label>

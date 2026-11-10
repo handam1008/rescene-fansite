@@ -50,37 +50,9 @@ function XPost({ id, url, fallback }: { id: string; url: string; fallback: strin
   );
 }
 
-/** 인스타그램 공식 임베드 (스크립트 없이 iframe 하나) */
-function InstagramPost({ url, title, open }: { url: string; title: string; open: string }) {
-  return (
-    <div className="mx-auto w-full max-w-[400px]">
-      <iframe
-        className="h-[620px] w-full border border-lilac-200 bg-white"
-        src={`${url}embed/`}
-        title={title}
-        loading="lazy"
-        allowFullScreen
-        referrerPolicy="strict-origin-when-cross-origin"
-      />
-      <a href={url} target="_blank" rel="noopener noreferrer" className="mt-1 block text-right text-xs text-ink-soft hover:underline">
-        {open} ↗
-      </a>
-    </div>
-  );
-}
-
-/** 글 본문 위 유튜브·X·인스타그램 임베드 */
-export default function PostEmbed({
-  embed,
-  title,
-  labels,
-}: {
-  embed: Embed;
-  title: string;
-  labels: { play: string; openX: string; openYoutube: string; openInstagram: string };
-}) {
+/** 글 본문 위 유튜브·X 임베드 */
+export default function PostEmbed({ embed, title, labels }: { embed: Embed; title: string; labels: { play: string; openX: string; openYoutube: string } }) {
   if (embed.kind === "x") return <XPost id={embed.id} url={embed.url} fallback={labels.openX} />;
-  if (embed.kind === "instagram") return <InstagramPost url={embed.url} title={title} open={labels.openInstagram} />;
   if (embed.short) {
     return (
       <div className="mx-auto aspect-[9/16] w-full max-w-xs overflow-hidden bg-ink">
