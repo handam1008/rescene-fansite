@@ -45,12 +45,15 @@ export function PostForm({
   userId,
   defaultMember = "",
   defaultCategory = "post",
+  defaultTitle,
   editing,
   isAdmin = false,
 }: {
   userId: string;
   defaultMember?: string;
   defaultCategory?: string;
+  /** 새 글 제목 미리 채우기 (예: 밸런스 게임 질문 추천) */
+  defaultTitle?: string;
   editing?: EditablePost;
   /** 운영자면 "공지로 고정" 체크 칸을 보여줌 (안 고르면 일반 글) */
   isAdmin?: boolean;
@@ -230,7 +233,7 @@ export function PostForm({
             name="title"
             required
             maxLength={100}
-            defaultValue={editing?.title}
+            defaultValue={editing?.title ?? defaultTitle}
             className={`${inputClass} min-w-0 flex-1`}
             placeholder={m.board.titlePlaceholder}
           />

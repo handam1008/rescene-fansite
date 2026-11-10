@@ -22,7 +22,7 @@ export const dynamic = "force-dynamic";
 export default async function NewPostPage({
   searchParams,
 }: {
-  searchParams: Promise<{ member?: string; cat?: string }>;
+  searchParams: Promise<{ member?: string; cat?: string; title?: string }>;
 }) {
   if (!isSupabaseConfigured) return <SupabaseNotice />;
 
@@ -30,8 +30,13 @@ export default async function NewPostPage({
   const params = await searchParams;
   const member = getMember(params.member);
   const category = getCategory(params.cat)?.key ?? "post";
+  // 밸런스 게임 "질문 추천" 등에서 제목을 미리 채워 둠
+  const title = typeof params.title === "string" ? params.title.slice(0, 100) : undefined;
   const user = await getCurrentUser();
-  if (!user) redirect(`/login?next=${encodeURIComponent(member ? `/board/new?member=${member.slug}` : `/board/new?cat=${category}`)}`);
+  if (!user) {
+    const next = member ? `/board/new?member=${member.slug}` : `/board/new?cat=${category}${title ? `&title=${encodeURIComponent(title)}` : ""}`;
+    redirect(`/login?next=${encodeURIComponent(next)}`);
+  }
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -41,7 +46,7 @@ export default async function NewPostPage({
       ) : (
         <>
           <BoardRulesSummary />
-          <PostForm userId={user.id} defaultMember={member?.slug} defaultCategory={category} isAdmin={user.isAdmin} />
+          <PostForm userId={user.id} defaultMember={member?.slug} defaultCategory={category} defaultTitle={title} isAdmin={user.isAdmin} />
         </>
       )}
     </div>
