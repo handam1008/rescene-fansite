@@ -1,10 +1,11 @@
 /**
- * 갤러리 글에 붙이는 유튜브·X 링크 (0033 SQL 의 posts.embed_url).
+ * 갤러리 글에 붙이는 유튜브·X·인스타그램 링크 (0033·0045 SQL 의 posts.embed_url).
  * 영상은 우리 저장소에 복사하지 않고 원래 게시물을 공식 임베드로 보여줌 (용량도 안 씀)
  */
 export type Embed =
   | { kind: "youtube"; id: string; short: boolean; url: string }
-  | { kind: "x"; id: string; url: string };
+  | { kind: "x"; id: string; url: string }
+  | { kind: "instagram"; id: string; url: string };
 
 const YT_ID = /^[A-Za-z0-9_-]{11}$/;
 
@@ -36,6 +37,15 @@ export function parseEmbed(raw: string | null | undefined): Embed | null {
     const i = parts.indexOf("status");
     const id = i > 0 ? parts[i + 1] : undefined;
     if (id && /^\d{5,25}$/.test(id)) return { kind: "x", id, url: `https://x.com/${parts[0]}/status/${id}` };
+  }
+  if (host === "instagram.com") {
+    // /p/코드, /reel/코드, /reels/코드, /tv/코드 (앞에 /사용자/ 가 붙은 주소도)
+    const i = parts.findIndex((p) => p === "p" || p === "reel" || p === "reels" || p === "tv");
+    const code = i >= 0 ? parts[i + 1] : undefined;
+    if (code && /^[A-Za-z0-9_-]{5,40}$/.test(code)) {
+      const type = parts[i] === "p" ? "p" : parts[i] === "tv" ? "tv" : "reel";
+      return { kind: "instagram", id: code, url: `https://www.instagram.com/${type}/${code}/` };
+    }
   }
   return null;
 }

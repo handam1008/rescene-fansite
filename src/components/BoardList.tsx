@@ -108,6 +108,10 @@ function GalleryGrid({ posts, m, titles }: { posts: PostSummary[]; m: Messages; 
                 ) : embed?.kind === "youtube" ? (
                   // eslint-disable-next-line @next/next/no-img-element -- 유튜브 썸네일
                   <img src={`https://i.ytimg.com/vi/${embed.id}/hqdefault.jpg`} alt="" loading="lazy" className="h-full w-full object-cover" />
+                ) : embed?.kind === "instagram" ? (
+                  <span className="flex h-full items-center justify-center bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af] text-2xl font-black text-white" aria-hidden>
+                    Instagram
+                  </span>
                 ) : embed?.kind === "x" ? (
                   <span className="flex h-full items-center justify-center bg-ink text-4xl font-black text-white" aria-hidden>
                     𝕏

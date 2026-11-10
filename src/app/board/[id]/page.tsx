@@ -148,7 +148,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
               <PostEmbed
                 embed={embed}
                 title={post.title}
-                labels={{ play: `▶ ${post.title}`, openX: m.board.openX, openYoutube: m.board.openYoutube }}
+                labels={{ play: `▶ ${post.title}`, openX: m.board.openX, openYoutube: m.board.openYoutube, openInstagram: m.board.openInstagram }}
               />
             </div>
           )}
