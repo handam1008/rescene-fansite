@@ -75,15 +75,15 @@ export async function getPosts(page: number, tab: BoardTab = "all", member?: str
 }
 
 /**
- * 오늘의 인기글: 한국 시간 오늘 작성된 일반 글만 조회수 높은 순. 부족해도 다른 날짜 글로 채우지 않음.
+ * 이번 주 인기글: 한국 시간 이번 주(월요일 0시부터) 작성된 일반 글만 조회수 높은 순. 부족해도 지난주 글로 채우지 않음.
  * 쿠키 없는 클라이언트를 써서 홈 페이지를 정적으로 유지하고, 실패해도 홈이 깨지지 않게 빈 배열을 돌려줍니다.
  * cache: 홈 본문과 사이드바가 한 화면에서 같이 불러도 DB 조회는 한 번만
  */
-const getPopularPostsCached = unstable_cache(async (limit: number, day: string): Promise<PostSummary[]> => {
+const getPopularPostsCached = unstable_cache(async (limit: number, weekStart: string): Promise<PostSummary[]> => {
   try {
     const supabase = createPublicClient();
-    const start = new Date(`${day}T00:00:00+09:00`);
-    const end = new Date(start.getTime() + 24 * 60 * 60 * 1000);
+    const start = new Date(`${weekStart}T00:00:00+09:00`);
+    const end = new Date(start.getTime() + 7 * 24 * 60 * 60 * 1000);
     let byViews = true;
     let columns = POPULAR_POST_COLUMNS;
     const base = () => {
@@ -106,11 +106,13 @@ const getPopularPostsCached = unstable_cache(async (limit: number, day: string):
   } catch {
     return [];
   }
-}, ["public-today-popular-posts-v3"], { revalidate: 120 });
+}, ["public-week-popular-posts-v1"], { revalidate: 120 });
 export const getPopularPosts = cache((limit = 5) => {
-  // 날짜도 캐시 키에 포함해서 한국 시간 자정 이후 전날 결과를 재사용하지 않음.
+  // 이번 주 월요일(한국 시간)을 캐시 키에 넣어서 월요일 0시가 지나면 지난주 결과를 재사용하지 않음
   const day = dateFormatter("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
-  return getPopularPostsCached(limit, day);
+  const d = new Date(`${day}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return getPopularPostsCached(limit, d.toISOString().slice(0, 10));
 });
 
 /** 공유 미리보기용 글 제목·내용·글쓴이 (쿠키 없는 공개 조회라 숨긴 글은 안 나옴) */
