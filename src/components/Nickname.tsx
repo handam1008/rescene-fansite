@@ -1,5 +1,6 @@
 import { getI18n } from "@/i18n/server";
 import type { Author } from "@/types";
+import AdminBadge from "./AdminBadge";
 import TitleBadges from "./TitleBadges";
 import { countryName, flagOf } from "@/lib/countries";
 
@@ -13,9 +14,7 @@ export default async function Nickname({ author, className = "", full = false }:
 
   return (
     <span className={`inline-flex min-w-0 items-center gap-1 ${className}`}>
-      {author.is_admin && (
-        <span className="shrink-0 bg-ink px-1 text-[10px] leading-4 font-bold text-white">{m.auth.admin}</span>
-      )}
+      {author.is_admin && <AdminBadge label={m.auth.admin} />}
       <TitleBadges author={author} locale={locale} max={full ? Infinity : 1} />
       {author.country && flagOf(author.country) && (
         <span className="shrink-0 leading-none" title={countryName(author.country, locale)} aria-label={countryName(author.country, locale)}>

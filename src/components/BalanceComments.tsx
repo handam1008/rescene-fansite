@@ -8,6 +8,7 @@ import { fmt } from "@/i18n/config";
 import { countryName, flagOf } from "@/lib/countries";
 import { createClient } from "@/lib/supabase/client";
 import { needsTranslation } from "@/lib/translate-detect";
+import AdminBadge from "./AdminBadge";
 import TranslateButton from "./TranslateButton";
 
 type Comment = {
@@ -122,7 +123,7 @@ export default function BalanceComments({ question, mine }: { question: BalanceQ
             <li key={c.id} className="flex items-start gap-2 py-2">
               <div className="min-w-0 flex-1">
                 <p className="flex flex-wrap items-center gap-1 text-xs text-ink-soft">
-                  {c.profiles?.is_admin && <span className="bg-ink px-1 text-[10px] leading-4 font-bold text-white">{m.auth.admin}</span>}
+                  {c.profiles?.is_admin && <AdminBadge label={m.auth.admin} />}
                   {c.profiles?.country && flagOf(c.profiles.country) && (
                     <span title={countryName(c.profiles.country, locale)}>{flagOf(c.profiles.country)}</span>
                   )}
