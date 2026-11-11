@@ -39,6 +39,7 @@ import {
   moveCatalogImage,
   banMember,
   renameMember,
+  sendMemberMessage,
   clearDislikes,
   clearReports,
   deleteVote,
@@ -783,6 +784,23 @@ async function MembersSection({ q, myId, note }: { q: string; myId: string; note
                       </form>
                     ))}
                 </div>
+                <form action={sendMemberMessage} className="mt-2 flex flex-wrap items-start gap-1.5 text-xs">
+                  <input type="hidden" name="id" value={m.id} />
+                  <input type="hidden" name="name" value={m.nickname} />
+                  <input type="hidden" name="q" value={q} />
+                  <textarea
+                    name="message"
+                    required
+                    maxLength={500}
+                    rows={2}
+                    placeholder="메시지 (회원 알림·휴대폰 푸시로 가요, 500자까지)"
+                    aria-label="회원에게 보낼 메시지"
+                    className="w-96 max-w-full border border-lilac-200 bg-white px-2 py-1"
+                  />
+                  <button type="submit" className="border border-lilac-500 bg-lilac-500 px-2.5 py-1 font-semibold text-white">
+                    📢 메시지 보내기
+                  </button>
+                </form>
                 {!m.is_admin && (
                   <form action={renameMember} className="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
                     <input type="hidden" name="id" value={m.id} />

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { pushReady, sendPushes, serviceClient, type PushPayload } from "@/lib/push";
 
 /**
- * 사이트 알림(댓글·답글·문의 답변)을 휴대폰 푸시로도 보냄.
+ * 사이트 알림(댓글·답글·문의 답변·운영자 메시지)을 휴대폰 푸시로도 보냄.
  * DB 의 notifications 에 새 줄이 생기면 트리거(0040_push_notifications.sql)가 { id } 만 담아 여기로 POST 함.
  *
  * 비밀 값 없이 열려 있지만, 만든 지 10분 안 된 알림을 딱 한 번(pushed_at 이 비어 있을 때)만 보내므로
@@ -17,6 +17,7 @@ const TEXT = {
     inquiry: "📮 운영자가 내 문의에 답변했어요",
     inquiryBody: "문의 화면에서 답변을 확인해 보세요.",
     inquiryNew: "📮 새 문의가 왔어요 ({a})",
+    adminMessage: "📢 운영자 메시지",
     someone: "누군가",
   },
   ja: {
@@ -25,6 +26,7 @@ const TEXT = {
     inquiry: "📮 管理者がお問い合わせに返信しました",
     inquiryBody: "お問い合わせ画面で返信を確認してください。",
     inquiryNew: "📮 新しいお問い合わせ（{a}）",
+    adminMessage: "📢 管理者からのメッセージ",
     someone: "誰か",
   },
   en: {
@@ -33,6 +35,7 @@ const TEXT = {
     inquiry: "📮 The admin replied to your message",
     inquiryBody: "Check the reply on the contact page.",
     inquiryNew: "📮 New message from {a}",
+    adminMessage: "📢 Message from the admin",
     someone: "Someone",
   },
 } as const;
@@ -56,7 +59,7 @@ export async function POST(request: Request) {
     .eq("id", id)
     .is("pushed_at", null)
     .gte("created_at", new Date(Date.now() - 10 * 60_000).toISOString())
-    .select("user_id, type, post_id, comment_id, actor_id, inquiry_id")
+    .select("user_id, type, post_id, comment_id, actor_id, inquiry_id, message")
     .maybeSingle();
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   if (!claimed) return NextResponse.json({ sent: 0 });
@@ -78,7 +81,9 @@ export async function POST(request: Request) {
     const t = TEXT[(s.locale as keyof typeof TEXT) ?? "ko"] ?? TEXT.ko;
     const who = clip((actor?.nickname as string | undefined) || t.someone, 20);
     const payload: PushPayload =
-      type === "inquiry"
+      type === "admin_message"
+        ? { title: t.adminMessage, body: clip(String(claimed.message ?? ""), 120), url: "/notifications", tag: `admin-message-${id}` }
+        : type === "inquiry"
         ? { title: t.inquiry, body: t.inquiryBody, url: "/contact", tag: `inquiry-${id}` }
         : type === "inquiry_new"
           ? { title: t.inquiryNew.replace("{a}", who), body: clip(String(inquiry?.content ?? ""), 80), url: "/admin?tab=inquiries", tag: `inquiry-new-${id}` }
