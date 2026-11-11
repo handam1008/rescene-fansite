@@ -9,8 +9,8 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   // 외부 링크로 나갈 때 전체 주소 대신 도메인만 전달
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  // 쓰지 않는 기기 권한은 꺼둠
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  // 쓰지 않는 기기 권한은 꺼둠 (위치는 생일카페 "가까운 순"에서만 이 사이트가 씀)
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self)" },
   // 항상 HTTPS로만 접속 (Vercel 기본값과 같음)
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
 ];
