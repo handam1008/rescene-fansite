@@ -318,6 +318,25 @@ export const schedule: ScheduleEvent[] = [
     link: "https://gall.dcinside.com/mgallery/board/view/?id=rescene1&no=781241",
   },
   {
+    // 숨바꼭질2 최종회 (마지막 플레이어 리센느). 위키트리 보도·Mnet 공식 인스타 기준
+    id: "2026-11-13-sumbakkokjil2-mnetplus",
+    date: "2026-11-13T18:00:00+09:00",
+    title: "숨바꼭질2 최종회 공개 (리센느 편)",
+    i18n: { ja: "『かくれんぼ2』最終回公開（RESCENE編）", en: "Hide and Seek 2 finale release (RESCENE episode)" },
+    type: "broadcast",
+    place: "Mnet Plus · 전국 CGV 지정 상영관",
+    link: "https://www.wikitree.co.kr/articles/1172298",
+  },
+  {
+    id: "2026-11-14-sumbakkokjil2-mnet",
+    date: "2026-11-14T23:00:00+09:00",
+    title: "숨바꼭질2 최종회 Mnet 방송 (리센느 편)",
+    i18n: { ja: "『かくれんぼ2』最終回 Mnet放送（RESCENE編）", en: "Hide and Seek 2 finale on Mnet (RESCENE episode)" },
+    type: "broadcast",
+    place: "Mnet",
+    link: "https://www.wikitree.co.kr/articles/1172298",
+  },
+  {
     id: "2026-11-14-mma",
     date: "2026-11-14T18:00:00+09:00",
     title: "MMA 2026 (멜론뮤직어워드) 출연",
