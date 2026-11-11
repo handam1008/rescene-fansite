@@ -1,6 +1,17 @@
 /** 최애(멤버)·컴백·신곡·투표 페이지 */
 
 const ko = {
+  cafes: {
+    title: "생일카페",
+    desc: "팬들이 여는 멤버 생일카페 모음이에요. 날짜·시간은 바뀔 수 있으니 가기 전에 각 카페 공지를 꼭 확인해 주세요.",
+    empty: "지금 열려 있거나 예정된 생일카페가 없어요.",
+    both: "둘 다",
+    hours: "운영",
+    naver: "네이버 지도",
+    kakao: "카카오맵",
+    google: "구글 지도",
+    source: "리마인 팬페이지 생일카페 목록을 바탕으로 정리했어요.",
+  },
   members: {
     title: "최애",
     desc: "최애 멤버를 골라주세요. 여러 명도 괜찮고 언제든 바꿀 수 있어요. 멤버를 누르면 프로필·개인 일정·멤버 게시판을 볼 수 있어요.",
@@ -52,6 +63,17 @@ const ko = {
 export type PagesMessages = typeof ko;
 
 const ja: PagesMessages = {
+  cafes: {
+    title: "誕生日カフェ",
+    desc: "ファンが開くメンバーの誕生日カフェまとめです。日時は変わることがあるので、行く前に各カフェのお知らせを必ず確認してください。",
+    empty: "開催中・開催予定の誕生日カフェはありません。",
+    both: "2人とも",
+    hours: "営業",
+    naver: "NAVER地図",
+    kakao: "カカオマップ",
+    google: "Googleマップ",
+    source: "REMINEファンページの誕生日カフェリストをもとにまとめました。",
+  },
   members: {
     title: "推し",
     desc: "推しメンを選んでください。何人でもOK、いつでも変更できます。メンバーを押すとプロフィール・個人の予定・メンバー掲示板が見られます。",
@@ -101,6 +123,17 @@ const ja: PagesMessages = {
 };
 
 const en: PagesMessages = {
+  cafes: {
+    title: "Birthday cafés",
+    desc: "Fan-run birthday cafés for the members. Dates and hours can change, so check each café's notice before you go.",
+    empty: "No birthday cafés open or coming up right now.",
+    both: "Both",
+    hours: "Hours",
+    naver: "Naver Map",
+    kakao: "KakaoMap",
+    google: "Google Maps",
+    source: "Compiled from the REMINE fan page's birthday café list.",
+  },
   members: {
     title: "Bias",
     desc: "Pick your bias — more than one is fine, and you can change it anytime. Tap a member to see their profile, schedule and member board.",
