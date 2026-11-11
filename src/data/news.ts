@@ -29,7 +29,7 @@ export const news: NewsItem[] = [
       ja: "11/21〜11/29・ほとんどが弘大（麻浦）、江南・釜山も・場所と時間はリストで",
       en: "Nov 21–29 · Mostly Hongdae (Mapo), plus Gangnam & Busan · See the list for places and hours",
     },
-    href: "https://www.remine.ing/cafe",
+    href: "/cafes",
     until: "2026-11-30T00:00:00+09:00",
   },
   {
