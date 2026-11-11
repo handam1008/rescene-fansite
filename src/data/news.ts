@@ -16,20 +16,21 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
-    // 11/10 더쇼 1위 ('With' 첫 음악방송 1위)
-    id: "with-theshow-1st-win",
-    emoji: "🏆",
+    // 생일카페 목록: 리마인 팬페이지(remine.ing/cafe) 정리 기준 (2026-11-11 확인). 제나 11/27, 미나미 11/29
+    id: "2026-zena-minami-birthday-cafes",
+    emoji: "🎂",
     text: {
-      ko: "리센느 'With' 더쇼 1위! 첫 1위 축하해요 🎉",
-      ja: "RESCENE『With』THE SHOWで1位！初1位おめでとう 🎉",
-      en: "RESCENE 'With' wins #1 on THE SHOW — its first win! 🎉",
+      ko: "제나(11/27)·미나미(11/29) 생일카페 14곳 열려요!",
+      ja: "ジェナ（11/27）・ミナミ（11/29）の誕生日カフェ14か所！",
+      en: "14 birthday cafés for Zena (Nov 27) & Minami (Nov 29)!",
     },
     note: {
-      ko: "11/10 더쇼 · #RESCENE1stWin #With1stWin",
-      ja: "11/10 THE SHOW · #RESCENE1stWin #With1stWin",
-      en: "THE SHOW, Nov 10 · #RESCENE1stWin #With1stWin",
+      ko: "11/21~11/29 · 대부분 홍대(마포), 강남·부산도 · 장소·시간은 목록에서",
+      ja: "11/21〜11/29・ほとんどが弘大（麻浦）、江南・釜山も・場所と時間はリストで",
+      en: "Nov 21–29 · Mostly Hongdae (Mapo), plus Gangnam & Busan · See the list for places and hours",
     },
-    until: "2026-11-17T00:00:00+09:00",
+    href: "https://www.remine.ing/cafe",
+    until: "2026-11-30T00:00:00+09:00",
   },
   {
     // 텐아시아 단독 보도(2026-11-10). 공식 발표 전이라 "보도"로 표시. 공식 공지가 나오면 날짜·장소·예매 갱신
