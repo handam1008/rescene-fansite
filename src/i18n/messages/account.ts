@@ -115,6 +115,7 @@ const ko = {
     replyMid: "님이 ",
     replyEnd: "에 남긴 내 댓글에 답글을 달았어요.",
     inquiryReply: "운영자가 내 문의에 답변했어요.",
+    inquiryNew: "{a}님이 새 문의를 보냈어요. (운영자 알림)",
   },
   error: {
     title: "잠시 문제가 생겼어요",
@@ -245,6 +246,7 @@ const ja: AccountMessages = {
     replyMid: "さんが",
     replyEnd: "でのあなたのコメントに返信しました。",
     inquiryReply: "管理者があなたのお問い合わせに返信しました。",
+    inquiryNew: "{a}さんから新しいお問い合わせが届きました。（管理者向け）",
   },
   error: {
     title: "問題が発生しました",
@@ -373,6 +375,7 @@ const en: AccountMessages = {
     replyMid: " replied to your comment on ",
     replyEnd: ".",
     inquiryReply: "The admin replied to your message.",
+    inquiryNew: "{a} sent a new message. (admin notice)",
   },
   error: {
     title: "Something went wrong",

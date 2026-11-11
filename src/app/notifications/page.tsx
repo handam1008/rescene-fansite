@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 
 type NotificationRow = {
   id: number;
-  type: "comment" | "inquiry" | "reply";
+  type: "comment" | "inquiry" | "reply" | "inquiry_new";
   post_id: number | null;
   created_at: string;
   read_at: string | null;
@@ -58,13 +58,15 @@ export default async function NotificationsPage() {
           {items.map((n) => (
             <li key={n.id}>
               <Link
-                href={n.type === "inquiry" ? "/contact" : n.post_id ? `/board/${n.post_id}` : "/board"}
+                href={n.type === "inquiry" ? "/contact" : n.type === "inquiry_new" ? "/admin?tab=inquiries" : n.post_id ? `/board/${n.post_id}` : "/board"}
                 className={`flex items-start gap-3 px-4 py-3 text-sm hover:bg-lilac-50 ${n.read_at ? "" : "bg-lilac-50"}`}
               >
-                <span aria-hidden>{n.type === "inquiry" ? "📮" : n.type === "reply" ? "↩️" : "💬"}</span>
+                <span aria-hidden>{n.type === "inquiry" || n.type === "inquiry_new" ? "📮" : n.type === "reply" ? "↩️" : "💬"}</span>
                 <span className="min-w-0 flex-1">
                   {n.type === "inquiry" ? (
                     m.notice.inquiryReply
+                  ) : n.type === "inquiry_new" ? (
+                    fmt(m.notice.inquiryNew, { a: n.actor?.nickname ?? m.notice.someone })
                   ) : (
                     <>
                       <b>{n.actor?.nickname ?? m.notice.someone}</b>
