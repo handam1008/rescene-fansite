@@ -7,6 +7,8 @@
 export type BirthdayCafe = {
   id: string;
   members: ("zena" | "minami" | "woni" | "liv" | "may")[];
+  /** 주최자 X(트위터) 아이디 (@ 없이). 제목을 누르면 주최자 X로 감 */
+  host?: string;
   title: string;
   place: string;
   address: string;
@@ -21,20 +23,20 @@ export type BirthdayCafe = {
 };
 
 export const birthdayCafes: BirthdayCafe[] = [
-  { id: "2026-zm-garden", members: ["zena", "minami"], title: "Garden of Princesses", place: "베란다", address: "부산 중구 남포길 37-2 2층", mapQuery: "부산 중구 남포길 37-2 베란다", lat: 35.098353, lng: 129.0329344, start: "2026-11-21", end: "2026-11-27", hours: "12:00–20:00 (11/21·22 11:00–19:00)" },
-  { id: "2026-zm-tone", members: ["zena", "minami"], title: "お姫様 제나미는 못말려!", place: "카페 톤앤매너", address: "서울 마포구 와우산로29가길 13 2층", mapQuery: "서울 마포구 와우산로29가길 13 톤앤매너", lat: 37.5543421, lng: 126.9288128, start: "2026-11-25", end: "2026-11-27", hours: "12:00–20:00" },
-  { id: "2026-zm-mongle", members: ["zena", "minami"], title: "도플갱어즈의 사랑스러운 생일소동", place: "카페 몽글", address: "서울 마포구 와우산로29라길 21 2층", mapQuery: "서울 마포구 와우산로29라길 21 카페 몽글", lat: 37.5548764, lng: 126.9268956, start: "2026-11-26", end: "2026-11-29" },
-  { id: "2026-z-megalounge", members: ["zena"], title: "Princess Diary", place: "카페 메가라운지", address: "서울 강남구 선릉로127길 11 1층", mapQuery: "서울 강남구 선릉로127길 11 메가라운지", lat: 37.5152919, lng: 127.0409488, start: "2026-11-26", end: "2026-11-27", hours: "11/26 11:00–19:00 · 11/27 09:00–19:00" },
-  { id: "2026-zm-lalae", members: ["zena", "minami"], title: "제나미 관측 일지", place: "카페라래", address: "서울 마포구 와우산로29마길 7 1층 102호 (홍대입구역 7번 출구)", mapQuery: "서울 마포구 와우산로29마길 7 카페라래", lat: 37.5556369, lng: 126.926763, start: "2026-11-27", end: "2026-11-29", hours: "11:00–19:00" },
-  { id: "2026-zm-heartclip", members: ["zena", "minami"], title: "どっちが好き？", place: "하트클립", address: "서울 마포구 와우산로 161 성경빌딩 2층 203호", mapQuery: "서울 마포구 와우산로 161 하트클립", lat: 37.5553676, lng: 126.9303865, start: "2026-11-27", end: "2026-11-29" },
-  { id: "2026-z-isang", members: ["zena"], title: "Blooming in your Season", place: "카페 이상현상", address: "서울 마포구 와우산로35길 9-7 지하1층", mapQuery: "서울 마포구 와우산로35길 9-7 이상현상", lat: 37.5562142, lng: 126.9290302, start: "2026-11-27", end: "2026-11-27", hours: "11:00–19:00" },
-  { id: "2026-m-melang", members: ["minami"], title: "월간 미남이시네요", place: "카페 멜랑", address: "서울 마포구 와우산로29라길 11 지층 (핑크문)", mapQuery: "서울 마포구 와우산로29라길 11 카페 멜랑", lat: 37.5551954, lng: 126.9271419, start: "2026-11-27", end: "2026-11-29", hours: "11:30–18:30" },
-  { id: "2026-m-deluna", members: ["minami"], title: "DEAR, TWENTY", place: "델루나 카페&갤러리", address: "서울 마포구 와우산로21길 26 3층", mapQuery: "서울 마포구 와우산로21길 26 델루나", lat: 37.5524401, lng: 126.9225378, start: "2026-11-27", end: "2026-11-29", hours: "11/27·28 11:00–19:00 · 11/29 11:00–18:00" },
-  { id: "2026-m-syndrome", members: ["minami"], title: "미나미 러버스클럽", place: "신드롬", address: "서울 마포구 와우산로29길 19 2층", mapQuery: "서울 마포구 와우산로29길 19 신드롬", lat: 37.5549404, lng: 126.9287329, start: "2026-11-27", end: "2026-11-29", hours: "12:00–18:00" },
-  { id: "2026-m-como", members: ["minami"], title: "갸루와 물범", place: "카페 꼬모", address: "서울 마포구 와우산로21길 31-12 1층", mapQuery: "서울 마포구 와우산로21길 31-12 카페 꼬모", lat: 37.5519557, lng: 126.9218264, start: "2026-11-28", end: "2026-11-29", hours: "13:00–19:00" },
-  { id: "2026-m-melange", members: ["minami"], title: "내친구냠밍뿌", place: "멜랑쥬", address: "서울 마포구 와우산로27길 14 102호", mapQuery: "서울 마포구 와우산로27길 14 멜랑쥬", lat: 37.5541423, lng: 126.9275842, start: "2026-11-28", end: "2026-11-29", hours: "12:00–18:00" },
-  { id: "2026-m-readme", members: ["minami"], title: "My Heart, Tethered to You", place: "리드미 카페", address: "서울 마포구 월드컵북로6길 83 1층", mapQuery: "서울 마포구 월드컵북로6길 83 리드미", lat: 37.5599648, lng: 126.9230368, start: "2026-11-28", end: "2026-11-29", hours: "11/28 12:00–19:00 · 11/29 12:00–18:00" },
-  { id: "2026-m-ahi", members: ["minami"], title: "빛의 소원", place: "카페 아히", address: "서울 마포구 잔다리로 30-26 1층 101호", mapQuery: "서울 마포구 잔다리로 30-26 카페 아히", lat: 37.5517377, lng: 126.920097, start: "2026-11-28", end: "2026-11-29", hours: "12:00–18:00" },
+  { id: "2026-zm-garden", members: ["zena", "minami"], host: "bbn3xo", title: "Garden of Princesses", place: "베란다", address: "부산 중구 남포길 37-2 2층", mapQuery: "부산 중구 남포길 37-2 베란다", lat: 35.098353, lng: 129.0329344, start: "2026-11-21", end: "2026-11-27", hours: "12:00–20:00 (11/21·22 11:00–19:00)" },
+  { id: "2026-zm-tone", members: ["zena", "minami"], host: "ebcgco", title: "お姫様 제나미는 못말려!", place: "카페 톤앤매너", address: "서울 마포구 와우산로29가길 13 2층", mapQuery: "서울 마포구 와우산로29가길 13 톤앤매너", lat: 37.5543421, lng: 126.9288128, start: "2026-11-25", end: "2026-11-27", hours: "12:00–20:00" },
+  { id: "2026-zm-mongle", members: ["zena", "minami"], host: "5Angel_Forever", title: "도플갱어즈의 사랑스러운 생일소동", place: "카페 몽글", address: "서울 마포구 와우산로29라길 21 2층", mapQuery: "서울 마포구 와우산로29라길 21 카페 몽글", lat: 37.5548764, lng: 126.9268956, start: "2026-11-26", end: "2026-11-29" },
+  { id: "2026-z-megalounge", members: ["zena"], host: "verse_zn08", title: "Princess Diary", place: "카페 메가라운지", address: "서울 강남구 선릉로127길 11 1층", mapQuery: "서울 강남구 선릉로127길 11 메가라운지", lat: 37.5152919, lng: 127.0409488, start: "2026-11-26", end: "2026-11-27", hours: "11/26 11:00–19:00 · 11/27 09:00–19:00" },
+  { id: "2026-zm-lalae", members: ["zena", "minami"], host: "remineooo5", title: "제나미 관측 일지", place: "카페라래", address: "서울 마포구 와우산로29마길 7 1층 102호 (홍대입구역 7번 출구)", mapQuery: "서울 마포구 와우산로29마길 7 카페라래", lat: 37.5556369, lng: 126.926763, start: "2026-11-27", end: "2026-11-29", hours: "11:00–19:00" },
+  { id: "2026-zm-heartclip", members: ["zena", "minami"], host: "073znm", title: "どっちが好き？", place: "하트클립", address: "서울 마포구 와우산로 161 성경빌딩 2층 203호", mapQuery: "서울 마포구 와우산로 161 하트클립", lat: 37.5553676, lng: 126.9303865, start: "2026-11-27", end: "2026-11-29" },
+  { id: "2026-z-isang", members: ["zena"], host: "zena_season1127", title: "Blooming in your Season", place: "카페 이상현상", address: "서울 마포구 와우산로35길 9-7 지하1층", mapQuery: "서울 마포구 와우산로35길 9-7 이상현상", lat: 37.5562142, lng: 126.9290302, start: "2026-11-27", end: "2026-11-27", hours: "11:00–19:00" },
+  { id: "2026-m-melang", members: ["minami"], host: "_mimi1129", title: "월간 미남이시네요", place: "카페 멜랑", address: "서울 마포구 와우산로29라길 11 지층 (핑크문)", mapQuery: "서울 마포구 와우산로29라길 11 카페 멜랑", lat: 37.5551954, lng: 126.9271419, start: "2026-11-27", end: "2026-11-29", hours: "11:30–18:30" },
+  { id: "2026-m-deluna", members: ["minami"], host: "SCENE_373", title: "DEAR, TWENTY", place: "델루나 카페&갤러리", address: "서울 마포구 와우산로21길 26 3층", mapQuery: "서울 마포구 와우산로21길 26 델루나", lat: 37.5524401, lng: 126.9225378, start: "2026-11-27", end: "2026-11-29", hours: "11/27·28 11:00–19:00 · 11/29 11:00–18:00" },
+  { id: "2026-m-syndrome", members: ["minami"], host: "prvf1c", title: "미나미 러버스클럽", place: "신드롬", address: "서울 마포구 와우산로29길 19 2층", mapQuery: "서울 마포구 와우산로29길 19 신드롬", lat: 37.5549404, lng: 126.9287329, start: "2026-11-27", end: "2026-11-29", hours: "12:00–18:00" },
+  { id: "2026-m-como", members: ["minami"], host: "BlueHour_1129", title: "갸루와 물범", place: "카페 꼬모", address: "서울 마포구 와우산로21길 31-12 1층", mapQuery: "서울 마포구 와우산로21길 31-12 카페 꼬모", lat: 37.5519557, lng: 126.9218264, start: "2026-11-28", end: "2026-11-29", hours: "13:00–19:00" },
+  { id: "2026-m-melange", members: ["minami"], host: "333clover_", title: "내친구냠밍뿌", place: "멜랑쥬", address: "서울 마포구 와우산로27길 14 102호", mapQuery: "서울 마포구 와우산로27길 14 멜랑쥬", lat: 37.5541423, lng: 126.9275842, start: "2026-11-28", end: "2026-11-29", hours: "12:00–18:00" },
+  { id: "2026-m-readme", members: ["minami"], host: "SNixx_y", title: "My Heart, Tethered to You", place: "리드미 카페", address: "서울 마포구 월드컵북로6길 83 1층", mapQuery: "서울 마포구 월드컵북로6길 83 리드미", lat: 37.5599648, lng: 126.9230368, start: "2026-11-28", end: "2026-11-29", hours: "11/28 12:00–19:00 · 11/29 12:00–18:00" },
+  { id: "2026-m-ahi", members: ["minami"], host: "luckmiy", title: "빛의 소원", place: "카페 아히", address: "서울 마포구 잔다리로 30-26 1층 101호", mapQuery: "서울 마포구 잔다리로 30-26 카페 아히", lat: 37.5517377, lng: 126.920097, start: "2026-11-28", end: "2026-11-29", hours: "12:00–18:00" },
 ];
 
 /** 지도 앱 검색 주소 (해외 팬은 구글 지도) */

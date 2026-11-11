@@ -112,7 +112,23 @@ export default function CafeList({ cafes }: { cafes: BirthdayCafe[] }) {
                   {c.start === c.end ? dayLabel(c.start, locale) : `${dayLabel(c.start, locale)} ~ ${dayLabel(c.end, locale)}`}
                 </span>
               </div>
-              <h2 className="mt-2 font-bold break-words">{c.title}</h2>
+              {c.host ? (
+                <h2 className="mt-2 font-bold break-words">
+                  <a href={`https://x.com/${c.host}`} target="_blank" rel="noopener noreferrer" className="hover:text-lilac-700 hover:underline">
+                    {c.title} <span aria-hidden className="text-xs text-ink-soft">↗</span>
+                  </a>
+                  <a
+                    href={`https://x.com/${c.host}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-0.5 block text-xs font-semibold text-ink-soft hover:text-ink"
+                  >
+                    𝕏 {fmt(t.host, { id: c.host })}
+                  </a>
+                </h2>
+              ) : (
+                <h2 className="mt-2 font-bold break-words">{c.title}</h2>
+              )}
               <p className="mt-0.5 flex flex-wrap items-baseline gap-x-2 text-sm font-semibold">
                 <span>📍 {c.place}</span>
                 {km !== undefined && (
