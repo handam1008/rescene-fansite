@@ -16,6 +16,7 @@ const TEXT = {
     reply: "↩️ {a}님이 내 댓글에 답글을 달았어요",
     inquiry: "📮 운영자가 내 문의에 답변했어요",
     inquiryBody: "문의 화면에서 답변을 확인해 보세요.",
+    inquiryNew: "📮 새 문의가 왔어요 ({a})",
     someone: "누군가",
   },
   ja: {
@@ -23,6 +24,7 @@ const TEXT = {
     reply: "↩️ {a}さんがあなたのコメントに返信しました",
     inquiry: "📮 管理者がお問い合わせに返信しました",
     inquiryBody: "お問い合わせ画面で返信を確認してください。",
+    inquiryNew: "📮 新しいお問い合わせ（{a}）",
     someone: "誰か",
   },
   en: {
@@ -30,6 +32,7 @@ const TEXT = {
     reply: "↩️ {a} replied to your comment",
     inquiry: "📮 The admin replied to your message",
     inquiryBody: "Check the reply on the contact page.",
+    inquiryNew: "📮 New message from {a}",
     someone: "Someone",
   },
 } as const;
@@ -53,16 +56,20 @@ export async function POST(request: Request) {
     .eq("id", id)
     .is("pushed_at", null)
     .gte("created_at", new Date(Date.now() - 10 * 60_000).toISOString())
-    .select("user_id, type, post_id, comment_id, actor_id")
+    .select("user_id, type, post_id, comment_id, actor_id, inquiry_id")
     .maybeSingle();
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   if (!claimed) return NextResponse.json({ sent: 0 });
 
-  const [{ data: subs }, { data: actor }, { data: comment }, { data: post }] = await Promise.all([
+  const [{ data: subs }, { data: actor }, { data: comment }, { data: post }, { data: inquiry }] = await Promise.all([
     db.from("push_subscriptions").select("id, endpoint, p256dh, auth, locale").eq("user_id", claimed.user_id),
     claimed.actor_id ? db.from("profiles").select("nickname").eq("id", claimed.actor_id).maybeSingle() : Promise.resolve({ data: null }),
     claimed.comment_id ? db.from("comments").select("content").eq("id", claimed.comment_id).maybeSingle() : Promise.resolve({ data: null }),
     claimed.post_id ? db.from("posts").select("title").eq("id", claimed.post_id).maybeSingle() : Promise.resolve({ data: null }),
+    // 운영자에게 가는 새 문의 알림이면 문의 내용 앞부분을 보여줌
+    claimed.type === "inquiry_new" && claimed.inquiry_id
+      ? db.from("inquiries").select("content").eq("id", claimed.inquiry_id).maybeSingle()
+      : Promise.resolve({ data: null }),
   ]);
   if (!subs?.length) return NextResponse.json({ sent: 0 });
 
@@ -73,7 +80,9 @@ export async function POST(request: Request) {
     const payload: PushPayload =
       type === "inquiry"
         ? { title: t.inquiry, body: t.inquiryBody, url: "/contact", tag: `inquiry-${id}` }
-        : {
+        : type === "inquiry_new"
+          ? { title: t.inquiryNew.replace("{a}", who), body: clip(String(inquiry?.content ?? ""), 80), url: "/admin?tab=inquiries", tag: `inquiry-new-${id}` }
+          : {
             title: (type === "reply" ? t.reply : t.comment).replace("{a}", who),
             body: clip(String(comment?.content ?? post?.title ?? ""), 80),
             url: claimed.post_id ? `/board/${claimed.post_id}` : "/notifications",
