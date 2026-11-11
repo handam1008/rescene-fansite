@@ -17,7 +17,8 @@ export const dynamic = "force-dynamic";
 
 type NotificationRow = {
   id: number;
-  type: "comment" | "inquiry" | "reply" | "inquiry_new";
+  type: "comment" | "inquiry" | "reply" | "inquiry_new" | "admin_message";
+  message: string | null;
   post_id: number | null;
   created_at: string;
   read_at: string | null;
@@ -38,7 +39,7 @@ export default async function NotificationsPage() {
   const { data } = await supabase
     .from("notifications")
     // 알림에는 회원(profiles)으로 가는 연결이 둘(받는 사람·댓글 쓴 사람)이라 어느 쪽인지 지정
-    .select("id, type, post_id, created_at, read_at, post:posts(title), actor:profiles!notifications_actor_id_fkey(nickname)")
+    .select("id, type, post_id, message, created_at, read_at, post:posts(title), actor:profiles!notifications_actor_id_fkey(nickname)")
     .order("created_at", { ascending: false })
     .limit(50);
   const items = (data ?? []) as unknown as NotificationRow[];
@@ -57,6 +58,18 @@ export default async function NotificationsPage() {
         <ul className="card divide-y divide-lilac-100">
           {items.map((n) => (
             <li key={n.id}>
+              {n.type === "admin_message" ? (
+                // 운영자 메시지는 이동할 곳 없이 내용을 그대로 보여줌
+                <div className={`flex items-start gap-3 px-4 py-3 text-sm ${n.read_at ? "" : "bg-lilac-50"}`}>
+                  <span aria-hidden>📢</span>
+                  <span className="min-w-0 flex-1">
+                    <b className="text-lilac-700">{m.notice.adminMessage}</b>
+                    <span className="mt-0.5 block whitespace-pre-line break-words">{n.message}</span>
+                    <span className="mt-0.5 block text-xs text-ink-soft">{formatFullDateTime(n.created_at)}</span>
+                  </span>
+                  {!n.read_at && <span className="shrink-0 bg-blush-400 px-1.5 text-[10px] leading-4 font-bold text-white">NEW</span>}
+                </div>
+              ) : (
               <Link
                 href={n.type === "inquiry" ? "/contact" : n.type === "inquiry_new" ? "/admin?tab=inquiries" : n.post_id ? `/board/${n.post_id}` : "/board"}
                 className={`flex items-start gap-3 px-4 py-3 text-sm hover:bg-lilac-50 ${n.read_at ? "" : "bg-lilac-50"}`}
@@ -79,6 +92,7 @@ export default async function NotificationsPage() {
                 </span>
                 {!n.read_at && <span className="shrink-0 bg-blush-400 px-1.5 text-[10px] leading-4 font-bold text-white">NEW</span>}
               </Link>
+              )}
             </li>
           ))}
         </ul>

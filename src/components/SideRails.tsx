@@ -28,6 +28,9 @@ async function ScheduleRail() {
   return <UpcomingSchedule events={upcoming.filter((e) => kstDateKey(e.date) >= today).slice(0, 4)} compact />;
 }
 
+// 채널이 있는 곳만 "고마운 분들"에 보여줌 (후원만 한 회원은 칭호만)
+const channels = supporters.filter((s): s is typeof s & { url: string } => !!s.url);
+
 export async function LeftRail() {
   const { m } = await getI18n();
   return (
@@ -35,12 +38,12 @@ export async function LeftRail() {
       <Suspense fallback={null}>
         <PopularRail />
       </Suspense>
-      {supporters.length > 0 && (
+      {channels.length > 0 && (
         <section className="card mt-4 p-4">
           <h2 className="font-bold">{m.common.thanksTitle}</h2>
           <p className="mt-1 text-xs text-ink-soft">{m.common.thanksDesc}</p>
           <ul className="mt-2 divide-y divide-lilac-100">
-            {supporters.map((s) => (
+            {channels.map((s) => (
               <li key={s.url}>
                 <a href={s.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-2 py-2 text-sm hover:bg-lilac-50">
                   <span className="font-semibold">▶ {s.name}</span>

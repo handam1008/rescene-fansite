@@ -291,6 +291,20 @@ export async function banMember(formData: FormData) {
   revalidatePath("/admin");
 }
 
+/** 회원 한 명에게 운영자 메시지 보내기 (0047 SQL). 알림 화면 + 휴대폰 푸시로 감. 결과는 주소의 note 로 */
+export async function sendMemberMessage(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id"));
+  const name = String(formData.get("name") ?? "");
+  const message = String(formData.get("message") ?? "").trim().slice(0, 500);
+  const supabase = await createClient();
+  const { error } = message
+    ? await supabase.rpc("admin_send_message", { p_user: id, p_message: message })
+    : { error: { message: "메시지를 적어 주세요." } };
+  const note = error ? `❌ ${error.message.replace(/^.*?: /, "")}` : `✓ '${name}'님에게 메시지를 보냈어요.`;
+  redirect(`/admin?tab=members&q=${encodeURIComponent(String(formData.get("q") ?? ""))}&note=${encodeURIComponent(note)}`);
+}
+
 /** 닉네임 강제 변경 (0028 SQL). 비워 두면 임시 닉네임으로 바꾸고 회원이 새로 정하게 함. 결과는 주소의 note 로 */
 export async function renameMember(formData: FormData) {
   await requireAdmin();
