@@ -3,8 +3,8 @@ import { currentNews } from "@/data/news";
 import type { Locale } from "@/i18n/config";
 
 /** 홈 맨 위 소식 띠 (data/news.ts) */
-export default function NewsBanner({ locale }: { locale: Locale }) {
-  const items = currentNews();
+export default function NewsBanner({ locale, pinned = false }: { locale: Locale; pinned?: boolean }) {
+  const items = currentNews().filter((n) => !!n.pin === pinned);
   if (items.length === 0) return null;
   return (
     <div className="space-y-2">

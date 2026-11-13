@@ -63,6 +63,9 @@ export default async function HomePage() {
     <div className="space-y-8">
       {/* 직접 만든 고정 JSON (사용자 입력 없음) */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: SITE_JSON_LD }} />
+      {/* 고정 소식 (pin: true): 대문 사진보다 위, 페이지 맨 위 */}
+      <NewsBanner locale={locale} pinned />
+
       <HomeHero />
 
       {/* 단골(최근 2주 중 7일 이상 출석)에게만 보이는 감사 인사 */}

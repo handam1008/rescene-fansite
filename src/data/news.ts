@@ -12,6 +12,8 @@ export type NewsItem = {
   note?: Record<Locale, string>;
   href?: string;
   until?: string;
+  /** true 면 홈 맨 위(대문 사진보다 위)에 따로 표시 */
+  pin?: boolean;
 };
 
 export const news: NewsItem[] = [
@@ -30,6 +32,7 @@ export const news: NewsItem[] = [
       en: "RESCENE 'PULSE' album for 2 winners (3 if lots join) · Until Nov 29, 23:59 KST · Winners Nov 30",
     },
     href: "https://x.com/ResceneFansite/status/2121275465407320336",
+    pin: true,
     until: "2026-11-30T00:00:00+09:00",
   },
   {
