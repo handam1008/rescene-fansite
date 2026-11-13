@@ -176,3 +176,9 @@ body {
   0%, 60% { transform: translateX(0) skewX(-12deg); }
   100% { transform: translateX(400%) skewX(-12deg); }
 }
+
+/* 후원자 칭호 별 반짝임 (SupporterBadge) */
+@keyframes supporter-twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.6); }
+  50% { opacity: 1; transform: scale(1.15); }
+}

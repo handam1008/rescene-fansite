@@ -187,6 +187,8 @@ export type PostComment = {
   id: number;
   /** 답글이면 원 댓글 id (0023) */
   parent_id?: number | null;
+  /** 답글에 답한 거면 그 답글 id (0048). 화면은 원 댓글 밑에 이어 붙고 @로만 표시 */
+  reply_to?: number | null;
   user_id: string;
   content: string;
   created_at: string;

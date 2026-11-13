@@ -397,7 +397,7 @@ export function PostForm({
   );
 }
 
-export function CommentForm({ postId, parentId, placeholder, onDone }: { postId: number; parentId?: number; placeholder?: string; onDone?: () => void }) {
+export function CommentForm({ postId, parentId, replyTo, placeholder, onDone }: { postId: number; parentId?: number; replyTo?: number; placeholder?: string; onDone?: () => void }) {
   const { m } = useI18n();
   const [state, formAction, pending] = useActionState<FormState, FormData>(addComment, undefined);
   const formRef = useRef<HTMLFormElement>(null);
@@ -414,6 +414,7 @@ export function CommentForm({ postId, parentId, placeholder, onDone }: { postId:
     <form ref={formRef} action={formAction} className="space-y-2">
       <input type="hidden" name="postId" value={postId} />
       {parentId && <input type="hidden" name="parentId" value={parentId} />}
+      {parentId && replyTo && <input type="hidden" name="replyTo" value={replyTo} />}
       <div className="flex gap-2">
         <textarea
           name="content"

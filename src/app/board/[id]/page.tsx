@@ -69,6 +69,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
   const topComments = comments.filter((c) => !c.parent_id);
   const repliesOf = new Map<number, PostComment[]>();
   comments.filter((c) => c.parent_id).forEach((c) => repliesOf.set(c.parent_id!, [...(repliesOf.get(c.parent_id!) ?? []), c]));
+  const nameById = new Map(comments.map((c) => [c.id, c.profiles?.nickname ?? m.home.unknownUser]));
   const CommentRow = ({ c, reply = false }: { c: PostComment; reply?: boolean }) => (
     <div className="flex flex-col gap-1 px-4 py-2.5 text-sm sm:flex-row sm:gap-4 sm:px-5">
       <span className="flex shrink-0 items-start gap-1 font-semibold sm:w-36">
@@ -76,9 +77,19 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
         <Nickname author={c.profiles} />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="break-words whitespace-pre-wrap">{c.content}</p>
+        <p className="break-words whitespace-pre-wrap">
+          {reply && c.reply_to && nameById.has(c.reply_to) && <span className="mr-1 font-semibold text-lilac-700">@{nameById.get(c.reply_to)}</span>}
+          {c.content}
+        </p>
         {isTranslationEnabled && needsTranslation(c.content, locale) && <TranslateButton kind="comment" id={c.id} />}
-        {!reply && user && !user.bannedUntil && <ReplyBox postId={post.id} parentId={c.id} name={c.profiles?.nickname ?? m.home.unknownUser} />}
+        {user && !user.bannedUntil && (
+          <ReplyBox
+            postId={post.id}
+            parentId={reply ? c.parent_id! : c.id}
+            replyTo={reply ? c.id : undefined}
+            name={c.profiles?.nickname ?? m.home.unknownUser}
+          />
+        )}
       </div>
       <span className="flex shrink-0 items-start gap-2 text-xs text-ink-soft">
         {formatFullDateTime(c.created_at).slice(5)}

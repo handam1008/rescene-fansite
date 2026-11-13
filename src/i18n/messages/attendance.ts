@@ -54,6 +54,10 @@ const ko = {
     top10: "🏆 경험치 TOP{n}",
     widgetMore: "내 레벨·전체 순위 보기 →",
     homeBannerDone: "✅ 오늘 출석 완료 · {n}일 연속",
+    regularTitle: "매일 방문해주셔서 감사해요! 💜",
+    regularBody: "덕분에 큰 힘이 됩니다.",
+    regularTag: "단골 회원에게만 보여요",
+    regularClose: "오늘은 닫기",
   },
 };
 
@@ -113,6 +117,10 @@ const ja: Dict = {
     top10: "🏆 経験値TOP{n}",
     widgetMore: "自分のレベル・全体ランキング →",
     homeBannerDone: "✅ 今日の出席完了・{n}日連続",
+    regularTitle: "毎日来てくださってありがとうございます！💜",
+    regularBody: "おかげで大きな力になっています。",
+    regularTag: "常連さんにだけ表示されます",
+    regularClose: "今日は閉じる",
   },
 };
 
@@ -170,6 +178,10 @@ const en: Dict = {
     top10: "🏆 EXP TOP{n}",
     widgetMore: "My level & full ranking →",
     homeBannerDone: "✅ Checked in · {n}-day streak",
+    regularTitle: "Thank you for visiting every day! 💜",
+    regularBody: "You are a big part of what keeps this site going.",
+    regularTag: "Only shown to regulars",
+    regularClose: "Close for today",
   },
 };
 
