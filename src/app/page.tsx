@@ -9,6 +9,7 @@ import Countdown from "@/components/Countdown";
 import BalanceGame from "@/components/BalanceGame";
 import HomeHero from "@/components/HomeHero";
 import NewsBanner from "@/components/NewsBanner";
+import RegularThanks from "@/components/RegularThanks";
 import PokedexNews from "@/components/PokedexNews";
 import PopularPosts from "@/components/PopularPosts";
 import UpcomingSchedule from "@/components/UpcomingSchedule";
@@ -63,6 +64,9 @@ export default async function HomePage() {
       {/* 직접 만든 고정 JSON (사용자 입력 없음) */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: SITE_JSON_LD }} />
       <HomeHero />
+
+      {/* 단골(최근 2주 중 7일 이상 출석)에게만 보이는 감사 인사 */}
+      <RegularThanks />
 
       {/* 단체 사진 바로 아래에 최신 컴백 퀴즈 배틀 표시 */}
       <BattleBanner />
