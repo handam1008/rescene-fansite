@@ -34,8 +34,12 @@ export async function addComment(_prev: FormState, formData: FormData): Promise<
 
   // 답글이면 원 댓글 id (같은 글의 최상위 댓글인지는 DB 규칙이 확인)
   const parentId = Number(formData.get("parentId")) || null;
+  // 답글에 답한 거면 그 답글 id (같은 원 댓글 밑인지는 DB 규칙이 확인)
+  const replyTo = parentId ? Number(formData.get("replyTo")) || null : null;
   const supabase = await createClient();
-  const { error } = await supabase.from("comments").insert(parentId ? { post_id: postId, content, parent_id: parentId } : { post_id: postId, content });
+  const { error } = await supabase
+    .from("comments")
+    .insert(parentId ? { post_id: postId, content, parent_id: parentId, ...(replyTo ? { reply_to: replyTo } : {}) } : { post_id: postId, content });
   if (error) return { error: m.board.errCommentSave };
 
   revalidatePath(`/board/${postId}`);
