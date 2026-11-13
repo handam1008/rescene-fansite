@@ -11,6 +11,12 @@ export type ChipVariant =
   | "ct0" | "ct10" | "ct3" | "ct1"
   | "qfame" | "qw1" | "qw2" | "qw3";
 
+/** 포카 수집 칭호(titles.min) → 배지 단계 */
+export const pcVariant = (min: number): ChipVariant => (min >= 50 ? "pc5" : min >= 30 ? "pc4" : min >= 15 ? "pc3" : min >= 5 ? "pc2" : "pc1");
+/** 도감 기여 순위 → 배지 단계 */
+export const ctVariant = (rank: number | null | undefined): ChipVariant =>
+  rank && rank <= 1 ? "ct1" : rank && rank <= 3 ? "ct3" : rank && rank <= 10 ? "ct10" : "ct0";
+
 type Icon = "leaf" | "leaf2" | "heart" | "star" | "flame" | "crown" | "gem" | "card" | "cards" | "hall" | "medal1" | "medal2" | "medal3" | "flag";
 
 const ICONS: Record<Icon, ReactNode> = {
@@ -100,16 +106,17 @@ const STYLES: Record<ChipVariant, { box: string; icon: Icon; iconColor: string; 
   qw3: { box: "bg-gradient-to-r from-[#f8d2ae] via-[#e6a678] to-[#cf8250] text-[#4d2308] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.6),0_1px_4px_rgba(180,110,60,0.4)]", icon: "medal3", iconColor: "text-[#b86a36]" },
 };
 
-export default function TitleChip({ label, variant, title }: { label: string; variant: ChipVariant; title?: string }) {
+/** big: 출석 페이지처럼 칭호를 크게 보여줄 때 */
+export default function TitleChip({ label, variant, title, big = false }: { label: string; variant: ChipVariant; title?: string; big?: boolean }) {
   const s = STYLES[variant];
   // 앞의 이모지는 아이콘이 대신하므로 뗌
   const text = label.replace(/^\p{Extended_Pictographic}️?\s*/u, "");
   return (
     <span
       title={title ?? label}
-      className={`relative inline-flex shrink-0 items-center gap-0.5 overflow-hidden px-1.5 text-[10px] leading-4 font-extrabold tracking-tight whitespace-nowrap ${s.box}`}
+      className={`relative inline-flex shrink-0 items-center overflow-hidden font-extrabold tracking-tight whitespace-nowrap ${big ? "gap-1 px-2 py-0.5 text-xs leading-5" : "gap-0.5 px-1.5 text-[10px] leading-4"} ${s.box}`}
     >
-      <svg aria-hidden viewBox="0 0 12 12" className={`h-2.5 w-2.5 shrink-0 ${s.iconColor}`}>
+      <svg aria-hidden viewBox="0 0 12 12" className={`shrink-0 ${big ? "h-3 w-3" : "h-2.5 w-2.5"} ${s.iconColor}`}>
         {ICONS[s.icon]}
       </svg>
       {text}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import CheckInButton from "@/components/CheckInButton";
 import { PageHeader, SupabaseNotice } from "@/components/ui";
 import { levelProgress, levels } from "@/data/levels";
+import TitleChip, { type ChipVariant } from "@/components/TitleChip";
 import { fmt } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 import { formatMonthYear } from "@/lib/format";
@@ -88,9 +89,7 @@ export default async function AttendancePage() {
             </div>
             <div>
               <div className="flex items-center justify-between gap-2 text-sm">
-                <span className={`px-2 py-0.5 text-xs font-bold ${prog.now.className}`}>
-                  {prog.now.emoji} Lv.{prog.now.level} {prog.now.name[locale]}
-                </span>
+                <TitleChip big label={`Lv.${prog.now.level} ${prog.now.name[locale]}`} variant={`lv${prog.now.level}` as ChipVariant} />
                 <span className="text-xs text-ink-soft">
                   {prog.next ? fmt(a.toNext, { n: prog.left, name: `Lv.${prog.next.level} ${prog.next.name[locale]}` }) : a.maxLevel}
                 </span>
@@ -159,9 +158,7 @@ export default async function AttendancePage() {
           <ul className="mt-2 space-y-1 text-sm">
             {levels.map((l) => (
               <li key={l.level} className="flex items-center justify-between gap-2">
-                <span className={`px-1.5 text-xs font-bold ${l.className}`}>
-                  {l.emoji} Lv.{l.level} {l.name[locale]}
-                </span>
+                <TitleChip big label={`Lv.${l.level} ${l.name[locale]}`} variant={`lv${l.level}` as ChipVariant} />
                 <span className="text-xs text-ink-soft tabular-nums">{fmt(a.levelMin, { n: l.min })}</span>
               </li>
             ))}
@@ -180,9 +177,7 @@ export default async function AttendancePage() {
                 return (
                   <li key={r.user_id} className={`flex items-center gap-2 py-1.5 ${isMe ? "bg-lilac-50 font-bold" : ""}`}>
                     <span className="w-6 shrink-0 text-center font-extrabold text-lilac-700 tabular-nums">{i + 1}</span>
-                    <span className={`shrink-0 px-1 text-[10px] font-bold ${lv.className}`}>
-                      {lv.emoji}Lv.{lv.level}
-                    </span>
+                    <TitleChip label={`Lv.${lv.level}`} title={`Lv.${lv.level} ${lv.name[locale]}`} variant={`lv${lv.level}` as ChipVariant} />
                     <span className="min-w-0 flex-1 truncate">
                       {r.nickname}
                       {isMe && <span className="ml-1 text-xs text-lilac-700">({a.me})</span>}
