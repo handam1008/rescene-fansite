@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState, useTransition } from "react";
 import { checkIn, type CheckInState } from "@/app/attendance/actions";
 import { levelFor } from "@/data/levels";
+import TitleChip, { type ChipVariant } from "@/components/TitleChip";
 import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/config";
 import { CHECKED_IN_EVENT } from "@/lib/member-visit";
@@ -110,9 +111,7 @@ export default function AttendanceWidget({ className = "", limit = 10 }: { class
             return (
               <li key={r.user_id} className={`flex items-center gap-1.5 py-1.5 ${isMe ? "bg-lilac-50 font-bold" : ""}`}>
                 <span className={`w-5 shrink-0 text-center font-extrabold tabular-nums ${i < 3 ? "text-amber-500" : "text-lilac-700"}`}>{i + 1}</span>
-                <span title={`Lv.${lv.level} ${lv.name[locale]}`} className={`shrink-0 px-1 text-[10px] leading-4 font-bold ${lv.className}`}>
-                  {lv.emoji}Lv.{lv.level}
-                </span>
+                <TitleChip label={`Lv.${lv.level}`} title={`Lv.${lv.level} ${lv.name[locale]}`} variant={`lv${lv.level}` as ChipVariant} />
                 <span className="min-w-0 flex-1 truncate">{r.nickname}</span>
                 <span className="shrink-0 text-xs text-ink-soft tabular-nums">{r.exp.toLocaleString()}</span>
               </li>

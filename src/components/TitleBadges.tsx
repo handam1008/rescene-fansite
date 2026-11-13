@@ -3,7 +3,7 @@ import { contributorTitleFor, quizFameTitle, quizWeekTitleFor, supporterTitleFor
 import type { Locale } from "@/i18n/config";
 import type { Author } from "@/types";
 import SupporterBadge from "./SupporterBadge";
-import TitleChip, { type ChipVariant } from "./TitleChip";
+import TitleChip, { ctVariant, pcVariant, type ChipVariant } from "./TitleChip";
 
 /**
  * 닉네임 옆 칭호들. 후원 감사 칭호 → 퀴즈 명예의 전당 → 이번 주 퀴즈 순위 → 도감 기여 → 리마인 레벨 → 포카 수집.
@@ -14,8 +14,6 @@ export default function TitleBadges({ author, locale, max = Infinity }: { author
   if (author.is_admin) return null;
   const lv = author.exp ? levelFor(author.exp) : undefined;
   const supporter = supporterTitleFor(author.id);
-  const pcVariant = (min: number): ChipVariant => (min >= 50 ? "pc5" : min >= 30 ? "pc4" : min >= 15 ? "pc3" : min >= 5 ? "pc2" : "pc1");
-  const ctVariant = (rank: number | null | undefined): ChipVariant => (rank && rank <= 1 ? "ct1" : rank && rank <= 3 ? "ct3" : rank && rank <= 10 ? "ct10" : "ct0");
   type Item = { label: string; full?: string; supporter?: boolean; variant?: ChipVariant };
   const items: (Item | undefined)[] = [
     supporter ? { label: titleName(supporter, locale), supporter: true } : undefined,

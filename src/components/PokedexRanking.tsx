@@ -1,4 +1,5 @@
 import { contributorTitleFor, titleName } from "@/data/titles";
+import TitleChip, { ctVariant } from "@/components/TitleChip";
 import { fmt } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 import type { ContributorRank } from "@/lib/community";
@@ -22,8 +23,8 @@ export default async function PokedexRanking({ ranking, myId }: { ranking: Contr
             </span>
             <span className="min-w-0 flex-1 truncate font-semibold">{r.nickname}</span>
             {title && r.contributor_rank <= 10 && (
-              <span className={`hidden shrink-0 px-1 text-[10px] leading-4 font-bold sm:inline ${title.className}`}>
-                {titleName(title, locale)}
+              <span className="hidden shrink-0 sm:inline-flex">
+                <TitleChip label={titleName(title, locale)} variant={ctVariant(r.contributor_rank)} />
               </span>
             )}
             <span className="shrink-0 text-xs text-ink-soft tabular-nums">{fmt(m.pokedex.rankingCount, { n: r.contributed_count })}</span>

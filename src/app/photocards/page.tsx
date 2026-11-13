@@ -7,6 +7,7 @@ import { EmptyState, PageHeader, SupabaseNotice } from "@/components/ui";
 import { pokedexMemberName, pokedexMembersFor } from "@/data/members";
 import { cardLabel, cardSourceUrl, pokedexSets, pokedexSources, setInfo, setName, sourceName } from "@/data/pokedex-sets";
 import { contributorTitleFor, nextTitle, titleFor, titleName } from "@/data/titles";
+import TitleChip, { ctVariant, pcVariant } from "@/components/TitleChip";
 import { fmt, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
 import { getI18n } from "@/i18n/server";
@@ -240,9 +241,9 @@ export default async function PhotocardsPage({
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
               {myContribution && (
-                <span className={`px-2 py-0.5 text-xs font-bold ${myContribution.className}`}>{titleName(myContribution, locale)}</span>
+                <TitleChip big label={titleName(myContribution, locale)} variant={ctVariant(user?.contributorRank)} />
               )}
-              {title && <span className={`px-2 py-0.5 text-xs font-bold ${title.className}`}>{titleName(title, locale)}</span>}
+              {title && <TitleChip big label={titleName(title, locale)} variant={pcVariant(title.min)} />}
               {completed.map((mem) => (
                 <span key={mem.slug} className="border border-lilac-500 px-2 py-0.5 text-xs font-bold text-lilac-700">
                   {fmt(m.pokedex.complete, { name: mem.name })}
