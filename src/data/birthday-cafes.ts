@@ -1,6 +1,6 @@
 /**
  * 멤버 생일카페 목록 (/cafes). 팬이 여는 비공식 이벤트라 날짜·시간은 각 카페 공지를 따르세요.
- * 2026 제나(11/27)·미나미(11/29): 리마인 팬페이지(remine.ing/cafe) 정리 기준, 2026-11-11 확인.
+ * 2026 제나(11/27)·미나미(11/29): 리마인 팬페이지(remine.ing/cafe) 정리 기준, 2026-11-13 확인.
  * end 가 지난 카페는 자동으로 숨겨짐. mapQuery 는 지도 검색어(도로명 주소 + 카페 이름).
  * hours 는 3개 국어 화면에 그대로 나오니 숫자·날짜로만 적기 (예: "11/28 12:00–19:00").
  */
@@ -28,6 +28,7 @@ export const birthdayCafes: BirthdayCafe[] = [
   { id: "2026-zm-mongle", members: ["zena", "minami"], host: "5Angel_Forever", title: "도플갱어즈의 사랑스러운 생일소동", place: "카페 몽글", address: "서울 마포구 와우산로29라길 21 2층", mapQuery: "서울 마포구 와우산로29라길 21 카페 몽글", lat: 37.5548764, lng: 126.9268956, start: "2026-11-26", end: "2026-11-29" },
   { id: "2026-z-megalounge", members: ["zena"], host: "verse_zn08", title: "Princess Diary", place: "카페 메가라운지", address: "서울 강남구 선릉로127길 11 1층", mapQuery: "서울 강남구 선릉로127길 11 메가라운지", lat: 37.5152919, lng: 127.0409488, start: "2026-11-26", end: "2026-11-27", hours: "11/26 11:00–19:00 · 11/27 09:00–19:00" },
   { id: "2026-zm-lalae", members: ["zena", "minami"], host: "remineooo5", title: "제나미 관측 일지", place: "카페라래", address: "서울 마포구 와우산로29마길 7 1층 102호 (홍대입구역 7번 출구)", mapQuery: "서울 마포구 와우산로29마길 7 카페라래", lat: 37.5556369, lng: 126.926763, start: "2026-11-27", end: "2026-11-29", hours: "11:00–19:00" },
+  { id: "2026-zm-hightown", members: ["zena", "minami"], host: "zenami_diary", title: "제나미의 비밀일기", place: "하이타운서울", address: "서울 마포구 와우산로29다길 10 지하1층 101호", mapQuery: "서울 마포구 와우산로29다길 10 하이타운서울", lat: 37.5551217, lng: 126.9276598, start: "2026-11-27", end: "2026-11-29", hours: "12:00–18:00" },
   { id: "2026-zm-heartclip", members: ["zena", "minami"], host: "073znm", title: "どっちが好き？", place: "하트클립", address: "서울 마포구 와우산로 161 성경빌딩 2층 203호", mapQuery: "서울 마포구 와우산로 161 하트클립", lat: 37.5553676, lng: 126.9303865, start: "2026-11-27", end: "2026-11-29" },
   { id: "2026-z-isang", members: ["zena"], host: "zena_season1127", title: "Blooming in your Season", place: "카페 이상현상", address: "서울 마포구 와우산로35길 9-7 지하1층", mapQuery: "서울 마포구 와우산로35길 9-7 이상현상", lat: 37.5562142, lng: 126.9290302, start: "2026-11-27", end: "2026-11-27", hours: "11:00–19:00" },
   { id: "2026-m-melang", members: ["minami"], host: "_mimi1129", title: "월간 미남이시네요", place: "카페 멜랑", address: "서울 마포구 와우산로29라길 11 지층 (핑크문)", mapQuery: "서울 마포구 와우산로29라길 11 카페 멜랑", lat: 37.5551954, lng: 126.9271419, start: "2026-11-27", end: "2026-11-29", hours: "11:30–18:30" },
