@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useI18n } from "@/i18n/client";
 import { createClient } from "@/lib/supabase/client";
+import { PUSH_OPTIN_KEY } from "@/lib/push-optin";
 
 /** VAPID 공개 키 (Vercel 환경 변수, 공개해도 되는 값) */
 const PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? "";
@@ -115,6 +116,19 @@ export default function PushToggle({ className = "", variant = "inline" }: { cla
       setBusy(false);
     }
   }
+
+  // 가입할 때 알림에 동의하고 권한도 허용했으면, 로그인 뒤 한 번 저절로 구독 저장 (prompt 는 레이아웃에 항상 있음)
+  useEffect(() => {
+    if (variant !== "prompt" || !loggedIn || state !== "off") return;
+    try {
+      if (localStorage.getItem(PUSH_OPTIN_KEY) !== "1" || Notification.permission !== "granted") return;
+      localStorage.removeItem(PUSH_OPTIN_KEY);
+    } catch {
+      return;
+    }
+    turnOn();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [variant, loggedIn, state]);
 
   if (state === "loading" || state === "notready") return null;
 

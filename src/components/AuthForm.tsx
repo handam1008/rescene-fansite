@@ -1,10 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { login, signup, type FormState } from "@/app/auth/actions";
 import { useI18n } from "@/i18n/client";
 import NicknameInput from "./NicknameInput";
+import SignupConsent, { PushAskDialog, requiredOk, type Consents } from "./SignupConsent";
+import { askPushPermission } from "@/lib/push-optin";
 import { buttonClass, FormMessage, inputClass } from "./ui";
 
 export default function AuthForm({
@@ -25,9 +28,40 @@ export default function AuthForm({
   );
   const isSignup = mode === "signup";
   const t = useI18n().m.authPage;
+  const formRef = useRef<HTMLFormElement>(null);
+  const bypass = useRef(false);
+  const [consent, setConsent] = useState<Consents>({ age: false, privacy: false, rules: false, push: false });
+  const [asking, setAsking] = useState(false);
+  const [consentError, setConsentError] = useState(false);
+
+  function submitNow() {
+    bypass.current = true;
+    formRef.current?.requestSubmit();
+  }
+
+  /** 가입: 필수 동의 확인 → 알림 동의면 권한 요청, 아니면 알림 권유 창 한 번 */
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    if (!isSignup) return;
+    if (bypass.current) {
+      bypass.current = false;
+      return;
+    }
+    e.preventDefault();
+    if (!requiredOk(consent)) {
+      setConsentError(true);
+      return;
+    }
+    setConsentError(false);
+    if (consent.push) {
+      await askPushPermission();
+      submitNow();
+    } else {
+      setAsking(true);
+    }
+  }
 
   return (
-    <form action={formAction} className="card space-y-4 p-6">
+    <form ref={formRef} action={formAction} onSubmit={onSubmit} className="card space-y-4 p-6">
       {social}
       {next && <input type="hidden" name="next" value={next} />}
 
@@ -57,13 +91,33 @@ export default function AuthForm({
       <FormMessage error={state?.error} message={state?.message} />
 
       {isSignup && (
-        <p className="text-xs leading-relaxed text-ink-soft">
-          {t.agreeBefore}
-          <Link href="/privacy" className="underline hover:text-ink">
-            {t.agreeLink}
-          </Link>
-          {t.agreeAfter}
-        </p>
+        <>
+          <SignupConsent value={consent} onChange={(c) => (setConsent(c), requiredOk(c) && setConsentError(false))} />
+          {consentError && <p className="text-sm font-bold text-rose-600">{t.errConsent}</p>}
+          <p className="text-xs leading-relaxed text-ink-soft">
+            {t.agreeBefore}
+            <Link href="/privacy" className="underline hover:text-ink">
+              {t.agreeLink}
+            </Link>
+            {t.agreeAfter}
+          </p>
+        </>
+      )}
+      {asking && (
+        <PushAskDialog
+          onYes={async () => {
+            flushSync(() => {
+              setConsent((c) => ({ ...c, push: true }));
+              setAsking(false);
+            });
+            await askPushPermission();
+            submitNow();
+          }}
+          onNo={() => {
+            setAsking(false);
+            submitNow();
+          }}
+        />
       )}
 
       <button type="submit" disabled={pending} className={`${buttonClass} w-full`}>

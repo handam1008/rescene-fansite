@@ -49,7 +49,7 @@ export default async function PrivacyPage() {
               <tbody>
                 <tr>
                   <td className={td}>이메일로 가입</td>
-                  <td className={td}>이메일, 비밀번호(복원할 수 없는 해시로만 저장), 닉네임</td>
+                  <td className={td}>이메일, 비밀번호(복원할 수 없는 해시로만 저장), 닉네임, 가입할 때 동의한 항목(만 14세 이상·개인정보·게시판 규칙, 선택한 경우 투표·이벤트 알림)과 동의한 시각</td>
                 </tr>
                 <tr>
                   <td className={td}>구글로 가입·로그인</td>
