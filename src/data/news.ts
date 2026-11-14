@@ -18,6 +18,24 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    // 음악중심 실시간 투표 (11/14 생방송 중에만)
+    id: "musiccore-live-vote-1114",
+    emoji: "🗳️",
+    text: {
+      ko: "지금 음악중심 실시간 투표 중! 문자 #0505로 '리센느'",
+      ja: "今、音楽中心リアルタイム投票中！Mubeat・MUNIVERSEアプリで",
+      en: "Music Core live vote is on now! Vote in Mubeat or MUNIVERSE",
+    },
+    note: {
+      ko: "Mubeat·MUNIVERSE 앱도 가능 · 생방송 끝나면 마감",
+      ja: "韓国の携帯なら #0505 に「리센느」の文字投票も・生放送が終わると締切",
+      en: "Korean phones can also text '리센느' to #0505 · Closes when the live show ends",
+    },
+    href: "/votes",
+    pin: true,
+    until: "2026-11-14T16:30:00+09:00",
+  },
+  {
     // 추천인 티켓 이벤트 (/event, migration 0049). 맨 위 고정. 11/29 23:59 마감
     id: "2026-birthday-referral-event",
     emoji: "🎟️",

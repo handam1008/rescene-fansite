@@ -7,6 +7,29 @@ import type { Vote } from "@/types";
  */
 export const votes: Vote[] = [
   {
+    // 쇼! 음악중심 실시간 투표 (11/14 생방송). 방법은 리센느 공식 X의 음악중심 투표 공지 형식 기준. 오늘 후보 번호는 방송 화면 안내 확인
+    id: "musiccore-live-with-1114",
+    i18n: {
+      ja: { awardName: "SHOW! 音楽中心 リアルタイム投票", category: "'With'（11/14 生放送）", steps: ["Mubeatアプリ → MBC SHOW! 音楽中心 生放送アプリ投票 → RESCENE『With』に投票します。", "MUNIVERSEアプリ → MBC SHOW! 音楽中心 生放送アプリ投票 → RESCENE『With』に投票します。", "韓国の携帯電話なら、#0505 に「리센느」とメッセージを送ると文字投票になります。"], note: "生放送中だけ投票できます。文字投票は有料（情報利用料あり）。候補番号で送る場合は放送画面の案内を確認してください。" },
+      en: { awardName: "Show! Music Core live vote", category: "'With' (Nov 14 live show)", steps: ["Mubeat app → MBC Show! Music Core live app vote → vote for RESCENE 'With'.", "MUNIVERSE app → MBC Show! Music Core live app vote → vote for RESCENE 'With'.", "With a Korean phone number, text '리센느' to #0505 for an SMS vote."], note: "Voting is open only during the live show. SMS votes are paid (an information fee applies). If you vote by candidate number, check the number shown on screen." },
+    },
+    awardName: "쇼! 음악중심 실시간 투표",
+    category: "'With' (11/14 생방송)",
+    alert: "생방송 중에만 투표돼요! 지금 바로 해 주세요.",
+    startDate: "2026-11-14T15:15:00+09:00",
+    endDate: "2026-11-14T16:30:00+09:00",
+    links: [
+      { label: "Mubeat", url: "https://www.mubeat.tv/" },
+      { label: "리센느 공식 X", url: "https://x.com/RESCENEofficial" },
+    ],
+    steps: [
+      "Mubeat 앱 → MBC 쇼! 음악중심 생방송 앱 투표 → 리센느 'With'에 투표해요.",
+      "MUNIVERSE 앱 → MBC 쇼! 음악중심 생방송 앱 투표 → 리센느 'With'에 투표해요.",
+      "문자 투표: #0505로 '리센느'라고 보내요.",
+    ],
+    note: "생방송 중에만 투표할 수 있어요. 문자 투표는 유료예요(정보이용료가 붙어요). 후보 번호로 보내려면 방송 화면에 나오는 번호를 확인해 주세요.",
+  },
+  {
     // 해외 팬 디스코드 공지(2026-11-10): 인기가요 사전투표 LiNC, 방송 중 실시간 투표 Higher
     id: "inkigayo-prevote-with-1115",
     i18n: {
