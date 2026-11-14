@@ -18,6 +18,23 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    // 11/14 멜론뮤직어워드(MMA) 글로벌 탑10 수상 (생방송 시청 중 운영자 확인). 곡·앨범 부문명은 공식 확인되면 덧붙이기
+    id: "mma-2026-global-top10",
+    emoji: "🏆",
+    text: {
+      ko: "멜론뮤직어워드 글로벌 탑10 수상! 축하해 리센느 🎉",
+      ja: "メロンミュージックアワード グローバルTOP10を受賞！おめでとうRESCENE 🎉",
+      en: "RESCENE wins Global Top 10 at the Melon Music Awards! Congrats 🎉",
+    },
+    note: {
+      ko: "11/14 멜론뮤직어워드(MMA) · 응원해 주신 리마인 고마워요!",
+      ja: "11/14 メロンミュージックアワード（MMA）・応援してくれたリマインのみなさん、ありがとう！",
+      en: "Nov 14, Melon Music Awards (MMA) · Thank you to every REMINE who cheered us on!",
+    },
+    pin: true,
+    until: "2026-11-18T00:00:00+09:00",
+  },
+  {
     // 11/14 MBC 쇼! 음악중심 1위 (생방송 결과, 운영자 확인). 관왕 수는 기사로 확인되면 덧붙이기
     id: "with-musiccore-1-1114",
     emoji: "🏆",
