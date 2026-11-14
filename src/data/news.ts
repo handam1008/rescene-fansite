@@ -18,6 +18,23 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    // 카카오뱅크 스타 수상 (생방송 시청 중 운영자 확인). 시상식 이름·날짜는 공식 확인되면 덧붙이기
+    id: "kakaobank-star-award-1114",
+    emoji: "⭐",
+    text: {
+      ko: "카카오뱅크 스타 수상! 축하해 리센느 🎉",
+      ja: "カカオバンク・スターを受賞！おめでとうRESCENE 🎉",
+      en: "RESCENE wins the KakaoBank Star award! Congrats 🎉",
+    },
+    note: {
+      ko: "응원하고 투표해 주신 리마인 고마워요!",
+      ja: "応援・投票してくれたリマインのみなさん、ありがとう！",
+      en: "Thank you to every REMINE who cheered and voted!",
+    },
+    pin: true,
+    until: "2026-11-18T00:00:00+09:00",
+  },
+  {
     // 11/14 멜론뮤직어워드(MMA) 글로벌 탑10 수상 (생방송 시청 중 운영자 확인). 곡·앨범 부문명은 공식 확인되면 덧붙이기
     id: "mma-2026-global-top10",
     emoji: "🏆",
