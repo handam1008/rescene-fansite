@@ -8,6 +8,7 @@ import { getDailyVotes } from "@/lib/daily-votes";
 import Countdown from "@/components/Countdown";
 import BalanceGame from "@/components/BalanceGame";
 import HomeHero from "@/components/HomeHero";
+import ReferralNudge from "@/components/ReferralNudge";
 import NewsBanner from "@/components/NewsBanner";
 import RegularThanks from "@/components/RegularThanks";
 import PokedexNews from "@/components/PokedexNews";
@@ -64,6 +65,8 @@ export default async function HomePage() {
       {/* 직접 만든 고정 JSON (사용자 입력 없음) */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: SITE_JSON_LD }} />
       {/* 고정 소식 (pin: true): 대문 사진보다 위, 페이지 맨 위 */}
+      {/* 친구 초대로 가입한 새 회원: "n일 더 접속하고 응모권 가져가세요!" */}
+      <ReferralNudge />
       <NewsBanner locale={locale} pinned />
 
       <HomeHero />
