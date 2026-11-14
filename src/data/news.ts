@@ -18,6 +18,24 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    // 추천인 티켓 이벤트 (/event, migration 0049). 맨 위 고정. 11/29 23:59 마감
+    id: "2026-birthday-referral-event",
+    emoji: "🎟️",
+    text: {
+      ko: "친구 초대하고 앨범 받자! 티켓 모으면 당첨 확률 UP",
+      ja: "友だちを招待してアルバムをもらおう！チケットを集めて当選確率UP",
+      en: "Invite friends and win an album! More tickets, better odds",
+    },
+    note: {
+      ko: "리센느 PULSE 앨범 2명 · 초대하면 2장, 초대받아 가입하면 1장 · ~11/29",
+      ja: "RESCENE『PULSE』アルバム2名・招待で2枚、招待されて登録で1枚・〜11/29",
+      en: "RESCENE 'PULSE' album for 2 · Invite: 2 tickets, join with an invite: 1 · Until Nov 29",
+    },
+    href: "/event",
+    pin: true,
+    until: "2026-11-30T00:00:00+09:00",
+  },
+  {
     // 생일카페 목록: 리마인 팬페이지(remine.ing/cafe) 정리 기준 (2026-11-11 확인). 제나 11/27, 미나미 11/29
     id: "2026-zena-minami-birthday-cafes",
     emoji: "🎂",

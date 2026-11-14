@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import ReferralCapture from "@/components/ReferralCapture";
 import BottomNav from "@/components/BottomNav";
 import ScrollTopButton from "@/components/ScrollTopButton";
 import SitePresence from "@/components/SitePresence";
@@ -92,6 +93,7 @@ export default async function RootLayout({
           <ScrollTopButton />
           <BottomNav />
           <SitePresence />
+          <ReferralCapture />
           <PushToggle variant="prompt" />
         </I18nProvider>
         <Analytics />

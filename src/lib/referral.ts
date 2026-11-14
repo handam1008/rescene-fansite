@@ -1,0 +1,16 @@
+/** 추천인 티켓 이벤트 (migration 0049). 초대 링크의 ?ref=코드 를 이 기기에 잠깐 기억했다가 로그인하면 넣어 줌 */
+export const REF_KEY = "rescene-ref";
+export const REF_CODE_RE = /^[0-9a-f]{6}$/;
+/** 이벤트가 끝나는 때 (코드 넣기·배너 노출) */
+export const REFERRAL_END = "2026-11-30T00:00:00+09:00";
+export type ClaimResult = "ok" | "already" | "self" | "invalid" | "not_new" | "closed";
+export const CLAIM_RESULTS: ClaimResult[] = ["ok", "already", "self", "invalid", "not_new", "closed"];
+
+export type ReferralStatus = {
+  invited: number;
+  confirmed: number;
+  referred_by: string | null;
+  my_days: number;
+  tickets: number;
+  can_claim: boolean;
+};
