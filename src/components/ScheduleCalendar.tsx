@@ -3,7 +3,7 @@ import type { ScheduleEvent, ScheduleType } from "@/data/schedule";
 import { fmt, INTL_LOCALE } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 import { formatMonthDay, formatMonthShort, formatMonthYear, weekdayNames } from "@/lib/format";
-import { eventTitle, kstDateKey } from "@/lib/schedule";
+import { eventTitle, isPastEvent, kstDateKey } from "@/lib/schedule";
 import { EventRow, typeStyle } from "./ScheduleList";
 import { EmptyState } from "./ui";
 
@@ -111,7 +111,7 @@ export default async function ScheduleCalendar({
                       e.important ? (
                         <span key={e.id} className="text-[9px] leading-none text-amber-500">★</span>
                       ) : (
-                        <span key={e.id} className={`h-1.5 w-1.5 ${e.tentative ? "border border-dashed border-ink-soft bg-transparent" : dotStyle[e.type]}`} />
+                        <span key={e.id} className={`h-1.5 w-1.5 ${e.tentative ? "border border-dashed border-ink-soft bg-transparent" : dotStyle[e.type]} ${isPastEvent(e) ? "opacity-40" : ""}`} />
                       ),
                     )}
                   </span>
@@ -123,7 +123,7 @@ export default async function ScheduleCalendar({
                       key={e.id}
                       className={`block truncate px-1 text-[11px] leading-4 ${
                         e.tentative ? "border border-dashed border-lilac-300 bg-white text-ink-soft" : typeStyle[e.type]
-                      } ${e.important ? "font-bold ring-1 ring-amber-400" : ""}`}
+                      } ${e.important ? "font-bold ring-1 ring-amber-400" : ""} ${isPastEvent(e) ? "opacity-45" : ""}`}
                       title={`${eventTitle(e, locale)}${e.tentative ? m.schedule.tentativeSuffix : ""}`}
                     >
                       {e.important && "★ "}
@@ -180,7 +180,7 @@ export default async function ScheduleCalendar({
               const d = new Date(`${k}T00:00:00+09:00`);
               const label = d.toLocaleDateString(INTL_LOCALE[locale], { timeZone: "Asia/Seoul", month: "long", day: "numeric", weekday: "short" });
               return (
-                <section key={k} id={`d-${k}`} className="scroll-mt-32 xl:scroll-mt-24">
+                <section key={k} id={`d-${k}`} className={`scroll-mt-32 xl:scroll-mt-24 ${list.every((e) => isPastEvent(e)) ? "opacity-60" : ""}`}>
                   <h3 className={`mb-1.5 text-sm font-bold ${k === today ? "text-lilac-700" : ""}`}>
                     {label}
                     {k === today && <span className="ml-1.5 bg-lilac-500 px-1 text-[10px] text-white">{m.schedule.today}</span>}

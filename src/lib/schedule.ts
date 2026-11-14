@@ -105,7 +105,7 @@ const endTime = (e: ScheduleEvent) =>
  * upcoming: 오늘 이후(진행 중 포함), past: 최근 지난 일정
  * includeTentative: 미확정 예상 일정도 넣을지 (홈·사이드바처럼 좁은 곳은 빼고, 일정 목록에서는 넣음)
  */
-export async function getSchedule(member?: MemberSlug | "group", now: Date = new Date(), includeTentative = false) {
+export async function getSchedule(member?: MemberSlug | "group", now: Date = new Date(), includeTentative = false, pastLimit = 10) {
   const year = now.getFullYear();
   const all = [
     ...schedule,
@@ -120,19 +120,21 @@ export async function getSchedule(member?: MemberSlug | "group", now: Date = new
   const t = now.getTime();
   return {
     upcoming: all.filter((e) => endTime(e) > t),
-    past: all.filter((e) => endTime(e) <= t).reverse().slice(0, 10),
+    past: all.filter((e) => endTime(e) <= t).reverse().slice(0, pastLimit),
   };
 }
 
-/** 달력용: year 년 month 월(1~12)에 걸친 일정 중 진행 중이거나 앞으로 남은 일정 */
+/** 달력용: year 년 month 월(1~12)에 걸친 일정 (지난 일정 포함, 화면에서 흐리게 표시) */
 export async function getMonthSchedule(year: number, month: number, now: Date = new Date()) {
   const first = `${year}-${String(month).padStart(2, "0")}-01`;
   const last = `${year}-${String(month).padStart(2, "0")}-${new Date(year, month, 0).getDate()}`;
   return [...schedule, ...releaseEvents(), ...birthdayEvents([year]), ...anwonjalbuEstimates(now)]
-    .filter((e) => endTime(e) > now.getTime())
     .filter((e) => kstDateKey(e.date) <= last && kstDateKey(e.endDate ?? e.date) >= first)
     .sort(byDate);
 }
+
+/** 이미 끝난 일정인지 (달력에서 흐리게) */
+export const isPastEvent = (e: ScheduleEvent, now: Date = new Date()) => endTime(e) <= now.getTime();
 
 /** 화면 언어에 맞는 일정 제목·장소 (번역이 없으면 한국어 그대로) */
 export const eventTitle = (e: ScheduleEvent, locale: Locale) => (locale === "ko" ? e.title : (e.i18n?.[locale] ?? e.title));
