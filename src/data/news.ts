@@ -52,21 +52,21 @@ export const news: NewsItem[] = [
     until: "2026-11-18T00:00:00+09:00",
   },
   {
-    // 11/14 MBC 쇼! 음악중심 1위 (생방송 결과, 운영자 확인). 관왕 수는 기사로 확인되면 덧붙이기
-    id: "with-musiccore-1-1114",
+    // 11/14 저녁 MMA 2026 핫트렌드상 + 'With' 음악방송 3관왕 (더쇼 11/10·쇼챔피언 11/11·음악중심 11/14). 생방송 결과, 운영자 확인
+    id: "with-3crown-mma-hottrend-1114",
     emoji: "🏆",
     text: {
-      ko: "'With' 쇼! 음악중심 1위! 축하해 리센느 🎉",
-      ja: "『With』SHOW! 音楽中心で1位！おめでとうRESCENE 🎉",
-      en: "'With' wins No.1 on Show! Music Core! Congrats RESCENE 🎉",
+      ko: "리센느 MMA 2026 핫트렌드상 수상! 'With' 음악방송 3관왕까지 🎉",
+      ja: "RESCENE、MMA 2026 ホットトレンド賞受賞！『With』音楽番組3冠も 🎉",
+      en: "RESCENE wins the Hot Trend Award at MMA 2026! Plus a triple crown on music shows with 'With' 🎉",
     },
     note: {
-      ko: "11/14 MBC 쇼! 음악중심 · 문자·앱 투표해 주신 리마인 고마워요!",
-      ja: "11/14 MBC SHOW! 音楽中心・投票してくれたリマインのみなさん、ありがとう！",
-      en: "Nov 14, MBC Show! Music Core · Thank you to every REMINE who voted!",
+      ko: "더쇼 · 쇼챔피언 · 쇼! 음악중심 1위 · 투표해 주신 리마인 모두 고마워요!",
+      ja: "THE SHOW・SHOW CHAMPION・SHOW! 音楽中心で1位・投票してくれたリマインのみなさん、ありがとう！",
+      en: "No.1 on The Show, Show Champion and Show! Music Core · Thank you to every REMINE who voted!",
     },
     pin: true,
-    until: "2026-11-17T00:00:00+09:00",
+    until: "2026-11-18T00:00:00+09:00",
   },
   {
     // 추천인 티켓 이벤트 (/event, migration 0049). 맨 위 고정. 11/29 23:59 마감
