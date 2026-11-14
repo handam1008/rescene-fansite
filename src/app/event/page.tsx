@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ReferralNudge from "@/components/ReferralNudge";
 import { ReferralCodeForm, ReferralLink } from "@/components/ReferralPanel";
 import { PageHeader, SupabaseNotice } from "@/components/ui";
 import { fmt } from "@/i18n/config";
@@ -35,6 +36,7 @@ export default async function EventPage({ searchParams }: { searchParams: Promis
 
   return (
     <div className="space-y-6">
+      <ReferralNudge />
       <PageHeader eyebrow={e.eyebrow} title={e.title} description={e.desc} />
 
       <section className="card border-amber-300 bg-gradient-to-r from-amber-100 via-blush-100 to-lilac-100 p-5">

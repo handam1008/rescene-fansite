@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { CLAIM_RESULTS, REF_CODE_RE, REF_KEY, REFERRAL_END, type ClaimResult } from "@/lib/referral";
+import { CLAIM_RESULTS, REFERRAL_CLAIMED_EVENT, REF_CODE_RE, REF_KEY, REFERRAL_END, type ClaimResult } from "@/lib/referral";
 
 /**
  * 초대 링크(?ref=코드)로 들어오면 코드를 이 기기에 기억하고, 로그인된 상태가 되면 claim_referral 로 한 번 넣어 줌.
@@ -29,6 +29,7 @@ export default function ReferralCapture() {
       try {
         localStorage.removeItem(REF_KEY);
       } catch {}
+      if (data === "ok") window.dispatchEvent(new Event(REFERRAL_CLAIMED_EVENT));
     })();
   }, []);
   return null;

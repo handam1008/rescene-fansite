@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useI18n } from "@/i18n/client";
 import { createClient } from "@/lib/supabase/client";
-import { CLAIM_RESULTS, REF_KEY, type ClaimResult } from "@/lib/referral";
+import { CLAIM_RESULTS, REFERRAL_CLAIMED_EVENT, REF_KEY, type ClaimResult } from "@/lib/referral";
 
 /** 내 초대 링크 복사·공유 버튼 */
 export function ReferralLink({ url }: { url: string }) {
@@ -72,6 +72,7 @@ export function ReferralCodeForm() {
         localStorage.removeItem(REF_KEY);
       } catch {}
     }
+    if (r === "ok") window.dispatchEvent(new Event(REFERRAL_CLAIMED_EVENT));
     if (r === "ok" || r === "already") router.refresh();
   }
 

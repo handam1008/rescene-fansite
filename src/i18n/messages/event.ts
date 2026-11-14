@@ -54,6 +54,8 @@ const ko = {
     boardInvited: "초대 {n}명",
     banner: "친구 초대하고 앨범 받자! 티켓 모으면 당첨 확률 UP",
     bannerNote: "초대하면 2장 · 초대받아 가입하면 1장 · ~11/29",
+    nudge: "🎟️ {n}일 더 접속하고 응모권 가져가세요!",
+    nudgeNote: "친구 초대로 가입했어요 · 출석 {d}/3일 · 로그인하고 들어오기만 하면 자동 출석",
   },
 };
 
@@ -111,6 +113,8 @@ const ja: typeof ko = {
     boardInvited: "招待 {n}人",
     banner: "友だちを招待してアルバムをもらおう！チケットを集めて当選確率UP",
     bannerNote: "招待で2枚・招待されて登録で1枚・〜11/29",
+    nudge: "🎟️ あと{n}日アクセスして応募券をゲットしよう！",
+    nudgeNote: "友だちの招待で登録しました・出席 {d}/3日・ログインして来るだけで自動出席",
   },
 };
 
@@ -168,6 +172,8 @@ const en: typeof ko = {
     boardInvited: "{n} invited",
     banner: "Invite friends and win an album! More tickets, better odds",
     bannerNote: "Invite: 2 tickets · Join with an invite: 1 ticket · Until Nov 29",
+    nudge: "🎟️ Visit {n} more day(s) to claim your ticket!",
+    nudgeNote: "You joined with a friend's invite · Check-ins {d}/3 · Just log in and visit to check in",
   },
 };
 
