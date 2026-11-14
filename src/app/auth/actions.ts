@@ -42,6 +42,10 @@ export async function signup(_prev: FormState, formData: FormData): Promise<Form
   const t = (await getI18n()).m.authPage;
   if (!nicknameFormatOk(nickname)) return { error: fmt(t.errNickRule, { rule: t.nickRule }) };
   if (password.length < 6) return { error: t.errPasswordLength };
+  // 필수 동의(만 14세·개인정보·게시판 규칙). 선택: 투표·이벤트 알림
+  const agreed = (k: string) => formData.get(k) === "on";
+  if (!agreed("consent_age") || !agreed("consent_privacy") || !agreed("consent_rules")) return { error: t.errConsent };
+  const consents = { age14: true, privacy: true, rules: true, push: agreed("consent_push"), at: new Date().toISOString() };
 
   const supabase = await createClient();
 
@@ -54,7 +58,7 @@ export async function signup(_prev: FormState, formData: FormData): Promise<Form
     email,
     password,
     options: {
-      data: { nickname },
+      data: { nickname, consents },
       emailRedirectTo: `${origin}/auth/callback`,
     },
   });
