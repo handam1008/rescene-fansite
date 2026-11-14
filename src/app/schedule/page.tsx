@@ -75,6 +75,20 @@ export default async function SchedulePage({
 }
 
 async function ListView() {
-  const { upcoming } = await getSchedule(undefined, new Date(), true);
-  return <ScheduleList events={upcoming} />;
+  const [{ upcoming, past }, { m }] = await Promise.all([getSchedule(undefined, new Date(), true, 200), getI18n()]);
+  return (
+    <div className="space-y-6">
+      <ScheduleList events={upcoming} />
+      {past.length > 0 && (
+        <details className="group">
+          <summary className="btn inline-flex cursor-pointer list-none items-center gap-1 border border-lilac-300 bg-white px-4 py-2 text-sm font-bold text-lilac-700">
+            🕘 {m.schedule.pastToggle} ({past.length})<span className="transition group-open:rotate-180">▾</span>
+          </summary>
+          <div className="mt-3 opacity-80">
+            <ScheduleList events={past} />
+          </div>
+        </details>
+      )}
+    </div>
+  );
 }
