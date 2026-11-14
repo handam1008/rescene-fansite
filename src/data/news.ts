@@ -18,24 +18,6 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
-    // X RT 추첨 이벤트 (2026-11-13 시작). 마감 11/29 23:59 = 미나미 생일, 발표 11/30
-    id: "2026-birthday-rt-giveaway",
-    emoji: "🎁",
-    text: {
-      ko: "제나·미나미 생일 기념 앨범 추첨 중! 팔로우 + RT로 참여해요",
-      ja: "ジェナ・ミナミ誕生日記念アルバム抽選中！フォロー＋RTで参加",
-      en: "Zena & Minami birthday album giveaway! Follow + RT on X to enter",
-    },
-    note: {
-      ko: "리센느 PULSE 앨범 2명 (참여 많으면 3명) · ~11/29 23:59 · 11/30 발표",
-      ja: "RESCENE『PULSE』アルバム2名（参加が多ければ3名）・〜11/29 23:59・11/30発表",
-      en: "RESCENE 'PULSE' album for 2 winners (3 if lots join) · Until Nov 29, 23:59 KST · Winners Nov 30",
-    },
-    href: "https://x.com/ResceneFansite/status/2121275465407320336",
-    pin: true,
-    until: "2026-11-30T00:00:00+09:00",
-  },
-  {
     // 생일카페 목록: 리마인 팬페이지(remine.ing/cafe) 정리 기준 (2026-11-11 확인). 제나 11/27, 미나미 11/29
     id: "2026-zena-minami-birthday-cafes",
     emoji: "🎂",
