@@ -48,11 +48,11 @@ export default async function EventPage({ searchParams }: { searchParams: Promis
 
       <section className="card p-5">
         <h2 className="font-bold">{e.rulesTitle}</h2>
-        <div className="mt-3 grid grid-cols-2 gap-3">
+        <div className="mt-3 grid grid-cols-3 gap-2 sm:gap-3">
           {e.rules.map(([what, n]) => (
             <div key={what} className="border border-lilac-200 bg-lilac-50 p-3 text-center">
-              <p className="text-sm font-semibold">{what}</p>
-              <p className="mt-1 text-2xl font-extrabold text-lilac-700">🎟️ {n}</p>
+              <p className="text-xs font-semibold sm:text-sm">{what}</p>
+              <p className="mt-1 text-lg font-extrabold text-lilac-700 sm:text-2xl">🎟️ {n}</p>
             </div>
           ))}
         </div>
@@ -76,6 +76,7 @@ export default async function EventPage({ searchParams }: { searchParams: Promis
               <p className="mt-1 text-lg font-extrabold">{fmt(e.invitedN, { n: status?.invited ?? 0, c: status?.confirmed ?? 0 })}</p>
             </div>
           </div>
+          {status && <p className="text-sm font-semibold">{fmt(e.attendLine, { d: status.event_days ?? 0, n: 3 - ((status.event_days ?? 0) % 3) })}</p>}
           {(status?.invited ?? 0) > (status?.confirmed ?? 0) && <p className="text-xs text-ink-soft">⏳ {e.pendingHint}</p>}
           {status?.referred_by && <p className="text-sm font-semibold">💌 {fmt(e.referredBy, { name: status.referred_by, n: Math.min(status.my_days, 3) })}</p>}
           {code && <ReferralLink url={`${SITE_URL}/event?ref=${code}`} />}

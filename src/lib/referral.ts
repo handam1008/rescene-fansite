@@ -14,5 +14,8 @@ export type ReferralStatus = {
   referred_by: string | null;
   my_days: number;
   tickets: number;
+  /** 이벤트 기간 출석 일수 (0051) */
+  event_days?: number;
+  attend_tickets?: number;
   can_claim: boolean;
 };

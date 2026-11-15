@@ -78,9 +78,9 @@ export const news: NewsItem[] = [
       en: "Invite friends and win an album! More tickets, better odds",
     },
     note: {
-      ko: "리센느 PULSE 앨범 2명 · 초대하면 2장, 초대받아 가입하면 1장 · ~11/29",
-      ja: "RESCENE『PULSE』アルバム2名・招待で2枚、招待されて登録で1枚・〜11/29",
-      en: "RESCENE 'PULSE' album for 2 · Invite: 2 tickets, join with an invite: 1 · Until Nov 29",
+      ko: "리센느 PULSE 앨범 2명 · 출석 3일마다 1장, 친구 초대하면 2장 · ~11/29",
+      ja: "RESCENE『PULSE』アルバム2名・3日出席ごとに1枚、友だち招待で2枚・〜11/29",
+      en: "RESCENE 'PULSE' album for 2 · 1 ticket every 3 check-ins, 2 per friend invited · Until Nov 29",
     },
     href: "/event",
     pin: true,

@@ -8,6 +8,7 @@ import { getDailyVotes } from "@/lib/daily-votes";
 import Countdown from "@/components/Countdown";
 import BalanceGame from "@/components/BalanceGame";
 import HomeHero from "@/components/HomeHero";
+import ReferralHomeCard from "@/components/ReferralHomeCard";
 import ReferralNudge from "@/components/ReferralNudge";
 import NewsBanner from "@/components/NewsBanner";
 import RegularThanks from "@/components/RegularThanks";
@@ -68,6 +69,8 @@ export default async function HomePage() {
       {/* 친구 초대로 가입한 새 회원: "n일 더 접속하고 응모권 가져가세요!" */}
       <ReferralNudge />
       <NewsBanner locale={locale} pinned />
+      {/* 로그인 회원: 내 응모 티켓 + 초대 링크 복사 (친구 초대 이벤트) */}
+      <ReferralHomeCard />
 
       <HomeHero />
 
