@@ -83,6 +83,7 @@ const TABS = [
   { key: "pokedex", label: "포카 도감" },
   { key: "live", label: "라이브" },
   { key: "inquiries", label: "문의" },
+  { key: "event", label: "초대 이벤트" },
 ] as const;
 type AdminTab = (typeof TABS)[number]["key"];
 
@@ -125,6 +126,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       {tab === "live" && <LiveSection />}
       {tab === "inquiries" && <InquiriesSection />}
       {tab === "stats" && <StatsSection />}
+      {tab === "event" && <EventSection />}
     </div>
   );
 }
@@ -1473,5 +1475,108 @@ function QuizPlayer({ r, badge, strong = false }: { r: QuizGameRow; badge?: stri
         </span>
       )}
     </span>
+  );
+}
+
+type ReferralRow = {
+  referrer_id: string;
+  referrer: string;
+  referred_id: string;
+  referred: string;
+  joined_at: string | null;
+  claimed_at: string;
+  days: number;
+  confirmed: boolean;
+};
+
+/** 친구 초대 이벤트 (0049·0050): 누가 누구를 초대했는지, 확정 여부, 티켓 */
+async function EventSection() {
+  const supabase = await createClient();
+  const [{ data: rows }, { data: stats }, { data: tickets }] = await Promise.all([
+    supabase.rpc("admin_referral_list"),
+    supabase.rpc("admin_referral_stats"),
+    supabase.rpc("admin_referral_tickets"),
+  ]);
+  const list = (rows ?? []) as ReferralRow[];
+  const st = (stats ?? { codes: 0, new_users: 0 }) as { codes: number; new_users: number };
+  const tk = (tickets ?? []) as { user_id: string; nickname: string; tickets: number; invited: number }[];
+  const confirmed = list.filter((r) => r.confirmed).length;
+  const cards = [
+    { label: "초대 링크 만든 회원", value: st.codes },
+    { label: "이벤트 기간 새 가입", value: st.new_users },
+    { label: "초대로 가입", value: list.length },
+    { label: "확정 (출석 3일)", value: confirmed },
+    { label: "확정 티켓 합계", value: tk.reduce((a, b) => a + b.tickets, 0) },
+  ];
+
+  return (
+    <div className="space-y-8">
+      <section>
+        <h2 className={sectionTitle}>한눈에 보기</h2>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+          {cards.map((c) => (
+            <div key={c.label} className="card p-3 text-center">
+              <p className="text-xs font-semibold text-ink-soft">{c.label}</p>
+              <p className="mt-1 text-2xl font-extrabold tabular-nums">{c.value}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-ink-soft">
+          초대 링크는 회원이 /event 에 들어가면 만들어져요. 확정은 초대받은 회원이 11/29까지 출석 3일을 채웠을 때예요. 운영자 계정은 티켓에서 빠져요.
+        </p>
+      </section>
+
+      <section>
+        <h2 className={sectionTitle}>초대 기록 ({list.length})</h2>
+        {list.length === 0 ? (
+          <EmptyState>아직 초대 링크로 가입한 회원이 없어요.</EmptyState>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="card w-full text-sm">
+              <thead>
+                <tr className="border-b border-lilac-200 bg-lilac-50 text-left text-xs">
+                  <th className="px-3 py-2">초대한 사람</th>
+                  <th className="px-3 py-2">가입한 사람</th>
+                  <th className="px-3 py-2">가입</th>
+                  <th className="px-3 py-2">출석</th>
+                  <th className="px-3 py-2">상태</th>
+                </tr>
+              </thead>
+              <tbody>
+                {list.map((r) => (
+                  <tr key={r.referred_id} className="border-b border-lilac-100">
+                    <td className="px-3 py-2 font-semibold">{r.referrer}</td>
+                    <td className="px-3 py-2">{r.referred}</td>
+                    <td className="px-3 py-2 text-xs whitespace-nowrap text-ink-soft tabular-nums">{r.joined_at ? formatFullDateTime(r.joined_at) : "-"}</td>
+                    <td className="px-3 py-2 tabular-nums">{Math.min(r.days, 3)}/3일</td>
+                    <td className="px-3 py-2">
+                      {r.confirmed ? <span className="bg-emerald-100 px-1.5 py-0.5 text-xs font-bold text-emerald-700">확정</span> : <span className="bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-700">대기</span>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      <section>
+        <h2 className={sectionTitle}>확정 티켓 ({tk.length}명)</h2>
+        {tk.length === 0 ? (
+          <EmptyState>아직 확정된 티켓이 없어요.</EmptyState>
+        ) : (
+          <ol className="card divide-y divide-lilac-100 text-sm">
+            {tk.map((t, i) => (
+              <li key={t.user_id} className="flex items-center gap-3 px-3 py-2">
+                <span className="w-6 text-center font-bold text-lilac-500">{i + 1}</span>
+                <span className="flex-1 font-semibold">{t.nickname}</span>
+                <span className="text-xs text-ink-soft">초대 {t.invited}명</span>
+                <span className="font-extrabold tabular-nums">🎟️ {t.tickets}</span>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
+    </div>
   );
 }
