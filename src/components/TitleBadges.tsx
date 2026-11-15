@@ -1,12 +1,12 @@
 import { levelFor } from "@/data/levels";
-import { contributorTitleFor, quizFameTitle, quizWeekTitleFor, supporterTitleFor, titleFor, titleName } from "@/data/titles";
+import { contributorTitleFor, quizFameTitle, quizWeekTitleFor, supporterTitleFor, titleFor, titleName, youtuberTitleFor } from "@/data/titles";
 import type { Locale } from "@/i18n/config";
 import type { Author } from "@/types";
 import SupporterBadge from "./SupporterBadge";
 import TitleChip, { ctVariant, pcVariant, type ChipVariant } from "./TitleChip";
 
 /**
- * 닉네임 옆 칭호들. 후원 감사 칭호 → 퀴즈 명예의 전당 → 이번 주 퀴즈 순위 → 도감 기여 → 리마인 레벨 → 포카 수집.
+ * 닉네임 옆 칭호들. 후원 감사 칭호 → 유튜버 → 퀴즈 명예의 전당 → 이번 주 퀴즈 순위 → 도감 기여 → 리마인 레벨 → 포카 수집.
  * max 개만 보여주고 나머지는 "+n" (마우스를 올리면 전부 보임). 목록에서는 1개, 글 본문에서는 전부
  */
 export default function TitleBadges({ author, locale, max = Infinity }: { author: NonNullable<Author>; locale: Locale; max?: number }) {
@@ -14,9 +14,11 @@ export default function TitleBadges({ author, locale, max = Infinity }: { author
   if (author.is_admin) return null;
   const lv = author.exp ? levelFor(author.exp) : undefined;
   const supporter = supporterTitleFor(author.id);
+  const youtuber = youtuberTitleFor(author.id);
   type Item = { label: string; full?: string; supporter?: boolean; variant?: ChipVariant };
   const items: (Item | undefined)[] = [
     supporter ? { label: titleName(supporter, locale), supporter: true } : undefined,
+    youtuber ? { label: titleName(youtuber, locale), variant: "yt" as ChipVariant } : undefined,
     author.quiz_fame ? { label: titleName(quizFameTitle, locale), variant: "qfame" as ChipVariant } : undefined,
     (() => {
       const t = quizWeekTitleFor(author.quiz_rank, author.quiz_rank_week);

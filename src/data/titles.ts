@@ -1,4 +1,5 @@
 import { supporters } from "@/data/supporters";
+import { youtubers } from "@/data/youtubers";
 
 /**
  * 포카 도감 칭호. 관리자가 승인한 카드 수(collected_count)로 정해집니다.
@@ -40,6 +41,18 @@ const supporterTitle: ContributorTitle = {
 /** 운영자가 등록한 회원 ID로만 부여하며, 닉네임 변경·동명이인과 무관합니다. */
 export function supporterTitleFor(userId: string | null | undefined): ContributorTitle | undefined {
   return userId && supporters.some((s) => s.userId === userId) ? supporterTitle : undefined;
+}
+
+/** 🎬 유튜버 칭호. data/youtubers.ts 에 등록한 회원 ID로만 부여해요 */
+export const youtuberTitle: ContributorTitle = {
+  name: "🎬 유튜버",
+  ja: "🎬 YouTuber",
+  en: "🎬 YouTuber",
+  className: "bg-red-500 text-white",
+};
+
+export function youtuberTitleFor(userId: string | null | undefined): ContributorTitle | undefined {
+  return userId && youtubers.some((y) => y.userId === userId) ? youtuberTitle : undefined;
 }
 
 export function contributorTitleFor(rank: number | null | undefined, count: number | null | undefined): ContributorTitle | undefined {

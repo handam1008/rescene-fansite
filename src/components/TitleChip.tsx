@@ -2,14 +2,15 @@ import type { ReactNode } from "react";
 
 /**
  * 닉네임 옆 칭호 한 칸. 단계가 높을수록 색·장식이 화려해져요 (아이콘 → 그라데이션 → 금속 빛 → 반짝임).
- * 운영자(AdminBadge)·후원자(SupporterBadge)는 따로 있고, 여기는 레벨·포카 수집·도감 기여·퀴즈 칭호.
+ * 운영자(AdminBadge)·후원자(SupporterBadge)는 따로 있고, 여기는 레벨·포카 수집·도감 기여·퀴즈·유튜버 칭호.
  * variant 는 TitleBadges 가 정해 줌. 움직임을 줄이도록 설정한 기기에서는 반짝임을 끔
  */
 export type ChipVariant =
   | "lv1" | "lv2" | "lv3" | "lv4" | "lv5" | "lv6" | "lv7"
   | "pc1" | "pc2" | "pc3" | "pc4" | "pc5"
   | "ct0" | "ct10" | "ct3" | "ct1"
-  | "qfame" | "qw1" | "qw2" | "qw3";
+  | "qfame" | "qw1" | "qw2" | "qw3"
+  | "yt";
 
 /** 포카 수집 칭호(titles.min) → 배지 단계 */
 export const pcVariant = (min: number): ChipVariant => (min >= 50 ? "pc5" : min >= 30 ? "pc4" : min >= 15 ? "pc3" : min >= 5 ? "pc2" : "pc1");
@@ -17,7 +18,7 @@ export const pcVariant = (min: number): ChipVariant => (min >= 50 ? "pc5" : min 
 export const ctVariant = (rank: number | null | undefined): ChipVariant =>
   rank && rank <= 1 ? "ct1" : rank && rank <= 3 ? "ct3" : rank && rank <= 10 ? "ct10" : "ct0";
 
-type Icon = "leaf" | "leaf2" | "heart" | "star" | "flame" | "crown" | "gem" | "card" | "cards" | "hall" | "medal1" | "medal2" | "medal3" | "flag";
+type Icon = "leaf" | "leaf2" | "heart" | "star" | "flame" | "crown" | "gem" | "card" | "cards" | "hall" | "medal1" | "medal2" | "medal3" | "flag" | "play";
 
 const ICONS: Record<Icon, ReactNode> = {
   leaf: <path d="M2 10C2 4.5 5 2 10 2c0 5.5-2.2 8.5-8 8z" fill="currentColor" />,
@@ -80,6 +81,12 @@ const ICONS: Record<Icon, ReactNode> = {
     </>
   ),
   flag: <path d="M2 11V1.200h1.200v.7L10 1.500 8.400 4l1.600 2.500-6.800.5V11z" fill="currentColor" />,
+  play: (
+    <>
+      <rect x="0.500" y="2" width="11" height="8" rx="2.200" fill="currentColor" />
+      <polygon points="4.800,4.200 8.200,6 4.800,7.800" fill="#ff3b3b" />
+    </>
+  ),
 };
 
 /** Tailwind 가 읽을 수 있게 클래스는 전부 글자 그대로 적어 둠 */
@@ -103,6 +110,7 @@ const STYLES: Record<ChipVariant, { box: string; icon: Icon; iconColor: string; 
   qfame: { box: "bg-gradient-to-r from-[#f3b640] via-[#d58fa8] to-[#8d6ae0] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.5),0_1px_6px_rgba(180,110,170,0.55)] [text-shadow:0_1px_1px_rgba(60,20,80,0.5)]", icon: "hall", iconColor: "text-white", shine: true },
   qw1: { box: "bg-gradient-to-r from-[#ffe27a] via-[#f7c04a] to-[#ee9f3a] text-[#5a3600] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.7),0_1px_6px_rgba(238,159,58,0.6)]", icon: "medal1", iconColor: "text-[#d9892a]", shine: true },
   qw2: { box: "bg-gradient-to-r from-[#f4f6fb] via-[#d3d9e4] to-[#b9c1d0] text-[#3d3558] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.85),0_1px_4px_rgba(120,130,160,0.4)]", icon: "medal2", iconColor: "text-[#8b95a8]" },
+  yt: { box: "bg-gradient-to-r from-[#ff4a4a] to-[#e0245e] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.4),0_1px_5px_rgba(224,36,94,0.45)] [text-shadow:0_1px_1px_rgba(110,10,30,0.4)]", icon: "play", iconColor: "text-white" },
   qw3: { box: "bg-gradient-to-r from-[#f8d2ae] via-[#e6a678] to-[#cf8250] text-[#4d2308] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.6),0_1px_4px_rgba(180,110,60,0.4)]", icon: "medal3", iconColor: "text-[#b86a36]" },
 };
 
