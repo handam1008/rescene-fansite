@@ -18,57 +18,6 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
-    // 카카오뱅크 스타 수상 (생방송 시청 중 운영자 확인). 시상식 이름·날짜는 공식 확인되면 덧붙이기
-    id: "kakaobank-star-award-1114",
-    emoji: "⭐",
-    text: {
-      ko: "카카오뱅크 스타 수상! 축하해 리센느 🎉",
-      ja: "カカオバンク・スターを受賞！おめでとうRESCENE 🎉",
-      en: "RESCENE wins the KakaoBank Star award! Congrats 🎉",
-    },
-    note: {
-      ko: "응원하고 투표해 주신 리마인 고마워요!",
-      ja: "応援・投票してくれたリマインのみなさん、ありがとう！",
-      en: "Thank you to every REMINE who cheered and voted!",
-    },
-    pin: true,
-    until: "2026-11-18T00:00:00+09:00",
-  },
-  {
-    // 11/14 멜론뮤직어워드(MMA) 글로벌 탑10 수상 (생방송 시청 중 운영자 확인). 곡·앨범 부문명은 공식 확인되면 덧붙이기
-    id: "mma-2026-global-top10",
-    emoji: "🏆",
-    text: {
-      ko: "멜론뮤직어워드 글로벌 탑10 수상! 축하해 리센느 🎉",
-      ja: "メロンミュージックアワード グローバルTOP10を受賞！おめでとうRESCENE 🎉",
-      en: "RESCENE wins Global Top 10 at the Melon Music Awards! Congrats 🎉",
-    },
-    note: {
-      ko: "11/14 멜론뮤직어워드(MMA) · 응원해 주신 리마인 고마워요!",
-      ja: "11/14 メロンミュージックアワード（MMA）・応援してくれたリマインのみなさん、ありがとう！",
-      en: "Nov 14, Melon Music Awards (MMA) · Thank you to every REMINE who cheered us on!",
-    },
-    pin: true,
-    until: "2026-11-18T00:00:00+09:00",
-  },
-  {
-    // 11/14 저녁 MMA 2026 핫트렌드상 + 'With' 음악방송 3관왕 (더쇼 11/10·쇼챔피언 11/11·음악중심 11/14). 생방송 결과, 운영자 확인
-    id: "with-3crown-mma-hottrend-1114",
-    emoji: "🏆",
-    text: {
-      ko: "리센느 MMA 2026 핫트렌드상 수상! 'With' 음악방송 3관왕까지 🎉",
-      ja: "RESCENE、MMA 2026 ホットトレンド賞受賞！『With』音楽番組3冠も 🎉",
-      en: "RESCENE wins the Hot Trend Award at MMA 2026! Plus a triple crown on music shows with 'With' 🎉",
-    },
-    note: {
-      ko: "더쇼 · 쇼챔피언 · 쇼! 음악중심 1위 · 투표해 주신 리마인 모두 고마워요!",
-      ja: "THE SHOW・SHOW CHAMPION・SHOW! 音楽中心で1位・投票してくれたリマインのみなさん、ありがとう！",
-      en: "No.1 on The Show, Show Champion and Show! Music Core · Thank you to every REMINE who voted!",
-    },
-    pin: true,
-    until: "2026-11-18T00:00:00+09:00",
-  },
-  {
     // 추천인 티켓 이벤트 (/event, migration 0049). 맨 위 고정. 11/29 23:59 마감
     id: "2026-birthday-referral-event",
     emoji: "🎟️",
