@@ -81,10 +81,11 @@ const ICONS: Record<Icon, ReactNode> = {
     </>
   ),
   flag: <path d="M2 11V1.200h1.200v.7L10 1.500 8.400 4l1.600 2.500-6.800.5V11z" fill="currentColor" />,
+  // 유튜브 아이콘 모양 (빨간 둥근 사각형 + 흰 재생 삼각형)
   play: (
     <>
-      <rect x="0.500" y="2" width="11" height="8" rx="2.200" fill="currentColor" />
-      <polygon points="4.800,4.200 8.200,6 4.800,7.800" fill="#ff3b3b" />
+      <rect x="0" y="2.400" width="12" height="7.200" rx="1.900" fill="#FF0000" />
+      <polygon points="4.800,4.100 8.100,6 4.800,7.900" fill="#ffffff" />
     </>
   ),
 };
@@ -110,7 +111,7 @@ const STYLES: Record<ChipVariant, { box: string; icon: Icon; iconColor: string; 
   qfame: { box: "bg-gradient-to-r from-[#f3b640] via-[#d58fa8] to-[#8d6ae0] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.5),0_1px_6px_rgba(180,110,170,0.55)] [text-shadow:0_1px_1px_rgba(60,20,80,0.5)]", icon: "hall", iconColor: "text-white", shine: true },
   qw1: { box: "bg-gradient-to-r from-[#ffe27a] via-[#f7c04a] to-[#ee9f3a] text-[#5a3600] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.7),0_1px_6px_rgba(238,159,58,0.6)]", icon: "medal1", iconColor: "text-[#d9892a]", shine: true },
   qw2: { box: "bg-gradient-to-r from-[#f4f6fb] via-[#d3d9e4] to-[#b9c1d0] text-[#3d3558] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.85),0_1px_4px_rgba(120,130,160,0.4)]", icon: "medal2", iconColor: "text-[#8b95a8]" },
-  yt: { box: "bg-gradient-to-r from-[#ff4a4a] to-[#e0245e] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.4),0_1px_5px_rgba(224,36,94,0.45)] [text-shadow:0_1px_1px_rgba(110,10,30,0.4)]", icon: "play", iconColor: "text-white" },
+  yt: { box: "bg-white text-[#0f0f0f] shadow-[inset_0_0_0_1px_#e5e5e5]", icon: "play", iconColor: "" },
   qw3: { box: "bg-gradient-to-r from-[#f8d2ae] via-[#e6a678] to-[#cf8250] text-[#4d2308] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.6),0_1px_4px_rgba(180,110,60,0.4)]", icon: "medal3", iconColor: "text-[#b86a36]" },
 };
 
