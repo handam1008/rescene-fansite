@@ -48,7 +48,7 @@ export default function GuideChecklist({ tasks, dateKey }: { tasks: GuideTask[];
         {tasks.map((t) => {
           const checked = done.includes(t.id);
           return (
-            <li key={t.id} className={`flex items-center gap-3 border-2 px-3 py-2.5 ${checked ? "border-lilac-300 bg-lilac-50" : "border-lilac-100 bg-white"}`}>
+            <li key={t.id} className={`flex items-center gap-3 border-2 px-3 py-2.5 ${checked ? "border-lilac-300 bg-lilac-50" : "border-lilac-100 bg-surface"}`}>
               <input
                 type="checkbox"
                 checked={checked}

@@ -21,7 +21,7 @@ const buttons: Record<SocialProvider, { className: string; icon: React.ReactNode
     ),
   },
   google: {
-    className: "border border-[#dadce0] bg-white text-[#1f1f1f] hover:bg-[#f8f9fa]",
+    className: "border border-[#dadce0] bg-surface text-[#1f1f1f] hover:bg-[#f8f9fa]",
     icon: (
       <svg viewBox="0 0 48 48" className="h-5 w-5" aria-hidden>
         <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />

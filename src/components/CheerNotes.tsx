@@ -38,7 +38,7 @@ export default async function CheerNotes({
               <form action={deleteCheer} className="absolute top-1 right-1">
                 <input type="hidden" name="id" value={c.id} />
                 <input type="hidden" name="paperId" value={c.paper_id} />
-                <button type="submit" className="bg-white/70 px-1.5 text-[11px] text-ink-soft hover:text-ink" aria-label={m.cheer.delete}>
+                <button type="submit" className="bg-surface/70 px-1.5 text-[11px] text-ink-soft hover:text-ink" aria-label={m.cheer.delete}>
                   ✕
                 </button>
               </form>

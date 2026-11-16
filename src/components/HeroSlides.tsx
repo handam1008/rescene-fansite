@@ -106,7 +106,7 @@ export default function HeroSlides({ slides }: { slides: HeroSlide[] }) {
               onClick={() => go(i)}
               aria-label={fmt(m.hero.photoN, { n: i + 1 })}
               aria-current={i === current ? "true" : undefined}
-              className={`h-2 transition-all hover:transform-none ${i === current ? "w-6 bg-white" : "w-2 bg-white/50 hover:bg-white/80"}`}
+              className={`h-2 transition-all hover:transform-none ${i === current ? "w-6 bg-surface" : "w-2 bg-surface/50 hover:bg-surface/80"}`}
             />
           ))}
           {!reducedMotion && (

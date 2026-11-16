@@ -136,7 +136,7 @@ export default function PushToggle({ className = "", variant = "inline" }: { cla
   if (variant === "prompt") {
     if (!loggedIn || state !== "off" || promptHidden) return null;
     return (
-      <div role="dialog" aria-label={d.bannerTitle} className="animate-battle-pop fixed inset-x-3 bottom-20 z-40 mx-auto max-w-md border-2 border-lilac-500 bg-white p-4 shadow-2xl sm:bottom-6">
+      <div role="dialog" aria-label={d.bannerTitle} className="animate-battle-pop fixed inset-x-3 bottom-20 z-40 mx-auto max-w-md border-2 border-lilac-500 bg-surface p-4 shadow-2xl sm:bottom-6">
         <p className="text-base font-extrabold">{d.promptTitle}</p>
         <p className="mt-1 text-xs text-ink-soft">{error ? d.pushError : d.promptDesc}</p>
         <div className="mt-3 flex gap-2">
@@ -148,7 +148,7 @@ export default function PushToggle({ className = "", variant = "inline" }: { cla
           >
             {busy ? d.pushBusy : d.bannerButton}
           </button>
-          <button type="button" onClick={hidePrompt} className="btn border border-lilac-200 bg-white px-4 py-2 text-sm text-ink-soft">
+          <button type="button" onClick={hidePrompt} className="btn border border-lilac-200 bg-surface px-4 py-2 text-sm text-ink-soft">
             {d.promptLater}
           </button>
         </div>

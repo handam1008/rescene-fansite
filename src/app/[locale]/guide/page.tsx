@@ -140,7 +140,7 @@ export default async function GuidePage({ params }: LocaleParams) {
                 {openFanEvents.map((f) => (
                   <li key={f.id} className="flex flex-wrap items-center justify-between gap-2 border border-lilac-100 bg-lilac-50 p-3 text-sm">
                     <span>
-                      <span className="mr-1.5 bg-white px-1.5 text-xs font-bold text-lilac-700">{f.kind === "video" ? m.guide.fanVideo : m.guide.fanOffline}</span>
+                      <span className="mr-1.5 bg-surface px-1.5 text-xs font-bold text-lilac-700">{f.kind === "video" ? m.guide.fanVideo : m.guide.fanOffline}</span>
                       <span className="font-semibold">{f.shop}</span>
                       <span className="block text-xs text-ink-soft">
                         {fmt(m.guide.fanApplyEnd, { date: formatDateTime(f.applyEnd, locale) })}
@@ -217,7 +217,7 @@ export default async function GuidePage({ params }: LocaleParams) {
                   href={l.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="border-2 border-lilac-200 bg-white px-2 py-2 text-center text-xs font-bold hover:border-lilac-400"
+                  className="border-2 border-lilac-200 bg-surface px-2 py-2 text-center text-xs font-bold hover:border-lilac-400"
                 >
                   {labels[l.platform]}
                 </a>

@@ -56,7 +56,7 @@ export default function PushAdmin({ status }: { status: { publicKey: boolean; pr
           <div className="space-y-2">
             <p className="font-bold text-emerald-700">✓ 설정 완료! 아래에서 내 기기 알림을 켜고 테스트해 보세요.</p>
             <PushToggle />
-            <button type="button" onClick={sendTest} className="btn border border-lilac-500 bg-white px-3 py-1.5 font-bold text-lilac-700">
+            <button type="button" onClick={sendTest} className="btn border border-lilac-500 bg-surface px-3 py-1.5 font-bold text-lilac-700">
               나에게 테스트 알림 보내기
             </button>
             {test && <p className="text-sm font-semibold">{test}</p>}
@@ -81,7 +81,7 @@ export default function PushAdmin({ status }: { status: { publicKey: boolean; pr
                   ).map(([name, value]) => (
                     <div key={name}>
                       <p className="font-mono font-bold">{name}</p>
-                      <input readOnly value={value} onFocus={(e) => e.currentTarget.select()} className="w-full border border-lilac-200 bg-white px-2 py-1 font-mono" />
+                      <input readOnly value={value} onFocus={(e) => e.currentTarget.select()} className="w-full border border-lilac-200 bg-surface px-2 py-1 font-mono" />
                     </div>
                   ))}
                   <p className="text-red-600">이 창을 닫으면 사라져요. 아래 2번을 끝낼 때까지 열어 두세요.</p>

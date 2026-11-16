@@ -510,7 +510,7 @@ export default function QuizBattle() {
 
   const card = "card p-5";
   const soundButton = (
-    <button type="button" onClick={toggleSound} aria-pressed={!muted} className="shrink-0 border border-lilac-200 bg-white px-2 py-1 text-xs font-semibold text-ink-soft hover:border-lilac-400">
+    <button type="button" onClick={toggleSound} aria-pressed={!muted} className="shrink-0 border border-lilac-200 bg-surface px-2 py-1 text-xs font-semibold text-ink-soft hover:border-lilac-400">
       {muted ? b.soundOff : b.soundOn}
     </button>
   );
@@ -565,11 +565,11 @@ export default function QuizBattle() {
                 {b.findMatch}
               </button>
             ) : (
-              <button type="button" onClick={cancel} className="border-2 border-lilac-300 bg-white px-4 py-2 text-sm font-bold text-lilac-700">
+              <button type="button" onClick={cancel} className="border-2 border-lilac-300 bg-surface px-4 py-2 text-sm font-bold text-lilac-700">
                 {b.cancel}
               </button>
             )}
-            <button type="button" onClick={() => withGate("solo", playSolo)} className="border-2 border-lilac-200 bg-white px-4 py-2 text-sm font-bold text-ink-soft hover:border-lilac-400">
+            <button type="button" onClick={() => withGate("solo", playSolo)} className="border-2 border-lilac-200 bg-surface px-4 py-2 text-sm font-bold text-ink-soft hover:border-lilac-400">
               {b.solo}
             </button>
           </div>
@@ -591,12 +591,12 @@ export default function QuizBattle() {
           {waiting.length === 0 && <p className="mt-3 text-sm text-ink-soft">{b.waitingEmpty}</p>}
           <ul className="mt-3 flex flex-wrap gap-2">
               {waiting.map((p) => (
-                <li key={p.id} className={`border-2 px-3 py-1.5 text-sm font-semibold ${p.id === myId.current ? "border-lilac-500 bg-lilac-50 text-lilac-700" : "border-lilac-200 bg-white"}`}>
+                <li key={p.id} className={`border-2 px-3 py-1.5 text-sm font-semibold ${p.id === myId.current ? "border-lilac-500 bg-lilac-50 text-lilac-700" : "border-lilac-200 bg-surface"}`}>
                   {p.name || b.nicknamePlaceholder}
                   {p.id === myId.current && <span className="ml-1 text-xs">({b.you})</span>}
                 </li>
               ))}
-              <li className="border-2 border-dashed border-lilac-200 bg-white px-3 py-1.5 text-sm font-semibold text-ink-soft">
+              <li className="border-2 border-dashed border-lilac-200 bg-surface px-3 py-1.5 text-sm font-semibold text-ink-soft">
                 {b.aiName} <span className="text-xs">· {b.aiAlways}</span>
               </li>
             </ul>
@@ -615,7 +615,7 @@ export default function QuizBattle() {
                 <Link href="/signup" className={`${buttonClass} text-center`}>
                   {b.gateSignup}
                 </Link>
-                <Link href="/login?next=/battle" className="border-2 border-lilac-300 bg-white px-4 py-2 text-center text-sm font-bold text-lilac-700">
+                <Link href="/login?next=/battle" className="border-2 border-lilac-300 bg-surface px-4 py-2 text-center text-sm font-bold text-lilac-700">
                   {b.gateLogin}
                 </Link>
                 <button
@@ -671,7 +671,7 @@ export default function QuizBattle() {
 
   const oppBar =
     !solo && opponent ? (
-      <div className="flex items-center justify-between gap-3 border border-lilac-200 bg-white px-3 py-2 text-sm">
+      <div className="flex items-center justify-between gap-3 border border-lilac-200 bg-surface px-3 py-2 text-sm">
         <span className="font-semibold">⚔️ {opponent.name}</span>
         <span className="text-xs text-ink-soft tabular-nums">
           {oppLeft ? fmt(b.opponentLeft, { name: opponent.name }) : fmt(b.opponentProgress, { done: opp.done, score: opp.score })}
@@ -714,7 +714,7 @@ export default function QuizBattle() {
                         ? "border-emerald-500 bg-mint-dream-100"
                         : show && chosen
                           ? "border-blush-400 bg-blush-100"
-                          : "border-lilac-200 bg-white hover:border-lilac-400"
+                          : "border-lilac-200 bg-surface hover:border-lilac-400"
                     }`}
                   >
                     {o}
@@ -769,7 +769,7 @@ export default function QuizBattle() {
             <p className="mt-1 text-xl font-extrabold tabular-nums">{fmt(b.scoreLine, { score, sec: sec(totalMs) })}</p>
           </div>
           {!solo && opponent && (
-            <div className="border-2 border-lilac-100 bg-white p-3">
+            <div className="border-2 border-lilac-100 bg-surface p-3">
               <p className="text-xs font-semibold text-ink-soft">{opponent.name}</p>
               <p className="mt-1 text-xl font-extrabold tabular-nums">
                 {opp.finished ? fmt(b.scoreLine, { score: opp.score, sec: sec(opp.ms) }) : `${opp.done}/10…`}
@@ -782,7 +782,7 @@ export default function QuizBattle() {
           <button type="button" onClick={solo ? playSolo : findMatch} className={buttonClass}>
             {solo ? b.soloAgain : b.again}
           </button>
-          <button type="button" onClick={backToLobby} className="border-2 border-lilac-200 bg-white px-4 py-2 text-sm font-bold text-ink-soft">
+          <button type="button" onClick={backToLobby} className="border-2 border-lilac-200 bg-surface px-4 py-2 text-sm font-bold text-ink-soft">
             {b.backToLobby}
           </button>
         </div>

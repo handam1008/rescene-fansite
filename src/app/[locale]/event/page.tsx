@@ -91,7 +91,7 @@ export default async function EventPage({ params, searchParams }: LocaleParams &
             <Link href="/signup" className="btn border-2 border-lilac-500 bg-lilac-500 px-5 py-2.5 font-bold text-white">
               {e.signup}
             </Link>
-            <Link href="/login?next=/event" className="btn border-2 border-lilac-300 bg-white px-5 py-2.5 font-bold text-lilac-700">
+            <Link href="/login?next=/event" className="btn border-2 border-lilac-300 bg-surface px-5 py-2.5 font-bold text-lilac-700">
               {e.login}
             </Link>
           </div>

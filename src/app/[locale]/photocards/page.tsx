@@ -85,7 +85,7 @@ function FilterChips({
                 prefetch={false}
                 aria-current={active ? "page" : undefined}
                 className={`block border px-3 py-1 text-sm ${
-                  active ? "border-lilac-500 bg-lilac-500 font-semibold text-white" : "border-lilac-200 bg-white hover:bg-lilac-100"
+                  active ? "border-lilac-500 bg-lilac-500 font-semibold text-white" : "border-lilac-200 bg-surface hover:bg-lilac-100"
                 }`}
               >
                 {f.name}
@@ -310,7 +310,7 @@ export default async function PhotocardsPage({
               prefetch={false}
               aria-pressed={needImage}
               className={`border px-2.5 py-1 font-semibold ${
-                needImage ? "border-lilac-500 bg-lilac-500 text-white" : "border-lilac-500 bg-white text-lilac-700 hover:bg-lilac-100"
+                needImage ? "border-lilac-500 bg-lilac-500 text-white" : "border-lilac-500 bg-surface text-lilac-700 hover:bg-lilac-100"
               }`}
             >
               {fmt(m.pokedex.needImage, { n: missingImages })}

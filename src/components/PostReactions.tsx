@@ -52,7 +52,7 @@ export default function PostReactions({
         ? value === 1
           ? "border-lilac-500 bg-lilac-500 text-white"
           : "border-ink-soft bg-ink-soft text-white"
-        : `border-lilac-200 bg-white hover:bg-lilac-50 ${value === 1 ? "text-lilac-700" : "text-ink-soft"}`
+        : `border-lilac-200 bg-surface hover:bg-lilac-50 ${value === 1 ? "text-lilac-700" : "text-ink-soft"}`
     }`;
     const inner = (
       <>
@@ -140,7 +140,7 @@ export default function PostReactions({
           <input name="detail" maxLength={200} placeholder={m.board.reportDetail} className={inputClass} />
           <FormMessage error={state?.error} />
           <div className="flex justify-end gap-2">
-            <button type="button" onClick={() => setShowReport(false)} className="border border-lilac-200 bg-white px-3 py-1.5">
+            <button type="button" onClick={() => setShowReport(false)} className="border border-lilac-200 bg-surface px-3 py-1.5">
               {m.board.cancel}
             </button>
             <button type="submit" disabled={pending} className="border border-ink bg-ink px-3 py-1.5 font-bold text-white">

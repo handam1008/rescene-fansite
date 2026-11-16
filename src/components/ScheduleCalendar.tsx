@@ -69,13 +69,13 @@ export default async function ScheduleCalendar({
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <Link href={hrefFor(prev[0], prev[1])} className="btn border border-lilac-200 bg-white px-3 py-1.5 text-sm" aria-label={m.schedule.prevMonth}>
+        <Link href={hrefFor(prev[0], prev[1])} className="btn border border-lilac-200 bg-surface px-3 py-1.5 text-sm" aria-label={m.schedule.prevMonth}>
           ‹ {formatMonthShort(prev[1], locale)}
         </Link>
         <h2 className="text-xl font-extrabold tabular-nums">
           {formatMonthYear(year, month, locale)}
         </h2>
-        <Link href={hrefFor(next[0], next[1])} className="btn border border-lilac-200 bg-white px-3 py-1.5 text-sm" aria-label={m.schedule.nextMonth}>
+        <Link href={hrefFor(next[0], next[1])} className="btn border border-lilac-200 bg-surface px-3 py-1.5 text-sm" aria-label={m.schedule.nextMonth}>
           {formatMonthShort(next[1], locale)} ›
         </Link>
       </div>
@@ -122,7 +122,7 @@ export default async function ScheduleCalendar({
                     <span
                       key={e.id}
                       className={`block truncate px-1 text-[11px] leading-4 ${
-                        e.tentative ? "border border-dashed border-lilac-300 bg-white text-ink-soft" : typeStyle[e.type]
+                        e.tentative ? "border border-dashed border-lilac-300 bg-surface text-ink-soft" : typeStyle[e.type]
                       } ${e.important ? "font-bold ring-1 ring-amber-400" : ""} ${isPastEvent(e) ? "opacity-45" : ""}`}
                       title={`${eventTitle(e, locale)}${e.tentative ? m.schedule.tentativeSuffix : ""}`}
                     >
@@ -139,7 +139,7 @@ export default async function ScheduleCalendar({
             );
             const cellClass = `block min-h-14 border-r border-b border-lilac-100 p-1 align-top sm:min-h-24 ${
               (i + 1) % 7 === 0 ? "border-r-0" : ""
-            } ${isToday ? "bg-lilac-50" : "bg-white"}`;
+            } ${isToday ? "bg-lilac-50" : "bg-surface"}`;
             return list.length > 0 ? (
               <a key={k} href={`#d-${k}`} className={`${cellClass} hover:bg-lilac-100`} aria-label={fmt(m.schedule.dayAria, { date: formatMonthDay(k, locale), n: list.length })}>
                 {inner}

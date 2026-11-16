@@ -87,7 +87,7 @@ function PostTitle({
 /** 그림·클립·창작: 사진·영상 카드 격자 */
 function GalleryGrid({ posts, m, titles }: { posts: PostSummary[]; m: Messages; titles: Map<number, string> }) {
   return (
-    <ul className="grid grid-cols-2 gap-2 border-b border-lilac-200 bg-white p-2 sm:grid-cols-3 lg:grid-cols-4">
+    <ul className="grid grid-cols-2 gap-2 border-b border-lilac-200 bg-surface p-2 sm:grid-cols-3 lg:grid-cols-4">
       {posts.map((post) => {
         const image = post.image_paths?.[0];
         const embed = parseEmbed(post.embed_url);
@@ -95,7 +95,7 @@ function GalleryGrid({ posts, m, titles }: { posts: PostSummary[]; m: Messages; 
         const category = getCategory(post.category);
         return (
           <li key={post.id}>
-            <Link prefetch={false} href={`/board/${post.id}`} className="group block border border-lilac-100 bg-white hover:border-lilac-400">
+            <Link prefetch={false} href={`/board/${post.id}`} className="group block border border-lilac-100 bg-surface hover:border-lilac-400">
               <div className="relative aspect-square overflow-hidden bg-lilac-50">
                 {image ? (
                   // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage 이미지
@@ -239,7 +239,7 @@ export default async function BoardList({
               href={boardHref(basePath, tab, 1, q, c.key)}
               aria-current={c.key === cat ? "page" : undefined}
               className={`shrink-0 border px-3 py-1.5 text-sm font-bold whitespace-nowrap ${
-                c.key === cat ? "border-lilac-500 bg-lilac-500 text-white" : "border-lilac-200 bg-white text-ink-soft hover:border-lilac-400 hover:text-ink"
+                c.key === cat ? "border-lilac-500 bg-lilac-500 text-white" : "border-lilac-200 bg-surface text-ink-soft hover:border-lilac-400 hover:text-ink"
               }`}
             >
               {c.emoji} {c.label}
@@ -285,7 +285,7 @@ export default async function BoardList({
       )}
 
       {posts.length === 0 && notices.length === 0 ? (
-        <p className="border-b border-lilac-200 bg-white py-16 text-center text-sm text-ink-soft">
+        <p className="border-b border-lilac-200 bg-surface py-16 text-center text-sm text-ink-soft">
           {q ? m.board.noResults : category ? m.board.galleryEmpty : m.board.empty}
         </p>
       ) : asGallery ? (
@@ -293,7 +293,7 @@ export default async function BoardList({
       ) : (
         <>
           {/* PC: 표 */}
-          <table className="hidden w-full table-fixed border-b border-lilac-200 bg-white text-sm sm:table">
+          <table className="hidden w-full table-fixed border-b border-lilac-200 bg-surface text-sm sm:table">
             <thead className="border-b border-lilac-200 bg-lilac-50 text-xs text-ink-soft">
               <tr>
                 <th scope="col" className="w-16 py-2 font-medium">{m.board.colNo}</th>
@@ -343,7 +343,7 @@ export default async function BoardList({
           </table>
 
           {/* 휴대폰: 두 줄 목록 */}
-          <ul className="border-b border-lilac-200 bg-white sm:hidden">
+          <ul className="border-b border-lilac-200 bg-surface sm:hidden">
             {notices.map((post) => (
               <li key={`notice-${post.id}`} className={`border-b border-lilac-100 ${post.id === currentPostId ? "bg-lilac-100" : "bg-lilac-50"}`}>
                 <Link prefetch={false} href={`/board/${post.id}`} className="block px-3 py-2.5">
@@ -386,7 +386,7 @@ export default async function BoardList({
             maxLength={50}
             placeholder={m.board.searchPlaceholder}
             aria-label={m.board.searchAria}
-            className="min-w-0 flex-1 border border-lilac-200 bg-white px-3 py-1.5 text-sm outline-none focus:border-lilac-500"
+            className="min-w-0 flex-1 border border-lilac-200 bg-surface px-3 py-1.5 text-sm outline-none focus:border-lilac-500"
           />
           <button type="submit" className="shrink-0 border border-lilac-500 bg-lilac-500 px-4 py-1.5 text-sm font-bold text-white">
             {m.board.search}

@@ -86,7 +86,7 @@ export default function VoteChecklist({ votes, showHowTo = true, className = "" 
         {me && total > 0 && (
           <span className="flex items-center gap-2 text-sm font-bold">
             <span className={streak > 0 ? "text-amber-600" : "text-ink-soft"}>{streak > 0 ? fmt(d.streak, { n: streak }) : d.streakZero}</span>
-            <span className="bg-white px-2 py-0.5 text-lilac-700 tabular-nums">{fmt(d.progress, { done: doneCount, total })}</span>
+            <span className="bg-surface px-2 py-0.5 text-lilac-700 tabular-nums">{fmt(d.progress, { done: doneCount, total })}</span>
           </span>
         )}
       </div>
@@ -101,7 +101,7 @@ export default function VoteChecklist({ votes, showHowTo = true, className = "" 
                 const left = daysLeft(v.endDate);
                 const checked = done.has(v.id);
                 return (
-                  <li key={v.id} className={`flex flex-wrap items-center gap-2 border p-3 ${checked ? "border-emerald-200 bg-emerald-50/60" : "border-lilac-200 bg-white"}`}>
+                  <li key={v.id} className={`flex flex-wrap items-center gap-2 border p-3 ${checked ? "border-emerald-200 bg-emerald-50/60" : "border-lilac-200 bg-surface"}`}>
                     <div className="min-w-0 flex-1">
                       <p className={`font-bold ${checked ? "text-ink-soft line-through" : ""}`}>{v.title}</p>
                       <p className={`text-xs font-semibold ${left <= 1 ? "text-red-600" : "text-ink-soft"}`}>
@@ -113,7 +113,7 @@ export default function VoteChecklist({ votes, showHowTo = true, className = "" 
                         href={v.link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn border border-lilac-400 bg-white px-3 py-1.5 text-sm font-bold text-lilac-700 hover:bg-lilac-50"
+                        className="btn border border-lilac-400 bg-surface px-3 py-1.5 text-sm font-bold text-lilac-700 hover:bg-lilac-50"
                       >
                         {d.go}
                       </a>

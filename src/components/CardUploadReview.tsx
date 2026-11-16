@@ -74,13 +74,13 @@ export default function CardUploadReview({ card, preview, fileName, confirmed, o
               <figcaption className="mb-1 font-semibold">{t.current}</figcaption>
               {card.image_path ? (
                 // eslint-disable-next-line @next/next/no-img-element -- 도감 원본과 선택한 사진을 자르지 않고 비교
-                <img src={catalogImageUrl(card.image_path)} alt={t.current} className="h-48 w-full border border-lilac-200 bg-white object-contain" />
+                <img src={catalogImageUrl(card.image_path)} alt={t.current} className="h-48 w-full border border-lilac-200 bg-surface object-contain" />
               ) : <div className="flex h-48 items-center justify-center border border-dashed border-lilac-200 p-3 text-center text-ink-soft">{t.empty}</div>}
             </figure>
             <figure className="min-w-0">
               <figcaption className="mb-1 font-semibold">{t.selected}</figcaption>
               {/* eslint-disable-next-line @next/next/no-img-element -- 로컬 미리보기 */}
-              <img src={preview} alt={t.selected} className="h-48 w-full border border-lilac-200 bg-white object-contain" />
+              <img src={preview} alt={t.selected} className="h-48 w-full border border-lilac-200 bg-surface object-contain" />
               <p className="mt-1 break-all text-ink-soft">{fileName}</p>
             </figure>
           </div>

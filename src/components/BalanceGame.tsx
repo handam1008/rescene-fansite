@@ -122,8 +122,8 @@ export default function BalanceGame() {
                     ? "border-lilac-500 bg-lilac-50"
                     : "border-blush-400 bg-blush-100/60"
                   : side === "a"
-                    ? "border-lilac-200 bg-white hover:border-lilac-400"
-                    : "border-blush-200 bg-white hover:border-blush-400"
+                    ? "border-lilac-200 bg-surface hover:border-lilac-400"
+                    : "border-blush-200 bg-surface hover:border-blush-400"
               }`}
             >
               {showResults && (

@@ -33,7 +33,7 @@ export default function CheerForm({ paperId }: { paperId: string }) {
               type="button"
               aria-pressed={to === o.slug}
               onClick={() => setTo(o.slug)}
-              className={`border-2 px-2.5 py-1 text-xs font-bold ${to === o.slug ? "text-ink" : "border-lilac-200 bg-white text-ink-soft"}`}
+              className={`border-2 px-2.5 py-1 text-xs font-bold ${to === o.slug ? "text-ink" : "border-lilac-200 bg-surface text-ink-soft"}`}
               style={to === o.slug ? { backgroundColor: o.color, borderColor: o.color } : undefined}
             >
               {o.label}

@@ -105,7 +105,7 @@ const STYLES: Record<ChipVariant, { box: string; icon: Icon; iconColor: string; 
   pc4: { box: "bg-gradient-to-r from-[#9b7ae6] to-[#6a55a8] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.35),0_1px_5px_rgba(106,85,168,0.45)] [text-shadow:0_1px_1px_rgba(30,15,80,0.4)]", icon: "cards", iconColor: "text-[#ffe9ff]" },
   pc5: { box: "bg-gradient-to-r from-[#8d6ae0] via-[#d77fd0] to-[#ff9cc0] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.55),0_1px_7px_rgba(215,127,208,0.6)] [text-shadow:0_1px_1px_rgba(90,20,90,0.45)]", icon: "cards", iconColor: "text-white", shine: true, sparkle: true },
   ct0: { box: "bg-[#f1ebff] text-[#6a55a8] shadow-[inset_0_0_0_1px_#cdbcf7]", icon: "flag", iconColor: "text-[#9b84d9]" },
-  ct10: { box: "bg-white text-[#6a55a8] shadow-[inset_0_0_0_1.5px_#9b84d9]", icon: "flag", iconColor: "text-[#6a55a8]" },
+  ct10: { box: "bg-surface text-[#6a55a8] shadow-[inset_0_0_0_1.5px_#9b84d9]", icon: "flag", iconColor: "text-[#6a55a8]" },
   ct3: { box: "bg-gradient-to-r from-[#8d6ae0] to-[#5fb4ec] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.45),0_1px_5px_rgba(110,130,230,0.5)] [text-shadow:0_1px_1px_rgba(30,30,110,0.45)]", icon: "flag", iconColor: "text-white" },
   ct1: { box: "bg-gradient-to-r from-[#ffe27a] via-[#f7c04a] to-[#ee9f3a] text-[#5a3600] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.7),0_1px_6px_rgba(238,159,58,0.6)]", icon: "crown", iconColor: "text-[#fff6d0]", shine: true, sparkle: true },
   qfame: { box: "bg-gradient-to-r from-[#f3b640] via-[#d58fa8] to-[#8d6ae0] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.5),0_1px_6px_rgba(180,110,170,0.55)] [text-shadow:0_1px_1px_rgba(60,20,80,0.5)]", icon: "hall", iconColor: "text-white", shine: true },

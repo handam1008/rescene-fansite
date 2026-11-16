@@ -68,7 +68,7 @@ export default function CardBuilder({ me }: { me: { id: string; nickname: string
                   type="button"
                   aria-pressed={on}
                   onClick={() => toggle(x.slug)}
-                  className={`border-2 px-3 py-1.5 text-sm font-bold ${on ? "text-ink" : "border-lilac-200 bg-white text-ink-soft"}`}
+                  className={`border-2 px-3 py-1.5 text-sm font-bold ${on ? "text-ink" : "border-lilac-200 bg-surface text-ink-soft"}`}
                   style={on ? { backgroundColor: x.color, borderColor: x.color } : undefined}
                 >
                   {on ? "💜 " : ""}
@@ -93,7 +93,7 @@ export default function CardBuilder({ me }: { me: { id: string; nickname: string
       </div>
 
       {/* eslint-disable-next-line @next/next/no-img-element -- 직접 만든 카드 이미지 */}
-      <img src={imageUrl} alt={m.card.title} width={1080} height={1350} className="h-auto w-full border border-lilac-200 bg-white" />
+      <img src={imageUrl} alt={m.card.title} width={1080} height={1350} className="h-auto w-full border border-lilac-200 bg-surface" />
       <TodayActions
         imageUrl={imageUrl}
         fileName="remine-card.png"

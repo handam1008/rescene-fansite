@@ -14,7 +14,7 @@ export default function LoadingList({ title, rows = 10 }: { title: string; rows?
         <div className="h-3 w-16 animate-pulse bg-lilac-200" />
         <p className="mt-2 text-2xl font-extrabold sm:text-3xl">{title}</p>
       </div>
-      <div className="border-t-2 border-lilac-500 bg-white">
+      <div className="border-t-2 border-lilac-500 bg-surface">
         {Array.from({ length: rows }, (_, i) => (
           <div key={i} className="flex items-center gap-3 border-b border-lilac-100 px-3 py-3">
             <div className="h-3.5 animate-pulse bg-lilac-100" style={{ width: `${45 + ((i * 17) % 40)}%` }} />

@@ -49,7 +49,7 @@ export default async function CardPage({ params, searchParams }: LocaleParams & 
           alt={fmt(m.card.alt, { name: card.name })}
           width={1080}
           height={1350}
-          className="mb-5 h-auto w-full border border-lilac-200 bg-white"
+          className="mb-5 h-auto w-full border border-lilac-200 bg-surface"
         />
         <Link href="/card" className="btn block bg-lilac-500 py-3 text-center text-lg font-extrabold text-white hover:bg-lilac-700">
           {m.card.makeMine}

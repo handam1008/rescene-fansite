@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   };
 }
 
-const smallButton = "btn border border-lilac-200 bg-white px-3 py-1.5 text-sm hover:bg-lilac-50";
+const smallButton = "btn border border-lilac-200 bg-surface px-3 py-1.5 text-sm hover:bg-lilac-50";
 
 export default async function PostPage({ params }: { params: Promise<{ id: string; locale: string }> }) {
   await setRequestLocale(params);
@@ -124,7 +124,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
         </p>
       )}
 
-      <article className="border-t-2 border-lilac-500 bg-white">
+      <article className="border-t-2 border-lilac-500 bg-surface">
         {/* 제목 · 글쓴이 정보 */}
         <header className="border-b border-lilac-200 px-4 py-3 sm:px-5">
           {category && category.key !== "post" && !member && (
@@ -249,7 +249,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
       </article>
 
       {/* 댓글 */}
-      <section className="border-t-2 border-lilac-500 bg-white">
+      <section className="border-t-2 border-lilac-500 bg-surface">
         <h2 className="border-b border-lilac-200 px-4 py-2.5 text-sm font-bold sm:px-5">
           {m.board.commentsBefore}
           <span className="text-lilac-500">{comments.length}</span>

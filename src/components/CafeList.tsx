@@ -76,7 +76,7 @@ export default function CafeList({ cafes }: { cafes: BirthdayCafe[] }) {
             value={spot}
             onChange={(e) => pickSpot(e.target.value)}
             aria-label={t.pickSpot}
-            className="border border-lilac-200 bg-white px-3 py-2 text-sm focus:border-lilac-500 focus:outline-none"
+            className="border border-lilac-200 bg-surface px-3 py-2 text-sm focus:border-lilac-500 focus:outline-none"
           >
             <option value="">{t.pickSpot}</option>
             {cafeSpots.map((s) => (

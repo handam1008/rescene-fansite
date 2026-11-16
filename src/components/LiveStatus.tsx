@@ -65,8 +65,8 @@ const isYouTube = (url: string) => youtubeId(url) !== null;
 function LiveDot({ pulse = true }: { pulse?: boolean }) {
   return (
     <span className="relative flex h-2 w-2" aria-hidden>
-      {pulse && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75 motion-reduce:hidden" />}
-      <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
+      {pulse && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-surface opacity-75 motion-reduce:hidden" />}
+      <span className="relative inline-flex h-2 w-2 rounded-full bg-surface" />
     </span>
   );
 }

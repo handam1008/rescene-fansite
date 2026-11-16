@@ -13,6 +13,7 @@ import TopBar from "@/components/TopBar";
 import { I18nProvider } from "@/i18n/client";
 import { getI18n, setRequestLocale, type LocaleParams } from "@/i18n/server";
 import { LOCALES } from "@/i18n/config";
+import { THEME_INIT_SCRIPT } from "@/components/ThemeToggle";
 import { SITE_URL } from "@/lib/site-url";
 // Pretendard 폰트 (필요한 글자 조각만 내려받는 방식, OFL 라이선스)
 import "./fonts/pretendard/pretendardvariable-dynamic-subset.css";
@@ -89,7 +90,11 @@ export default async function RootLayout({
   await setRequestLocale(params);
   const { locale, m } = await getI18n();
   return (
-    <html lang={locale} className={`${maruBuri.variable} ${paperlogy.variable}`}>
+    <html lang={locale} className={`${maruBuri.variable} ${paperlogy.variable}`} suppressHydrationWarning>
+      <head>
+        {/* 다크/라이트를 화면 그리기 전에 정함 (번쩍임 방지). data-theme 이 서버 화면과 달라서 suppressHydrationWarning */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="flex min-h-dvh flex-col pb-[calc(3.75rem+env(safe-area-inset-bottom))] antialiased sm:pb-0">
         <I18nProvider locale={locale} messages={m}>
           <TopBar />

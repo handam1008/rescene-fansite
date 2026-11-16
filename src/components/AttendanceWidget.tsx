@@ -72,7 +72,7 @@ export default function AttendanceWidget({ className = "", limit = 10 }: { class
         {me === undefined ? (
           <div className="h-11 animate-pulse bg-lilac-50" />
         ) : me === null ? (
-          <Link href="/login?next=/attendance" className="btn block border-2 border-lilac-500 bg-white py-2.5 text-center text-sm font-bold text-lilac-700 hover:bg-lilac-50">
+          <Link href="/login?next=/attendance" className="btn block border-2 border-lilac-500 bg-surface py-2.5 text-center text-sm font-bold text-lilac-700 hover:bg-lilac-50">
             {a.widgetLogin}
           </Link>
         ) : streak !== null ? (

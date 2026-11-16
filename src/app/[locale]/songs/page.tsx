@@ -101,7 +101,7 @@ export default async function SongsPage({ params }: LocaleParams) {
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="border border-lilac-200 bg-white px-3 py-1 text-xs font-medium hover:bg-lilac-100"
+                        className="border border-lilac-200 bg-surface px-3 py-1 text-xs font-medium hover:bg-lilac-100"
                       >
                         {platforms[link.platform]} ↗
                       </a>

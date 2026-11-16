@@ -56,7 +56,7 @@ export default function Header() {
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-20 border-b border-lilac-200/70 bg-white/80 backdrop-blur-md">
+    <header className="sticky top-0 z-20 border-b border-lilac-200/70 bg-surface/80 backdrop-blur-md">
       {/* 스크롤을 따라 내려오는 반투명 헤더 (뒤 내용이 살짝 비쳐 보임) */}
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 xl:h-[72px] xl:gap-8 xl:px-6 wide:max-w-[1520px]">
         <div className="flex min-w-0 items-center gap-6 xl:h-full">

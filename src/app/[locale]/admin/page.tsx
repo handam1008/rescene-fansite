@@ -592,14 +592,14 @@ async function BoardSection() {
                   <div className="mt-2 flex flex-wrap gap-2 text-xs">
                     <form action={post.hidden_at ? restorePost : hidePost}>
                       <input type="hidden" name="id" value={post.id} />
-                      <button type="submit" className="border border-lilac-200 bg-white px-3 py-1 hover:bg-lilac-50">
+                      <button type="submit" className="border border-lilac-200 bg-surface px-3 py-1 hover:bg-lilac-50">
                         {post.hidden_at ? "복구 (다시 보이게)" : "숨기기"}
                       </button>
                     </form>
                     {(post.report_count ?? 0) > 0 && (
                       <form action={clearReports}>
                         <input type="hidden" name="id" value={post.id} />
-                        <button type="submit" className="border border-lilac-200 bg-white px-3 py-1 hover:bg-lilac-50">
+                        <button type="submit" className="border border-lilac-200 bg-surface px-3 py-1 hover:bg-lilac-50">
                           신고 기록 지우기
                         </button>
                       </form>
@@ -625,7 +625,7 @@ async function BoardSection() {
         {disliked.length === 0 ? (
           <EmptyState>비추천을 받은 글이 없어요.</EmptyState>
         ) : (
-          <table className="w-full border-collapse bg-white text-sm">
+          <table className="w-full border-collapse bg-surface text-sm">
             <thead className="bg-lilac-50 text-xs text-ink-soft">
               <tr>
                 <th className="py-2 text-left font-medium">제목</th>
@@ -652,7 +652,7 @@ async function BoardSection() {
                   <td className="py-2 text-center">
                     <form action={post.hidden_at ? restorePost : hidePost}>
                       <input type="hidden" name="id" value={post.id} />
-                      <button type="submit" className="border border-lilac-200 bg-white px-2 py-0.5 text-xs hover:bg-lilac-50">
+                      <button type="submit" className="border border-lilac-200 bg-surface px-2 py-0.5 text-xs hover:bg-lilac-50">
                         {post.hidden_at ? "복구" : "숨기기"}
                       </button>
                     </form>
@@ -663,7 +663,7 @@ async function BoardSection() {
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span>비추한 회원:</span>
                       {(votesByPost.get(post.id) ?? []).map((v) => (
-                        <form key={v.id} action={deleteVote} className="flex items-center border border-lilac-200 bg-white">
+                        <form key={v.id} action={deleteVote} className="flex items-center border border-lilac-200 bg-surface">
                           <input type="hidden" name="id" value={post.id} />
                           <input type="hidden" name="voteId" value={v.id} />
                           <Link href={`/admin?tab=members&q=${encodeURIComponent(voterName.get(v.user_id) ?? "")}`} className="px-1.5 py-0.5 font-semibold text-ink hover:underline">
@@ -679,7 +679,7 @@ async function BoardSection() {
                       {(votesByPost.get(post.id) ?? []).length > 1 && (
                         <form action={clearDislikes}>
                           <input type="hidden" name="id" value={post.id} />
-                          <button type="submit" className="border border-red-300 bg-white px-1.5 py-0.5 font-semibold text-red-600 hover:bg-red-50">
+                          <button type="submit" className="border border-red-300 bg-surface px-1.5 py-0.5 font-semibold text-red-600 hover:bg-red-50">
                             비추 모두 지우기
                           </button>
                         </form>
@@ -715,7 +715,7 @@ async function MembersSection({ q, myId, note }: { q: string; myId: string; note
           defaultValue={q}
           placeholder="닉네임 검색"
           aria-label="닉네임 검색"
-          className="min-w-0 flex-1 border border-lilac-200 bg-white px-3 py-1.5 text-sm"
+          className="min-w-0 flex-1 border border-lilac-200 bg-surface px-3 py-1.5 text-sm"
         />
         <button type="submit" className="border border-lilac-500 bg-lilac-500 px-4 py-1.5 text-sm font-bold text-white">
           검색
@@ -752,7 +752,7 @@ async function MembersSection({ q, myId, note }: { q: string; myId: string; note
                       <input type="hidden" name="make" value={m.is_admin ? "0" : "1"} />
                       <button
                         type="submit"
-                        className={`border px-2.5 py-1 font-semibold ${m.is_admin ? "border-lilac-200 bg-white" : "border-ink bg-ink text-white"}`}
+                        className={`border px-2.5 py-1 font-semibold ${m.is_admin ? "border-lilac-200 bg-surface" : "border-ink bg-ink text-white"}`}
                       >
                         {m.is_admin ? "운영자 해제" : "🛠 운영자로 지정"}
                       </button>
@@ -762,14 +762,14 @@ async function MembersSection({ q, myId, note }: { q: string; myId: string; note
                     (banned ? (
                       <form action={unbanMember}>
                         <input type="hidden" name="id" value={m.id} />
-                        <button type="submit" className="border border-lilac-200 bg-white px-2.5 py-1">
+                        <button type="submit" className="border border-lilac-200 bg-surface px-2.5 py-1">
                           이용 제한 풀기
                         </button>
                       </form>
                     ) : (
                       <form action={banMember} className="flex flex-wrap items-center gap-1.5">
                         <input type="hidden" name="id" value={m.id} />
-                        <select name="days" defaultValue="7" aria-label="제한 기간" className="border border-lilac-200 bg-white px-1.5 py-1">
+                        <select name="days" defaultValue="7" aria-label="제한 기간" className="border border-lilac-200 bg-surface px-1.5 py-1">
                           <option value="1">1일</option>
                           <option value="7">7일</option>
                           <option value="30">30일</option>
@@ -780,7 +780,7 @@ async function MembersSection({ q, myId, note }: { q: string; myId: string; note
                           maxLength={200}
                           placeholder="사유 (회원에게 보여요)"
                           aria-label="제한 사유"
-                          className="w-48 border border-lilac-200 bg-white px-2 py-1"
+                          className="w-48 border border-lilac-200 bg-surface px-2 py-1"
                         />
                         <button type="submit" className="border border-blush-400 bg-blush-100 px-2.5 py-1 font-semibold">
                           이용 제한
@@ -799,7 +799,7 @@ async function MembersSection({ q, myId, note }: { q: string; myId: string; note
                     rows={2}
                     placeholder="메시지 (회원 알림·휴대폰 푸시로 가요, 500자까지)"
                     aria-label="회원에게 보낼 메시지"
-                    className="w-96 max-w-full border border-lilac-200 bg-white px-2 py-1"
+                    className="w-96 max-w-full border border-lilac-200 bg-surface px-2 py-1"
                   />
                   <button type="submit" className="border border-lilac-500 bg-lilac-500 px-2.5 py-1 font-semibold text-white">
                     📢 메시지 보내기
@@ -814,9 +814,9 @@ async function MembersSection({ q, myId, note }: { q: string; myId: string; note
                       maxLength={20}
                       placeholder="새 닉네임 (비우면 임시 이름 → 회원이 다시 정함)"
                       aria-label="새 닉네임"
-                      className="w-72 max-w-full border border-lilac-200 bg-white px-2 py-1"
+                      className="w-72 max-w-full border border-lilac-200 bg-surface px-2 py-1"
                     />
-                    <button type="submit" className="border border-lilac-500 bg-white px-2.5 py-1 font-semibold text-lilac-700">
+                    <button type="submit" className="border border-lilac-500 bg-surface px-2.5 py-1 font-semibold text-lilac-700">
                       ✏️ 이름 강제 변경
                     </button>
                   </form>
@@ -911,7 +911,7 @@ async function PokedexSection({ move }: { move?: string }) {
                   {/* 회원이 카드를 잘못 골랐으면 맞는 카드로 옮기기 */}
                   <form action={moveProof} className="flex flex-wrap items-center gap-2 text-xs">
                     <input type="hidden" name="id" value={p.id} />
-                    <select name="cardId" defaultValue={p.card_id} className="min-w-0 max-w-full flex-1 border border-lilac-200 bg-white px-2 py-1.5">
+                    <select name="cardId" defaultValue={p.card_id} className="min-w-0 max-w-full flex-1 border border-lilac-200 bg-surface px-2 py-1.5">
                       {catalogAlbums.map((al) => (
                         <optgroup key={al} label={al}>
                           {catalog
@@ -925,7 +925,7 @@ async function PokedexSection({ move }: { move?: string }) {
                         </optgroup>
                       ))}
                     </select>
-                    <button type="submit" className="border border-lilac-300 bg-white px-3 py-1.5 font-semibold text-lilac-700 hover:bg-lilac-50">
+                    <button type="submit" className="border border-lilac-300 bg-surface px-3 py-1.5 font-semibold text-lilac-700 hover:bg-lilac-50">
                       카드 바꾸기
                     </button>
                   </form>
@@ -951,7 +951,7 @@ async function PokedexSection({ move }: { move?: string }) {
                         ) : (
                           <input type="hidden" name="skipImage" value="1" />
                         )}
-                        <button type="submit" className="border border-lilac-200 bg-white px-3 py-1.5 font-bold text-ink-soft hover:bg-lilac-50">
+                        <button type="submit" className="border border-lilac-200 bg-surface px-3 py-1.5 font-bold text-ink-soft hover:bg-lilac-50">
                           {p.photocard_catalog?.image_path ? "승인 + 도감 이미지 교체" : "승인만 (사진은 도감에 안 씀)"}
                         </button>
                       </form>
@@ -964,7 +964,7 @@ async function PokedexSection({ move }: { move?: string }) {
                         placeholder="반려 사유 (비우면 기본 문구)"
                         className="min-w-0 flex-1 border border-lilac-200 px-2 py-1.5 text-sm"
                       />
-                      <button type="submit" className="border border-lilac-200 bg-white px-3 py-1.5 hover:bg-lilac-50">
+                      <button type="submit" className="border border-lilac-200 bg-surface px-3 py-1.5 hover:bg-lilac-50">
                         반려
                       </button>
                     </form>
@@ -1024,7 +1024,7 @@ async function PokedexSection({ move }: { move?: string }) {
                     aria-label="세트 출처 링크"
                     className="min-w-0 flex-1 border border-lilac-200 px-2 py-1.5"
                   />
-                  <button type="submit" className="shrink-0 border border-lilac-200 bg-white px-3 py-1.5 hover:bg-lilac-50">
+                  <button type="submit" className="shrink-0 border border-lilac-200 bg-surface px-3 py-1.5 hover:bg-lilac-50">
                     출처 링크 저장
                   </button>
                 </form>
@@ -1038,7 +1038,7 @@ async function PokedexSection({ move }: { move?: string }) {
                         <summary className="cursor-pointer text-lilac-700 underline">멤버 분류 수정</summary>
                         <form action={updateCatalogMember} className="mt-1 flex gap-1">
                           <input type="hidden" name="id" value={c.id} />
-                          <select name="member" defaultValue={c.member} aria-label={`멤버 분류 #${c.id}`} className="min-w-0 flex-1 border border-lilac-200 bg-white px-1 py-1">
+                          <select name="member" defaultValue={c.member} aria-label={`멤버 분류 #${c.id}`} className="min-w-0 flex-1 border border-lilac-200 bg-surface px-1 py-1">
                             {pokedexMembers.map((member) => <option key={member.slug} value={member.slug}>{member.name}</option>)}
                           </select>
                           <button type="submit" className="border border-lilac-200 px-2 py-1">저장</button>
@@ -1049,7 +1049,7 @@ async function PokedexSection({ move }: { move?: string }) {
                           <summary className="cursor-pointer text-lilac-700 underline">다른 카드로 옮기기</summary>
                           <form action={moveCatalogImage} className="mt-1 space-y-1">
                             <input type="hidden" name="id" value={c.id} />
-                            <select name="toId" required className="w-full border border-lilac-200 bg-white px-1 py-1">
+                            <select name="toId" required className="w-full border border-lilac-200 bg-surface px-1 py-1">
                               {catalogAlbums.map((al) => (
                                 <optgroup key={al} label={al}>
                                   {catalog
@@ -1063,7 +1063,7 @@ async function PokedexSection({ move }: { move?: string }) {
                                 </optgroup>
                               ))}
                             </select>
-                            <button type="submit" className="w-full border border-lilac-300 bg-white py-1 font-semibold text-lilac-700 hover:bg-lilac-50">
+                            <button type="submit" className="w-full border border-lilac-300 bg-surface py-1 font-semibold text-lilac-700 hover:bg-lilac-50">
                               옮기기
                             </button>
                           </form>
@@ -1188,14 +1188,14 @@ async function LiveSection() {
                   {st !== "끝남" && (
                     <form action={endLiveLink}>
                       <input type="hidden" name="id" value={r.id} />
-                      <button type="submit" className="border border-lilac-300 bg-white px-2.5 py-1">
+                      <button type="submit" className="border border-lilac-300 bg-surface px-2.5 py-1">
                         {st === "예정" ? "취소" : "지금 끝내기"}
                       </button>
                     </form>
                   )}
                   <form action={deleteLiveLink}>
                     <input type="hidden" name="id" value={r.id} />
-                    <button type="submit" className="border border-lilac-200 bg-white px-2.5 py-1 text-ink-soft">
+                    <button type="submit" className="border border-lilac-200 bg-surface px-2.5 py-1 text-ink-soft">
                       삭제
                     </button>
                   </form>
@@ -1313,14 +1313,14 @@ function InquiryItem({ q }: { q: AdminInquiry }) {
           <form action={closeInquiry}>
             <input type="hidden" name="id" value={q.id} />
             {status === "closed" && <input type="hidden" name="reopen" value="1" />}
-            <button type="submit" className="border border-lilac-300 bg-white px-2.5 py-1">
+            <button type="submit" className="border border-lilac-300 bg-surface px-2.5 py-1">
               {status === "closed" ? "다시 열기" : "답변 없이 처리"}
             </button>
           </form>
         )}
         <form action={deleteInquiry}>
           <input type="hidden" name="id" value={q.id} />
-          <button type="submit" className="border border-lilac-200 bg-white px-2.5 py-1 text-ink-soft">
+          <button type="submit" className="border border-lilac-200 bg-surface px-2.5 py-1 text-ink-soft">
             삭제
           </button>
         </form>

@@ -46,7 +46,7 @@ export function ExternalButton({
       className={`btn inline-flex items-center gap-1 px-4 py-2 text-sm font-semibold ${
         variant === "solid"
           ? "border border-lilac-300 bg-lilac-200 text-ink hover:bg-lilac-300"
-          : "border border-lilac-200 bg-white text-ink hover:bg-lilac-100"
+          : "border border-lilac-200 bg-surface text-ink hover:bg-lilac-100"
       }`}
     >
       {children}
@@ -65,7 +65,7 @@ export function MoreLink({ href, children }: { href: string; children: ReactNode
 
 /** 입력창 공통 스타일 */
 export const inputClass =
-  "w-full border border-lilac-200 bg-white px-3 py-2 text-sm outline-none focus:border-lilac-500";
+  "w-full border border-lilac-200 bg-surface px-3 py-2 text-sm outline-none focus:border-lilac-500";
 
 export const buttonClass =
   "btn inline-flex items-center justify-center border border-lilac-300 bg-lilac-200 px-4 py-2 text-sm font-semibold text-ink hover:bg-lilac-300 disabled:cursor-not-allowed disabled:opacity-50";

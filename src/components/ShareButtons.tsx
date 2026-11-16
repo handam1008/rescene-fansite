@@ -12,7 +12,7 @@ export default function ShareButtons({ text, path, className = "" }: { text: str
   const [copied, setCopied] = useState(false);
   const url = () => (path ? new URL(path, window.location.origin).toString() : window.location.href);
 
-  const btn = "inline-flex items-center gap-1.5 border border-lilac-300 bg-white px-3 py-1.5 text-xs font-semibold text-lilac-700 hover:bg-lilac-50";
+  const btn = "inline-flex items-center gap-1.5 border border-lilac-300 bg-surface px-3 py-1.5 text-xs font-semibold text-lilac-700 hover:bg-lilac-50";
 
   return (
     <div className={`flex flex-wrap items-center gap-2 ${className}`}>

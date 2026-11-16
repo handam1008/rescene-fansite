@@ -67,7 +67,7 @@ export default function BottomNav() {
           <nav
             aria-label={m.nav.menuTitle}
             onClick={(e) => e.stopPropagation()}
-            className="absolute inset-x-0 bottom-0 max-h-[80dvh] overflow-y-auto border-t border-lilac-200 bg-white px-4 pt-4 pb-[calc(5rem+env(safe-area-inset-bottom))]"
+            className="absolute inset-x-0 bottom-0 max-h-[80dvh] overflow-y-auto border-t border-lilac-200 bg-surface px-4 pt-4 pb-[calc(5rem+env(safe-area-inset-bottom))]"
           >
             <div className="flex items-center justify-between">
               <p className="font-bold">{m.nav.menuTitle}</p>
@@ -98,7 +98,7 @@ export default function BottomNav() {
 
       <nav
         aria-label={m.nav.mainMenu}
-        className="fixed inset-x-0 bottom-0 z-50 flex border-t border-lilac-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md"
+        className="fixed inset-x-0 bottom-0 z-50 flex border-t border-lilac-200 bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md"
       >
         {main.map((t) => {
           const here = !open && isActive(pathname, t.href);

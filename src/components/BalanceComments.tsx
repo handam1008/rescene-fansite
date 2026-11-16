@@ -98,7 +98,7 @@ export default function BalanceComments({ question, mine }: { question: BalanceQ
             maxLength={200}
             placeholder={t.placeholder}
             aria-label={t.placeholder}
-            className="min-w-0 flex-1 border border-lilac-200 bg-white px-3 py-2 text-sm focus:border-lilac-500 focus:outline-none"
+            className="min-w-0 flex-1 border border-lilac-200 bg-surface px-3 py-2 text-sm focus:border-lilac-500 focus:outline-none"
           />
           <button
             type="submit"

@@ -52,7 +52,7 @@ export default async function MemberHeader({ member, active }: { member: Member;
                 href={active === "board" ? `/members/${mem.slug}/board` : `/members/${mem.slug}`}
                 aria-current={mem.slug === member.slug ? "page" : undefined}
                 className={`flex items-center gap-1.5 border px-2.5 py-1 text-sm ${
-                  mem.slug === member.slug ? "border-lilac-500 bg-white font-bold" : "border-lilac-200 bg-white/70 text-ink-soft hover:bg-white"
+                  mem.slug === member.slug ? "border-lilac-500 bg-surface font-bold" : "border-lilac-200 bg-surface/70 text-ink-soft hover:bg-surface"
                 }`}
               >
                 <span aria-hidden className="h-2.5 w-2.5" style={{ backgroundColor: mem.color }} />

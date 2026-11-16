@@ -58,6 +58,8 @@ const ko = {
     close: "닫기",
     milestoneTitle: "누적 방문자 1만 명 돌파!",
     milestoneThanks: "찾아와 주신 리마인 여러분 정말 감사합니다 💜",
+    themeDark: "다크 모드로 보기",
+    themeLight: "라이트 모드로 보기",
   },
   live: {
     soon: "곧 LIVE · {time}",
@@ -179,6 +181,8 @@ const ja: ShellMessages = {
     close: "閉じる",
     milestoneTitle: "累計訪問者 1万人突破！",
     milestoneThanks: "いつも来てくださるREMINEの皆さん、本当にありがとうございます 💜",
+    themeDark: "ダークモードにする",
+    themeLight: "ライトモードにする",
   },
   live: {
     soon: "まもなくLIVE・{time}",
@@ -298,6 +302,8 @@ const en: ShellMessages = {
     close: "Close",
     milestoneTitle: "10,000 total visitors!",
     milestoneThanks: "Thank you so much to every REMINE who stopped by 💜",
+    themeDark: "Switch to dark mode",
+    themeLight: "Switch to light mode",
   },
   live: {
     soon: "LIVE soon · {time}",

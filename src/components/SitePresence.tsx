@@ -40,7 +40,7 @@ export default function SitePresence() {
     <Link
       href="/attendance"
       role="status"
-      className="animate-battle-pop fixed inset-x-4 bottom-24 z-40 mx-auto max-w-sm border-2 border-lilac-500 bg-white px-4 py-3 text-center text-sm font-bold text-lilac-700 shadow-lg sm:bottom-8"
+      className="animate-battle-pop fixed inset-x-4 bottom-24 z-40 mx-auto max-w-sm border-2 border-lilac-500 bg-surface px-4 py-3 text-center text-sm font-bold text-lilac-700 shadow-lg sm:bottom-8"
     >
       {fmt(m.attend.autoToast, { n: toast.gained })}
       {toast.gained > 10 && <span className="block text-amber-600">{fmt(m.attend.bonus, { n: toast.streak })}</span>}

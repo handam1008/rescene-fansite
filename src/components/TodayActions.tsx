@@ -35,7 +35,7 @@ export default function TodayActions({ imageUrl, fileName, postText }: { imageUr
         <a href={imageUrl} download={fileName} className={`${btn} border-lilac-500 bg-lilac-500 text-white`}>
           ⬇️ {m.today.save}
         </a>
-        <button type="button" onClick={shareImage} className={`${btn} border-lilac-300 bg-white text-lilac-700`}>
+        <button type="button" onClick={shareImage} className={`${btn} border-lilac-300 bg-surface text-lilac-700`}>
           📤 {m.today.shareImage}
         </button>
         <a
@@ -53,13 +53,13 @@ export default function TodayActions({ imageUrl, fileName, postText }: { imageUr
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
           }}
-          className={`${btn} border-lilac-300 bg-white text-lilac-700`}
+          className={`${btn} border-lilac-300 bg-surface text-lilac-700`}
         >
           📋 {copied ? m.today.copied : m.today.copyText}
         </button>
       </div>
       <p className="text-xs text-ink-soft">{m.today.xHint}</p>
-      <pre className="border border-lilac-200 bg-white p-3 text-xs leading-relaxed break-all whitespace-pre-wrap text-ink-soft">{postText}</pre>
+      <pre className="border border-lilac-200 bg-surface p-3 text-xs leading-relaxed break-all whitespace-pre-wrap text-ink-soft">{postText}</pre>
     </div>
   );
 }

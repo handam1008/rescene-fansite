@@ -85,7 +85,7 @@ export default function CatalogImageButton({ card }: { card: UploadCard }) {
       <dialog
         ref={dialog}
         aria-label={t.target}
-        className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-lg overflow-y-auto border border-lilac-300 bg-white p-5 text-left text-ink shadow-xl backdrop:bg-black/40"
+        className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-lg overflow-y-auto border border-lilac-300 bg-surface p-5 text-left text-ink shadow-xl backdrop:bg-black/40"
         onCancel={(e) => { if (pending) e.preventDefault(); }}
         onClose={() => { setFile(null); setConfirmed(false); }}
       >

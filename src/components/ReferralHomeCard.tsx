@@ -58,7 +58,7 @@ export default function ReferralHomeCard() {
   return (
     // 테두리: 움직이는 그라데이션 띠 (움직임 줄이기 설정이면 멈춤)
     <section className="relative overflow-hidden rounded-2xl bg-[linear-gradient(110deg,#f7c04a,#f0609f,#8d6ae0,#5fb4ec,#f7c04a)] bg-[length:300%_100%] p-[2.5px] shadow-[0_6px_24px_rgba(240,96,159,0.25)] motion-safe:animate-[ticket-border_6s_linear_infinite]">
-      <div className="relative overflow-hidden rounded-[14px] bg-gradient-to-br from-[#fffaf0] via-[#fff1f7] to-[#f3eeff] p-4">
+      <div className="relative overflow-hidden rounded-[14px] bg-gradient-to-br from-[#fffaf0] via-[#fff1f7] to-[#f3eeff] p-4 dark:from-[#2b2230] dark:via-[#2a1c2c] dark:to-[#221b36]">
         {/* 반짝이 장식 */}
         <span aria-hidden className="pointer-events-none absolute top-2 right-24 text-xs text-amber-400 motion-safe:animate-[supporter-twinkle_2.4s_ease-in-out_infinite]">✦</span>
         <span aria-hidden className="pointer-events-none absolute right-6 bottom-16 text-[10px] text-blush-400 motion-safe:animate-[supporter-twinkle_3s_ease-in-out_0.8s_infinite]">✦</span>
@@ -81,7 +81,7 @@ export default function ReferralHomeCard() {
               <span className="text-xs text-ink-soft">{fmt(e.attendLine, { d: days, n: 3 - step })}</span>
             </div>
           </div>
-          <Link href="/event" prefetch={false} className="shrink-0 rounded-full bg-white/80 px-2.5 py-1 text-xs font-bold text-lilac-700 shadow-sm hover:bg-white">
+          <Link href="/event" prefetch={false} className="shrink-0 rounded-full bg-surface/80 px-2.5 py-1 text-xs font-bold text-lilac-700 shadow-sm hover:bg-surface">
             {e.cardMore} →
           </Link>
         </div>

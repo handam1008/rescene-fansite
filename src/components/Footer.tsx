@@ -4,7 +4,7 @@ import { getI18n } from "@/i18n/server";
 export default async function Footer() {
   const { m } = await getI18n();
   return (
-    <footer className="mt-16 border-t border-lilac-200 bg-white">
+    <footer className="mt-16 border-t border-lilac-200 bg-surface">
       <div className="mx-auto max-w-5xl px-4 py-6 text-center text-xs leading-relaxed text-ink-soft">
         <p className="mb-3 font-bold text-lilac-700">
           {m.footer.album}{" "}

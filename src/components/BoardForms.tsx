@@ -195,7 +195,7 @@ export function PostForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="border border-lilac-200 bg-white">
+    <form onSubmit={handleSubmit} className="border border-lilac-200 bg-surface">
       <div className="border-b border-lilac-200 bg-lilac-50 px-4 py-2.5 text-sm font-bold">{editing ? m.board.editPost : m.board.writePost}</div>
       <div className="space-y-3 p-4">
         <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={m.board.categoryAria}>
@@ -208,7 +208,7 @@ export function PostForm({
                 defaultChecked={(editing?.category ?? defaultCategory) === c.key}
                 className="peer sr-only"
               />
-              <span className="block border border-lilac-200 bg-white px-3 py-1.5 text-sm font-bold text-ink-soft peer-checked:border-lilac-500 peer-checked:bg-lilac-500 peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-lilac-500">
+              <span className="block border border-lilac-200 bg-surface px-3 py-1.5 text-sm font-bold text-ink-soft peer-checked:border-lilac-500 peer-checked:bg-lilac-500 peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-lilac-500">
                 {c.emoji} {c.label[locale]}
               </span>
             </label>
@@ -220,7 +220,7 @@ export function PostForm({
             defaultValue={editing ? (editing.member ?? "") : defaultMember}
             aria-label={m.board.boardSelect}
             // inputClass 의 w-full 과 겹치지 않게 너비를 따로 지정 (겹치면 제목 칸이 밀려 사라짐)
-            className="w-28 shrink-0 border border-lilac-200 bg-white px-2 py-2 text-sm outline-none focus:border-lilac-500"
+            className="w-28 shrink-0 border border-lilac-200 bg-surface px-2 py-2 text-sm outline-none focus:border-lilac-500"
           >
             <option value="">{m.board.boardAll}</option>
             {members.map((member) => (
@@ -257,7 +257,7 @@ export function PostForm({
               </span>
             </span>
             <label
-              className={`cursor-pointer border border-lilac-300 bg-white px-3 py-1 text-sm font-semibold hover:bg-lilac-100 ${
+              className={`cursor-pointer border border-lilac-300 bg-surface px-3 py-1 text-sm font-semibold hover:bg-lilac-100 ${
                 kept.length + files.length >= MAX_IMAGES ? "pointer-events-none opacity-40" : ""
               }`}
             >
@@ -319,7 +319,7 @@ export function PostForm({
             onChange={(e) => setEmbedText(e.target.value)}
             maxLength={300}
             placeholder={m.board.embedPlaceholder}
-            className={`${inputClass} mt-2 bg-white`}
+            className={`${inputClass} mt-2 bg-surface`}
           />
           {embedText.trim() && (
             <span className={`mt-1 block text-xs font-semibold ${embed ? "text-emerald-700" : "text-red-600"}`}>
@@ -334,7 +334,7 @@ export function PostForm({
               🎬 {m.board.attachVideo} <span className="font-normal text-ink-soft">{m.board.videoInfo}</span>
             </span>
             <label
-              className={`cursor-pointer border border-lilac-300 bg-white px-3 py-1 text-sm font-semibold hover:bg-lilac-100 ${
+              className={`cursor-pointer border border-lilac-300 bg-surface px-3 py-1 text-sm font-semibold hover:bg-lilac-100 ${
                 video || keptVideo ? "pointer-events-none opacity-40" : ""
               }`}
             >
@@ -385,7 +385,7 @@ export function PostForm({
         <FormMessage error={error} />
 
         <div className="flex justify-end gap-2">
-          <button type="button" onClick={() => router.back()} className="border border-lilac-200 bg-white px-4 py-2 text-sm hover:bg-lilac-50">
+          <button type="button" onClick={() => router.back()} className="border border-lilac-200 bg-surface px-4 py-2 text-sm hover:bg-lilac-50">
             {m.board.cancel}
           </button>
           <button type="submit" disabled={pending} className={buttonClass}>

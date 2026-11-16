@@ -51,7 +51,7 @@ export default function QuizHallOfFame({ refreshKey = 0, myUserId }: { refreshKe
         ) : !first ? (
           <p className="mt-3 text-sm text-ink-soft">{b.hofEmpty}</p>
         ) : (
-          <div className={`mt-3 border-2 border-amber-400 bg-white/80 px-4 py-3 text-center ${myUserId === first.userId ? "ring-2 ring-lilac-400" : ""}`}>
+          <div className={`mt-3 border-2 border-amber-400 bg-surface/80 px-4 py-3 text-center ${myUserId === first.userId ? "ring-2 ring-lilac-400" : ""}`}>
             <p className="text-2xl">👑</p>
             <p className="text-lg font-extrabold">{first.name}</p>
             {authors.get(first.userId) && (

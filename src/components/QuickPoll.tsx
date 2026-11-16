@@ -91,7 +91,7 @@ export default function QuickPoll() {
                 disabled={pending}
                 aria-pressed={picked}
                 className={`relative w-full overflow-hidden border-2 px-2.5 py-2.5 text-left text-[13px] font-bold transition sm:px-3 sm:text-sm ${
-                  picked ? "border-lilac-500 bg-white" : "border-lilac-200 bg-white hover:border-lilac-400"
+                  picked ? "border-lilac-500 bg-surface" : "border-lilac-200 bg-surface hover:border-lilac-400"
                 } disabled:opacity-70`}
               >
                 {showResults && (

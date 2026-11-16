@@ -65,7 +65,7 @@ export default function RegularThanks() {
       aria-label={a.regularTitle}
       className="relative border border-lilac-300 bg-gradient-to-r from-blush-100 via-lilac-100 to-sky-dream-100 px-4 py-3.5 pr-10 sm:px-5"
     >
-      <p className="inline-block border border-lilac-500 bg-white/70 px-1.5 text-[10px] leading-4 font-bold tracking-wide text-lilac-700">{a.regularTag}</p>
+      <p className="inline-block border border-lilac-500 bg-surface/70 px-1.5 text-[10px] leading-4 font-bold tracking-wide text-lilac-700">{a.regularTag}</p>
       <p className="font-display mt-1.5 text-base font-bold break-words sm:text-lg">{a.regularTitle}</p>
       <p className="mt-0.5 text-sm text-ink-soft">{a.regularBody}</p>
       <button type="button" onClick={close} aria-label={a.regularClose} title={a.regularClose} className="absolute top-2 right-2 px-1.5 py-0.5 text-sm text-ink-soft hover:text-ink">

@@ -98,7 +98,7 @@ export default async function PhotocardPage({ params }: { params: Promise<{ id: 
           )}
 
           {siblings.length > 1 && (
-            <details className="mt-4 border border-lilac-200 bg-white p-3">
+            <details className="mt-4 border border-lilac-200 bg-surface p-3">
               <summary className="cursor-pointer text-sm font-semibold text-lilac-700">{compareText.title} ({siblings.length})</summary>
               <p className="mt-2 text-xs leading-relaxed text-ink-soft">{compareText.hint}</p>
               <ul className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4">

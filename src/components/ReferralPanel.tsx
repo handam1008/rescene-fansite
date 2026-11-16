@@ -25,7 +25,7 @@ export function ReferralLink({ url }: { url: string }) {
   return (
     <div>
       <p className="text-xs font-bold text-ink-soft">{e.myLink}</p>
-      <p className="mt-1 border border-lilac-200 bg-white px-3 py-2 font-mono text-sm break-all select-all">{url}</p>
+      <p className="mt-1 border border-lilac-200 bg-surface px-3 py-2 font-mono text-sm break-all select-all">{url}</p>
       <div className="mt-2 flex flex-wrap gap-2">
         <button type="button" onClick={copy} className="btn border-2 border-lilac-500 bg-lilac-500 px-4 py-2 text-sm font-bold text-white hover:bg-lilac-700">
           {copied ? `✅ ${e.copied}` : `📋 ${e.copy}`}
@@ -34,7 +34,7 @@ export function ReferralLink({ url }: { url: string }) {
           <button
             type="button"
             onClick={() => navigator.share({ text: e.shareText, url }).catch(() => {})}
-            className="btn border-2 border-lilac-300 bg-white px-4 py-2 text-sm font-bold text-lilac-700"
+            className="btn border-2 border-lilac-300 bg-surface px-4 py-2 text-sm font-bold text-lilac-700"
           >
             📤 {e.share}
           </button>
@@ -87,7 +87,7 @@ export function ReferralCodeForm() {
           maxLength={6}
           placeholder={e.codePlaceholder}
           aria-label={e.codeTitle}
-          className="w-32 border border-lilac-200 bg-white px-3 py-2 font-mono text-sm"
+          className="w-32 border border-lilac-200 bg-surface px-3 py-2 font-mono text-sm"
         />
         <button type="submit" disabled={busy || code.trim().length !== 6} className="btn border-2 border-lilac-500 bg-lilac-500 px-4 py-2 text-sm font-bold text-white disabled:opacity-50">
           {e.codeSubmit}

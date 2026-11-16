@@ -54,10 +54,10 @@ export default async function SchedulePage({
       {/* 멤버 개인 일정은 생일 정도라 멤버별로 나누지 않고 한 번에 보여줌 (멤버 페이지에서는 그 멤버 일정만) */}
       <div className="mb-5 flex justify-end">
         <div className="flex border border-lilac-500 text-sm font-semibold" role="tablist" aria-label={m.schedule.viewAria}>
-          <Link href={href({ view: null })} aria-current={!listView ? "page" : undefined} className={`px-3 py-1 ${!listView ? "bg-lilac-500 text-white" : "bg-white text-lilac-700"}`}>
+          <Link href={href({ view: null })} aria-current={!listView ? "page" : undefined} className={`px-3 py-1 ${!listView ? "bg-lilac-500 text-white" : "bg-surface text-lilac-700"}`}>
             {m.schedule.calendar}
           </Link>
-          <Link href={href({ view: "list" })} aria-current={listView ? "page" : undefined} className={`px-3 py-1 ${listView ? "bg-lilac-500 text-white" : "bg-white text-lilac-700"}`}>
+          <Link href={href({ view: "list" })} aria-current={listView ? "page" : undefined} className={`px-3 py-1 ${listView ? "bg-lilac-500 text-white" : "bg-surface text-lilac-700"}`}>
             {m.schedule.list}
           </Link>
         </div>
@@ -84,7 +84,7 @@ async function ListView() {
       <ScheduleList events={upcoming} />
       {past.length > 0 && (
         <details className="group">
-          <summary className="btn inline-flex cursor-pointer list-none items-center gap-1 border border-lilac-300 bg-white px-4 py-2 text-sm font-bold text-lilac-700">
+          <summary className="btn inline-flex cursor-pointer list-none items-center gap-1 border border-lilac-300 bg-surface px-4 py-2 text-sm font-bold text-lilac-700">
             🕘 {m.schedule.pastToggle} ({past.length})<span className="transition group-open:rotate-180">▾</span>
           </summary>
           <div className="mt-3 opacity-80">

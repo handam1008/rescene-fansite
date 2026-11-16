@@ -55,7 +55,7 @@ export function PushAskDialog({ onYes, onNo }: { onYes: () => void; onNo: () => 
   const t = useI18n().m.authPage;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-label={t.pushAskTitle}>
-      <div className="animate-battle-pop w-full max-w-sm border-2 border-lilac-500 bg-white p-6 text-center shadow-2xl">
+      <div className="animate-battle-pop w-full max-w-sm border-2 border-lilac-500 bg-surface p-6 text-center shadow-2xl">
         <p className="text-4xl" aria-hidden>
           🔔
         </p>
@@ -66,7 +66,7 @@ export function PushAskDialog({ onYes, onNo }: { onYes: () => void; onNo: () => 
           ))}
         </ul>
         <div className="mt-5 grid grid-cols-2 gap-2">
-          <button type="button" onClick={onNo} className="btn border-2 border-lilac-200 bg-white py-2.5 text-sm font-bold text-ink-soft">
+          <button type="button" onClick={onNo} className="btn border-2 border-lilac-200 bg-surface py-2.5 text-sm font-bold text-ink-soft">
             {t.pushAskNo}
           </button>
           <button type="button" onClick={onYes} className="btn border-2 border-lilac-500 bg-lilac-500 py-2.5 text-sm font-bold text-white">
