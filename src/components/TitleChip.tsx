@@ -111,7 +111,7 @@ const STYLES: Record<ChipVariant, { box: string; icon: Icon; iconColor: string; 
   qfame: { box: "bg-gradient-to-r from-[#f3b640] via-[#d58fa8] to-[#8d6ae0] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.5),0_1px_6px_rgba(180,110,170,0.55)] [text-shadow:0_1px_1px_rgba(60,20,80,0.5)]", icon: "hall", iconColor: "text-white", shine: true },
   qw1: { box: "bg-gradient-to-r from-[#ffe27a] via-[#f7c04a] to-[#ee9f3a] text-[#5a3600] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.7),0_1px_6px_rgba(238,159,58,0.6)]", icon: "medal1", iconColor: "text-[#d9892a]", shine: true },
   qw2: { box: "bg-gradient-to-r from-[#f4f6fb] via-[#d3d9e4] to-[#b9c1d0] text-[#3d3558] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.85),0_1px_4px_rgba(120,130,160,0.4)]", icon: "medal2", iconColor: "text-[#8b95a8]" },
-  yt: { box: "bg-white text-[#0f0f0f] shadow-[inset_0_0_0_1px_#e5e5e5]", icon: "play", iconColor: "" },
+  yt: { box: "bg-gradient-to-b from-white to-[#fff1f1] text-[#d40000] shadow-[inset_0_0_0_1.5px_#ff0000,0_1px_3px_rgba(255,0,0,0.25)]", icon: "play", iconColor: "" },
   qw3: { box: "bg-gradient-to-r from-[#f8d2ae] via-[#e6a678] to-[#cf8250] text-[#4d2308] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.6),0_1px_4px_rgba(180,110,60,0.4)]", icon: "medal3", iconColor: "text-[#b86a36]" },
 };
 
