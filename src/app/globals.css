@@ -177,6 +177,12 @@ body {
   100% { transform: translateX(400%) skewX(-12deg); }
 }
 
+/* 홈 응모 티켓 카드 테두리 그라데이션 흐름 (ReferralHomeCard) */
+@keyframes ticket-border {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
 /* 후원자 칭호 별 반짝임 (SupporterBadge) */
 @keyframes supporter-twinkle {
   0%, 100% { opacity: 0.15; transform: scale(0.6); }

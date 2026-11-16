@@ -52,21 +52,48 @@ export default function ReferralHomeCard() {
     } catch {}
   }
 
+  const [pre, post] = e.cardTitle.split("{n}");
+  const step = days % 3; // 다음 출석 티켓까지 채운 칸 (0~2)
+
   return (
-    <section className="card border-2 border-amber-300 bg-gradient-to-r from-amber-50 via-blush-50 to-lilac-50 p-4">
-      <div className="flex items-start gap-3">
-        <div className="min-w-0 flex-1">
-          <p className="text-lg font-extrabold">{fmt(e.cardTitle, { n: data.st.tickets })}</p>
-          <p className="mt-0.5 text-xs font-semibold text-ink-soft">{e.cardSub}</p>
-          <p className="mt-1 text-xs text-ink-soft">{fmt(e.attendLine, { d: days, n: 3 - (days % 3) })}</p>
+    // 테두리: 움직이는 그라데이션 띠 (움직임 줄이기 설정이면 멈춤)
+    <section className="relative overflow-hidden rounded-2xl bg-[linear-gradient(110deg,#f7c04a,#f0609f,#8d6ae0,#5fb4ec,#f7c04a)] bg-[length:300%_100%] p-[2.5px] shadow-[0_6px_24px_rgba(240,96,159,0.25)] motion-safe:animate-[ticket-border_6s_linear_infinite]">
+      <div className="relative overflow-hidden rounded-[14px] bg-gradient-to-br from-[#fffaf0] via-[#fff1f7] to-[#f3eeff] p-4">
+        {/* 반짝이 장식 */}
+        <span aria-hidden className="pointer-events-none absolute top-2 right-24 text-xs text-amber-400 motion-safe:animate-[supporter-twinkle_2.4s_ease-in-out_infinite]">✦</span>
+        <span aria-hidden className="pointer-events-none absolute right-6 bottom-16 text-[10px] text-blush-400 motion-safe:animate-[supporter-twinkle_3s_ease-in-out_0.8s_infinite]">✦</span>
+        <span aria-hidden className="pointer-events-none absolute top-10 left-1/2 text-[9px] text-[#b79cf0] motion-safe:animate-[supporter-twinkle_2.8s_ease-in-out_1.4s_infinite]">✦</span>
+        <div className="flex items-start gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="flex items-baseline gap-1 text-lg font-extrabold">
+              <span>{pre}</span>
+              <span className="bg-gradient-to-r from-[#f0609f] to-[#8d6ae0] bg-clip-text text-4xl leading-none font-black text-transparent">{data.st.tickets}</span>
+              <span>{post}</span>
+            </p>
+            <p className="mt-1 text-xs font-semibold text-ink-soft">{e.cardSub}</p>
+            <div className="mt-2 flex items-center gap-2">
+              {/* 출석 3일 = 티켓 1장: 채운 칸 표시 */}
+              <span className="flex gap-1" aria-hidden>
+                {[0, 1, 2].map((i) => (
+                  <span key={i} className={`h-2 w-6 rounded-full ${i < step ? "bg-gradient-to-r from-[#f7c04a] to-[#f0609f]" : "bg-lilac-100"}`} />
+                ))}
+              </span>
+              <span className="text-xs text-ink-soft">{fmt(e.attendLine, { d: days, n: 3 - step })}</span>
+            </div>
+          </div>
+          <Link href="/event" prefetch={false} className="shrink-0 rounded-full bg-white/80 px-2.5 py-1 text-xs font-bold text-lilac-700 shadow-sm hover:bg-white">
+            {e.cardMore} →
+          </Link>
         </div>
-        <Link href="/event" prefetch={false} className="shrink-0 text-xs font-bold text-lilac-700 underline">
-          {e.cardMore} →
-        </Link>
+        <button
+          type="button"
+          onClick={copy}
+          className="relative mt-3 w-full overflow-hidden rounded-xl bg-gradient-to-r from-[#f0609f] via-[#b46ee6] to-[#8d6ae0] py-3 text-sm font-extrabold text-white shadow-[0_4px_14px_rgba(180,110,230,0.45)] transition hover:brightness-110 active:scale-[0.99]"
+        >
+          <span aria-hidden className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/45 to-transparent motion-safe:animate-[admin-shine_3s_ease-in-out_infinite]" />
+          <span className="relative">{copied ? `✅ ${e.copied}` : e.cardCopy}</span>
+        </button>
       </div>
-      <button type="button" onClick={copy} className="btn mt-3 w-full border-2 border-lilac-500 bg-lilac-500 py-2.5 text-sm font-extrabold text-white hover:bg-lilac-700">
-        {copied ? `✅ ${e.copied}` : e.cardCopy}
-      </button>
     </section>
   );
 }
