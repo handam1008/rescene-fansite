@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ReferralNudge from "@/components/ReferralNudge";
-import { ReferralCodeForm, ReferralLink } from "@/components/ReferralPanel";
+import { ReferralCodeForm, ReferralLink, ShareForm } from "@/components/ReferralPanel";
 import { PageHeader, SupabaseNotice } from "@/components/ui";
 import { fmt } from "@/i18n/config";
 import { getI18n, setRequestLocale, type LocaleParams } from "@/i18n/server";
@@ -13,7 +13,14 @@ import { createClient, getCurrentUser } from "@/lib/supabase/server";
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   await setRequestLocale(params);
   const { m } = await getI18n();
-  return { title: m.event.title, description: m.event.desc };
+  const image = `${SITE_URL}/api/og/event`;
+  return {
+    title: m.event.title,
+    description: m.event.desc,
+    alternates: { canonical: "/event" },
+    openGraph: { title: m.event.title, description: m.event.desc, url: `${SITE_URL}/event`, images: [{ url: image, width: 1200, height: 630 }] },
+    twitter: { card: "summary_large_image", title: m.event.title, description: m.event.desc, images: [image] },
+  };
 }
 
 export const dynamic = "force-dynamic";
@@ -50,7 +57,7 @@ export default async function EventPage({ params, searchParams }: LocaleParams &
 
       <section className="card p-5">
         <h2 className="font-bold">{e.rulesTitle}</h2>
-        <div className="mt-3 grid grid-cols-3 gap-2 sm:gap-3">
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
           {e.rules.map(([what, n]) => (
             <div key={what} className="border border-lilac-200 bg-lilac-50 p-3 text-center">
               <p className="text-xs font-semibold sm:text-sm">{what}</p>
@@ -81,9 +88,27 @@ export default async function EventPage({ params, searchParams }: LocaleParams &
           {status && <p className="text-sm font-semibold">{fmt(e.attendLine, { d: status.event_days ?? 0, n: 3 - ((status.event_days ?? 0) % 3) })}</p>}
           {(status?.invited ?? 0) > (status?.confirmed ?? 0) && <p className="text-xs text-ink-soft">⏳ {e.pendingHint}</p>}
           {status?.referred_by && <p className="text-sm font-semibold">💌 {fmt(e.referredBy, { name: status.referred_by, n: Math.min(status.my_days, 3) })}</p>}
+          <div className="border-2 border-amber-300 bg-amber-50 p-4 dark:bg-amber-950/40">
+            <p className="font-bold">{e.inviteHowTitle}</p>
+            <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm">
+              {e.inviteHow.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ol>
+          </div>
           {code && <ReferralLink url={`${SITE_URL}/event?ref=${code}`} />}
+          <p className="text-xs text-ink-soft">
+            💬 {e.helpNote}{" "}
+            <Link href="/contact" className="font-bold text-lilac-700 underline">
+              {e.helpLink}
+            </Link>
+          </p>
           {status?.can_claim && <ReferralCodeForm />}
         </section>
+      ) : null}
+
+      {user ? (
+        <ShareForm url={code ? `${SITE_URL}/event?ref=${code}` : `${SITE_URL}/event`} shared={!!status?.shared} ok={!!status?.share_ok} />
       ) : (
         <section className="card p-5 text-center">
           <p className="font-bold">{e.loginTitle}</p>

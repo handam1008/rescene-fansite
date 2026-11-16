@@ -416,3 +416,14 @@ export async function deleteInquiry(formData: FormData) {
   await supabase.from("inquiries").delete().eq("id", Number(formData.get("id")));
   revalidateInquiries();
 }
+
+/** 친구 초대 이벤트 X 공유 인증 무효/되살리기 (0052) */
+export async function setShareRejected(formData: FormData) {
+  await requireAdmin();
+  const user = String(formData.get("user") ?? "");
+  const rejected = formData.get("rejected") === "1";
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_set_share_rejected", { p_user: user, p_rejected: rejected });
+  if (error) throw new Error("공유 인증 상태를 바꾸지 못했어요.");
+  revalidateLocalized("/admin");
+}

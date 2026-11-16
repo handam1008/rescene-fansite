@@ -9,7 +9,7 @@ import { REFERRAL_CLAIMED_EVENT, REFERRAL_END, type ReferralStatus } from "@/lib
 import { createClient } from "@/lib/supabase/client";
 
 /**
- * 친구 초대로 가입했는데 아직 출석 3일을 못 채운 회원에게만 맨 위에 "n일 더 접속하고 응모권 가져가세요!" 표시.
+ * 친구 초대로 가입했는데 아직 출석하지 않은 회원에게만 맨 위에 "n일 더 접속하고 응모권 가져가세요!" 표시.
  * 출석·코드 등록이 끝나면 다시 확인함
  */
 export default function ReferralNudge() {
@@ -26,7 +26,7 @@ export default function ReferralNudge() {
       if (!session.session) return;
       const { data } = await supabase.rpc("my_referral_status");
       const st = data as ReferralStatus | null;
-      if (alive) setDays(st?.referred_by && st.my_days < 3 ? st.my_days : null);
+      if (alive) setDays(st?.referred_by && st.my_days < 1 ? st.my_days : null);
     };
     load();
     window.addEventListener(CHECKED_IN_EVENT, load);
@@ -46,7 +46,7 @@ export default function ReferralNudge() {
       className="btn card flex items-center gap-3 border-2 border-blush-300 bg-gradient-to-r from-blush-100 via-lilac-100 to-sky-100 px-5 py-3.5 text-ink"
     >
       <span className="min-w-0 flex-1">
-        <span className="block text-base font-extrabold sm:text-lg">{fmt(e.nudge, { n: 3 - days })}</span>
+        <span className="block text-base font-extrabold sm:text-lg">{fmt(e.nudge, { n: 1 - days })}</span>
         <span className="mt-0.5 block text-xs font-semibold opacity-85">{fmt(e.nudgeNote, { d: days })}</span>
       </span>
       <span aria-hidden className="shrink-0 font-bold">→</span>

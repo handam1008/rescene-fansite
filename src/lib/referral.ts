@@ -17,5 +17,13 @@ export type ReferralStatus = {
   /** 이벤트 기간 출석 일수 (0051) */
   event_days?: number;
   attend_tickets?: number;
+  /** X 공유 인증 (0052) */
+  shared?: boolean;
+  share_ok?: boolean;
   can_claim: boolean;
 };
+
+export type ShareResult = "ok" | "already" | "invalid" | "duplicate" | "closed" | "banned";
+export const SHARE_RESULTS: ShareResult[] = ["ok", "already", "invalid", "duplicate", "closed", "banned"];
+/** X 글 주소 (…/아이디/status/숫자) */
+export const X_STATUS_RE = /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/[A-Za-z0-9_]{1,15}\/status\/[0-9]{5,25}(?:[/?#].*)?$/;
