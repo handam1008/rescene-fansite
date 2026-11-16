@@ -58,6 +58,7 @@ import {
   setAdmin,
   unbanMember,
   updateSetSourceUrl,
+  setShareRejected,
 } from "./actions";
 
 export const metadata: Metadata = { title: "운영자", robots: { index: false } };
@@ -1494,11 +1495,13 @@ type ReferralRow = {
 /** 친구 초대 이벤트 (0049·0050): 누가 누구를 초대했는지, 확정 여부, 티켓 */
 async function EventSection() {
   const supabase = await createClient();
-  const [{ data: rows }, { data: stats }, { data: tickets }] = await Promise.all([
+  const [{ data: rows }, { data: stats }, { data: tickets }, { data: shareRows }] = await Promise.all([
     supabase.rpc("admin_referral_list"),
     supabase.rpc("admin_referral_stats"),
     supabase.rpc("admin_referral_tickets"),
+    supabase.rpc("admin_event_shares"),
   ]);
+  const shares = (shareRows ?? []) as { user_id: string; nickname: string; url: string; rejected: boolean; created_at: string }[];
   const list = (rows ?? []) as ReferralRow[];
   const st = (stats ?? { codes: 0, new_users: 0 }) as { codes: number; new_users: number };
   const tk = (tickets ?? []) as { user_id: string; nickname: string; tickets: number; invited: number }[];
@@ -1507,7 +1510,8 @@ async function EventSection() {
     { label: "초대 링크 만든 회원", value: st.codes },
     { label: "이벤트 기간 새 가입", value: st.new_users },
     { label: "초대로 가입", value: list.length },
-    { label: "확정 (출석 3일)", value: confirmed },
+    { label: "확정 (출석 1일)", value: confirmed },
+    { label: "X 공유 인증", value: shares.filter((x) => !x.rejected).length },
     { label: "확정 티켓 합계", value: tk.reduce((a, b) => a + b.tickets, 0) },
   ];
 
@@ -1515,7 +1519,7 @@ async function EventSection() {
     <div className="space-y-8">
       <section>
         <h2 className={sectionTitle}>한눈에 보기</h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-6">
           {cards.map((c) => (
             <div key={c.label} className="card p-3 text-center">
               <p className="text-xs font-semibold text-ink-soft">{c.label}</p>
@@ -1524,7 +1528,7 @@ async function EventSection() {
           ))}
         </div>
         <p className="mt-2 text-xs text-ink-soft">
-          초대 링크는 회원이 /event 에 들어가면 만들어져요. 확정은 초대받은 회원이 11/29까지 출석 3일을 채웠을 때예요. 운영자 계정은 티켓에서 빠져요.
+          초대 링크는 회원이 /event 에 들어가면 만들어져요. 확정은 초대받은 회원이 11/29까지 하루라도 출석했을 때예요. 운영자 계정은 티켓에서 빠져요.
         </p>
       </section>
 
@@ -1550,7 +1554,7 @@ async function EventSection() {
                     <td className="px-3 py-2 font-semibold">{r.referrer}</td>
                     <td className="px-3 py-2">{r.referred}</td>
                     <td className="px-3 py-2 text-xs whitespace-nowrap text-ink-soft tabular-nums">{r.joined_at ? formatFullDateTime(r.joined_at) : "-"}</td>
-                    <td className="px-3 py-2 tabular-nums">{Math.min(r.days, 3)}/3일</td>
+                    <td className="px-3 py-2 tabular-nums">{r.days}일</td>
                     <td className="px-3 py-2">
                       {r.confirmed ? <span className="bg-emerald-100 px-1.5 py-0.5 text-xs font-bold text-emerald-700">확정</span> : <span className="bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-700">대기</span>}
                     </td>
@@ -1559,6 +1563,33 @@ async function EventSection() {
               </tbody>
             </table>
           </div>
+        )}
+      </section>
+
+      <section>
+        <h2 className={sectionTitle}>X 공유 인증 ({shares.length})</h2>
+        <p className="mb-2 text-xs text-ink-soft">링크를 열어 글이 있는지 확인해 주세요. 지워졌거나 이벤트와 상관없는 글이면 무효로 바꾸면 티켓 1장이 빠져요.</p>
+        {shares.length === 0 ? (
+          <EmptyState>아직 공유 인증이 없어요.</EmptyState>
+        ) : (
+          <ul className="card divide-y divide-lilac-100 text-sm">
+            {shares.map((x) => (
+              <li key={x.user_id} className="flex flex-wrap items-center gap-3 px-3 py-2">
+                <span className="font-semibold">{x.nickname}</span>
+                <a href={x.url} target="_blank" rel="noopener noreferrer" className="min-w-0 flex-1 truncate text-lilac-700 underline">
+                  {x.url}
+                </a>
+                <span className="text-xs text-ink-soft tabular-nums">{formatFullDateTime(x.created_at)}</span>
+                <form action={setShareRejected}>
+                  <input type="hidden" name="user" value={x.user_id} />
+                  <input type="hidden" name="rejected" value={x.rejected ? "0" : "1"} />
+                  <button className={`px-2 py-1 text-xs font-bold ${x.rejected ? "bg-rose-100 text-rose-700" : "bg-emerald-100 text-emerald-700"}`}>
+                    {x.rejected ? "무효 · 되살리기" : "유효 · 무효로"}
+                  </button>
+                </form>
+              </li>
+            ))}
+          </ul>
         )}
       </section>
 
