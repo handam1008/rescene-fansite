@@ -3,7 +3,10 @@
 import Link from "next/link";
 import { useActionState, useOptimistic, useState } from "react";
 import { reportPost, votePost } from "@/app/[locale]/board/actions";
+import { fmt } from "@/i18n/config";
 import { useI18n } from "@/i18n/client";
+import { REFERRAL_END, type ReferralStatus } from "@/lib/referral";
+import { createClient } from "@/lib/supabase/client";
 import { FormMessage, inputClass } from "./ui";
 
 /**
@@ -33,6 +36,18 @@ export default function PostReactions({
 }) {
   const { m } = useI18n();
   const [showReport, setShowReport] = useState(false);
+  // 친구 초대 이벤트 기간: 추천을 누르면 오늘의 추천 퀘스트 진행도를 잠깐 보여줌
+  const [toast, setToast] = useState<string | null>(null);
+  const showQuestToast = async () => {
+    if (Date.now() >= new Date(REFERRAL_END).getTime()) return;
+    try {
+      const { data } = await createClient().rpc("my_referral_status");
+      const n = (data as ReferralStatus | null)?.today_votes ?? 0;
+      if (n < 1 || n > 5) return;
+      setToast(n === 5 ? m.event.voteToastDone : fmt(m.event.voteToast, { n, r: 5 - n }));
+      setTimeout(() => setToast(null), 4500);
+    } catch {}
+  };
   const [state, action, pending] = useActionState(reportPost, undefined);
   const loginHref = `/login?next=/board/${postId}`;
   const [view, applyVote] = useOptimistic({ myVote, likes, dislikes }, (cur, value: 1 | -1) =>
@@ -78,6 +93,7 @@ export default function PostReactions({
         action={async (formData) => {
           applyVote(value);
           await votePost(formData);
+          if (value === 1) void showQuestToast();
         }}
       >
         <input type="hidden" name="postId" value={postId} />
@@ -91,6 +107,17 @@ export default function PostReactions({
 
   return (
     <div className="border-t border-lilac-100 px-4 py-5 sm:px-5">
+      {toast && (
+        <div
+          role="status"
+          className="fixed inset-x-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-sm rounded-xl bg-gradient-to-r from-[#f0609f] to-[#8d6ae0] px-4 py-3 text-center text-sm font-bold text-white shadow-lg sm:bottom-6"
+        >
+          {toast}
+          <Link href="/event" className="ml-2 underline">
+            {m.event.cardMore}
+          </Link>
+        </div>
+      )}
       <div className="flex justify-center gap-3">
         {voteButton(1)}
         {voteButton(-1)}
