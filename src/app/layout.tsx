@@ -56,6 +56,8 @@ export async function generateMetadata(): Promise<Metadata> {
       description: m.meta.description,
     },
     twitter: { card: "summary_large_image" },
+    // 대표 주소(canonical): 페이지마다 자기 경로로 정해지고 ?cat= ?ref= 같은 꼬리는 빠짐 → 서치콘솔 중복 페이지 정리
+    alternates: { canonical: "./" },
     // 구글 서치콘솔·네이버 서치어드바이저 소유 확인 (공개돼도 되는 값)
     verification: {
       google: "XTHC9f6yRfKUB3sxhRRAmHN15B2TEw7gQkBbbB-qpeU",
