@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState, useTransition } from "react";
-import { checkVote } from "@/app/votes/actions";
+import { checkVote } from "@/app/[locale]/votes/actions";
 import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/config";
 import { sfx } from "@/lib/sfx";

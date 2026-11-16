@@ -3,7 +3,8 @@
 import Link from "next/link";
 import AdminOnlineCount from "./AdminOnlineCount";
 import { PROFILE_COLUMNS } from "@/lib/profile-columns";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
+import { usePathname } from "@/lib/use-pathname";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/env";

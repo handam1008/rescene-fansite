@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/lib/use-pathname";
 import { useEffect, useState, type ReactNode } from "react";
 import { isActive, navItems, NewBadge, type NavLink } from "./Header";
 import { useNewPostCount } from "@/lib/new-posts";

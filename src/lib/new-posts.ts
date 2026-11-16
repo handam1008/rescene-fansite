@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/lib/use-pathname";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 

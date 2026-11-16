@@ -49,7 +49,12 @@ Stack: Next.js 15 App Router, React 19, Tailwind v4, Supabase, Vercel. Vercel de
   - `post-images`, `post-videos`
 
 ### i18n
-- The locale comes from the `lang` cookie (`src/i18n/config.ts`).
+- The locale comes from the `lang` cookie (`src/i18n/config.ts`). `src/middleware.ts` rewrites every page request to `/{locale}/...` (the URL bar keeps `/songs`), and all routes live under `src/app/[locale]/`. This lets public pages be prerendered per locale (ISR) instead of rendering on every visit, which keeps Vercel CPU low. Rules:
+  - Every page, layout and `generateMetadata` starts with `await setRequestLocale(params)` (`@/i18n/server`). If it's missing, `getI18n()` falls back to reading the cookie, which silently makes that page dynamic again.
+  - Client components use `usePathname` from `@/lib/use-pathname`, never from `next/navigation`. The Next one returns `/ko/songs` on prerendered pages and causes hydration errors.
+  - Server actions use `revalidateLocalized(path)` from `@/lib/revalidate`, not `revalidatePath`, so all three locale copies are refreshed.
+  - Prerendered pages set `alternates.canonical` explicitly (the layout's `"./"` would include `/ko`).
+  - Short `unstable_cache` windows in `src/lib/community.ts` shorten the revalidate time of every page that uses them. Keep them at 5 minutes or more.
 - Messages are split by screen area in `src/i18n/messages/*.ts`. Each file exports `{ ko, ja, en }`, typed as `typeof ko`, so a missing key fails type-checking. All files are spread into one dictionary in `messages/index.ts`, so register new files there.
 - Server components use `await getI18n()` → `{ m, locale }`. Client components use `useI18n()`. Interpolation uses `fmt(str, { n })` from `@/i18n/config`.
 - Admin-only screens (`/admin`) are Korean-only.

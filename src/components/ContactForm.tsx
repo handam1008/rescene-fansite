@@ -1,8 +1,8 @@
 "use client";
 
 import { useActionState, useEffect, useRef } from "react";
-import type { FormState } from "@/app/auth/actions";
-import { sendInquiry } from "@/app/contact/actions";
+import type { FormState } from "@/app/[locale]/auth/actions";
+import { sendInquiry } from "@/app/[locale]/contact/actions";
 import { useI18n } from "@/i18n/client";
 import { INQUIRY_CATEGORIES } from "@/lib/inquiries";
 import { buttonClass, FormMessage, inputClass } from "./ui";

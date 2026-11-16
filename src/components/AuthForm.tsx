@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useActionState, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { login, signup, type FormState } from "@/app/auth/actions";
+import { login, signup, type FormState } from "@/app/[locale]/auth/actions";
 import { useI18n } from "@/i18n/client";
 import NicknameInput from "./NicknameInput";
 import SignupConsent, { PushAskDialog, requiredOk, type Consents } from "./SignupConsent";

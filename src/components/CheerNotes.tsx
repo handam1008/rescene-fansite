@@ -1,6 +1,6 @@
 import { getMember, nameOf } from "@/data/members";
 import { getI18n } from "@/i18n/server";
-import { deleteCheer } from "@/app/cheer/actions";
+import { deleteCheer } from "@/app/[locale]/cheer/actions";
 import type { CheerMessage } from "@/lib/cheer";
 
 /**

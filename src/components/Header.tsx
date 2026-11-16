@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/lib/use-pathname";
 import { useEffect, useRef, useState } from "react";
 import AuthStatus from "./AuthStatus";
 import { ChevronDownIcon } from "./Icons";

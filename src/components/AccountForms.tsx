@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { deleteAccount, updateCountry, updateNickname } from "@/app/account/actions";
+import { deleteAccount, updateCountry, updateNickname } from "@/app/[locale]/account/actions";
 import { countryOptions, flagOf } from "@/lib/countries";
 import { useI18n } from "@/i18n/client";
 import NicknameInput from "./NicknameInput";

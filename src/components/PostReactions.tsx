@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useOptimistic, useState } from "react";
-import { reportPost, votePost } from "@/app/board/actions";
+import { reportPost, votePost } from "@/app/[locale]/board/actions";
 import { useI18n } from "@/i18n/client";
 import { FormMessage, inputClass } from "./ui";
 

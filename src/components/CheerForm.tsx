@@ -1,8 +1,8 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
-import type { FormState } from "@/app/auth/actions";
-import { addCheer } from "@/app/cheer/actions";
+import type { FormState } from "@/app/[locale]/auth/actions";
+import { addCheer } from "@/app/[locale]/cheer/actions";
 import { members, nameOf } from "@/data/members";
 import { useI18n } from "@/i18n/client";
 import { buttonClass, FormMessage, inputClass } from "./ui";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { translateItem, type TranslateResult } from "@/app/board/translate";
+import { translateItem, type TranslateResult } from "@/app/[locale]/board/translate";
 import { useI18n } from "@/i18n/client";
 
 /**

@@ -1,8 +1,8 @@
 "use client";
 
 import { useActionState } from "react";
-import { updatePassword } from "@/app/account/actions";
-import { requestPasswordReset } from "@/app/auth/actions";
+import { updatePassword } from "@/app/[locale]/account/actions";
+import { requestPasswordReset } from "@/app/[locale]/auth/actions";
 import { useI18n } from "@/i18n/client";
 import { buttonClass, FormMessage, inputClass } from "./ui";
 

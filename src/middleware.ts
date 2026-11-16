@@ -1,22 +1,40 @@
-import type { NextRequest } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
+import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE } from "@/i18n/config";
 import { updateSession } from "@/lib/supabase/middleware";
 
+/** 로그인 상태(세션 쿠키 갱신)가 필요한 경로. 나머지는 세션을 건드리지 않아 가볍게 지나감 */
+const SESSION_PATHS = ["/login", "/signup", "/auth", "/photocards", "/board", "/members", "/admin", "/account", "/notifications", "/forgot-password"];
+const needsSession = (path: string) => SESSION_PATHS.some((p) => path === p || path.startsWith(p + "/"));
+
+/**
+ * 언어: 주소는 그대로 두고(/songs) 쿠키(lang)를 보고 /ko/songs · /ja/songs 로 몰래 바꿔 보냄.
+ * 언어별 페이지를 미리 만들어 둘 수 있어서(정적/ISR) 방문할 때마다 서버가 다시 그리지 않음.
+ * /ja/songs 처럼 언어가 붙은 주소로 직접 오면 그 언어를 쿠키에 저장하고 /songs 로 보냄 (주소 하나로 통일)
+ */
 export async function middleware(request: NextRequest) {
-  return updateSession(request);
+  const { pathname, search } = request.nextUrl;
+  const first = pathname.split("/")[1];
+
+  if (isLocale(first)) {
+    const url = request.nextUrl.clone();
+    url.pathname = pathname.slice(first.length + 1) || "/";
+    const res = NextResponse.redirect(url);
+    res.cookies.set(LOCALE_COOKIE, first, { path: "/", maxAge: 31536000, sameSite: "lax" });
+    return res;
+  }
+
+  const c = request.cookies.get(LOCALE_COOKIE)?.value;
+  const locale = isLocale(c) ? c : DEFAULT_LOCALE;
+  const url = request.nextUrl.clone();
+  url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
+  url.search = search;
+
+  if (needsSession(pathname)) return updateSession(request, url);
+  return NextResponse.rewrite(url);
 }
 
 export const config = {
-  // 로그인 상태가 필요한 페이지에서만 실행 (정적 파일·이미지 제외)
-  matcher: [
-    "/login",
-    "/signup",
-    "/auth/:path*",
-    "/photocards/:path*",
-    "/board/:path*",
-    "/members/:path*",
-    "/admin/:path*",
-    "/account/:path*",
-    "/notifications",
-    "/forgot-password",
-  ],
+  // api·_next·파일(점 들어간 주소)·공유 이미지는 그대로
+  matcher: ["/((?!api|_next|opengraph-image|.*\\..*).*)"],
 };
+

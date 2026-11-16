@@ -2,8 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useRef, useState } from "react";
-import type { FormState } from "@/app/auth/actions";
-import { addComment } from "@/app/board/actions";
+import type { FormState } from "@/app/[locale]/auth/actions";
+import { addComment } from "@/app/[locale]/board/actions";
 import { boardCategories } from "@/data/board-categories";
 import { members, nameOf } from "@/data/members";
 import { useI18n } from "@/i18n/client";

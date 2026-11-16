@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState, useTransition } from "react";
-import { checkIn, type CheckInState } from "@/app/attendance/actions";
+import { checkIn, type CheckInState } from "@/app/[locale]/attendance/actions";
 import { levelFor } from "@/data/levels";
 import TitleChip, { type ChipVariant } from "@/components/TitleChip";
 import { useI18n } from "@/i18n/client";

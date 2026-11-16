@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect } from "react";
-import { checkIn, type CheckInState } from "@/app/attendance/actions";
+import { checkIn, type CheckInState } from "@/app/[locale]/attendance/actions";
 import { useI18n } from "@/i18n/client";
 import { CHECKED_IN_EVENT } from "@/lib/member-visit";
 import { sfx } from "@/lib/sfx";

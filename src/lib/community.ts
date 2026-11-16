@@ -106,7 +106,7 @@ const getPopularPostsCached = unstable_cache(async (limit: number, weekStart: st
   } catch {
     return [];
   }
-}, ["public-week-popular-posts-v1"], { revalidate: 120 });
+}, ["public-week-popular-posts-v1"], { revalidate: 600 }); // 10분: 모든 페이지 옆 인기글이라 짧으면 페이지 전체가 자주 다시 만들어짐
 export const getPopularPosts = cache((limit = 5) => {
   // 이번 주 월요일(한국 시간)을 캐시 키에 넣어서 월요일 0시가 지나면 지난주 결과를 재사용하지 않음
   const day = dateFormatter("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
@@ -187,7 +187,7 @@ export const getCatalog = unstable_cache(async (): Promise<CatalogCard[]> => {
   const { data, error } = await supabase.from("photocard_catalog").select("*").order("sort").order("id");
   if (error) return [];
   return sortByMember((data ?? []) as CatalogCard[]);
- }, ["public-photocard-catalog-v1"], { revalidate: 60 });
+ }, ["public-photocard-catalog-v1"], { revalidate: 600 }); // 운영자가 바꾸면 revalidatePath 로 바로 갱신됨
 
 /** 앨범은 나온 순서대로 (나중에 등록해도 제자리에). 여기 없는 세트는 처음 나온 순 */
 const RELEASE_ORDER = ["Re:Scene", "SCENEDROME", "Glow Up", "Dearest", "lip bomb", "PULSE"];
@@ -245,7 +245,7 @@ export const getContributorRanking = unstable_cache(async (limit = 10): Promise<
   } catch {
     return [];
   }
- }, ["public-contributor-ranking-v1"], { revalidate: 60 });
+ }, ["public-contributor-ranking-v1"], { revalidate: 300 });
 
 /** 홈 화면 도감 소식: 전체·채워진 장수와 최근 채워진 카드 */
 export const getPokedexNews = unstable_cache(async (limit = 5) => {
@@ -267,7 +267,7 @@ export const getPokedexNews = unstable_cache(async (limit = 5) => {
   } catch {
     return null;
   }
- }, ["public-pokedex-news-v2"], { revalidate: 60 });
+ }, ["public-pokedex-news-v2"], { revalidate: 300 });
 
 /** 로그인한 사람의 인증 기록 (보안 규칙상 본인 것만 읽힘). card_id → 기록 */
 export async function getMyCollections(userId: string | undefined) {

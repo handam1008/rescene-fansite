@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/lib/use-pathname";
 import { createContext, useContext, useEffect, useState } from "react";
 import { members, nameOf, type MemberSlug } from "@/data/members";
 import { useI18n } from "@/i18n/client";
