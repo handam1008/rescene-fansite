@@ -5,6 +5,7 @@ import { useI18n } from "@/i18n/client";
 import { fmt, INTL_LOCALE } from "@/i18n/config";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+import MilestoneCelebration, { MILESTONE } from "./MilestoneCelebration";
 
 /**
  * 화면 맨 위 왼쪽의 "오늘 · 누적" 방문자 수 (0013 SQL).
@@ -54,6 +55,8 @@ export default function VisitorCounter() {
       <span>
         <span className="font-semibold text-lilac-700">{m.top.total}</span> {stats.total.toLocaleString(INTL_LOCALE[locale])}
       </span>
+      {/* 누적 1만 명 기념: 폭죽(브라우저마다 한 번) + 감사 띠 */}
+      {stats.total >= MILESTONE && <MilestoneCelebration />}
     </p>
   );
 }

@@ -56,6 +56,8 @@ const ko = {
     suggest: "한국어로 볼까요?",
     suggestYes: "한국어로 보기",
     close: "닫기",
+    milestoneTitle: "누적 방문자 1만 명 돌파!",
+    milestoneThanks: "찾아와 주신 리마인 여러분 정말 감사합니다 💜",
   },
   live: {
     soon: "곧 LIVE · {time}",
@@ -175,6 +177,8 @@ const ja: ShellMessages = {
     suggest: "日本語で表示しますか？",
     suggestYes: "日本語にする",
     close: "閉じる",
+    milestoneTitle: "累計訪問者 1万人突破！",
+    milestoneThanks: "いつも来てくださるREMINEの皆さん、本当にありがとうございます 💜",
   },
   live: {
     soon: "まもなくLIVE・{time}",
@@ -292,6 +296,8 @@ const en: ShellMessages = {
     suggest: "View this site in English?",
     suggestYes: "Switch to English",
     close: "Close",
+    milestoneTitle: "10,000 total visitors!",
+    milestoneThanks: "Thank you so much to every REMINE who stopped by 💜",
   },
   live: {
     soon: "LIVE soon · {time}",
