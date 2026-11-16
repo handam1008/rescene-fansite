@@ -66,6 +66,7 @@ export default function VoteQuestBar() {
         </Link>
       </p>
       <VoteQuestLine todayVotes={today ?? 0} />
+      <p className="mt-1 text-xs text-ink-soft">{m.event.boardRecvLine}</p>
     </div>
   );
 }

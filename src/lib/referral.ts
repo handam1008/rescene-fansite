@@ -23,6 +23,9 @@ export type ReferralStatus = {
   /** 갤러리 일일 퀘스트 (0054): 받은 티켓 수, 오늘 추천한 글 수 */
   vote_tickets?: number;
   today_votes?: number;
+  /** 받은 추천 (0055): 11/14 이후 내 글이 받은 추천 수, 그걸로 받은 티켓(최대 10) */
+  received_votes?: number;
+  recv_tickets?: number;
   can_claim: boolean;
 };
 
