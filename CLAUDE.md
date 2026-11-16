@@ -71,6 +71,7 @@ Stack: Next.js 15 App Router, React 19, Tailwind v4, Supabase, Vercel. Vercel de
   - Titles are auto-translated (`src/lib/translate.ts`).
 - **Nickname rendering** goes through `components/Nickname.tsx`, which shows the admin badge, titles from `profile-titles`/`titles.ts` (including 💎 supporter from `data/supporters.ts`), and the country flag.
 - **Anonymous one-tap votes**: the home balance game uses `cast_quick_vote` / `quick_poll_results` (migration 0017), keyed by question id with a per-browser voter UUID (`lib/poll-voter.ts`). Balance-game question order equals date order from `BALANCE_START`. Insert at the right position and never change an existing `id`.
+- **Dark mode**: `<html data-theme="dark">` swaps the color variables in `globals.css` (set before paint by `THEME_INIT_SCRIPT` in `ThemeToggle.tsx`; falls back to the OS setting). Use `bg-surface`, not `bg-white`, for card and input backgrounds. Text on a hard-coded light background (`bg-[#fff…]`) needs a `dark:` override.
 - **Per-browser state** (read posts, new-post badge, poll choices, prompts) uses `localStorage`. Every access is wrapped in try/catch.
 
 ## Content rules
