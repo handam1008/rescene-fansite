@@ -4,7 +4,7 @@ export const REF_KEY = "rescene-ref";
 export const REFERRAL_CLAIMED_EVENT = "rescene-referral-claimed";
 export const REF_CODE_RE = /^[0-9a-f]{6}$/;
 /** 이벤트가 끝나는 때 (코드 넣기·배너 노출) */
-export const REFERRAL_END = "2026-11-30T00:00:00+09:00";
+export const REFERRAL_END = "2026-12-14T00:00:00+09:00"; // 0054: 12/13 까지 연장
 export type ClaimResult = "ok" | "already" | "self" | "invalid" | "not_new" | "closed";
 export const CLAIM_RESULTS: ClaimResult[] = ["ok", "already", "self", "invalid", "not_new", "closed"];
 
@@ -20,6 +20,9 @@ export type ReferralStatus = {
   /** X 공유 인증 (0052) */
   shared?: boolean;
   share_ok?: boolean;
+  /** 갤러리 일일 퀘스트 (0054): 받은 티켓 수, 오늘 추천한 글 수 */
+  vote_tickets?: number;
+  today_votes?: number;
   can_claim: boolean;
 };
 

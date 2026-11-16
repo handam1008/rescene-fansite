@@ -8,6 +8,7 @@ import { CHECKED_IN_EVENT } from "@/lib/member-visit";
 import { REFERRAL_CLAIMED_EVENT, REFERRAL_END, type ReferralStatus } from "@/lib/referral";
 import { SITE_URL } from "@/lib/site-url";
 import { createClient } from "@/lib/supabase/client";
+import { VoteQuestLine } from "./VoteQuestBar";
 
 /** 홈: 로그인한 회원에게 내 응모 티켓 수와 '초대 링크 복사' 버튼 (친구 초대 이벤트 기간에만) */
 export default function ReferralHomeCard() {
@@ -79,6 +80,10 @@ export default function ReferralHomeCard() {
                 ))}
               </span>
               <span className="text-xs text-ink-soft">{fmt(e.attendLine, { d: days, n: 3 - step })}</span>
+            </div>
+            {/* 갤러리 일일 퀘스트: 하루 추천 5개 = 티켓 1장 */}
+            <div className="mt-1.5">
+              <VoteQuestLine todayVotes={data.st.today_votes ?? 0} showGo />
             </div>
           </div>
           <Link href="/event" prefetch={false} className="shrink-0 rounded-full bg-surface/80 px-2.5 py-1 text-xs font-bold text-lilac-700 shadow-sm hover:bg-surface">

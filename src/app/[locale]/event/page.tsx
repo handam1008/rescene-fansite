@@ -4,6 +4,7 @@ import ReferralNudge from "@/components/ReferralNudge";
 import { ReferralCodeForm, ReferralLink, ShareForm } from "@/components/ReferralPanel";
 import { PageHeader, SupabaseNotice } from "@/components/ui";
 import { fmt } from "@/i18n/config";
+import { VoteQuestLine } from "@/components/VoteQuestBar";
 import { getI18n, setRequestLocale, type LocaleParams } from "@/i18n/server";
 import { type ReferralStatus } from "@/lib/referral";
 import { SITE_URL } from "@/lib/site-url";
@@ -86,6 +87,7 @@ export default async function EventPage({ params, searchParams }: LocaleParams &
             </div>
           </div>
           {status && <p className="text-sm font-semibold">{fmt(e.attendLine, { d: status.event_days ?? 0, n: 3 - ((status.event_days ?? 0) % 3) })}</p>}
+          {status && <VoteQuestLine todayVotes={status.today_votes ?? 0} showGo />}
           {(status?.invited ?? 0) > (status?.confirmed ?? 0) && <p className="text-xs text-ink-soft">⏳ {e.pendingHint}</p>}
           {status?.referred_by && <p className="text-sm font-semibold">💌 {fmt(e.referredBy, { name: status.referred_by, n: Math.min(status.my_days, 3) })}</p>}
           <div className="border-2 border-amber-300 bg-amber-50 p-4 dark:bg-amber-950/40">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import BoardList from "@/components/BoardList";
 import { PageHeader, SupabaseNotice } from "@/components/ui";
+import VoteQuestBar from "@/components/VoteQuestBar";
 import { getCategory } from "@/data/board-categories";
 import { getI18n, setRequestLocale, type LocaleParams } from "@/i18n/server";
 import { cleanSearch, getPosts, type BoardTab } from "@/lib/community";
@@ -44,6 +45,8 @@ export default async function BoardPage({
   return (
     <>
       <PageHeader eyebrow="Gallery" title={m.board.title} description={m.board.desc} />
+      {/* 친구 초대 이벤트 기간: 하루 추천 5개 = 응모 티켓 1장 안내 */}
+      <VoteQuestBar />
       <BoardList
         posts={posts}
         notices={notices}

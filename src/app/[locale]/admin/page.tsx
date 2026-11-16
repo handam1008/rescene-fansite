@@ -1528,7 +1528,7 @@ async function EventSection() {
           ))}
         </div>
         <p className="mt-2 text-xs text-ink-soft">
-          초대 링크는 회원이 /event 에 들어가면 만들어져요. 확정은 초대받은 회원이 11/29까지 하루라도 출석했을 때예요. 운영자 계정은 티켓에서 빠져요.
+          초대 링크는 회원이 /event 에 들어가면 만들어져요. 확정은 초대받은 회원이 12/13까지 하루라도 출석했을 때예요. 운영자 계정은 티켓에서 빠져요.
         </p>
       </section>
 

@@ -44,7 +44,7 @@ export async function GET() {
           <div style={chip}>🐦 공유 1장</div>
           <div style={chip}>📅 출석 3일 1장</div>
         </div>
-        <div style={{ display: "flex", marginTop: 40, fontSize: 34, fontWeight: 700, color: INK_SOFT }}>~11/29(일) 23:59 · rescene-fans.site/event</div>
+        <div style={{ display: "flex", marginTop: 40, fontSize: 34, fontWeight: 700, color: INK_SOFT }}>~12/13(일) 23:59 · rescene-fans.site/event</div>
       </div>
     ),
     {

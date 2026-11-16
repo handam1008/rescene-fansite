@@ -18,22 +18,22 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
-    // 추천인 티켓 이벤트 (/event, migration 0049). 맨 위 고정. 11/29 23:59 마감
+    // 추천인 티켓 이벤트 (/event, migration 0049·0054). 맨 위 고정. 12/13 23:59 마감 (11/29 에서 연장, 갤러리 일일 퀘스트 추가)
     id: "2026-birthday-referral-event",
     emoji: "🎟️",
     text: {
-      ko: "친구 초대하고 앨범 받자! 티켓 모으면 당첨 확률 UP",
-      ja: "友だちを招待してアルバムをもらおう！チケットを集めて当選確率UP",
-      en: "Invite friends and win an album! More tickets, better odds",
+      ko: "이벤트 12/13까지 연장! 갤러리에서 추천만 해도 응모 티켓 🎟️",
+      ja: "イベント12/13まで延長！ギャラリーでおすすめするだけで応募チケット 🎟️",
+      en: "Event extended to Dec 13! Earn tickets just by upvoting in the gallery 🎟️",
     },
     note: {
-      ko: "리센느 PULSE 앨범 2명 · 출석 3일마다 1장, 친구 초대하면 2장 · ~11/29",
-      ja: "RESCENE『PULSE』アルバム2名・3日出席ごとに1枚、友だち招待で2枚・〜11/29",
-      en: "RESCENE 'PULSE' album for 2 · 1 ticket every 3 check-ins, 2 per friend invited · Until Nov 29",
+      ko: "리센느 PULSE 앨범 2명 · 하루 추천 5개 1장 · 출석 3일마다 1장 · 친구 초대 2장 · ~12/13",
+      ja: "RESCENE『PULSE』アルバム2名・1日5件おすすめで1枚・3日出席ごとに1枚・友だち招待で2枚・〜12/13",
+      en: "RESCENE 'PULSE' album for 2 · 1 ticket for 5 upvotes a day · 1 per 3 check-ins · 2 per friend invited · Until Dec 13",
     },
     href: "/event",
     pin: true,
-    until: "2026-11-30T00:00:00+09:00",
+    until: "2026-12-14T00:00:00+09:00",
   },
   {
     // 생일카페 목록: 리마인 팬페이지(remine.ing/cafe) 정리 기준 (2026-11-11 확인). 제나 11/27, 미나미 11/29
