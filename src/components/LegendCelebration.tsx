@@ -37,11 +37,18 @@ export default function LegendCelebration() {
       }
     }
     // 첫 화면이 그려진 뒤 살짝 늦게
-    const t1 = setTimeout(() => {
+    // 승급 연출이 먼저 뜨면 그 뒤에 가려지지 않게 조금 더 기다렸다가, 연출이 떠 있으면 닫힐 때까지 미룸
+    let t2: ReturnType<typeof setTimeout> | undefined;
+    const open = () => {
+      if (document.querySelector("[data-levelup]")) {
+        t1 = setTimeout(open, 1000);
+        return;
+      }
       setShow(true);
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setFx(true);
-    }, 1200);
-    const t2 = setTimeout(() => setShow(false), 1200 + 12000);
+      t2 = setTimeout(() => setShow(false), 12000);
+    };
+    let t1 = setTimeout(open, 2500);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);

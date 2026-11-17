@@ -15,7 +15,8 @@ import { usePathname } from "@/lib/use-pathname";
 /**
  * 레벨 승급 연출 (게임 승급전 느낌).
  * 로그인한 회원의 경험치를 페이지를 옮길 때(최대 1분에 한 번)·출석 직후·창으로 돌아올 때 확인해서,
- * 이 브라우저에 기억해 둔 레벨보다 오르면 전체 화면으로 보여 줌. 처음 확인할 때는 기억만 하고 안 띄움.
+ * 이 브라우저에 기억해 둔 레벨보다 오르면 전체 화면으로 보여 줌.
+ * 이 브라우저에서 처음 확인할 때도 Lv.2 이상이면 지금 레벨 승급 연출을 한 번 보여 줌.
  * 미리 보기: 주소 뒤에 ?levelup=6 (저장 안 함)
  */
 const keyOf = (uid: string) => `rescene-level-${uid}`;
@@ -51,6 +52,9 @@ export default function LevelUpCelebration() {
     if (saved && now.level > saved) {
       const from = levels.find((l) => l.level === saved) ?? levels[0];
       setPromo({ from, to: now, exp });
+    } else if (!saved && now.level >= 2) {
+      // 이 브라우저에서 처음 확인: 지금 레벨로 오르는 연출을 한 번 보여 줌 (Lv.1 은 생략)
+      setPromo({ from: levels[now.level - 2], to: now, exp });
     }
   }, []);
 
@@ -126,6 +130,7 @@ function Promotion({ promo, onClose }: { promo: Promo; onClose: () => void }) {
       <div
         role="dialog"
         aria-modal="true"
+        data-levelup
         aria-label={`${m.top.levelUpTitle} Lv.${to.level} ${levelName(to, locale)}`}
         className="animate-lvup-fade fixed inset-0 z-[65] flex flex-col items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_42%,#3a2266_0%,#160d2b_55%,#07040f_100%)] px-6 text-white"
         onClick={reveal ? onClose : undefined}
