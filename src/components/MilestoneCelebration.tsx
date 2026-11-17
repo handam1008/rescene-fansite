@@ -77,8 +77,8 @@ export default function MilestoneCelebration() {
 
 type Particle = { x: number; y: number; vx: number; vy: number; life: number; max: number; color: string; size: number };
 
-/** 화면 전체 폭죽 캔버스 (클릭은 그대로 통과) */
-function Fireworks({ onDone }: { onDone: () => void }) {
+/** 화면 전체 폭죽 캔버스 (클릭은 그대로 통과). LegendCelebration 에서도 씀 */
+export function Fireworks({ onDone }: { onDone: () => void }) {
   const ref = useRef<HTMLCanvasElement>(null);
   // 띠를 닫는 등 다른 상태가 바뀌어도 폭죽이 처음부터 다시 터지지 않게 ref 로 들고 있음
   const done = useRef(onDone);

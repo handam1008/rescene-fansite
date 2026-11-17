@@ -83,6 +83,15 @@ export const sfx = {
     [523, 659, 784].forEach((f, i) => tone(f, i * 0.12, 0.2, "triangle", 0.15));
     tone(1047, 0.36, 0.6, "triangle", 0.17);
   },
+  /** 레벨 승급: 차오르는 소리 → 팡파레 (LevelUpCelebration) */
+  charge() {
+    tone(220, 0, 1.2, "sawtooth", 0.05, 880);
+  },
+  levelUp() {
+    [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.09, 0.25, "triangle", 0.15));
+    tone(1319, 0.36, 0.8, "triangle", 0.16);
+    tone(1568, 0.36, 0.8, "sine", 0.1);
+  },
   /** 패배 */
   lose() {
     [392, 330, 262].forEach((f, i) => tone(f, i * 0.18, 0.3, "triangle", 0.12));

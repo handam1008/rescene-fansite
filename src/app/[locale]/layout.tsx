@@ -7,6 +7,8 @@ import ReferralCapture from "@/components/ReferralCapture";
 import BottomNav from "@/components/BottomNav";
 import ScrollTopButton from "@/components/ScrollTopButton";
 import SitePresence from "@/components/SitePresence";
+import LegendCelebration from "@/components/LegendCelebration";
+import LevelUpCelebration from "@/components/LevelUpCelebration";
 import PushToggle from "@/components/PushToggle";
 import { LeftRail, RightRail } from "@/components/SideRails";
 import TopBar from "@/components/TopBar";
@@ -109,6 +111,8 @@ export default async function RootLayout({
           <ScrollTopButton />
           <BottomNav />
           <SitePresence />
+          <LegendCelebration />
+          <LevelUpCelebration />
           <ReferralCapture />
           <PushToggle variant="prompt" />
         </I18nProvider>
