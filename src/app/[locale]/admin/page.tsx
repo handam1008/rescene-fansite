@@ -194,7 +194,10 @@ async function StatsSection() {
 
 async function MemberVisitsSection() {
   const supabase = await createClient();
-  const { data, error } = await supabase.rpc("admin_member_visits", { p_limit: 1000 });
+  const [{ data, error }, { data: st }] = await Promise.all([
+    supabase.rpc("admin_member_visits", { p_limit: 1000 }),
+    supabase.rpc("admin_retention_stats"),
+  ]);
   if (error || !Array.isArray(data)) {
     return <section className="card p-4 text-sm text-ink-soft">🔁 회원 재방문을 불러오지 못했어요. (0030 SQL을 실행했는지 확인)</section>;
   }
@@ -205,19 +208,23 @@ async function MemberVisitsSection() {
     last: r.last_day ? String(r.last_day) : null,
     joined: String(r.joined_at),
   }));
-  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
-  const returning = rows.filter((r) => r.days >= 2).length;
-  const loyal = rows.filter((r) => r.days >= 4).length;
-  const todayCount = rows.filter((r) => r.last === today).length;
-  const rate = rows.length ? Math.round((returning / rows.length) * 100) : 0;
-  const tiles = [
-    { label: "재방문율", value: `${rate}%`, note: `회원 ${rows.length}명 중 ${returning}명이 2일 이상` },
-    { label: "4일 이상 온 회원", value: `${loyal}명`, note: "단골" },
-    { label: "오늘 온 회원", value: `${todayCount}명`, note: "로그인해서 들어온 회원" },
-  ];
+  // 0056 SQL: 최근 7일 기준 지표 (없으면 타일 대신 안내)
+  const s = st && typeof st === "object" ? (st as Record<string, number>) : null;
+  const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0);
+  const tiles = s
+    ? [
+        { label: "주간 활성 회원", value: `${s.wau}명`, note: `최근 7일 안에 온 회원 · 전체 ${s.members}명의 ${pct(s.wau, s.members)}%` },
+        { label: "주간 재방문율", value: `${pct(s.w2, s.wau)}%`, note: `이번 주 방문자 중 2일 이상 온 ${s.w2}명` },
+        { label: "주간 단골", value: `${s.w3}명`, note: `최근 7일 중 3일 이상 · 이번 주 방문자의 ${pct(s.w3, s.wau)}%` },
+        { label: "신규 7일 잔존율", value: `${pct(s.d7, s.cohort)}%`, note: `7~28일 전 가입 ${s.cohort}명 중 7일 안에 다시 온 ${s.d7}명` },
+        { label: "오늘 온 회원", value: `${s.today}명`, note: "로그인해서 들어온 회원" },
+        { label: "누적 재방문", value: `${pct(s.lifetime2, s.members)}%`, note: `예전 방식 · 지금까지 2일 이상 온 ${s.lifetime2}명` },
+      ]
+    : [];
   return (
     <section className="space-y-3">
       <h2 className={sectionTitle}>🔁 회원 재방문</h2>
+      {!s && <p className="card p-4 text-sm text-ink-soft">주간 지표를 불러오지 못했어요. (0056 SQL을 실행했는지 확인)</p>}
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {tiles.map((t) => (
           <li key={t.label} className="card p-4">
