@@ -36,6 +36,23 @@ export const news: NewsItem[] = [
     until: "2026-12-14T00:00:00+09:00",
   },
   {
+    // 생일 롤링페이퍼 (/birthday, 0057 SQL). 제나 12/1·미나미 12/3 0시 마감 (data/birthday-papers.ts 와 같게)
+    id: "2026-zena-minami-rolling-paper",
+    emoji: "💌",
+    text: {
+      ko: "제나·미나미 생일 롤링페이퍼 오픈! 축하 쪽지 남겨 주세요",
+      ja: "ジェナ・ミナミの誕生日ローリングペーパー公開！お祝いメッセージを",
+      en: "Zena & Minami birthday rolling paper is open! Leave a note",
+    },
+    note: {
+      ko: "제나 11/27 · 미나미 11/29 · 한 사람당 한 장 · 모인 쪽지는 리센느에게 전해 볼게요",
+      ja: "ジェナ11/27・ミナミ11/29・1人1枚・集まったメッセージはRESCENEに届けてみます",
+      en: "Zena Nov 27 · Minami Nov 29 · One note each · We'll try to deliver them to RESCENE",
+    },
+    href: "/birthday",
+    until: "2026-12-03T00:00:00+09:00",
+  },
+  {
     // 생일카페 목록: 리마인 팬페이지(remine.ing/cafe) 정리 기준 (2026-11-11 확인). 제나 11/27, 미나미 11/29
     id: "2026-zena-minami-birthday-cafes",
     emoji: "🎂",
