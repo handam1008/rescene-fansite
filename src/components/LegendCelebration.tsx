@@ -9,6 +9,7 @@ import { Fireworks } from "@/components/MilestoneCelebration";
 
 /**
  * 회원 달성 축하 카드: 브라우저마다 한 번만 (닫거나 12초 뒤 사라짐), UNTIL 이 지나면 저절로 안 보임.
+ * 미리 보기: 주소 뒤에 ?legend
  * 다음 축하 때는 ID·NAME·UNTIL 만 바꾸면 됨 (ID 가 바뀌면 다시 한 번 보임)
  */
 const ID = "legend-2026-11-17";
@@ -22,12 +23,18 @@ export default function LegendCelebration() {
   const [fx, setFx] = useState(false);
 
   useEffect(() => {
-    if (Date.now() > new Date(UNTIL).getTime()) return;
-    try {
-      if (localStorage.getItem(KEY) === "1") return;
-      localStorage.setItem(KEY, "1");
-    } catch {
-      return; // 저장이 안 되는 브라우저에서는 매번 뜨지 않게 아예 생략
+    const q = new URLSearchParams(window.location.search);
+    // 승급 연출 미리 보기(?levelup=)에 가려져서 못 보고 "봤음" 처리되지 않게
+    if (q.has("levelup")) return;
+    const preview = q.has("legend"); // ?legend 로 다시 보기 (저장 안 함)
+    if (!preview) {
+      if (Date.now() > new Date(UNTIL).getTime()) return;
+      try {
+        if (localStorage.getItem(KEY) === "1") return;
+        localStorage.setItem(KEY, "1");
+      } catch {
+        return; // 저장이 안 되는 브라우저에서는 매번 뜨지 않게 아예 생략
+      }
     }
     // 첫 화면이 그려진 뒤 살짝 늦게
     const t1 = setTimeout(() => {
