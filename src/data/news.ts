@@ -53,20 +53,38 @@ export const news: NewsItem[] = [
     until: "2026-11-30T00:00:00+09:00",
   },
   {
-    // 텐아시아 단독 보도(2026-11-10). 공식 발표 전이라 "보도"로 표시. 공식 공지가 나오면 날짜·장소·예매 갱신
+    // 인기가요 1위: 국제뉴스·톱스타뉴스 등 보도(2026-11-15), 2026-11-17 확인. 'With'로 더쇼·쇼챔피언·쇼! 음악중심·인기가요 1위 (음악방송 4관왕)
+    id: "with-inkigayo-1-4wins",
+    emoji: "🏆",
+    text: {
+      ko: "'With' 인기가요 1위! 음악방송 4관왕 🎉",
+      ja: "『With』人気歌謡1位！音楽番組4冠 🎉",
+      en: "'With' wins #1 on Inkigayo — 4 music show wins! 🎉",
+    },
+    note: {
+      ko: "11/15 SBS 인기가요 · 더쇼·쇼챔피언·쇼! 음악중심·인기가요 · 'PULSE' 활동 마무리",
+      ja: "11/15 SBS人気歌謡・THE SHOW・SHOW CHAMPION・SHOW! 音楽中心・人気歌謡・『PULSE』活動終了",
+      en: "SBS Inkigayo, Nov 15 · The Show, Show Champion, Music Core & Inkigayo · 'PULSE' promotions wrapped",
+    },
+    href: "https://www.gukjenews.com/news/articleView.html?idxno=3752483",
+    until: "2026-11-20T00:00:00+09:00",
+  },
+  {
+    // 쿠팡플레이 공식 보도자료(2026-11-11, 쿠팡 뉴스룸)로 확정, 2026-11-17 확인. 처음엔 텐아시아 단독 보도(2026-11-10)
+    // 2027-02-19~21 서울 올림픽공원 올림픽홀. 예매는 12월 쿠팡플레이 앱 (정확한 날짜·회차 시간·가격은 추후 공개)
     id: "2027-02-concert-report",
     emoji: "🎤",
     text: {
-      ko: "리센느, 내년 2월 서울 단독 콘서트 연다!",
-      ja: "RESCENE、来年2月にソウルで単独コンサート開催へ！",
-      en: "RESCENE to hold a solo concert in Seoul next February!",
+      ko: "리센느 첫 단독 콘서트 확정! 2027년 2/19~2/21 올림픽홀",
+      ja: "RESCENE初の単独コンサート決定！2027年2/19〜2/21 オリンピックホール",
+      en: "RESCENE's first solo concert confirmed! Feb 19–21, 2027 at Olympic Hall",
     },
     note: {
-      ko: "텐아시아 단독 보도 (공식 발표 전) · 예매는 12월 시작 예상",
-      ja: "TENASIA単独報道（公式発表前）・チケット販売は12月開始の見込み",
-      en: "Reported by TENASIA (not yet official) · Ticketing expected to open in December",
+      ko: "2027 RESCENE CONCERT <NOTES : BLOOMING> IN SEOUL · 예매는 12월 쿠팡플레이 앱 (날짜·시간·가격은 추후 공개)",
+      ja: "2027 RESCENE CONCERT <NOTES : BLOOMING> IN SEOUL・チケットは12月にCoupang Playアプリで（日程・時間・価格は後日発表）",
+      en: "2027 RESCENE CONCERT <NOTES : BLOOMING> IN SEOUL · Tickets in December on the Coupang Play app (date, times and prices TBA)",
     },
-    href: "https://www.tenasia.co.kr/article/2026111075474",
+    href: "https://news.coupang.com/archives/68452/",
     until: "2026-12-01T00:00:00+09:00",
   },
   {

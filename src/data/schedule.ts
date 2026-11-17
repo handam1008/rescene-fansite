@@ -58,6 +58,7 @@ export const placeI18n: Record<string, { ja: string; en: string }> = {
   "서울 고척스카이돔": { ja: "ソウル 高尺スカイドーム", en: "Gocheok Sky Dome, Seoul" },
   "일본 오사카 교세라 돔": { ja: "大阪 京セラドーム", en: "Kyocera Dome Osaka, Japan" },
   "대만 가오슝 내셔널 스타디움": { ja: "台湾 高雄国家体育場", en: "Kaohsiung National Stadium, Taiwan" },
+  "서울 올림픽공원 올림픽홀": { ja: "ソウル オリンピック公園 オリンピックホール", en: "Olympic Hall, Olympic Park, Seoul" },
   "프랑스 파리 라데팡스 아레나": { ja: "フランス パリ ラ・デファンス・アリーナ", en: "Paris La Défense Arena, France" },
   "안원잘부 몰 (helloiamwoni.com)": { ja: "안원잘부 モール（helloiamwoni.com）", en: "안원잘부 Mall (helloiamwoni.com)" },
   "유튜브 안녕하세요원이입니다잘부탁드립니다 · 이후 약 3주 휴재(컴백 활동·연말 무대 준비)": {
@@ -440,6 +441,41 @@ export const schedule: ScheduleEvent[] = [
     link: "https://www.koreadaily.com/article/20261012172027290",
   },
 
+  // 첫 단독 콘서트: 쿠팡플레이 공식 보도자료(2026-11-11, 쿠팡 뉴스룸)·톱스타뉴스 보도, 2026-11-17 확인.
+  // 회차별 시작 시간은 추후 공개라 allDay. 시간이 나오면 date 를 고치고 allDay 를 빼 주세요
+  {
+    id: "2027-02-19-concert",
+    date: "2027-02-19T00:00:00+09:00",
+    allDay: true,
+    important: true,
+    title: "2027 RESCENE CONCERT <NOTES : BLOOMING> IN SEOUL 1일 차",
+    i18n: { ja: "2027 RESCENE CONCERT <NOTES : BLOOMING> IN SEOUL 1日目", en: "2027 RESCENE CONCERT <NOTES : BLOOMING> IN SEOUL · Day 1" },
+    type: "event",
+    place: "서울 올림픽공원 올림픽홀",
+    link: "https://news.coupang.com/archives/68452/",
+  },
+  {
+    id: "2027-02-20-concert",
+    date: "2027-02-20T00:00:00+09:00",
+    allDay: true,
+    important: true,
+    title: "2027 RESCENE CONCERT <NOTES : BLOOMING> IN SEOUL 2일 차",
+    i18n: { ja: "2027 RESCENE CONCERT <NOTES : BLOOMING> IN SEOUL 2日目", en: "2027 RESCENE CONCERT <NOTES : BLOOMING> IN SEOUL · Day 2" },
+    type: "event",
+    place: "서울 올림픽공원 올림픽홀",
+    link: "https://news.coupang.com/archives/68452/",
+  },
+  {
+    id: "2027-02-21-concert",
+    date: "2027-02-21T00:00:00+09:00",
+    allDay: true,
+    important: true,
+    title: "2027 RESCENE CONCERT <NOTES : BLOOMING> IN SEOUL 3일 차",
+    i18n: { ja: "2027 RESCENE CONCERT <NOTES : BLOOMING> IN SEOUL 3日目", en: "2027 RESCENE CONCERT <NOTES : BLOOMING> IN SEOUL · Day 3" },
+    type: "event",
+    place: "서울 올림픽공원 올림픽홀",
+    link: "https://news.coupang.com/archives/68452/",
+  },
   // ── 안원잘부 (원이 유튜브 '안녕하세요원이입니다잘부탁드립니다') 시즌2 업로드. 시각은 유튜브 공식 업로드 기록 ──
   {
     id: "2026-08-07-anwonjalbu",
