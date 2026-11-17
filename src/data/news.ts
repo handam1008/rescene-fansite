@@ -36,7 +36,7 @@ export const news: NewsItem[] = [
     until: "2026-12-14T00:00:00+09:00",
   },
   {
-    // 생일 롤링페이퍼 (/birthday, 0057 SQL). 제나 12/1·미나미 12/3 0시 마감 (data/birthday-papers.ts 와 같게)
+    // 생일 롤링페이퍼 (/birthday, 0057 SQL). 이벤트 띠 바로 아래 고정. 제나 12/1·미나미 12/3 0시 마감 (data/birthday-papers.ts 와 같게)
     id: "2026-zena-minami-rolling-paper",
     emoji: "💌",
     text: {
@@ -50,6 +50,7 @@ export const news: NewsItem[] = [
       en: "Zena Nov 27 · Minami Nov 29 · One note each · We'll try to deliver them to RESCENE",
     },
     href: "/birthday",
+    pin: true,
     until: "2026-12-03T00:00:00+09:00",
   },
   {
@@ -84,7 +85,8 @@ export const news: NewsItem[] = [
       en: "SBS Inkigayo, Nov 15 · The Show, Show Champion, Music Core & Inkigayo · 'PULSE' promotions wrapped",
     },
     href: "https://www.gukjenews.com/news/articleView.html?idxno=3752483",
-    until: "2026-11-20T00:00:00+09:00",
+    // 운영자 요청으로 11/18 에 내림 (원래 11/20)
+    until: "2026-11-18T00:00:00+09:00",
   },
   {
     // 쿠팡플레이 공식 보도자료(2026-11-11, 쿠팡 뉴스룸)로 확정, 2026-11-17 확인. 처음엔 텐아시아 단독 보도(2026-11-10)
