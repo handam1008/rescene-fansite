@@ -4,6 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Unofficial RESCENE (리센느) fan site at https://www.rescene-fans.site (`SITE_URL` in `src/lib/site-url.ts`). It is not affiliated with the agency. Code comments, commit messages and UI copy are in Korean. Every user-facing string exists in ko / ja / en.
 
+## Site goal
+
+The site's long-term goal is **"리센느에게 닿는 날까지"**: for RESCENE themselves to notice the site. When choosing features or writing copy, prefer things that gather fan participation into something that can reach the members (rolling papers, cheer notes, vote drives, overseas fans joining). Keep public copy as cheering ("닿는 날까지"), never as a demand ("언급해 주세요"). The goal is shown on the home page by `components/SiteGoalCard.tsx`.
+
 ## Commands
 
 ```bash

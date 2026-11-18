@@ -13,6 +13,7 @@ import ReferralNudge from "@/components/ReferralNudge";
 import NewsBanner from "@/components/NewsBanner";
 import RegularThanks from "@/components/RegularThanks";
 import PokedexNews from "@/components/PokedexNews";
+import SiteGoalCard from "@/components/SiteGoalCard";
 import PopularPosts from "@/components/PopularPosts";
 import UpcomingSchedule from "@/components/UpcomingSchedule";
 import YouTubeLite from "@/components/YouTubeLite";
@@ -167,6 +168,9 @@ export default async function HomePage({ params }: LocaleParams) {
       </div>
 
       {pokedex && pokedex.total > 0 && <PokedexNews {...pokedex} ranking={ranking} />}
+
+      {/* 사이트 목표: 리센느에게 닿는 날까지 (CLAUDE.md Site goal) */}
+      <SiteGoalCard />
 
     </div>
   );
