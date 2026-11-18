@@ -9,7 +9,8 @@ import { supabaseAnonKey, supabaseUrl } from "@/lib/supabase/env";
  */
 const KEY = "rescene-session";
 const IDLE_MS = 30 * 60 * 1000;
-const BEAT_MS = 60 * 1000;
+// Supabase 로그 한도 때문에 5분마다 (화면을 떠날 때·탭을 숨길 때는 바로 보냄)
+const BEAT_MS = 5 * 60 * 1000;
 
 type Saved = { id: string; ms: number; lastSeen: number };
 
@@ -85,7 +86,7 @@ export function startSessionTimer() {
     }
   });
   window.addEventListener("pagehide", send);
-  // 갑자기 꺼져도 대부분 남도록 보고 있는 동안 1분마다
+  // 갑자기 꺼져도 대부분 남도록 보고 있는 동안 5분마다
   setInterval(() => {
     if (document.visibilityState === "visible") send();
   }, BEAT_MS);

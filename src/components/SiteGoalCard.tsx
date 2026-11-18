@@ -6,6 +6,8 @@ import { useI18n } from "@/i18n/client";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
+const CACHE_KEY = "rescene-goal-stats";
+
 /**
  * 홈 맨 아래 사이트 목표 카드: "리센느에게 닿는 날까지".
  * 숫자(회원·해외 회원·생일 쪽지)는 홈이 미리 만든 화면이라 브라우저에서 불러옴. 못 불러오면 숫자 없이 문구만
@@ -17,6 +19,11 @@ export default function SiteGoalCard() {
 
   useEffect(() => {
     if (!isSupabaseConfigured) return;
+    // 숫자는 브라우저에 1시간 기억 (홈을 열 때마다 DB 에 세 번 묻지 않게)
+    try {
+      const c = JSON.parse(localStorage.getItem(CACHE_KEY) ?? "null");
+      if (c && Date.now() - c.at < 3_600_000) return setStats(c.stats);
+    } catch {}
     const sb = createClient();
     Promise.all([
       sb.from("profiles").select("id", { count: "exact", head: true }),
@@ -25,7 +32,11 @@ export default function SiteGoalCard() {
     ])
       .then(([a, b, c]) => {
         if (a.error || a.count == null) return;
-        setStats({ members: a.count, overseas: b.count ?? 0, notes: c.count ?? 0 });
+        const s = { members: a.count, overseas: b.count ?? 0, notes: c.count ?? 0 };
+        setStats(s);
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), stats: s }));
+        } catch {}
       })
       .catch(() => {});
   }, []);

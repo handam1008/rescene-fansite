@@ -16,9 +16,9 @@ import { EmptyState } from "./ui";
  * 시각은 방문자 브라우저 기준이라 정적 페이지 그대로 두고 여기서 계산함.
  */
 
-const REFRESH_MS = 2 * 60_000;
+const REFRESH_MS = 5 * 60_000;
 
-// 여러 곳(위쪽 줄·헤더·/live)에서 같이 써도 DB 조회는 2분에 한 번만
+// 여러 곳(위쪽 줄·헤더·/live)에서 같이 써도 DB 조회는 5분에 한 번만
 let cache: { at: number; promise: Promise<LiveItem[]> } | null = null;
 
 function fetchLiveLinks(): Promise<LiveItem[]> {

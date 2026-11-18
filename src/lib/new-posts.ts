@@ -32,7 +32,7 @@ function markSeen() {
 }
 
 function countSince(since: string) {
-  if (cache && cache.since === since && Date.now() - cache.at < 60_000) return cache.count;
+  if (cache && cache.since === since && Date.now() - cache.at < 5 * 60_000) return cache.count; // 페이지를 옮겨도 5분 동안은 다시 안 물어봄
   const count = (async () => {
     const { count: n, error } = await createClient()
       .from("posts")
@@ -62,7 +62,7 @@ export function useNewPostCount() {
       countSince(since).then((n) => alive && setCount(n));
     };
     load();
-    const timer = setInterval(load, 3 * 60_000);
+    const timer = setInterval(load, 10 * 60_000);
     const onFocus = () => document.visibilityState === "visible" && load();
     document.addEventListener("visibilitychange", onFocus);
     return () => {

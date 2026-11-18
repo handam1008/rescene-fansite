@@ -14,13 +14,13 @@ import { usePathname } from "@/lib/use-pathname";
 
 /**
  * 레벨 승급 연출 (게임 승급전 느낌).
- * 로그인한 회원의 경험치를 페이지를 옮길 때(최대 1분에 한 번)·출석 직후·창으로 돌아올 때 확인해서,
+ * 로그인한 회원의 경험치를 페이지를 옮길 때(최대 5분에 한 번)·출석 직후·창으로 돌아올 때 확인해서,
  * 이 브라우저에 기억해 둔 레벨보다 오르면 전체 화면으로 보여 줌.
  * 이 브라우저에서 처음 확인할 때도 Lv.2 이상이면 지금 레벨 승급 연출을 한 번 보여 줌.
  * 미리 보기: 주소 뒤에 ?levelup=6 (저장 안 함)
  */
 const keyOf = (uid: string) => `rescene-level-${uid}`;
-const CHECK_GAP = 60_000;
+const CHECK_GAP = 5 * 60_000; // Supabase 요청 줄이기 (출석 직후에는 바로 확인)
 
 type Promo = { from: Level; to: Level; exp: number | null };
 
