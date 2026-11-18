@@ -14,14 +14,14 @@ export const votes: Vote[] = [
       ja: {
         awardName: "遊ぶなら何する？『'95 MBCソウル歌謡祭』最高人気スター賞",
         category: "ミナミ（Mチーム）",
-        steps: ["MBC公式ホームページ（m.imbc.com）で『놀면 뭐하니?（遊ぶなら何する？）』のページを開きます。", "「'95 MBC 서울가요제 최고 인기스타상」投票に入ります。", "ミナミ（RESCENE）に投票します。"],
+        steps: ["下の「투표하러 가기（投票ページへ）」ボタンでMBCの最高人気スター賞投票ページを開きます。", "ミナミ（RESCENE）に投票します。"],
         note: "ログインの有無や1日の投票回数は投票画面の案内を確認してください。最多得票のアーティストが本選当日に最高人気スター賞を受賞します。",
         alert: "ミナミが1位になれるよう、締切（11/25 23:50）まで毎日投票をお願いします！",
       },
       en: {
         awardName: "Hangout with Yoo '95 MBC Seoul Song Festival — Most Popular Star",
         category: "Minami (Team M)",
-        steps: ["Open the 'Hangout with Yoo (놀면 뭐하니?)' page on MBC's official site (m.imbc.com).", "Go to the '95 MBC Seoul Song Festival Most Popular Star vote.", "Vote for Minami (RESCENE)."],
+        steps: ["Tap the '투표하러 가기 (Go vote)' button below to open MBC's Most Popular Star vote page.", "Vote for Minami (RESCENE)."],
         note: "Check the vote page for whether login is needed and how many times you can vote per day. The artist with the most votes wins the award on the day of the finals.",
         alert: "Let's get Minami to No.1 — please vote every day until Nov 25, 11:50 PM KST!",
       },
@@ -32,12 +32,11 @@ export const votes: Vote[] = [
     startDate: "2026-11-18T09:00:00+09:00",
     endDate: "2026-11-25T23:50:00+09:00",
     links: [
-      { label: "MBC 놀면 뭐하니?", url: "https://program.imbc.com/hangout" },
+      { label: "투표하러 가기 (MBC)", url: "https://m.imbc.com/wiz/ent/hangoutwithyoo/95gayo/" },
       { label: "보도 기사", url: "https://www.sportalkorea.com/news/articleView.html?idxno=2025052909553710488" },
     ],
     steps: [
-      "MBC 공식 홈페이지(m.imbc.com)에서 '놀면 뭐하니?' 페이지를 열어요.",
-      "'95 MBC 서울가요제 최고 인기스타상 투표로 들어가요.",
+      "아래 '투표하러 가기' 버튼을 눌러 MBC '95 서울가요제 최고 인기스타상 투표 페이지로 가요.",
       "미나미(리센느)에게 투표해요.",
     ],
     note: "로그인이 필요한지, 하루에 몇 번 투표할 수 있는지는 투표 화면 안내를 확인해 주세요. 가장 많은 표를 받은 아티스트가 본선 당일 최고 인기스타상을 받아요.",

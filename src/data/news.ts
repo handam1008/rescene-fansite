@@ -63,11 +63,11 @@ export const news: NewsItem[] = [
       en: "Vote Minami for Most Popular Star at Hangout with Yoo's '95 Seoul Song Festival 💜",
     },
     note: {
-      ko: "11/18 09:00 ~ 11/25 23:50 · MBC 공식 홈페이지 · 방법은 투표 페이지에",
-      ja: "11/18 9:00〜11/25 23:50・MBC公式ホームページ・方法は投票ページで",
-      en: "Nov 18, 9 AM – Nov 25, 11:50 PM KST · MBC official site · How-to on the votes page",
+      ko: "11/18 09:00 ~ 11/25 23:50 · 누르면 MBC 투표 페이지로 바로 가요",
+      ja: "11/18 9:00〜11/25 23:50・タップでMBC投票ページへ",
+      en: "Nov 18, 9 AM – Nov 25, 11:50 PM KST · Tap to open MBC's vote page",
     },
-    href: "/votes",
+    href: "https://m.imbc.com/wiz/ent/hangoutwithyoo/95gayo/",
     until: "2026-11-26T00:00:00+09:00",
   },
   {
