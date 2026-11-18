@@ -2,7 +2,7 @@ import { getMember, pokedexMemberName } from "@/data/members";
 import { cardLabel, setName } from "@/data/pokedex-sets";
 import { fmt } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
-import { catalogImageUrl } from "@/lib/storage-url";
+import { catalogImageUrl, optimizedImage } from "@/lib/storage-url";
 import type { CatalogCard } from "@/types";
 
 /**
@@ -43,7 +43,7 @@ export default async function CardImage({
   return (
     // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage 이미지
     <img
-      src={catalogImageUrl(card.image_path)}
+      src={optimizedImage(catalogImageUrl(card.image_path), 384)}
       alt={`${album} ${name} ${label}`}
       loading="lazy"
       className={`${box} object-cover transition ${dim ? "opacity-35 grayscale group-hover:opacity-60" : ""}`}

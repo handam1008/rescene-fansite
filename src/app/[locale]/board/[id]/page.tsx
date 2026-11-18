@@ -18,6 +18,7 @@ import { getMember, nameOf } from "@/data/members";
 import { fmt } from "@/i18n/config";
 import { getI18n, setRequestLocale } from "@/i18n/server";
 import { getPost, getPostPreview, getPosts, postImageUrl, postVideoUrl } from "@/lib/community";
+import { optimizedImage } from "@/lib/storage-url";
 import { parseEmbed } from "@/lib/embed";
 import { formatFullDateTime } from "@/lib/format";
 import { isTranslationEnabled } from "@/lib/translate";
@@ -180,7 +181,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
                 // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage 이미지
                 <img
                   key={path}
-                  src={postImageUrl(path)}
+                  src={optimizedImage(postImageUrl(path), 1080, 80)}
                   alt={fmt(m.board.attachAlt, { n: i + 1 })}
                   loading={i === 0 ? "eager" : "lazy"}
                   className="mx-auto block h-auto max-h-[80vh] max-w-full"

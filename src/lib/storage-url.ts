@@ -19,3 +19,12 @@ export function postVideoUrl(path: string) {
 export function catalogImageUrl(path: string) {
   return publicUrl(CATALOG_BUCKET, path);
 }
+
+/**
+ * Supabase 사진을 Vercel 이미지 최적화(/_next/image)로 줄여서 보냄.
+ * 원본은 Vercel 이 한 번만 받아 31일 캐시 → Supabase 전송량(무료 5.5GB/월)을 크게 줄임.
+ * w 는 next.config 의 기본 크기 중 하나여야 함 (256·384·640·828·1080 …)
+ */
+export function optimizedImage(url: string, w: 256 | 384 | 640 | 828 | 1080 = 640, q = 75) {
+  return `/_next/image?url=${encodeURIComponent(url)}&w=${w}&q=${q}`;
+}

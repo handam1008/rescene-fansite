@@ -17,6 +17,12 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Supabase 저장소 사진은 /_next/image 로 줄여서 보냄 (lib/storage-url.ts optimizedImage). 31일 캐시
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "srpmyhrbimcysypfkoeh.supabase.co", pathname: "/storage/v1/object/public/**" }],
+    minimumCacheTTL: 2678400,
+    formats: ["image/webp"],
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
