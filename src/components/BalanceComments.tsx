@@ -54,10 +54,11 @@ export default function BalanceComments({ question, mine }: { question: BalanceQ
 
   useEffect(() => {
     const supabase = createClient();
-    supabase.auth.getUser().then(async ({ data }) => {
-      if (!data.user) return setMe(null);
-      const { data: p } = await supabase.from("profiles").select("is_admin").eq("id", data.user.id).maybeSingle();
-      setMe({ id: data.user.id, admin: p?.is_admin === true });
+    supabase.auth.getSession().then(async ({ data }) => {
+      const user = data.session?.user;
+      if (!user) return setMe(null);
+      const { data: p } = await supabase.from("profiles").select("is_admin").eq("id", user.id).maybeSingle();
+      setMe({ id: user.id, admin: p?.is_admin === true });
     });
   }, []);
 

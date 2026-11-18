@@ -21,8 +21,18 @@ const REFRESH_MS = 5 * 60_000;
 // 여러 곳(위쪽 줄·헤더·/live)에서 같이 써도 DB 조회는 5분에 한 번만
 let cache: { at: number; promise: Promise<LiveItem[]> } | null = null;
 
+const LIVE_KEY = "rescene-live-links";
+
 function fetchLiveLinks(): Promise<LiveItem[]> {
   if (cache && Date.now() - cache.at < REFRESH_MS - 5_000) return cache.promise;
+  // 페이지를 새로 열어도 5분 동안은 브라우저에 기억해 둔 걸 씀 (Supabase 요청·로그 줄이기)
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(LIVE_KEY) ?? "null");
+    if (saved && Date.now() - saved.at < REFRESH_MS - 5_000) {
+      cache = { at: saved.at, promise: Promise.resolve(saved.items as LiveItem[]) };
+      return cache.promise;
+    }
+  } catch {}
   const promise = (async () => {
     if (!isSupabaseConfigured) return [];
     const { data } = await createClient()
@@ -31,7 +41,11 @@ function fetchLiveLinks(): Promise<LiveItem[]> {
       .gt("ends_at", new Date().toISOString())
       .order("starts_at")
       .limit(20);
-    return (data ?? []).map((r) => ({ id: `db-${r.id}`, title: r.title, url: r.url, startsAt: r.starts_at, endsAt: r.ends_at }));
+    const items = (data ?? []).map((r) => ({ id: `db-${r.id}`, title: r.title, url: r.url, startsAt: r.starts_at, endsAt: r.ends_at }));
+    try {
+      sessionStorage.setItem(LIVE_KEY, JSON.stringify({ at: Date.now(), items }));
+    } catch {}
+    return items;
   })().catch(() => []);
   cache = { at: Date.now(), promise };
   return promise;

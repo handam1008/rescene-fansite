@@ -16,6 +16,9 @@ import { BellIcon, LoginIcon, LogoutIcon, MailIcon, PencilIcon, ShieldIcon, User
  * 헤더 오른쪽의 로그인 상태.
  * 브라우저에서 확인하기 때문에 홈·컴백 같은 페이지는 정적으로 빠르게 유지됩니다.
  */
+type AuthCache = { uid: string; at: number; nickname: string; needsNickname: boolean; isAdmin: boolean; unread: number; open: number; proofs: number };
+let authCache: AuthCache | null = null;
+
 export default function AuthStatus() {
   const router = useRouter();
   const { m } = useI18n();
@@ -34,13 +37,24 @@ export default function AuthStatus() {
     if (!isSupabaseConfigured) return;
     const supabase = createClient();
 
-    async function load(userId: string | undefined) {
+    async function load(userId: string | undefined, force = false) {
       if (!userId) {
         setIsAdmin(false);
         setUnread(0);
         setOpenInquiries(0);
         setPendingProofs(0);
         return setNickname(null);
+      }
+      // 페이지를 옮길 때마다 DB 에 묻지 않게 2분 동안 기억 (알림 화면에 들어가면 바로 다시)
+      if (!force && authCache && authCache.uid === userId && Date.now() - authCache.at < 120_000) {
+        const c = authCache;
+        setNickname(c.nickname);
+        setNeedsNickname(c.needsNickname);
+        setIsAdmin(c.isAdmin);
+        setUnread(c.unread);
+        setOpenInquiries(c.open);
+        setPendingProofs(c.proofs);
+        return;
       }
       const [{ data }, { count }] = await Promise.all([
         supabase.from("profiles").select(PROFILE_COLUMNS).eq("id", userId).maybeSingle(),
@@ -60,15 +74,23 @@ export default function AuthStatus() {
         ]);
         setOpenInquiries(open ?? 0);
         setPendingProofs(proofs ?? 0);
+        authCache = { uid: userId, at: Date.now(), nickname: data?.nickname ?? "", needsNickname: data?.nickname_set === false, isAdmin: true, unread: count ?? 0, open: open ?? 0, proofs: proofs ?? 0 };
       } else {
         setOpenInquiries(0);
         setPendingProofs(0);
+        authCache = { uid: userId, at: Date.now(), nickname: data?.nickname ?? "", needsNickname: data?.nickname_set === false, isAdmin: false, unread: count ?? 0, open: 0, proofs: 0 };
       }
     }
 
-    supabase.auth.getUser().then(({ data }) => load(data.user?.id));
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
-      load(session?.user.id);
+    // getSession 은 브라우저에 있는 로그인 정보만 읽음 (getUser 처럼 매번 서버에 묻지 않음)
+    const force = pathname === "/notifications";
+    supabase.auth.getSession().then(({ data }) => load(data.session?.user.id, force));
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+      // 처음 한 번(INITIAL_SESSION)·토큰 갱신은 위에서 이미 처리
+      if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "USER_UPDATED") {
+        authCache = null;
+        load(session?.user.id, true);
+      }
     });
     return () => sub.subscription.unsubscribe();
   }, [pathname]);

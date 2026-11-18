@@ -27,10 +27,29 @@ export default function AttendanceWidget({ className = "", limit = 10 }: { class
   const [result, setResult] = useState<CheckInState>();
   const [pending, start] = useTransition();
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (force = false) => {
     const supabase = createClient();
-    const [{ data: ranking }, { data: auth }] = await Promise.all([supabase.rpc("exp_ranking", { p_limit: limit }), supabase.auth.getSession()]);
-    if (Array.isArray(ranking)) setRows(ranking.map((r) => ({ user_id: String(r.user_id), nickname: String(r.nickname), exp: Number(r.exp) || 0 })));
+    // 순위는 5분 동안 브라우저에 기억 (페이지마다·사이드바와 홈에서 두 번씩 묻지 않게). 출석 직후(force)는 새로
+    const rk = `rescene-exp-ranking-${limit}`;
+    let cached: Row[] | null = null;
+    if (!force) {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(rk) ?? "null");
+        if (saved && Date.now() - saved.at < 300_000) cached = saved.rows;
+      } catch {}
+    }
+    const [{ data: ranking }, { data: auth }] = await Promise.all([
+      cached ? Promise.resolve({ data: null }) : supabase.rpc("exp_ranking", { p_limit: limit }),
+      supabase.auth.getSession(),
+    ]);
+    if (cached) setRows(cached);
+    else if (Array.isArray(ranking)) {
+      const list = ranking.map((r) => ({ user_id: String(r.user_id), nickname: String(r.nickname), exp: Number(r.exp) || 0 }));
+      setRows(list);
+      try {
+        sessionStorage.setItem(rk, JSON.stringify({ at: Date.now(), rows: list }));
+      } catch {}
+    }
     const id = auth.session?.user.id ?? null;
     setMe(id);
     if (id) {
@@ -44,7 +63,7 @@ export default function AttendanceWidget({ className = "", limit = 10 }: { class
     if (!isSupabaseConfigured) return;
     void load();
     // 자동 출석(SitePresence)이 끝나면 다시 불러와서 "출석 완료"·순위 갱신
-    const again = () => void load();
+    const again = () => void load(true);
     window.addEventListener(CHECKED_IN_EVENT, again);
     return () => window.removeEventListener(CHECKED_IN_EVENT, again);
   }, [load]);
@@ -61,7 +80,7 @@ export default function AttendanceWidget({ className = "", limit = 10 }: { class
           else sfx.correct();
         } catch {}
       }
-      await load();
+      await load(true);
     });
   }
 

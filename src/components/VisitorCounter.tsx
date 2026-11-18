@@ -25,13 +25,27 @@ export default function VisitorCounter() {
       // 저장소를 못 쓰는 브라우저(사생활 보호 모드 등)는 숫자만 보여줌
       counted = true;
     }
+    // 이미 센 브라우저는 5분 동안 숫자를 기억해 둠 (페이지마다 DB 에 묻지 않게)
+    if (counted) {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem("rescene-visit-stats") ?? "null");
+        if (saved && Date.now() - saved.at < 300_000) {
+          setStats(saved.stats);
+          return;
+        }
+      } catch {}
+    }
     let alive = true;
     createClient()
       .rpc(counted ? "visit_stats" : "record_visit")
       .then(({ data, error }) => {
         const row = Array.isArray(data) ? data[0] : null;
         if (!alive || error || !row) return;
-        setStats({ today: Number(row.today), total: Number(row.total) });
+        const s = { today: Number(row.today), total: Number(row.total) };
+        setStats(s);
+        try {
+          sessionStorage.setItem("rescene-visit-stats", JSON.stringify({ at: Date.now(), stats: s }));
+        } catch {}
         if (!counted) {
           try {
             localStorage.setItem(key, "1");

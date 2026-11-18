@@ -31,14 +31,28 @@ function markSeen() {
   cache = null;
 }
 
+const COUNT_KEY = "rescene-new-post-count";
+
 function countSince(since: string) {
   if (cache && cache.since === since && Date.now() - cache.at < 5 * 60_000) return cache.count; // 페이지를 옮겨도 5분 동안은 다시 안 물어봄
+  // 페이지를 새로 열어도 5분 동안은 브라우저에 기억해 둔 숫자를 씀
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(COUNT_KEY) ?? "null");
+    if (saved && saved.since === since && Date.now() - saved.at < 5 * 60_000) {
+      cache = { since, at: saved.at, count: Promise.resolve(saved.n as number) };
+      return cache.count;
+    }
+  } catch {}
   const count = (async () => {
     const { count: n, error } = await createClient()
       .from("posts")
       .select("id", { count: "exact", head: true })
       .gt("created_at", since);
-    return error ? 0 : (n ?? 0);
+    const v = error ? 0 : (n ?? 0);
+    try {
+      sessionStorage.setItem(COUNT_KEY, JSON.stringify({ since, at: Date.now(), n: v }));
+    } catch {}
+    return v;
   })();
   cache = { since, at: Date.now(), count };
   return count;
