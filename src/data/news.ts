@@ -54,6 +54,23 @@ export const news: NewsItem[] = [
     until: "2026-12-03T00:00:00+09:00",
   },
   {
+    // 놀뭐 '95 서울가요제 최고 인기스타상 투표 (votes.ts hangout-95-seoul-festival-popularity, 2026-11-18 보도 기준)
+    id: "2026-hangout-minami-popularity-vote",
+    emoji: "🗳️",
+    text: {
+      ko: "놀뭐 '95 서울가요제 최고 인기스타상 투표! 미나미에게 한 표 💜",
+      ja: "遊ぶなら何する？'95ソウル歌謡祭 最高人気スター賞投票！ミナミに一票 💜",
+      en: "Vote Minami for Most Popular Star at Hangout with Yoo's '95 Seoul Song Festival 💜",
+    },
+    note: {
+      ko: "11/18 09:00 ~ 11/25 23:50 · MBC 공식 홈페이지 · 방법은 투표 페이지에",
+      ja: "11/18 9:00〜11/25 23:50・MBC公式ホームページ・方法は投票ページで",
+      en: "Nov 18, 9 AM – Nov 25, 11:50 PM KST · MBC official site · How-to on the votes page",
+    },
+    href: "/votes",
+    until: "2026-11-26T00:00:00+09:00",
+  },
+  {
     // 생일카페 목록: 리마인 팬페이지(remine.ing/cafe) 정리 기준 (2026-11-11 확인). 제나 11/27, 미나미 11/29
     id: "2026-zena-minami-birthday-cafes",
     emoji: "🎂",

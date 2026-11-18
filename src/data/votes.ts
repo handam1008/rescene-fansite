@@ -7,6 +7,42 @@ import type { Vote } from "@/types";
  */
 export const votes: Vote[] = [
   {
+    // 놀면 뭐하니? '95 MBC 서울가요제 최고 인기스타상: 스타뉴스·스포탈코리아 보도(2026-11-18) 기준 11/18 09:00~11/25 23:50, MBC 공식 홈페이지.
+    // 미나미는 'M' 팀으로 본선 합격(톱스타뉴스 등). 로그인·하루 횟수는 보도에 없어 투표 화면 안내를 따르도록 적음 (2026-11-18 확인)
+    id: "hangout-95-seoul-festival-popularity",
+    i18n: {
+      ja: {
+        awardName: "遊ぶなら何する？『'95 MBCソウル歌謡祭』最高人気スター賞",
+        category: "ミナミ（Mチーム）",
+        steps: ["MBC公式ホームページ（m.imbc.com）で『놀면 뭐하니?（遊ぶなら何する？）』のページを開きます。", "「'95 MBC 서울가요제 최고 인기스타상」投票に入ります。", "ミナミ（RESCENE）に投票します。"],
+        note: "ログインの有無や1日の投票回数は投票画面の案内を確認してください。最多得票のアーティストが本選当日に最高人気スター賞を受賞します。",
+        alert: "ミナミが1位になれるよう、締切（11/25 23:50）まで毎日投票をお願いします！",
+      },
+      en: {
+        awardName: "Hangout with Yoo '95 MBC Seoul Song Festival — Most Popular Star",
+        category: "Minami (Team M)",
+        steps: ["Open the 'Hangout with Yoo (놀면 뭐하니?)' page on MBC's official site (m.imbc.com).", "Go to the '95 MBC Seoul Song Festival Most Popular Star vote.", "Vote for Minami (RESCENE)."],
+        note: "Check the vote page for whether login is needed and how many times you can vote per day. The artist with the most votes wins the award on the day of the finals.",
+        alert: "Let's get Minami to No.1 — please vote every day until Nov 25, 11:50 PM KST!",
+      },
+    },
+    awardName: "놀면 뭐하니? '95 MBC 서울가요제 최고 인기스타상",
+    category: "미나미 (M팀)",
+    alert: "미나미가 1등 할 수 있게 마감(11/25 밤 11:50)까지 매일 한 표씩 부탁해요!",
+    startDate: "2026-11-18T09:00:00+09:00",
+    endDate: "2026-11-25T23:50:00+09:00",
+    links: [
+      { label: "MBC 놀면 뭐하니?", url: "https://program.imbc.com/hangout" },
+      { label: "보도 기사", url: "https://www.sportalkorea.com/news/articleView.html?idxno=2025052909553710488" },
+    ],
+    steps: [
+      "MBC 공식 홈페이지(m.imbc.com)에서 '놀면 뭐하니?' 페이지를 열어요.",
+      "'95 MBC 서울가요제 최고 인기스타상 투표로 들어가요.",
+      "미나미(리센느)에게 투표해요.",
+    ],
+    note: "로그인이 필요한지, 하루에 몇 번 투표할 수 있는지는 투표 화면 안내를 확인해 주세요. 가장 많은 표를 받은 아티스트가 본선 당일 최고 인기스타상을 받아요.",
+  },
+  {
     // 쇼! 음악중심 실시간 투표 (11/14 생방송). 방법은 리센느 공식 X의 음악중심 투표 공지 형식 기준. 오늘 후보 번호는 방송 화면 안내 확인
     id: "musiccore-live-with-1114",
     i18n: {
