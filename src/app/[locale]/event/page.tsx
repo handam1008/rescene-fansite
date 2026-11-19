@@ -9,7 +9,9 @@ import { getI18n, setRequestLocale, type LocaleParams } from "@/i18n/server";
 import { type ReferralStatus } from "@/lib/referral";
 import { SITE_URL } from "@/lib/site-url";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { unstable_cache } from "next/cache";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   await setRequestLocale(params);
@@ -26,6 +28,16 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
 
 export const dynamic = "force-dynamic";
 
+/** 티켓 순위 TOP10: 모두에게 같은 내용이라 5분 동안 캐시 (방문마다 전체 티켓을 다시 계산하지 않게) */
+const getReferralBoard = unstable_cache(
+  async () => {
+    const { data } = await createPublicClient().rpc("referral_board", { p_limit: 10 });
+    return Array.isArray(data) ? data : [];
+  },
+  ["event-referral-board-v1"],
+  { revalidate: 300 },
+);
+
 /** 추천인 티켓 이벤트 (migration 0049) */
 export default async function EventPage({ params, searchParams }: LocaleParams & { searchParams: Promise<{ ref?: string }> }) {
   await setRequestLocale(params);
@@ -36,8 +48,8 @@ export default async function EventPage({ params, searchParams }: LocaleParams &
   const user = await getCurrentUser();
   const supabase = await createClient();
 
-  const [{ data: boardRows }, mine] = await Promise.all([
-    supabase.rpc("referral_board", { p_limit: 10 }),
+  const [boardRows, mine] = await Promise.all([
+    getReferralBoard(),
     user ? Promise.all([supabase.rpc("my_referral_code"), supabase.rpc("my_referral_status")]) : null,
   ]);
   const board = (Array.isArray(boardRows) ? boardRows : []) as { user_id: string; nickname: string; tickets: number; invited: number }[];

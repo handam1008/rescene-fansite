@@ -6,7 +6,7 @@ import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { PROOF_BUCKET } from "@/lib/supabase/env";
 import { createPublicClient } from "@/lib/supabase/public";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getCurrentUser } from "@/lib/supabase/server";
 import { PROFILE_COLUMNS } from "@/lib/profile-columns";
 import { dateFormatter } from "@/lib/date-formatter";
 import type { CatalogCard, CollectionEntry, Post, PostComment, PostSummary } from "@/types";
@@ -151,11 +151,10 @@ export async function getPost(id: number) {
 
 /** 내가 이 글에 누른 추천(1)/비추천(-1)과 신고 여부. 로그인 전이거나 0007 SQL 전이면 없음 */
 async function getMyReaction(postId: number) {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // 같은 요청 안에서 페이지가 부르는 getCurrentUser 와 로그인 확인을 같이 씀 (Supabase 인증 요청 한 번 줄임)
+  const user = await getCurrentUser();
   if (!user) return { myVote: 0, reported: false };
+  const supabase = await createClient();
   const [{ data: vote }, { data: report }] = await Promise.all([
     supabase.from("post_votes").select("value").eq("post_id", postId).eq("user_id", user.id).maybeSingle(),
     supabase.from("post_reports").select("id").eq("post_id", postId).eq("user_id", user.id).maybeSingle(),
