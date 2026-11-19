@@ -178,8 +178,8 @@ const SET_NAMES: Record<string, Record<"ja" | "en", string>> = {
 const CARD_WORDS: [string, Record<"ja" | "en", string>][] = [
   ["단체 투명 포토카드", { ja: "グループ クリアトレカ", en: "Group clear photocard" }],
   ["스페셜 투명 포토카드", { ja: "スペシャル クリアトレカ", en: "Special clear photocard" }],
-  ["방문포장 증정 포토카드", { ja: "テイクアウト特典トレカ", en: "Takeout gift photocard" }],
   ["2차 방문포장 증정 포토카드", { ja: "2次テイクアウト特典トレカ", en: "Takeout gift photocard (2nd round)" }],
+  ["방문포장 증정 포토카드", { ja: "テイクアウト特典トレカ", en: "Takeout gift photocard" }],
   ["세트 증정 포토카드", { ja: "セット特典トレカ", en: "Set gift photocard" }],
   ["도시락 포토카드", { ja: "弁当トレカ", en: "Lunch box photocard" }],
   ["에디션 포토카드", { ja: "エディショントレカ", en: "Edition photocard" }],
