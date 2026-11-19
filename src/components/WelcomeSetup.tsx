@@ -122,7 +122,7 @@ function Dialog({ need, onClose }: { need: Need; onClose: () => void }) {
     <div role="dialog" aria-modal="true" aria-label={t.title} className="fixed inset-0 z-[62] flex items-end justify-center bg-ink/40 p-3 sm:items-center">
       <form onSubmit={submit} className="animate-battle-pop w-full max-w-md rounded-2xl border-2 border-lilac-300 bg-surface p-5 shadow-2xl">
         <h2 className="text-lg font-extrabold text-lilac-700">{t.title}</h2>
-        <p className="mt-1 text-sm text-ink-soft">{need.needNick ? t.desc : t.descCountry}</p>
+        <p className="mt-1 text-sm whitespace-pre-line text-ink-soft">{need.needNick ? t.desc : t.descCountry}</p>
 
         {need.needNick && (
           <label className="mt-4 block">

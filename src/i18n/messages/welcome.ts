@@ -3,13 +3,13 @@
 const ko = {
   welcome: {
     title: "리마인이 된 걸 환영해요! 💜",
-    desc: "닉네임과 나라를 정해 주세요. 나라를 고르면 닉네임 옆에 국기가 붙어요.",
-    descCountry: "어느 나라에서 오셨어요? 고르면 닉네임 옆에 국기가 붙어요 🌏",
-    nickname: "닉네임",
-    country: "나라",
-    save: "시작하기",
+    desc: "닉네임과 나라를 정해 주세요. 나라를 고르면 닉네임 옆에 국기가 붙어요.\nPick a nickname and your country 🌏",
+    descCountry: "어느 나라에서 오셨어요? 고르면 닉네임 옆에 국기가 붙어요 🌏\nWhere are you from? Pick your country 🌏",
+    nickname: "닉네임 · Nickname",
+    country: "나라 · Country",
+    save: "시작하기 · Start",
     saving: "저장 중…",
-    later: "나중에",
+    later: "나중에 · Later",
   },
 };
 
@@ -17,9 +17,9 @@ const ja: typeof ko = {
   welcome: {
     title: "REMINEへようこそ！💜",
     desc: "ニックネームと国を決めてください。国を選ぶとニックネームの横に国旗が付きます。",
-    descCountry: "どこの国から来ましたか？選ぶとニックネームの横に国旗が付きます 🌏",
-    nickname: "ニックネーム",
-    country: "国",
+    descCountry: "どこの国から来ましたか？選ぶとニックネームの横に国旗が付きます 🌏\nWhere are you from? Pick your country 🌏",
+    nickname: "ニックネーム · Nickname",
+    country: "国 · Country",
     save: "はじめる",
     saving: "保存中…",
     later: "あとで",
