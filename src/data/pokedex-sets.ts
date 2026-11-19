@@ -125,6 +125,16 @@ export const pokedexSets: Record<string, PokedexSet> = {
     how: "도미노피자 앱 방문포장으로 프리미엄 피자(L) 주문 시 멤버 5종 중 랜덤 1장 · 2026.08 · 선착순",
     link: "https://news.nate.com/view/20260803n08841",
   },
+  // 2차 행사: 도미노피자 공식 이벤트 페이지(seq=2488)·뉴스1 등 보도, 2026-11-19 확인. 1차와 달리 주문 1건에 5장 세트
+  "도미노피자 2차 방문포장 증정": {
+    i18n: {
+      ja: { how: "ドミノ・ピザのアプリ・公式サイトでLサイズのピザをテイクアウト注文すると、1注文につきメンバー5人のトレカ5枚セット・2026.11.16〜12.06・店舗ごとに先着順", note: "19歳以上のアプリ会員のみ。デリバリーアプリでの注文は対象外。1次（8月・ランダム1枚）とは別の新しいカードです。" },
+      en: { how: "Order any large pizza for takeout on the Domino's app or website to get a set of 5 member photocards per order · 2026.11.16–12.06 · first come, first served per store", note: "App members aged 19+ only; delivery-app orders don't count. New cards, separate from the 1st round (August, 1 random card)." },
+    },
+    how: "도미노피자 앱·홈페이지로 모든 피자 L 사이즈 온라인 방문포장 주문 시 주문 1건당 멤버 5명 포토카드 5장 세트 · 2026.11.16~12.06 · 매장별 선착순",
+    note: "만 19세 이상 앱 회원만, 배달앱 주문은 제외돼요. 8월 1차(랜덤 1장)와 다른 새 카드예요.",
+    link: "https://web.dominos.co.kr/event/viewHtml?seq=2488&gubun=E0200",
+  },
   "MLB 미야옹비니 증정": {
     i18n: { ja: {"how": "MLB 26FW ビーニーキャンペーン・2026.10.07〜・購入者にグラビアトレカをランダムでプレゼント、ホログラムスペシャルカードもランダム", "note": "報道に出たグラビアのメンバー4人（リブ・ミナミ・メイ・ジェナ）に基づく推定構成です。"}, en: {"how": "MLB 26FW beanie campaign · from 2026.10.07 · a random photoshoot photocard for buyers, plus random hologram special cards", "note": "Estimated lineup based on the 4 members in the reported photoshoot (Liv, Minami, May, Zena)."} },
     how: "MLB 26FW 비니 캠페인 · 2026.10.07~ · 구매 고객에게 화보 포토카드 랜덤 증정, 홀로그램 스페셜 카드 랜덤",
@@ -151,6 +161,7 @@ const SOURCE_NAMES: Record<string, Record<"ja" | "en", string>> = {
 };
 
 const SET_NAMES: Record<string, Record<"ja" | "en", string>> = {
+  "도미노피자 2차 방문포장 증정": { ja: "ドミノ・ピザ 2次テイクアウト特典", en: "Domino's Pizza takeout gift (2nd round)" },
   "할리스몰 오픈 기념 증정": { ja: "HOLLYSモール オープン特典", en: "HOLLYS Mall opening gift" },
   "그레인온 리센느 에디션": { ja: "GRAINON RESCENEエディション", en: "GRAINON RESCENE edition" },
   "REMINE 얼리버드 팬클럽": { ja: "REMINE 早期入会特典", en: "REMINE early-bird fanclub" },
@@ -168,6 +179,7 @@ const CARD_WORDS: [string, Record<"ja" | "en", string>][] = [
   ["단체 투명 포토카드", { ja: "グループ クリアトレカ", en: "Group clear photocard" }],
   ["스페셜 투명 포토카드", { ja: "スペシャル クリアトレカ", en: "Special clear photocard" }],
   ["방문포장 증정 포토카드", { ja: "テイクアウト特典トレカ", en: "Takeout gift photocard" }],
+  ["2차 방문포장 증정 포토카드", { ja: "2次テイクアウト特典トレカ", en: "Takeout gift photocard (2nd round)" }],
   ["세트 증정 포토카드", { ja: "セット特典トレカ", en: "Set gift photocard" }],
   ["도시락 포토카드", { ja: "弁当トレカ", en: "Lunch box photocard" }],
   ["에디션 포토카드", { ja: "エディショントレカ", en: "Edition photocard" }],
