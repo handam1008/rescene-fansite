@@ -18,6 +18,24 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    // 2026 MAMA AWARDS CHAPTER 1(11/20) 생방송 중 수상 (운영자가 생방송으로 확인, 기사 나오면 상 이름·출처 다시 확인). 맨 위 고정
+    id: "2026-mama-best-next",
+    emoji: "🏆",
+    text: {
+      ko: "리센느 2026 MAMA AWARDS '베스트 넥스트'상 수상! 축하해요 🎉",
+      ja: "RESCENE、2026 MAMA AWARDS「ベストネクスト」賞受賞！おめでとう 🎉",
+      en: "RESCENE wins 'Best Next' at the 2026 MAMA AWARDS! Congratulations 🎉",
+    },
+    note: {
+      ko: "11/20 CHAPTER 1 생방송 · 오사카 교세라 돔 · 축하 쪽지는 생일 롤링페이퍼에도 💌",
+      ja: "11/20 CHAPTER 1 生放送・大阪 京セラドーム・お祝いメッセージは誕生日ローリングペーパーにも 💌",
+      en: "Live on Nov 20, CHAPTER 1 · Kyocera Dome Osaka · Leave a note on the birthday rolling paper too 💌",
+    },
+    href: "https://www.youtube.com/live/Tnj3q1kTJrg",
+    pin: true,
+    until: "2026-11-23T00:00:00+09:00",
+  },
+  {
     // 리센느 수능 (/suneung, 0059 SQL). 맨 위 고정, 12/13 23:59 마감
     id: "2027-rescene-suneung",
     emoji: "📝",
