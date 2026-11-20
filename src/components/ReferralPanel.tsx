@@ -45,7 +45,7 @@ export function ReferralLink({ url }: { url: string }) {
 }
 
 /** 새로 가입한 회원이 초대 코드를 직접 넣는 칸 */
-export function ReferralCodeForm() {
+export function ReferralCodeForm({ onDone }: { onDone?: () => void } = {}) {
   const { m } = useI18n();
   const e = m.event;
   const router = useRouter();
@@ -73,7 +73,10 @@ export function ReferralCodeForm() {
       } catch {}
     }
     if (r === "ok") window.dispatchEvent(new Event(REFERRAL_CLAIMED_EVENT));
-    if (r === "ok" || r === "already") router.refresh();
+    if (r === "ok" || r === "already") {
+      if (onDone) onDone();
+      else router.refresh();
+    }
   }
 
   return (
@@ -99,7 +102,7 @@ export function ReferralCodeForm() {
 }
 
 /** X 공유 인증: 트윗 창 열기 → 올린 글 주소 넣기 (0052) */
-export function ShareForm({ url, shared, ok }: { url: string; shared: boolean; ok: boolean }) {
+export function ShareForm({ url, shared, ok, onDone }: { url: string; shared: boolean; ok: boolean; onDone?: () => void }) {
   const { m } = useI18n();
   const e = m.event;
   const router = useRouter();
@@ -115,7 +118,10 @@ export function ShareForm({ url, shared, ok }: { url: string; shared: boolean; o
     setBusy(false);
     const r = !error && SHARE_RESULTS.includes(data as ShareResult) ? (data as ShareResult) : null;
     setMsg({ ok: r === "ok", text: r ? e.shareResult[r] : e.shareResult.error });
-    if (r === "ok" || r === "already") router.refresh();
+    if (r === "ok" || r === "already") {
+      if (onDone) onDone();
+      else router.refresh();
+    }
   }
 
   return (

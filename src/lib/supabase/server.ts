@@ -34,12 +34,22 @@ export const getCurrentUser = cache(async function getCurrentUser() {
   } = await supabase.auth.getUser();
   if (!user) return null;
 
-  // 이용 제한 기간·사유는 공개 칸이 아니라서 본인용 함수로 따로 읽음 (0018)
-  const [{ data: profile }, { data: bans }] = await Promise.all([
-    supabase.from("profiles").select(PROFILE_COLUMNS).eq("id", user.id).maybeSingle(),
-    supabase.rpc("my_ban"),
-  ]);
-  const ban = (Array.isArray(bans) ? bans[0] : null) as { banned_until: string | null; ban_reason: string | null } | null;
+  // 공개 프로필 칸 + 이용 제한 기간·사유를 본인용 함수 하나로 읽음 (0058). 함수가 없으면 예전처럼 두 번에 나눠 읽음
+  type Me = Record<string, unknown> & { banned_until?: string | null; ban_reason?: string | null };
+  let profile: Me | null = null;
+  let ban: { banned_until: string | null; ban_reason: string | null } | null = null;
+  const { data: one, error: oneError } = await supabase.rpc("my_profile");
+  if (!oneError && one) {
+    profile = one as Me;
+    ban = { banned_until: profile.banned_until ?? null, ban_reason: profile.ban_reason ?? null };
+  } else {
+    const [{ data: p }, { data: bans }] = await Promise.all([
+      supabase.from("profiles").select(PROFILE_COLUMNS).eq("id", user.id).maybeSingle(),
+      supabase.rpc("my_ban"),
+    ]);
+    profile = (p as Me | null) ?? null;
+    ban = (Array.isArray(bans) ? bans[0] : null) as typeof ban;
+  }
 
   return {
     id: user.id,

@@ -7,7 +7,6 @@ import ReferralCapture from "@/components/ReferralCapture";
 import BottomNav from "@/components/BottomNav";
 import ScrollTopButton from "@/components/ScrollTopButton";
 import SitePresence from "@/components/SitePresence";
-import LegendCelebration from "@/components/LegendCelebration";
 import LevelUpCelebration from "@/components/LevelUpCelebration";
 import WelcomeSetup from "@/components/WelcomeSetup";
 import PushToggle from "@/components/PushToggle";
@@ -112,7 +111,6 @@ export default async function RootLayout({
           <ScrollTopButton />
           <BottomNav />
           <SitePresence />
-          <LegendCelebration />
           <LevelUpCelebration />
           <WelcomeSetup />
           <ReferralCapture />
