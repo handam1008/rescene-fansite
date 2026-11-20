@@ -18,13 +18,13 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
-    // 2026 MAMA AWARDS CHAPTER 1(11/20) 생방송 중 수상 (운영자가 생방송으로 확인, 기사 나오면 상 이름·출처 다시 확인). 맨 위 고정
+    // 2026 MAMA AWARDS CHAPTER 1(11/20) 생방송 중 'Best of Next' 수상: 운영자 생방송 확인 + r/rescene 팬 게시글(2026-11-20). 맨 위 고정
     id: "2026-mama-best-next",
     emoji: "🏆",
     text: {
-      ko: "리센느 2026 MAMA AWARDS '베스트 넥스트'상 수상! 축하해요 🎉",
-      ja: "RESCENE、2026 MAMA AWARDS「ベストネクスト」賞受賞！おめでとう 🎉",
-      en: "RESCENE wins 'Best Next' at the 2026 MAMA AWARDS! Congratulations 🎉",
+      ko: "리센느 2026 MAMA AWARDS 'Best of Next'상 수상! 축하해요 🎉",
+      ja: "RESCENE、2026 MAMA AWARDS「Best of Next」賞受賞！おめでとう 🎉",
+      en: "RESCENE wins 'Best of Next' at the 2026 MAMA AWARDS! Congratulations 🎉",
     },
     note: {
       ko: "11/20 CHAPTER 1 생방송 · 오사카 교세라 돔 · 축하 쪽지는 생일 롤링페이퍼에도 💌",
