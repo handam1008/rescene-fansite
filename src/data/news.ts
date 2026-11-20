@@ -18,6 +18,24 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    // 리센느 수능 (/suneung, 0059 SQL). 맨 위 고정, 12/13 23:59 마감
+    id: "2027-rescene-suneung",
+    emoji: "📝",
+    text: {
+      ko: "2027학년도 리센느 수능 오픈! 1등급이면 응모 티켓 5장 + 500 EXP",
+      ja: "2027年度 RESCENE修能オープン！1等級なら応募チケット5枚＋500 EXP",
+      en: "The 2027 RESCENE CSAT is open! Grade 1 gets 5 tickets + 500 EXP",
+    },
+    note: {
+      ko: "20문항 50점 · 한 사람 한 번 · 2등급 3장 · 3등급 1장 · ~12/13",
+      ja: "20問50点・1人1回・2等級3枚・3等級1枚・〜12/13",
+      en: "20 questions, 50 pts · one attempt · Grade 2: 3 tickets · Grade 3: 1 · Until Dec 13",
+    },
+    href: "/suneung",
+    pin: true,
+    until: "2026-12-14T00:00:00+09:00",
+  },
+  {
     // MAMA 생방송 대상 실시간 투표 예고 (votes.ts mama2026-live-fans-choice-of-the-year, 음원총공팀 공지 2026-11-20). 맨 위 고정, 오늘 밤까지만
     id: "2026-mama-live-vote-enhypen",
     emoji: "🗳️",
@@ -33,7 +51,8 @@ export const news: NewsItem[] = [
     },
     href: "/votes",
     pin: true,
-    until: "2026-11-21T00:00:00+09:00",
+    // 운영자 요청으로 오늘의 투표 체크리스트로 옮기고 띠는 내림 (2026-11-20 15시)
+    until: "2026-11-20T15:00:00+09:00",
   },
   {
     // 추천인 티켓 이벤트 (/event, migration 0049·0054). 맨 위 고정. 12/13 23:59 마감 (11/29 에서 연장, 갤러리 일일 퀘스트 추가)
@@ -87,23 +106,6 @@ export const news: NewsItem[] = [
     },
     href: "https://m.imbc.com/wiz/ent/hangoutwithyoo/95gayo/",
     until: "2026-11-26T00:00:00+09:00",
-  },
-  {
-    // 리센느 수능 (/suneung, 0059 SQL). 12/13 23:59 마감
-    id: "2027-rescene-suneung",
-    emoji: "📝",
-    text: {
-      ko: "2027학년도 리센느 수능 오픈! 1등급이면 응모 티켓 5장 + 500 EXP",
-      ja: "2027年度 RESCENE修能オープン！1等級なら応募チケット5枚＋500 EXP",
-      en: "The 2027 RESCENE CSAT is open! Grade 1 gets 5 tickets + 500 EXP",
-    },
-    note: {
-      ko: "20문항 50점 · 한 사람 한 번 · 2등급 3장 · 3등급 1장 · ~12/13",
-      ja: "20問50点・1人1回・2等級3枚・3等級1枚・〜12/13",
-      en: "20 questions, 50 pts · one attempt · Grade 2: 3 tickets · Grade 3: 1 · Until Dec 13",
-    },
-    href: "/suneung",
-    until: "2026-12-14T00:00:00+09:00",
   },
   {
     // 생일카페 목록: 리마인 팬페이지(remine.ing/cafe) 정리 기준 (2026-11-11 확인). 제나 11/27, 미나미 11/29

@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import AttendanceWidget from "@/components/AttendanceWidget";
 import BattleBanner from "@/components/BattleBanner";
 import ComebackBanner from "@/components/ComebackBanner";
 import VoteChecklist from "@/components/VoteChecklist";
 import { getDailyVotes } from "@/lib/daily-votes";
-import Countdown from "@/components/Countdown";
 import BalanceGame from "@/components/BalanceGame";
 import HomeHero from "@/components/HomeHero";
 import ReferralHomeCard from "@/components/ReferralHomeCard";
@@ -25,7 +23,7 @@ import { getI18n, setRequestLocale, type LocaleParams } from "@/i18n/server";
 import { albumLabel } from "@/lib/album";
 import { localizeComeback } from "@/lib/localize";
 import { getSchedule } from "@/lib/schedule";
-import { formatDate, formatDateTime } from "@/lib/format";
+import { formatDate } from "@/lib/format";
 import { SITE_URL } from "@/lib/site-url";
 
 /**
@@ -95,31 +93,8 @@ export default async function HomePage({ params }: LocaleParams) {
       {/* 오늘의 투표: 매일 들어올 이유 (체크·연속 기록·경험치, 안에 투표 알림 켜기) */}
       {dailyVotes.length > 0 && <VoteChecklist votes={dailyVotes} />}
 
-      <div className="grid gap-5 md:grid-cols-2">
-        {/* 컴백 */}
-        <section className="card flex flex-col p-5">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="font-bold">{m.home.comebackTitle}</h2>
-            {comeback && <SampleBadge show={comeback.isSample} />}
-          </div>
-          {comeback ? (
-            <div className="mt-4 flex-1">
-              <Countdown target={comeback.releaseDate} compact />
-              <p className="mt-2 font-semibold">{comeback.albumTitle}</p>
-              <p className="text-sm text-ink-soft">{fmt(m.home.titleTrack, { t: comeback.titleTrack })}</p>
-              <p className="mt-1 text-sm text-ink-soft">{fmt(m.home.releaseAt, { date: formatDateTime(comeback.releaseDate, locale) })}</p>
-            </div>
-          ) : (
-            <p className="mt-4 flex-1 text-sm text-ink-soft">{m.home.noComeback}</p>
-          )}
-          <div className="mt-4">
-            <MoreLink href="/comeback">{m.home.comebackMore}</MoreLink>
-            <Link href="/today" className="mt-2 block text-sm font-semibold text-lilac-700 hover:underline">
-              {m.today.homeLink} →
-            </Link>
-          </div>
-        </section>
-
+      {/* 최신 컴백 소식 카드는 운영자 요청으로 뺌 (2026-11-20). 컴백 직전엔 위 카운트다운 띠가 대신 알려 줌 */}
+      <div className="grid gap-5">
         {/* 신곡 */}
         <section className="card flex flex-col p-5">
           <div className="flex items-center justify-between gap-2">
