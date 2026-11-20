@@ -30,7 +30,8 @@ export default async function SuneungPage({ params }: LocaleParams) {
         <p className="mt-2 text-xs text-ink-soft">{t.rewardNote}</p>
       </section>
 
-      <p className="-mt-2 text-right text-xs text-ink-soft">{t.credit}</p>
+      <p className="border-2 border-dashed border-lilac-400 bg-lilac-50 px-4 py-3 text-sm font-bold text-lilac-700 dark:bg-lilac-900/30">{t.openBook}</p>
+      <p className="-mt-3 text-right text-xs text-ink-soft">{t.credit}</p>
 
       <SuneungExam />
     </div>
