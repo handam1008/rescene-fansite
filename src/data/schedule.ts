@@ -348,12 +348,11 @@ export const schedule: ScheduleEvent[] = [
     link: "https://www.dailian.co.kr/news/view/1698649",
   },
   {
+    // 출연은 1일 차(11/20 CHAPTER 1)만: 조이뉴스24·PAP 매거진 보도(2026-11-20 확인). 본 시상식 18:00, 무대 순서는 비공개
     id: "2026-11-20-mama",
-    date: "2026-11-20T00:00:00+09:00",
-    endDate: "2026-11-21T23:59:00+09:00",
-    allDay: true,
-    title: "2026 MAMA AWARDS 출연 (양일)",
-    i18n: { ja: "2026 MAMA AWARDS 出演（両日）", en: "2026 MAMA AWARDS (both days)" },
+    date: "2026-11-20T18:00:00+09:00",
+    title: "2026 MAMA AWARDS 출연 (CHAPTER 1)",
+    i18n: { ja: "2026 MAMA AWARDS 出演（CHAPTER 1）", en: "2026 MAMA AWARDS (CHAPTER 1)" },
     type: "event",
     place: "일본 오사카 교세라 돔",
     link: "https://www.sportsseoul.com/news/read/1641156",
