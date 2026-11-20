@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import ShareButtons from "@/components/ShareButtons";
 import SuneungExam from "@/components/SuneungExam";
 import { PageHeader } from "@/components/ui";
-import { SUNEUNG_PAGES } from "@/data/suneung";
-import { fmt } from "@/i18n/config";
 import { getI18n, setRequestLocale, type LocaleParams } from "@/i18n/server";
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
@@ -33,17 +30,7 @@ export default async function SuneungPage({ params }: LocaleParams) {
         <p className="mt-2 text-xs text-ink-soft">{t.rewardNote}</p>
       </section>
 
-      <section>
-        <h2 className="mb-3 border-b-2 border-lilac-500 pb-1.5 font-bold">📖 {t.paper}</h2>
-        <div className="space-y-4">
-          {SUNEUNG_PAGES.map((n) => (
-            <figure key={n} className="overflow-hidden border border-lilac-200 bg-white">
-              <Image src={`/suneung/p${n}.webp`} alt={`${t.title} ${fmt(t.page, { n })}`} width={992} height={1403} sizes="(max-width: 768px) 100vw, 768px" className="h-auto w-full" priority={n === 1} />
-            </figure>
-          ))}
-        </div>
-        <p className="mt-2 text-right text-xs text-ink-soft">{t.credit}</p>
-      </section>
+      <p className="-mt-2 text-right text-xs text-ink-soft">{t.credit}</p>
 
       <SuneungExam />
     </div>

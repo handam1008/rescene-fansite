@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import ShareButtons from "@/components/ShareButtons";
-import { pointsOf, SUNEUNG_CLOSES } from "@/data/suneung";
+import Image from "next/image";
+import { SUNEUNG_CLOSES } from "@/data/suneung";
+import { suneungIntro, suneungQuestions, type SuneungQuestion } from "@/data/suneung-questions";
 import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/config";
 import { flagOf } from "@/lib/countries";
@@ -108,58 +110,43 @@ export default function SuneungExam() {
         </section>
       )}
 
-      {/* OMR */}
+      {/* 문제 + 바로 아래 답 고르기 */}
       {!done && (
-        <section className="card p-4 sm:p-5">
-          <div className="flex items-center justify-between">
-            <h2 className="font-bold">{t.omr}</h2>
-            <span className="text-xs font-semibold text-ink-soft tabular-nums">{fmt(t.marked, { n: markedCount })}</span>
-          </div>
-          <ol className="mt-3 grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
-            {answers.map((a, q) => (
-              <li key={q} className="flex items-center gap-2">
-                <span className="w-7 text-right text-sm font-extrabold tabular-nums">{q + 1}</span>
-                <span className="w-9 text-[10px] text-ink-soft">{fmt(t.points, { n: pointsOf(q + 1) })}</span>
-                <div className="flex gap-1.5" role="radiogroup" aria-label={`${q + 1}`}>
-                  {[1, 2, 3, 4, 5].map((c) => (
-                    <button
-                      key={c}
-                      type="button"
-                      role="radio"
-                      aria-checked={a === c}
-                      disabled={!open || me === null}
-                      onClick={() => mark(q, c)}
-                      className={`flex h-8 w-6 items-center justify-center rounded-full border text-xs font-bold transition ${
-                        a === c ? "border-ink bg-ink text-white" : "border-blush-300 bg-surface text-blush-400 hover:bg-blush-50"
-                      } disabled:opacity-50`}
-                    >
-                      {c}
-                    </button>
-                  ))}
-                </div>
-              </li>
+        <>
+          <section className="card border-lilac-300 p-4 text-center text-sm">
+            <p className="font-bold">{suneungIntro.title}</p>
+            <p className="mt-2 text-xs text-ink-soft">※ 필적 확인란</p>
+            <p className="mt-1 inline-block border border-lilac-300 bg-lilac-50 px-3 py-1.5 font-semibold">{suneungIntro.phrase}</p>
+          </section>
+          <ol className="space-y-5">
+            {suneungQuestions.map((q) => (
+              <QuestionCard key={q.n} q={q} picked={answers[q.n - 1]} disabled={!open} onPick={(c) => mark(q.n - 1, c)} pointsLabel={fmt(t.points, { n: q.points })} />
             ))}
           </ol>
-          {error && <p role="alert" className="mt-3 text-sm font-semibold text-red-600">{error}</p>}
-          <div className="mt-4 text-center">
-            {!open ? (
-              <p className="text-sm text-ink-soft">{t.closed}</p>
-            ) : me === null ? (
-              <Link href="/login?next=/suneung" className="inline-block rounded-full bg-gradient-to-r from-[#8d6ae0] to-[#f0609f] px-6 py-2.5 text-sm font-bold text-white">
-                {t.login}
-              </Link>
-            ) : (
-              <button
-                type="button"
-                onClick={submit}
-                disabled={pending || me === undefined}
-                className="rounded-full bg-gradient-to-r from-[#8d6ae0] to-[#f0609f] px-8 py-2.5 text-sm font-bold text-white disabled:opacity-50"
-              >
-                {pending ? t.submitting : t.submit}
-              </button>
-            )}
-          </div>
-        </section>
+          <section className="card sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-10 p-3 sm:bottom-4">
+            {/* 오른쪽 아래 맨 위로 버튼과 겹치지 않게 휴대폰에서는 오른쪽 여백 */}
+            <div className="flex items-center justify-between gap-3 pr-14 sm:pr-0">
+              <span className="text-sm font-bold tabular-nums">{fmt(t.marked, { n: markedCount })}</span>
+              {!open ? (
+                <p className="text-sm text-ink-soft">{t.closed}</p>
+              ) : me === null ? (
+                <Link href="/login?next=/suneung" className="rounded-full bg-gradient-to-r from-[#8d6ae0] to-[#f0609f] px-5 py-2 text-sm font-bold text-white">
+                  {t.login}
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={submit}
+                  disabled={pending || me === undefined}
+                  className="rounded-full bg-gradient-to-r from-[#8d6ae0] to-[#f0609f] px-6 py-2 text-sm font-bold text-white disabled:opacity-50"
+                >
+                  {pending ? t.submitting : t.submit}
+                </button>
+              )}
+            </div>
+            {error && <p role="alert" className="mt-2 text-sm font-semibold text-red-600">{error}</p>}
+          </section>
+        </>
       )}
 
       {/* 순위표 */}
@@ -189,5 +176,84 @@ export default function SuneungExam() {
         )}
       </section>
     </div>
+  );
+}
+
+const CIRCLED = ["①", "②", "③", "④", "⑤"];
+
+/** __밑줄__ 표시를 밑줄로 */
+function Marked({ text }: { text: string }) {
+  const parts = text.split(/__(.+?)__/g);
+  return <>{parts.map((p, i) => (i % 2 ? <u key={i} className="decoration-2 underline-offset-2 font-semibold">{p}</u> : p))}</>;
+}
+
+function QuestionCard({ q, picked, disabled, onPick, pointsLabel }: { q: SuneungQuestion; picked: number; disabled: boolean; onPick: (c: number) => void; pointsLabel: string }) {
+  const short = q.choices.every((c) => c.length <= 12);
+  return (
+    <li id={`q${q.n}`} className="card scroll-mt-28 p-4 sm:p-5">
+      <p className="text-[15px] leading-relaxed">
+        <b className="mr-1 text-lilac-700">{q.n}.</b>
+        <Marked text={q.prompt.replace(/^\[20\]\s*/, "")} />
+        {q.points === 3 && <span className="ml-1 text-xs font-bold text-ink-soft">[{pointsLabel}]</span>}
+      </p>
+      {q.box && (
+        <div className="mt-3 max-h-[60vh] overflow-y-auto border border-ink/40 bg-surface px-3 py-2.5 text-sm leading-relaxed whitespace-pre-line">
+          <Marked text={q.box} />
+        </div>
+      )}
+      {q.image && (
+        <Image src={q.image.src} alt={q.image.alt} width={q.image.w} height={q.image.h} sizes="(max-width: 768px) 100vw, 720px" className="mt-3 h-auto w-full border border-ink/30" />
+      )}
+      {q.table && (
+        <table className="mt-3 w-full border-collapse text-center text-sm">
+          <thead>
+            <tr>
+              {q.table.head.map((h) => (
+                <th key={h} className="border border-ink/40 bg-lilac-50 py-1.5 font-semibold">{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {q.table.rows.map(([album, scent, color]) => (
+              <tr key={album}>
+                <td className="border border-ink/40 py-1.5 font-semibold" style={color ? { backgroundColor: color, color: color === "#cbd5e1" ? "#2d2347" : "#fff" } : undefined}>{album}</td>
+                <td className="border border-ink/40 py-1.5">{scent}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      {q.bogi && (
+        <div className="relative mt-4 border border-ink/40 px-3 pt-4 pb-2.5 text-sm leading-relaxed">
+          <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-surface px-2 text-xs font-semibold">〈보 기〉</span>
+          {q.bogi.map((b) => (
+            <p key={b} className="mt-1 first:mt-0">
+              <Marked text={b} />
+            </p>
+          ))}
+        </div>
+      )}
+      <div className={`mt-4 ${short ? "grid grid-cols-5 gap-1.5" : "space-y-1.5"}`} role="radiogroup" aria-label={`${q.n}`}>
+        {q.choices.map((c, i) => {
+          const on = picked === i + 1;
+          return (
+            <button
+              key={i}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              disabled={disabled}
+              onClick={() => onPick(i + 1)}
+              className={`flex w-full items-start gap-1.5 rounded-lg border px-2.5 py-2 text-left text-sm leading-snug transition disabled:opacity-60 ${
+                short ? "justify-center text-center" : ""
+              } ${on ? "border-lilac-600 bg-lilac-500 font-semibold text-white" : "border-lilac-200 bg-surface hover:border-lilac-400 hover:bg-lilac-50"}`}
+            >
+              <span className="shrink-0">{CIRCLED[i]}</span>
+              <span className={short ? "" : "min-w-0"}>{c}</span>
+            </button>
+          );
+        })}
+      </div>
+    </li>
   );
 }
