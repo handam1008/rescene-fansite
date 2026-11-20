@@ -89,6 +89,23 @@ export const news: NewsItem[] = [
     until: "2026-11-26T00:00:00+09:00",
   },
   {
+    // 리센느 수능 (/suneung, 0059 SQL). 12/13 23:59 마감
+    id: "2027-rescene-suneung",
+    emoji: "📝",
+    text: {
+      ko: "2027학년도 리센느 수능 오픈! 1등급이면 응모 티켓 5장 + 500 EXP",
+      ja: "2027年度 RESCENE修能オープン！1等級なら応募チケット5枚＋500 EXP",
+      en: "The 2027 RESCENE CSAT is open! Grade 1 gets 5 tickets + 500 EXP",
+    },
+    note: {
+      ko: "20문항 50점 · 한 사람 한 번 · 2등급 3장 · 3등급 1장 · ~12/13",
+      ja: "20問50点・1人1回・2等級3枚・3等級1枚・〜12/13",
+      en: "20 questions, 50 pts · one attempt · Grade 2: 3 tickets · Grade 3: 1 · Until Dec 13",
+    },
+    href: "/suneung",
+    until: "2026-12-14T00:00:00+09:00",
+  },
+  {
     // 생일카페 목록: 리마인 팬페이지(remine.ing/cafe) 정리 기준 (2026-11-11 확인). 제나 11/27, 미나미 11/29
     id: "2026-zena-minami-birthday-cafes",
     emoji: "🎂",

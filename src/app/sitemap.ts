@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/votes", changeFrequency: "daily", priority: 0.8 },
     { path: "/cafes", changeFrequency: "daily", priority: 0.6 },
     { path: "/birthday", changeFrequency: "daily", priority: 0.6 },
+    { path: "/suneung", changeFrequency: "daily", priority: 0.7 },
     { path: "/birthday/zena", changeFrequency: "daily", priority: 0.6 },
     { path: "/birthday/minami", changeFrequency: "daily", priority: 0.6 },
     { path: "/live", changeFrequency: "daily", priority: 0.7 },

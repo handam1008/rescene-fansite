@@ -15,6 +15,7 @@ const ko = {
       ["👍 하루에 추천 5개 누르면", "티켓 1장"],
       ["✍️ 내 글이 추천 5개 받으면", "티켓 1장"],
       ["🐦 X에 공유하면", "티켓 1장"],
+      ["📝 리센느 수능 1~3등급", "티켓 1~5장"],
     ],
     ruleNotes: [
       "초대받은 친구가 12/13까지 하루만 출석하면 티켓이 확정돼요. (로그인하고 들어오기만 하면 자동 출석)",
@@ -133,6 +134,7 @@ const ja: typeof ko = {
       ["👍 1日に5件おすすめすると", "チケット1枚"],
       ["✍️ 自分の投稿がおすすめ5件もらうと", "チケット1枚"],
       ["🐦 Xでシェアすると", "チケット1枚"],
+      ["📝 RESCENE修能 1〜3等級", "チケット1〜5枚"],
     ],
     ruleNotes: [
       "招待された友だちが12/13までに1日出席するとチケットが確定します。（ログインしてサイトに来るだけで自動出席）",
@@ -251,6 +253,7 @@ const en: typeof ko = {
       ["👍 Upvote 5 posts in a day", "1 ticket"],
       ["✍️ Your posts get 5 upvotes", "1 ticket"],
       ["🐦 Share on X", "1 ticket"],
+      ["📝 RESCENE CSAT grade 1–3", "1–5 tickets"],
     ],
     ruleNotes: [
       "Tickets are confirmed once the invited friend checks in on just 1 day by Dec 13. (Just log in and visit to check in automatically.)",

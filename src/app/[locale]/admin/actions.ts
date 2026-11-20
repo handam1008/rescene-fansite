@@ -427,3 +427,13 @@ export async function setShareRejected(formData: FormData) {
   if (error) throw new Error("공유 인증 상태를 바꾸지 못했어요.");
   revalidateLocalized("/admin");
 }
+
+/** 리센느 수능 마감 뒤: 1~3등급에게 EXP (0059, 같은 사람에게 두 번 안 줌) */
+export async function awardSuneungExp() {
+  await requireAdmin();
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("admin_award_suneung_exp");
+  if (error) throw new Error(error.message);
+  revalidateLocalized("/admin");
+  redirect(`/admin?tab=event&suneung=${Number(data) || 0}`);
+}
