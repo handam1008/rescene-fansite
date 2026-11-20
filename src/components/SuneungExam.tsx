@@ -28,6 +28,8 @@ export default function SuneungExam() {
   const [mine, setMine] = useState<Mine | null>(null);
   const [answers, setAnswers] = useState<number[]>(() => Array(20).fill(0));
   const [pending, setPending] = useState(false);
+  // 제출 확인은 화면 안에서 (일부 앱 속 브라우저는 window.confirm 창을 막아서 제출이 안 되던 문제)
+  const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState<string>();
   const [rows, setRows] = useState<Row[] | null>(null);
   const [open, setOpen] = useState(true);
@@ -70,10 +72,16 @@ export default function SuneungExam() {
   async function submit() {
     if (pending) return;
     if (answers.some((a) => !a)) return setError(t.needAll);
-    if (!window.confirm(t.confirm)) return;
+    if (!confirming) return setConfirming(true);
+    setConfirming(false);
     setPending(true);
     setError(undefined);
-    const { error: err } = await createClient().rpc("submit_suneung", { p_answers: answers.join("") });
+    let err: { message?: string } | null = null;
+    try {
+      ({ error: err } = await createClient().rpc("submit_suneung", { p_answers: answers.join("") }));
+    } catch {
+      err = { message: "network" };
+    }
     if (err) {
       setPending(false);
       const msg = err.message ?? "";
@@ -134,16 +142,24 @@ export default function SuneungExam() {
                   {t.login}
                 </Link>
               ) : (
-                <button
-                  type="button"
-                  onClick={submit}
-                  disabled={pending || me === undefined}
-                  className="rounded-full bg-gradient-to-r from-[#8d6ae0] to-[#f0609f] px-6 py-2 text-sm font-bold text-white disabled:opacity-50"
-                >
-                  {pending ? t.submitting : t.submit}
-                </button>
+                <div className="flex items-center gap-2">
+                  {confirming && (
+                    <button type="button" onClick={() => setConfirming(false)} className="px-2 py-2 text-sm font-semibold text-ink-soft">
+                      {t.cancel}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={submit}
+                    disabled={pending || me === undefined}
+                    className={`rounded-full px-6 py-2 text-sm font-bold text-white disabled:opacity-50 ${confirming ? "bg-red-500" : "bg-gradient-to-r from-[#8d6ae0] to-[#f0609f]"}`}
+                  >
+                    {pending ? t.submitting : confirming ? t.confirmYes : t.submit}
+                  </button>
+                </div>
               )}
             </div>
+            {confirming && <p className="mt-2 text-sm font-semibold text-red-600">{t.confirm}</p>}
             {error && <p role="alert" className="mt-2 text-sm font-semibold text-red-600">{error}</p>}
           </section>
         </>
