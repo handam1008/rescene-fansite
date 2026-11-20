@@ -7,6 +7,43 @@ import type { Vote } from "@/types";
  */
 export const votes: Vote[] = [
   {
+    // 리센느 음원총공팀(@ResceneStream) 공지(2026-11-20): MAMA 1일 차 생방송 중 FANS' CHOICE OF THE YEAR(대상) 실시간 투표는 엔하이픈과 연합.
+    // 끝나는 시각은 방송 종료라 정확한 시각이 공지되지 않음 → 그날 밤까지로 표시. 세부 방법·인증은 총공팀 추가 공지를 따름
+    id: "mama2026-live-fans-choice-of-the-year",
+    i18n: {
+      ja: {
+        awardName: "2026 MAMA AWARDS リアルタイム投票",
+        category: "FANS' CHOICE OF THE YEAR（大賞）· ENHYPENと連合",
+        steps: ["Mnet Plusアプリ → MAMAリアルタイム投票ページに入ります。", "ENHYPEN（エンハイプン）を選びます。（RESCENEとの連合投票）", "広告を最後まで見て投票し、投票証明書をダウンロードします。"],
+        note: "1台1アカウントにつき1票。複数の端末があれば端末ごとに投票できます。詳しい方法と認証は音源総攻撃チームが追って告知します。",
+        alert: "生放送中だけ投票できます！今日（11/20）18時から。ENHYPENに投票してください。",
+      },
+      en: {
+        awardName: "2026 MAMA AWARDS live vote",
+        category: "FANS' CHOICE OF THE YEAR (Daesang) · allied with ENHYPEN",
+        steps: ["Mnet Plus app → open the MAMA live vote page.", "Choose ENHYPEN (an ally vote with RESCENE).", "Watch the ad to the end, vote, and download your vote certificate."],
+        note: "1 vote per account per device. If you have several devices, you can vote on each. Detailed steps and verification will be announced later by the streaming team.",
+        alert: "Live-only vote! From today (Nov 20) 6 PM KST. Please vote for ENHYPEN.",
+      },
+    },
+    awardName: "2026 MAMA AWARDS 실시간 투표",
+    category: "FANS' CHOICE OF THE YEAR (대상) · 엔하이픈 연합",
+    alert: "생방송 중에만 투표돼요! 오늘(11/20) 오후 6시부터, 엔하이픈을 선택해 주세요.",
+    startDate: "2026-11-20T18:00:00+09:00",
+    endDate: "2026-11-20T23:59:00+09:00",
+    links: [
+      { label: "Mnet Plus", url: "https://www.mnetplus.world/" },
+      { label: "음원총공팀 X", url: "https://x.com/ResceneStream" },
+    ],
+    steps: [
+      "Mnet Plus 앱 → MAMA 실시간 투표 페이지로 들어가요.",
+      "ENHYPEN(엔하이픈)을 선택해요. (리센느 × 엔하이픈 연합 투표)",
+      "광고를 끝까지 보고 투표한 뒤 투표 인증서를 다운받아요.",
+    ],
+    note: "1기기 1계정당 1표. 기기가 여러 대면 기기마다 투표할 수 있어요. 세부 방법과 인증은 음원총공팀이 추후 다시 공지해요.",
+    allies: [{ category: "FANS' CHOICE OF THE YEAR (대상)", team: "엔하이픈", i18n: { ja: "FANS' CHOICE OF THE YEAR（大賞）", en: "FANS' CHOICE OF THE YEAR (Daesang)" } }],
+  },
+  {
     // 놀면 뭐하니? '95 MBC 서울가요제 최고 인기스타상: 스타뉴스·스포탈코리아 보도(2026-11-18) 기준 11/18 09:00~11/25 23:50, MBC 공식 홈페이지.
     // 미나미는 'M' 팀으로 본선 합격(톱스타뉴스 등). 로그인·하루 횟수는 보도에 없어 투표 화면 안내를 따르도록 적음 (2026-11-18 확인)
     id: "hangout-95-seoul-festival-popularity",

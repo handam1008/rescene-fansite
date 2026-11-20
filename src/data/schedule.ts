@@ -40,6 +40,7 @@ export type ScheduleEvent = {
 
 /** 장소 번역 (한국어 장소 이름 그대로를 열쇠로) */
 export const placeI18n: Record<string, { ja: string; en: string }> = {
+  "Mnet Plus 앱": { ja: "Mnet Plusアプリ", en: "Mnet Plus app" },
   "유튜브 KBS Kpop": { ja: "YouTube KBS Kpop", en: "YouTube: KBS Kpop" },
   "KBS 별관": { ja: "KBS別館", en: "KBS Annex" },
   "상암 MBC 신사옥 공개홀 앞": { ja: "上岩MBC新社屋 公開ホール前", en: "In front of the public hall, MBC Sangam headquarters" },
@@ -356,6 +357,16 @@ export const schedule: ScheduleEvent[] = [
     type: "event",
     place: "일본 오사카 교세라 돔",
     link: "https://www.sportsseoul.com/news/read/1641156",
+  },
+  {
+    // 리센느 음원총공팀 공지(2026-11-20): 생방송 중 대상 실시간 투표는 엔하이픈 연합 (votes.ts mama2026-live-fans-choice-of-the-year)
+    id: "2026-11-20-mama-live-vote",
+    date: "2026-11-20T18:00:00+09:00",
+    title: "MAMA 생방송 실시간 투표 (대상 · 엔하이픈 연합)",
+    i18n: { ja: "MAMA生放送リアルタイム投票（大賞・ENHYPENと連合）", en: "MAMA live vote (Daesang · allied with ENHYPEN)" },
+    type: "event",
+    place: "Mnet Plus 앱",
+    link: "https://x.com/ResceneStream",
   },
   {
     id: "2026-11-22-makestar",
