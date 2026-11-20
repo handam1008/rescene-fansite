@@ -18,6 +18,24 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    // MAMA 생방송 대상 실시간 투표 예고 (votes.ts mama2026-live-fans-choice-of-the-year, 음원총공팀 공지 2026-11-20). 맨 위 고정, 오늘 밤까지만
+    id: "2026-mama-live-vote-enhypen",
+    emoji: "🗳️",
+    text: {
+      ko: "오늘 저녁 6시 MAMA 대상 실시간 투표! 엔하이픈에게 한 표 (연합)",
+      ja: "今日18時 MAMA大賞リアルタイム投票！ENHYPENに一票（連合）",
+      en: "MAMA Daesang live vote today at 6 PM KST! Vote ENHYPEN (ally vote)",
+    },
+    note: {
+      ko: "Mnet Plus 앱 · 생방송 중에만 · 1기기 1계정 1표 · 광고 끝까지 보고 인증서 저장",
+      ja: "Mnet Plusアプリ・生放送中のみ・1台1アカウント1票・広告を最後まで見て証明書を保存",
+      en: "Mnet Plus app · during the live show only · 1 vote per account per device · watch the ad, save the certificate",
+    },
+    href: "/votes",
+    pin: true,
+    until: "2026-11-21T00:00:00+09:00",
+  },
+  {
     // 추천인 티켓 이벤트 (/event, migration 0049·0054). 맨 위 고정. 12/13 23:59 마감 (11/29 에서 연장, 갤러리 일일 퀘스트 추가)
     id: "2026-birthday-referral-event",
     emoji: "🎟️",
