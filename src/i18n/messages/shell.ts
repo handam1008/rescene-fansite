@@ -3,7 +3,7 @@
 const ko = {
   meta: {
     siteName: "리센느 팬사이트",
-    homeTitle: "RESCENE 팬 커뮤니티 | 일정 · 소식 · 포카도감",
+    homeTitle: "리센느 팬사이트 RESCENE | 일정 · 소식 · 포카도감 · 투표",
     description: "리센느(RESCENE) 팬들을 위한 커뮤니티입니다. 컴백 일정과 소식, 다 같이 채우는 포카 도감, 오늘의 투표, 리마인끼리 1:1 퀴즈 대결 등 여러 기능을 한곳에서 만나보세요. (비공식 팬사이트)",
     ogLocale: "ko_KR",
   },
