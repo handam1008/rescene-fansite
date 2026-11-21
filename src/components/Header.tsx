@@ -13,12 +13,13 @@ import type { Messages } from "@/i18n/messages";
 export type NavLink = { label: string; href: string; desc?: string };
 type NavItem = NavLink | { label: string; children: NavLink[] };
 
-/** 최애(멤버)·LIVE 탭은 잘 안 써서 2026-11-21 정리: 멤버는 "소식" 안으로, LIVE 는 방송 중일 때 헤더 빨간 줄로만.
+/** 최애(멤버)·LIVE 탭은 잘 안 써서 2026-11-21 정리: 최애 자리에 공식영상, 멤버는 "소식" 안으로, LIVE 는 방송 중일 때 헤더 빨간 줄로만.
  * PC 에서는 신곡·투표 등을 "소식" 아래로 묶음 (휴대폰 전체 메뉴도 같은 목록 사용) */
 export function navItems(m: Messages): NavItem[] {
   return [
     { label: m.nav.home, href: "/" },
     { label: m.nav.schedule, href: "/schedule" },
+    { label: m.ov.nav, href: "/videos" },
     {
       label: m.nav.news,
       children: [

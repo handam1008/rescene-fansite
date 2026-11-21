@@ -56,3 +56,25 @@ export async function getOfficialVideos(revalidate = 3600): Promise<OfficialVide
     return [];
   }
 }
+
+/**
+ * 피드(최신 15개)에서 빠진 예전 영상: 유튜브 oEmbed 로 제목 확인, 공식 채널 영상일 때만.
+ * 공식영상 상세 페이지가 오래돼도 계속 열리게 (소감이 남아 있으니까)
+ */
+export async function getOfficialVideo(id: string): Promise<OfficialVideo | null> {
+  if (!YT_ID.test(id)) return null;
+  const inFeed = (await getOfficialVideos()).find((v) => v.id === id);
+  if (inFeed) return inFeed;
+  try {
+    const res = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/watch?v=${id}`)}`, {
+      next: { revalidate: 86400 },
+    });
+    if (!res.ok) return null;
+    const o = (await res.json()) as { title?: string; author_url?: string; };
+    const official = (o.author_url ?? "").toLowerCase().includes("@rescene_official");
+    if (!official || !o.title) return null;
+    return { id, title: o.title, publishedAt: "", short: false, url: `https://www.youtube.com/watch?v=${id}` };
+  } catch {
+    return null;
+  }
+}
