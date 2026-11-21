@@ -13,7 +13,7 @@ export default async function Nickname({ author, className = "", full = false }:
   if (!author) return <span className={className}>{m.home.unknownUser}</span>;
 
   return (
-    <span className={`inline-flex min-w-0 items-center gap-1 ${className}`}>
+    <span className={`inline-flex min-w-0 items-center gap-1 ${full ? "flex-wrap gap-y-1" : ""} ${className}`}>
       {author.is_admin && <AdminBadge label={m.auth.admin} />}
       <TitleBadges author={author} locale={locale} max={full ? Infinity : 1} />
       {author.country && flagOf(author.country) && (
@@ -21,7 +21,8 @@ export default async function Nickname({ author, className = "", full = false }:
           {flagOf(author.country)}
         </span>
       )}
-      <span className="min-w-[2.5em] truncate" title={author.nickname}>
+      {/* full(글 머리말): 칭호가 많아도 이름이 잘리지 않게 줄바꿈 */}
+      <span className={full ? "break-all" : "min-w-[2.5em] truncate"} title={author.nickname}>
         {author.nickname}
       </span>
     </span>

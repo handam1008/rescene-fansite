@@ -135,7 +135,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
           )}
           <h1 className="font-board text-lg font-bold break-words sm:text-xl">{post.title}</h1>
           <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-ink-soft">
-            <span className="flex min-w-0 items-center">
+            <span className="flex min-w-0 flex-wrap items-center gap-y-1">
               <Nickname author={post.profiles} className="font-semibold text-ink" full />
               <span className="mx-1.5 text-lilac-200">|</span>
               <span className="shrink-0">{formatFullDateTime(post.created_at)}</span>
