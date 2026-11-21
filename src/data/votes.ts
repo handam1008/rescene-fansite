@@ -79,6 +79,30 @@ export const votes: Vote[] = [
     note: "로그인이 필요한지, 하루에 몇 번 투표할 수 있는지는 투표 화면 안내를 확인해 주세요. 가장 많은 표를 받은 아티스트가 본선 당일 최고 인기스타상을 받아요.",
   },
   {
+    // 쇼! 음악중심 971회 실시간 투표 (11/21 생방송). 리시안셔스 카페 공지(2026-11-21 "15:30 시작")·11/14 방법 기준.
+    // 앱 투표(무료)를 먼저, 문자 투표는 유료라고 분명히 표시
+    id: "musiccore-live-1121",
+    i18n: {
+      ja: { awardName: "SHOW! 音楽中心 リアルタイム投票", category: "第971回（11/21 生放送）", steps: ["【無料】Mubeatアプリ → MBC SHOW! 音楽中心 生放送アプリ投票 → RESCENEに投票します。", "【無料】MUNIVERSEアプリ → MBC SHOW! 音楽中心 生放送アプリ投票 → RESCENEに投票します。", "【有料・任意】韓国の携帯電話なら、#0505 に「리센느」とメッセージを送ると文字投票になります。"], note: "15:30から生放送中だけ投票できます。まずは無料のアプリ投票から！文字投票は有料（情報利用料あり）なので、できる人だけで大丈夫です。候補番号は放送画面の案内を確認してください。", alert: "今日15:30から生放送中だけ！無料のアプリ投票からお願いします。" },
+      en: { awardName: "Show! Music Core live vote", category: "Episode 971 (Nov 21 live show)", steps: ["[Free] Mubeat app → MBC Show! Music Core live app vote → vote for RESCENE.", "[Free] MUNIVERSE app → MBC Show! Music Core live app vote → vote for RESCENE.", "[Paid, optional] With a Korean phone number, text '리센느' to #0505 for an SMS vote."], note: "Open only during the live show, from 3:30 PM KST. Start with the free app votes! SMS votes cost money (an information fee applies), so only if you can. Check the candidate number shown on screen.", alert: "Live-only from 3:30 PM KST today! Please start with the free app votes." },
+    },
+    awardName: "쇼! 음악중심 실시간 투표",
+    category: "971회 (11/21 생방송)",
+    alert: "오늘 오후 3시 30분부터 생방송 중에만! 무료 앱 투표부터 해 주세요.",
+    startDate: "2026-11-21T15:30:00+09:00",
+    endDate: "2026-11-21T16:30:00+09:00",
+    links: [
+      { label: "Mubeat", url: "https://www.mubeat.tv/" },
+      { label: "리센느 공식 X", url: "https://x.com/RESCENEofficial" },
+    ],
+    steps: [
+      "[무료] Mubeat 앱 → MBC 쇼! 음악중심 생방송 앱 투표 → 리센느에 투표해요.",
+      "[무료] MUNIVERSE 앱 → MBC 쇼! 음악중심 생방송 앱 투표 → 리센느에 투표해요.",
+      "[유료·선택] 문자 투표: #0505로 '리센느'라고 보내요.",
+    ],
+    note: "생방송 중에만 투표할 수 있어요. 무료 앱 투표 먼저! 문자 투표는 유료(정보이용료)라 할 수 있는 분만 해 주셔도 충분해요. 후보 번호는 방송 화면 안내를 확인해 주세요.",
+  },
+  {
     // 쇼! 음악중심 실시간 투표 (11/14 생방송). 방법은 리센느 공식 X의 음악중심 투표 공지 형식 기준. 오늘 후보 번호는 방송 화면 안내 확인
     id: "musiccore-live-with-1114",
     i18n: {
