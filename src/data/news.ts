@@ -33,7 +33,7 @@ export const news: NewsItem[] = [
     },
     href: "https://www.youtube.com/live/Tnj3q1kTJrg",
     pin: true,
-    until: "2026-11-23T00:00:00+09:00",
+    until: "2026-11-21T00:00:00+09:00",
   },
   {
     // 리센느 수능 (/suneung, 0059 SQL). 맨 위 고정, 12/13 23:59 마감
