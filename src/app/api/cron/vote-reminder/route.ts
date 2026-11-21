@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { getDailyVotes } from "@/lib/daily-votes";
 import { pushReady, sendPushes, serviceClient, type PushPayload } from "@/lib/push";
+import { syncVideoPosts } from "@/lib/video-posts";
+import { getOfficialVideos } from "@/lib/youtube-feed";
 
 /**
  * 투표 알림 (vercel.json 의 crons). 아침(?slot=morning, 8시쯤)·저녁(20시쯤) 하루 두 번.
@@ -51,6 +53,12 @@ export async function GET(request: Request) {
   const secret = process.env.CRON_SECRET;
   if (!secret || request.headers.get("authorization") !== `Bearer ${secret}`) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  }
+  // 하는 김에: 공식 유튜브 새 영상 → 갤러리 글 (하루 두 번). 실패해도 투표 알림은 그대로
+  if (process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    try {
+      await syncVideoPosts(await getOfficialVideos(0));
+    } catch {}
   }
   if (!pushReady()) return NextResponse.json({ error: "push not configured" }, { status: 503 });
   const morning = new URL(request.url).searchParams.get("slot") === "morning";

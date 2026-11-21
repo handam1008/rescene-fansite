@@ -123,20 +123,18 @@ export function LiveStrip() {
   );
 }
 
-/** 위쪽 얇은 줄 오른쪽의 LIVE 버튼: 방송 중이면 빨갛게 깜빡임 */
+/** 위쪽 얇은 줄 오른쪽의 LIVE 버튼: 방송 중일 때만 빨갛게 깜빡이며 나타남 (평소엔 숨김, 2026-11-21) */
 export function LiveBadge() {
   const s = useLive();
   const { m } = useI18n();
-  const isLive = !!s && s.live.length > 0;
+  if (!s || s.live.length === 0) return null;
   return (
     <Link
       href="/live"
-      aria-label={isLive ? fmt(m.live.badgeAria, { n: s!.live.length }) : m.live.badgeIdleAria}
-      className={`flex items-center gap-1.5 px-2 py-0.5 font-extrabold tracking-wider ${
-        isLive ? "bg-red-500 text-white" : "text-ink-soft hover:bg-lilac-100 hover:text-ink"
-      }`}
+      aria-label={fmt(m.live.badgeAria, { n: s.live.length })}
+      className="flex items-center gap-1.5 bg-red-500 px-2 py-0.5 font-extrabold tracking-wider text-white"
     >
-      {isLive ? <LiveDot /> : <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-ink-soft/50" />}
+      <LiveDot />
       LIVE
     </Link>
   );

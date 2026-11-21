@@ -15,6 +15,7 @@ import SiteGoalCard from "@/components/SiteGoalCard";
 import PopularPosts from "@/components/PopularPosts";
 import UpcomingSchedule from "@/components/UpcomingSchedule";
 import YouTubeLite from "@/components/YouTubeLite";
+import OfficialVideos from "@/components/OfficialVideos";
 import { MoreLink, SampleBadge } from "@/components/ui";
 import { getContributorRanking, getPokedexNews, getPopularPosts } from "@/lib/community";
 import { getLatestComeback, getSongs } from "@/lib/data";
@@ -132,6 +133,9 @@ export default async function HomePage({ params }: LocaleParams) {
         </section>
 
       </div>
+
+      {/* 리센느 공식 유튜브 최근 영상 (유튜브 RSS, 1시간마다) */}
+      <OfficialVideos />
 
       {/* 출석 체크 + 경험치 TOP5: 휴대폰·좁은 화면은 여기, 넓은 PC 는 오른쪽 사이드바 아래(TOP10) */}
       <AttendanceWidget className="wide:hidden" limit={5} />
