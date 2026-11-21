@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidateLocalized } from "@/lib/revalidate";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { CATALOG_FOLDER, sharePath } from "@/lib/image";
 import { CATALOG_BUCKET, POST_IMAGE_BUCKET, POST_VIDEO_BUCKET, PROOF_BUCKET } from "@/lib/supabase/env";
@@ -339,9 +340,11 @@ function kstInputToIso(v: string) {
   return new Date(`${v}:00+09:00`).toISOString();
 }
 
-function revalidateLive() {
+async function revalidateLive() {
   revalidateLocalized("/admin");
   revalidateLocalized("/live");
+  // 운영자 브라우저가 5분 동안 기억해 둔 LIVE 목록을 바로 버리게 (LiveStatus 가 이 쿠키를 봄)
+  (await cookies()).set("live_v", String(Date.now()), { path: "/", maxAge: 86400, sameSite: "lax" });
 }
 
 export async function addLiveLink(formData: FormData) {
@@ -356,7 +359,7 @@ export async function addLiveLink(formData: FormData) {
   const supabase = await createClient();
   const { error } = await supabase.from("live_links").insert({ title, url, starts_at: startsAt, ends_at: endsAt });
   if (error) throw new Error("라이브 링크를 저장하지 못했어요.");
-  revalidateLive();
+  await revalidateLive();
 }
 
 /** 지금 끝내기. 아직 시작 전이면 취소(삭제) */
@@ -368,14 +371,14 @@ export async function endLiveLink(formData: FormData) {
   if (!data) return;
   if (Date.now() <= Date.parse(data.starts_at)) await supabase.from("live_links").delete().eq("id", id);
   else await supabase.from("live_links").update({ ends_at: new Date().toISOString() }).eq("id", id);
-  revalidateLive();
+  await revalidateLive();
 }
 
 export async function deleteLiveLink(formData: FormData) {
   await requireAdmin();
   const supabase = await createClient();
   await supabase.from("live_links").delete().eq("id", Number(formData.get("id")));
-  revalidateLive();
+  await revalidateLive();
 }
 
 /* ───────── 문의 (0015) ───────── */

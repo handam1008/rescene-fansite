@@ -23,12 +23,19 @@ let cache: { at: number; promise: Promise<LiveItem[]> } | null = null;
 
 const LIVE_KEY = "rescene-live-links";
 
+/** 운영자가 LIVE 를 추가·끝내기·삭제하면 서버가 live_v 쿠키에 그 시각을 남김. 그보다 오래된 기억은 버림 */
+function changedAt(): number {
+  const m = /(?:^|; )live_v=(\d+)/.exec(document.cookie);
+  return m ? Number(m[1]) : 0;
+}
+
 function fetchLiveLinks(): Promise<LiveItem[]> {
-  if (cache && Date.now() - cache.at < REFRESH_MS - 5_000) return cache.promise;
+  const changed = changedAt();
+  if (cache && cache.at > changed && Date.now() - cache.at < REFRESH_MS - 5_000) return cache.promise;
   // 페이지를 새로 열어도 5분 동안은 브라우저에 기억해 둔 걸 씀 (Supabase 요청·로그 줄이기)
   try {
     const saved = JSON.parse(sessionStorage.getItem(LIVE_KEY) ?? "null");
-    if (saved && Date.now() - saved.at < REFRESH_MS - 5_000) {
+    if (saved && saved.at > changed && Date.now() - saved.at < REFRESH_MS - 5_000) {
       cache = { at: saved.at, promise: Promise.resolve(saved.items as LiveItem[]) };
       return cache.promise;
     }
@@ -61,7 +68,15 @@ function useLive() {
     const load = () => fetchLiveLinks().then((items) => alive && setDbItems(items));
     setNow(Date.now());
     load();
-    const tick = setInterval(() => setNow(Date.now()), 30_000);
+    let seen = changedAt();
+    const tick = setInterval(() => {
+      setNow(Date.now());
+      // 이 브라우저에서 운영자가 LIVE 를 바꿨으면 5분 기다리지 않고 바로 다시 불러옴
+      if (changedAt() !== seen) {
+        seen = changedAt();
+        load();
+      }
+    }, 30_000);
     // 다른 탭에 가 있는 동안은 조회하지 않고, 돌아오면 그때 확인 (5분 캐시라 바로 요청이 나가지는 않음)
     const poll = setInterval(() => document.visibilityState === "visible" && load(), REFRESH_MS);
     const onVisible = () => document.visibilityState === "visible" && load();
