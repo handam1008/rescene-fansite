@@ -76,7 +76,7 @@ export function useNewPostCount() {
       countSince(since).then((n) => alive && setCount(n));
     };
     load();
-    const timer = setInterval(load, 10 * 60_000);
+    const timer = setInterval(() => document.visibilityState === "visible" && load(), 10 * 60_000);
     const onFocus = () => document.visibilityState === "visible" && load();
     document.addEventListener("visibilitychange", onFocus);
     return () => {

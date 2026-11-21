@@ -62,11 +62,15 @@ function useLive() {
     setNow(Date.now());
     load();
     const tick = setInterval(() => setNow(Date.now()), 30_000);
-    const poll = setInterval(load, REFRESH_MS);
+    // 다른 탭에 가 있는 동안은 조회하지 않고, 돌아오면 그때 확인 (5분 캐시라 바로 요청이 나가지는 않음)
+    const poll = setInterval(() => document.visibilityState === "visible" && load(), REFRESH_MS);
+    const onVisible = () => document.visibilityState === "visible" && load();
+    document.addEventListener("visibilitychange", onVisible);
     return () => {
       alive = false;
       clearInterval(tick);
       clearInterval(poll);
+      document.removeEventListener("visibilitychange", onVisible);
     };
   }, []);
 

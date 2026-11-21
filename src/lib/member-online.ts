@@ -23,7 +23,10 @@ export function startOnlineHeartbeat() {
   started = true;
   void beat();
   // 접속 중 판정은 3분 (0039). Supabase 로그 한도 때문에 2분 30초마다
-  setInterval(() => void beat(), 150_000);
+  setInterval(() => {
+    // 다른 탭에 가 있으면 보내지 않음 (돌아오면 아래에서 바로 보냄)
+    if (document.visibilityState === "visible") void beat();
+  }, 150_000);
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") void beat();
   });
