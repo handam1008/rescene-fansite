@@ -63,7 +63,7 @@ export async function getOfficialVideos(revalidate = 3600): Promise<OfficialVide
  */
 export async function getOfficialVideo(id: string): Promise<OfficialVideo | null> {
   if (!YT_ID.test(id)) return null;
-  const inFeed = (await getOfficialVideos()).find((v) => v.id === id);
+  const inFeed = (await getOfficialVideos(21600)).find((v) => v.id === id);
   if (inFeed) return inFeed;
   try {
     const res = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/watch?v=${id}`)}`, {

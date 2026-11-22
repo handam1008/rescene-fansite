@@ -11,7 +11,7 @@ export async function getEnabledProviders(): Promise<SocialProvider[]> {
   try {
     const res = await fetch(`${supabaseUrl}/auth/v1/settings`, {
       headers: { apikey: supabaseAnonKey },
-      next: { revalidate: 300 },
+      next: { revalidate: 86400 }, // 소셜 로그인 설정은 거의 안 바뀜 (짧으면 가입 페이지가 자주 다시 만들어짐)
     });
     const external = res.ok ? ((await res.json()).external as Record<string, boolean>) : {};
     if (external.kakao) enabled.push("kakao");

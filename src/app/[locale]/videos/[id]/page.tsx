@@ -14,7 +14,8 @@ import { localeAlternates } from "@/lib/seo";
 type Props = { params: Promise<{ locale: string; id: string }> };
 
 /** 처음 열릴 때 만들어 두고 1시간마다 새로 (좋아요·소감은 브라우저에서) */
-export const revalidate = 3600;
+// 영상 제목·다른 영상 목록만 서버에서 (좋아요·소감은 브라우저). 6시간마다 (Vercel CPU, 2026-11-22)
+export const revalidate = 21600;
 export function generateStaticParams() {
   return [];
 }
@@ -40,7 +41,7 @@ export default async function VideoPage({ params }: Props) {
   const { id } = await params;
   const video = await getOfficialVideo(id);
   if (!video) notFound();
-  const others = (await getOfficialVideos()).filter((v) => v.id !== id).slice(0, 6);
+  const others = (await getOfficialVideos(21600)).filter((v) => v.id !== id).slice(0, 6);
   const [card] = toVideoCards([video], locale);
 
   return (
