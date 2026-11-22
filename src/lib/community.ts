@@ -37,9 +37,10 @@ const MAX_NOTICES = 5;
  * 게시판 목록. "전체글" 탭(검색 아님)에서는 운영자가 공지로 올린 글(is_notice)을 맨 위에 고정하고(notices),
  * 아래 일반 목록에서는 빼서 두 번 보이지 않게 함. 인기글 탭·검색 결과에는 운영자 글도 섞여 나옴.
  */
-export async function getPosts(page: number, tab: BoardTab = "all", member?: string, q?: string, category?: string) {
+export async function getPosts(page: number, tab: BoardTab = "all", member?: string, q?: string, category?: string, publicRead = false) {
   const search = cleanSearch(q);
-  const supabase = await createClient();
+  // publicRead: 쿠키 없이 (미리 만들어 두는 글 보기 페이지 아래 목록용)
+  const supabase = publicRead ? createPublicClient() : await createClient();
   const from = (page - 1) * POSTS_PER_PAGE;
   const pinNotices = tab === "all" && !search && !category;
   let columns = POST_SUMMARY_COLUMNS;
@@ -106,7 +107,7 @@ const getPopularPostsCached = unstable_cache(async (limit: number, weekStart: st
   } catch {
     return [];
   }
-}, ["public-week-popular-posts-v1"], { revalidate: 600 }); // 10분: 모든 페이지 옆 인기글이라 짧으면 페이지 전체가 자주 다시 만들어짐
+}, ["public-week-popular-posts-v1"], { revalidate: 1800 }); // 30분: 모든 페이지 옆 인기글이라 짧으면 페이지 전체가 자주 다시 만들어짐 (10분 → 30분, Vercel CPU 2026-11-22)
 export const getPopularPosts = cache((limit = 5) => {
   // 이번 주 월요일(한국 시간)을 캐시 키에 넣어서 월요일 0시가 지나면 지난주 결과를 재사용하지 않음
   const day = dateFormatter("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
@@ -129,6 +130,23 @@ export async function getPostPreview(id: number) {
   } catch {
     return null;
   }
+}
+
+/**
+ * 글 + 댓글을 로그인 정보 없이 (숨긴 글은 안 나옴). 갤러리 글 보기 페이지를 미리 만들어 둘 때 씀.
+ * 내가 누른 추천·신고, 내 글 여부 같은 건 브라우저에서 (components/PostViewerParts)
+ */
+export async function getPublicPost(id: number) {
+  const supabase = createPublicClient();
+  const [{ data: post }, { data: comments }] = await Promise.all([
+    supabase.from("posts").select(`*, profiles(${PROFILE_COLUMNS})`).eq("id", id).maybeSingle(),
+    supabase
+      .from("comments")
+      .select(`id, parent_id, reply_to, user_id, content, created_at, profiles(${PROFILE_COLUMNS})`)
+      .eq("post_id", id)
+      .order("created_at", { ascending: true }),
+  ]);
+  return { post: post as unknown as Post | null, comments: (comments ?? []) as unknown as PostComment[] };
 }
 
 export async function getPost(id: number) {
@@ -244,7 +262,7 @@ export const getContributorRanking = unstable_cache(async (limit = 10): Promise<
   } catch {
     return [];
   }
- }, ["public-contributor-ranking-v1"], { revalidate: 300 });
+ }, ["public-contributor-ranking-v1"], { revalidate: 900 }); // 홈에도 나와서 짧으면 홈 전체가 자주 다시 만들어짐
 
 /** 홈 화면 도감 소식: 전체·채워진 장수와 최근 채워진 카드 */
 export const getPokedexNews = unstable_cache(async (limit = 5) => {
@@ -266,7 +284,7 @@ export const getPokedexNews = unstable_cache(async (limit = 5) => {
   } catch {
     return null;
   }
- }, ["public-pokedex-news-v2"], { revalidate: 300 });
+ }, ["public-pokedex-news-v2"], { revalidate: 900 }); // 홈에도 나와서 짧으면 홈 전체가 자주 다시 만들어짐
 
 /** 로그인한 사람의 인증 기록 (보안 규칙상 본인 것만 읽힘). card_id → 기록 */
 export async function getMyCollections(userId: string | undefined) {

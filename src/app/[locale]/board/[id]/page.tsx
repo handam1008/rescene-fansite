@@ -3,11 +3,8 @@ import type { PostComment } from "@/types";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import BoardList from "@/components/BoardList";
-import BanNotice from "@/components/BanNotice";
-import { CommentForm } from "@/components/BoardForms";
-import ReplyBox from "@/components/ReplyBox";
 import Nickname from "@/components/Nickname";
-import PostReactions from "@/components/PostReactions";
+import { CommentComposer, CommentDelete, CommentReply, PostActionBar, PostReactionsLive } from "@/components/PostViewerParts";
 import PostEmbed from "@/components/PostEmbed";
 import ShareButtons from "@/components/ShareButtons";
 import TranslateButton from "@/components/TranslateButton";
@@ -17,16 +14,13 @@ import { getCategory } from "@/data/board-categories";
 import { getMember, nameOf } from "@/data/members";
 import { fmt } from "@/i18n/config";
 import { getI18n, setRequestLocale } from "@/i18n/server";
-import { getPost, getPostPreview, getPosts, postImageUrl, postVideoUrl } from "@/lib/community";
+import { getPostPreview, getPosts, getPublicPost, postImageUrl, postVideoUrl } from "@/lib/community";
 import { optimizedImage } from "@/lib/storage-url";
 import { parseEmbed } from "@/lib/embed";
 import { formatFullDateTime } from "@/lib/format";
 import { isTranslationEnabled } from "@/lib/translate";
 import { needsTranslation } from "@/lib/translate-detect";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
-import { getCurrentUser } from "@/lib/supabase/server";
-import { adminDeletePost, hidePost, restorePost } from "../../admin/actions";
-import { deleteComment, deletePost } from "../actions";
 
 /** 글 링크를 공유하면 미리보기에 글 제목과 첫 부분이 뜨게 (숨긴 글은 공개 조회에서 빠져서 기본값) */
 export async function generateMetadata({ params }: { params: Promise<{ id: string; locale: string }> }): Promise<Metadata> {
@@ -44,6 +38,17 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 const smallButton = "btn border border-lilac-200 bg-surface px-3 py-1.5 text-sm hover:bg-lilac-50";
 
+/*
+ * 글 보기는 미리 만들어 두고(ISR) 10분마다, 또는 댓글·추천·수정·삭제 때 바로 새로 만듦.
+ * 예전엔 방문할 때마다 서버가 다시 그려서 Vercel CPU 를 많이 썼음 (2026-11-22).
+ * 로그인한 사람마다 다른 부분(추천 상태·내 글 버튼·댓글 쓰기)은 PostViewerParts 가 브라우저에서 그림.
+ * 숨긴 글은 공개 조회에서 빠져서 404 (운영자는 /admin 신고·숨김 목록에서 봄)
+ */
+export const revalidate = 600;
+export async function generateStaticParams() {
+  return [];
+}
+
 export default async function PostPage({ params }: { params: Promise<{ id: string; locale: string }> }) {
   await setRequestLocale(params);
   if (!isSupabaseConfigured) return <SupabaseNotice />;
@@ -52,18 +57,16 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
   const id = Number((await params).id);
   if (!Number.isInteger(id) || id < 1) notFound();
 
-  const [{ post, comments, myVote, reported }, user] = await Promise.all([getPost(id), getCurrentUser()]);
+  const { post, comments } = await getPublicPost(id);
   if (!post) notFound();
 
   // 멤버 게시판 글이면 그 멤버 게시판으로 묶어서 보여줌
   const member = getMember(post.member);
   const boardPath = member ? `/members/${member.slug}/board` : "/board";
   const boardName = member ? fmt(m.board.memberBoard, { name: nameOf(member, locale) }) : m.board.title;
-  const list = await getPosts(1, "all", member?.slug);
+  const list = await getPosts(1, "all", member?.slug, undefined, undefined, true);
 
-  const isOwner = user?.id === post.user_id;
   const newPath = member ? `/board/new?member=${member.slug}` : "/board/new";
-  const writeHref = user ? newPath : `/login?next=${encodeURIComponent(newPath)}`;
   const images = post.image_paths ?? [];
   const category = getCategory(post.category);
   const embed = parseEmbed(post.embed_url);
@@ -85,24 +88,16 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
           {c.content}
         </p>
         {isTranslationEnabled && needsTranslation(c.content, locale) && <TranslateButton kind="comment" id={c.id} />}
-        {user && !user.bannedUntil && (
-          <ReplyBox
-            postId={post.id}
-            parentId={reply ? c.parent_id! : c.id}
-            replyTo={reply ? c.id : undefined}
-            name={c.profiles?.nickname ?? m.home.unknownUser}
-          />
-        )}
+        <CommentReply
+          postId={post.id}
+          parentId={reply ? c.parent_id! : c.id}
+          replyTo={reply ? c.id : undefined}
+          name={c.profiles?.nickname ?? m.home.unknownUser}
+        />
       </div>
       <span className="flex shrink-0 items-start gap-2 text-xs text-ink-soft">
         {formatFullDateTime(c.created_at).slice(5)}
-        {(user?.id === c.user_id || user?.isAdmin) && (
-          <form action={deleteComment}>
-            <input type="hidden" name="id" value={c.id} />
-            <input type="hidden" name="postId" value={post.id} />
-            <button type="submit" aria-label={m.board.deleteComment} className="hover:text-ink">✕</button>
-          </form>
-        )}
+        <CommentDelete postId={post.id} commentId={c.id} authorId={c.user_id} />
       </span>
     </div>
   );
@@ -115,15 +110,6 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
         {boardName}
       </Link>
 
-      {post.hidden_at && (
-        <p className="border border-blush-400 bg-blush-100 px-4 py-3 text-sm">
-          {fmt(m.board.hiddenNotice, {
-            reason: m.board.hiddenReasons[post.hidden_reason ?? "admin"],
-            who: isOwner ? m.board.hiddenOwner : m.board.hiddenAdmin,
-          })}
-          {isOwner && m.board.hiddenOwnerHint}
-        </p>
-      )}
 
       <article className="border-t-2 border-lilac-500 bg-surface">
         {/* 제목 · 글쓴이 정보 */}
@@ -196,56 +182,13 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
           <ShareButtons text={post.title} className="mt-6" />
         </div>
 
-        <PostReactions
-          postId={post.id}
-          likes={post.like_count ?? 0}
-          dislikes={post.dislike_count ?? 0}
-          myVote={myVote}
-          reported={reported}
-          loggedIn={!!user}
-          canReact={!isOwner && !post.hidden_at && !user?.bannedUntil}
-          isOwner={isOwner}
-        />
+        <PostReactionsLive postId={post.id} ownerId={post.user_id} likes={post.like_count ?? 0} dislikes={post.dislike_count ?? 0} />
 
         <div className="flex justify-between gap-2 border-t border-lilac-200 px-4 py-3 sm:px-5">
           <Link href={boardPath} className={smallButton}>
             {m.board.list}
           </Link>
-          <div className="flex gap-2">
-            {user?.isAdmin && !isOwner && (
-              <>
-                <form action={post.hidden_at ? restorePost : hidePost}>
-                  <input type="hidden" name="id" value={post.id} />
-                  <button type="submit" className={smallButton}>
-                    {post.hidden_at ? m.board.restore : m.board.hide}
-                  </button>
-                </form>
-                <form action={adminDeletePost}>
-                  <input type="hidden" name="id" value={post.id} />
-                  <input type="hidden" name="back" value={boardPath} />
-                  <button type="submit" className={smallButton}>
-                    {m.board.adminDelete}
-                  </button>
-                </form>
-              </>
-            )}
-            {isOwner && (
-              <Link href={`/board/${post.id}/edit`} className={smallButton}>
-                {m.board.edit}
-              </Link>
-            )}
-            {isOwner && (
-              <form action={deletePost}>
-                <input type="hidden" name="id" value={post.id} />
-                <button type="submit" className={smallButton}>
-                  {m.board.delete}
-                </button>
-              </form>
-            )}
-            <Link href={writeHref} className={smallButton}>
-              {m.board.write}
-            </Link>
-          </div>
+          <PostActionBar postId={post.id} ownerId={post.user_id} boardPath={boardPath} newPath={newPath} />
         </div>
       </article>
 
@@ -272,18 +215,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
           </ul>
         )}
         <div className="bg-lilac-50 px-4 py-3 sm:px-5">
-          {user?.bannedUntil ? (
-            <BanNotice until={user.bannedUntil} reason={user.banReason} />
-          ) : user ? (
-            <CommentForm postId={post.id} />
-          ) : (
-            <p className="text-sm text-ink-soft">
-              <Link href={`/login?next=/board/${post.id}`} className="font-semibold text-lilac-700 underline">
-                {m.board.login}
-              </Link>
-              {m.board.loginToComment}
-            </p>
-          )}
+          <CommentComposer postId={post.id} />
         </div>
       </section>
 
@@ -294,7 +226,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
         total={list.total}
         page={1}
         tab="all"
-        writeHref={writeHref}
+        writeHref={newPath}
         basePath={boardPath}
         showMember={!member}
         currentPostId={post.id}

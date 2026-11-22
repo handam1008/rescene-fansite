@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useRef, useState } from "react";
 import type { FormState } from "@/app/[locale]/auth/actions";
-import { addComment } from "@/app/[locale]/board/actions";
+import { addComment, refreshPost } from "@/app/[locale]/board/actions";
 import { boardCategories } from "@/data/board-categories";
 import { members, nameOf } from "@/data/members";
 import { useI18n } from "@/i18n/client";
@@ -169,6 +169,8 @@ export function PostForm({
       const removed = editing.image_paths.filter((p) => !kept.includes(p));
       if (removed.length) await supabase.storage.from(POST_IMAGE_BUCKET).remove(removed);
       if (editing.video_path && editing.video_path !== videoPath) await supabase.storage.from(POST_VIDEO_BUCKET).remove([editing.video_path]);
+      // 글 보기 페이지는 미리 만들어 둔 거라, 고친 내용으로 새로 만들게 한 뒤 이동
+      await refreshPost(editing.id).catch(() => {});
       router.push(`/board/${editing.id}`);
       router.refresh();
       return;

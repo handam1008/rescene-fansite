@@ -46,8 +46,8 @@ async function pageMetadata({ params }: LocaleParams): Promise<Metadata> {
   return { title: { absolute: m.meta.homeTitle }, description: m.meta.description, openGraph: { title: m.meta.homeTitle, description: m.meta.description } };
 }
 
-// 인기글·투표 상태가 시간에 따라 바뀌므로 5분마다 다시 생성
-export const revalidate = 300;
+// 인기글·투표 상태가 시간에 따라 바뀌므로 10분마다 다시 생성 (5분 → 10분: Vercel CPU 줄이기, 2026-11-22)
+export const revalidate = 600;
 
 export default async function HomePage({ params }: LocaleParams) {
   await setRequestLocale(params);

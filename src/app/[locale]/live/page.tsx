@@ -11,8 +11,8 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
   return { alternates: await localeAlternates("/live"), title: "LIVE" };
 }
 
-// 아래 "다가오는 방송·행사"가 날짜에 따라 바뀌므로 5분마다 다시 생성 (LIVE 여부는 브라우저에서 계산)
-export const revalidate = 300;
+// 아래 "다가오는 방송·행사"가 날짜에 따라 바뀌므로 15분마다 다시 생성 (LIVE 여부는 브라우저에서 계산)
+export const revalidate = 900;
 
 export default async function LivePage({ params }: LocaleParams) {
   await setRequestLocale(params);

@@ -23,7 +23,20 @@ export async function deletePost(formData: FormData) {
   if (data?.video_path) await supabase.storage.from(POST_VIDEO_BUCKET).remove([data.video_path]);
 
   revalidateLocalized("/board");
+  revalidateLocalized(`/board/${id}`);
   redirect("/board");
+}
+
+/** 글 수정 뒤(브라우저에서 바로 저장함) 미리 만들어 둔 글 보기 페이지를 새로 만들게. 내 글일 때만 */
+export async function refreshPost(id: number) {
+  if (!Number.isInteger(id) || id < 1) return;
+  const supabase = await createClient();
+  const { data: auth } = await supabase.auth.getUser();
+  if (!auth.user) return;
+  const { data } = await supabase.from("posts").select("user_id").eq("id", id).maybeSingle();
+  if (data?.user_id !== auth.user.id) return;
+  revalidateLocalized(`/board/${id}`);
+  revalidateLocalized("/board");
 }
 
 export async function addComment(_prev: FormState, formData: FormData): Promise<FormState> {

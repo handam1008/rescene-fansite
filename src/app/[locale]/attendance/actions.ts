@@ -15,8 +15,8 @@ export async function checkIn(): Promise<CheckInState> {
   if (error) return { error: error.message.includes("banned") ? m.attend.banned : m.attend.error };
   const r = (Array.isArray(data) ? data[0] : null) as { already: boolean; streak: number; gained: number } | null;
   if (!r) return { error: m.attend.error };
+  // 홈 출석 위젯은 브라우저에서 불러오니 홈은 다시 만들 필요 없음 (Vercel CPU)
   revalidateLocalized("/attendance");
-  revalidateLocalized("/");
   if (r.already) return { ok: true, already: true, message: m.attend.already };
   return {
     ok: true,

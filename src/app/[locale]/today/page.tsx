@@ -22,8 +22,8 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
   };
 }
 
-// 일정·투표는 코드에 있는 데이터라 방문마다 다시 그릴 필요 없음. 자정이 지나도 최대 5분 안에 새 날짜로
-export const revalidate = 300;
+// 일정·투표는 코드에 있는 데이터라 방문마다 다시 그릴 필요 없음. 자정이 지나도 최대 10분 안에 새 날짜로
+export const revalidate = 600;
 
 /** 오늘의 리센느: 카드 이미지를 보고, 저장하고, X·카톡에 바로 올리기 */
 export default async function TodayPage({ params }: LocaleParams) {
