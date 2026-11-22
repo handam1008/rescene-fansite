@@ -18,6 +18,24 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    // 운영자 공지: 11/21 기능 중단과 Supabase Pro 업그레이드 (갤러리 공지 글 84번). 맨 위 고정, 일주일
+    id: "2026-11-22-server-upgrade-notice",
+    emoji: "📢",
+    text: {
+      ko: "[공지] 11/21 사이트 일부 기능 중단 안내와 서버 업그레이드",
+      ja: "[お知らせ] 11/21 サイト一部機能の停止とサーバーアップグレードについて",
+      en: "[Notice] Partial outage on Nov 21 and our server upgrade",
+    },
+    note: {
+      ko: "지금은 정상 이용 가능 · 불편을 드려 죄송해요 🙏",
+      ja: "現在は通常どおり利用できます・ご不便をおかけしました 🙏",
+      en: "Everything is working normally now · Sorry for the trouble 🙏",
+    },
+    href: "/board/84",
+    pin: true,
+    until: "2026-11-30T00:00:00+09:00",
+  },
+  {
     // 2026 MAMA AWARDS CHAPTER 1(11/20) 생방송 중 'Best of Next' 수상: 운영자 생방송 확인 + r/rescene 팬 게시글(2026-11-20). 맨 위 고정
     id: "2026-mama-best-next",
     emoji: "🏆",
