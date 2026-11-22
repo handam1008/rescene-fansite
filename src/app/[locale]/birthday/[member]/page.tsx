@@ -7,6 +7,7 @@ import { birthdayPapers, getBirthdayPaper } from "@/data/birthday-papers";
 import { getMember, nameOf } from "@/data/members";
 import { LOCALES, fmt } from "@/i18n/config";
 import { getI18n, setRequestLocale } from "@/i18n/server";
+import { localeAlternates } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string; member: string }> };
 
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: fmt(m.bday.paperTitle, { name }),
     description: fmt(m.bday.share, { name }),
-    alternates: { canonical: `/birthday/${member}` },
+    alternates: await localeAlternates(`/birthday/${member}`),
   };
 }
 

@@ -7,6 +7,7 @@ import ScheduleSwitcher from "@/components/ScheduleSwitcher";
 import { PageHeader } from "@/components/ui";
 import { getI18n, setRequestLocale, type LocaleParams } from "@/i18n/server";
 import { getMonthSchedule, getSchedule, kstDateKey } from "@/lib/schedule";
+import { localeAlternates } from "@/lib/seo";
 
 async function pageMetadata({ params }: LocaleParams): Promise<Metadata> {
   await setRequestLocale(params);
@@ -71,7 +72,7 @@ export default async function SchedulePage({ params }: LocaleParams) {
 
 /** 대표 주소: 미리 만든 페이지는 실제 경로가 /ko/schedule 같은 언어 경로라서 직접 적어 줌 */
 export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
-  return { ...(await pageMetadata(props)), alternates: { canonical: "/schedule" } };
+  return { ...(await pageMetadata(props)), alternates: await localeAlternates("/schedule") };
 }
 
 async function ListView() {

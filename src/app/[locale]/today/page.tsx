@@ -6,6 +6,7 @@ import { fmt } from "@/i18n/config";
 import { getI18n, setRequestLocale, type LocaleParams } from "@/i18n/server";
 import { SITE_URL } from "@/lib/site-url";
 import { getTodayCard } from "@/lib/today";
+import { localeAlternates } from "@/lib/seo";
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   await setRequestLocale(params);
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
     description: m.today.desc,
     openGraph: { title: m.today.title, description: m.today.desc, images: [{ url: image, width: 1080, height: 1350 }] },
     twitter: { card: "summary_large_image", images: [image] },
-    alternates: { canonical: "/today" },
+    alternates: await localeAlternates("/today"),
   };
 }
 

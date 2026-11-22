@@ -3,11 +3,12 @@ import ShareButtons from "@/components/ShareButtons";
 import SuneungExam from "@/components/SuneungExam";
 import { PageHeader } from "@/components/ui";
 import { getI18n, setRequestLocale, type LocaleParams } from "@/i18n/server";
+import { localeAlternates } from "@/lib/seo";
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   await setRequestLocale(params);
   const { m } = await getI18n();
-  return { title: m.sn.title, description: m.sn.desc, alternates: { canonical: "/suneung" } };
+  return { title: m.sn.title, description: m.sn.desc, alternates: await localeAlternates("/suneung") };
 }
 
 /** 2027학년도 리센느 수능: 문제지(이미지) + OMR·성적·순위(브라우저에서). 페이지는 미리 만들어 둠 */

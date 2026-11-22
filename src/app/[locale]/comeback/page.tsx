@@ -6,6 +6,7 @@ import { getLatestComeback } from "@/lib/data";
 import { formatDate, formatDateTime } from "@/lib/format";
 import { getI18n, setRequestLocale, type LocaleParams } from "@/i18n/server";
 import { localizeComeback } from "@/lib/localize";
+import { localeAlternates } from "@/lib/seo";
 
 async function pageMetadata({ params }: LocaleParams): Promise<Metadata> {
   await setRequestLocale(params);
@@ -125,5 +126,5 @@ export default async function ComebackPage({ params }: LocaleParams) {
 
 /** 대표 주소: 미리 만든 페이지는 실제 경로가 /ko/comeback 같은 언어 경로라서, 언어 없는 주소로 직접 적어 줌 */
 export async function generateMetadata(props: Parameters<typeof pageMetadata>[0]): Promise<Metadata> {
-  return { ...(await pageMetadata(props)), alternates: { canonical: "/comeback" } };
+  return { ...(await pageMetadata(props)), alternates: await localeAlternates("/comeback") };
 }

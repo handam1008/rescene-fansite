@@ -9,6 +9,7 @@ import { fmt } from "@/i18n/config";
 import { getI18n, setRequestLocale } from "@/i18n/server";
 import { toVideoCards } from "@/lib/video-cards";
 import { getOfficialVideo, getOfficialVideos } from "@/lib/youtube-feed";
+import { localeAlternates } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string; id: string }> };
 
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: video.title,
     description: m.ov.pageDesc,
-    alternates: { canonical: `/videos/${id}` },
+    alternates: await localeAlternates(`/videos/${id}`),
     openGraph: { images: [`https://i.ytimg.com/vi/${id}/hqdefault.jpg`] },
   };
 }

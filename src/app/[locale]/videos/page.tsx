@@ -4,6 +4,7 @@ import VideoGrid from "@/components/VideoGrid";
 import { getI18n, setRequestLocale, type LocaleParams } from "@/i18n/server";
 import { toVideoCards } from "@/lib/video-cards";
 import { getOfficialVideos, OFFICIAL_CHANNEL_URL } from "@/lib/youtube-feed";
+import { localeAlternates } from "@/lib/seo";
 
 /** 영상 목록은 유튜브 RSS (1시간마다). 좋아요·소감 수는 브라우저에서 한 번에 불러옴 */
 export const revalidate = 1800;
@@ -11,7 +12,7 @@ export const revalidate = 1800;
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   await setRequestLocale(params);
   const { m } = await getI18n();
-  return { title: m.ov.pageTitle, description: m.ov.pageDesc, alternates: { canonical: "/videos" } };
+  return { title: m.ov.pageTitle, description: m.ov.pageDesc, alternates: await localeAlternates("/videos") };
 }
 
 /** 공식영상 탭: 리센느 공식 유튜브 최신 영상 쭉 (최대 15개, 유튜브 피드가 주는 만큼) */

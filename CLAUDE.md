@@ -57,7 +57,7 @@ Stack: Next.js 15 App Router, React 19, Tailwind v4, Supabase, Vercel. Vercel de
   - Every page, layout and `generateMetadata` starts with `await setRequestLocale(params)` (`@/i18n/server`). If it's missing, `getI18n()` falls back to reading the cookie, which silently makes that page dynamic again.
   - Client components use `usePathname` from `@/lib/use-pathname`, never from `next/navigation`. The Next one returns `/ko/songs` on prerendered pages and causes hydration errors.
   - Server actions use `revalidateLocalized(path)` from `@/lib/revalidate`, not `revalidatePath`, so all three locale copies are refreshed.
-  - Prerendered pages set `alternates.canonical` explicitly (the layout's `"./"` would include `/ko`).
+  - `/ja/...` and `/en/...` are real public URLs (served as-is, and they set the `lang` cookie) so Google indexes the Japanese and English versions; `/ko/...` 308-redirects to the unprefixed path. Pages set `alternates: await localeAlternates("/path")` from `src/lib/seo.ts` (canonical + hreflang), and the sitemap lists all three locales.
   - Short `unstable_cache` windows in `src/lib/community.ts` shorten the revalidate time of every page that uses them. Keep them at 5 minutes or more.
 - Messages are split by screen area in `src/i18n/messages/*.ts`. Each file exports `{ ko, ja, en }`, typed as `typeof ko`, so a missing key fails type-checking. All files are spread into one dictionary in `messages/index.ts`, so register new files there.
 - Server components use `await getI18n()` → `{ m, locale }`. Client components use `useI18n()`. Interpolation uses `fmt(str, { n })` from `@/i18n/config`.

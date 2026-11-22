@@ -7,6 +7,7 @@ import { getMember, members, nameOf, nationalityOf, noteOf, type MemberSlug } fr
 import { fmt, INTL_LOCALE, type Locale } from "@/i18n/config";
 import { getI18n, setRequestLocale } from "@/i18n/server";
 import { getSchedule } from "@/lib/schedule";
+import { localeAlternates } from "@/lib/seo";
 
 // 일정이 날짜에 따라 바뀌므로 1시간마다 다시 생성
 export const revalidate = 3600;
@@ -99,5 +100,5 @@ export default async function MemberPage({ params }: { params: Promise<{ slug: s
 /** 대표 주소: 미리 만든 페이지는 실제 경로가 /ko/members/... 라서 언어 없는 주소로 직접 적어 줌 */
 export async function generateMetadata(props: Parameters<typeof pageMetadata>[0]): Promise<Metadata> {
   const { slug } = await props.params;
-  return { ...(await pageMetadata(props)), alternates: { canonical: `/members/${slug}` } };
+  return { ...(await pageMetadata(props)), alternates: await localeAlternates(`/members/${slug}`) };
 }

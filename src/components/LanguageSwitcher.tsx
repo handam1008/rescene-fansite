@@ -11,6 +11,19 @@ function saveLocale(l: Locale) {
   document.cookie = `${LOCALE_COOKIE}=${l}; path=/; max-age=31536000; samesite=lax`;
 }
 
+const PREFIX = new RegExp(`^/(${LOCALES.join("|")})(?=/|$)`);
+
+/**
+ * 언어 바꾸기. /ja/songs 처럼 언어가 붙은 주소에 있으면 그 주소가 언어를 정하니까
+ * 언어를 뗀 주소(/songs)로 옮겨 가야 고른 언어로 보임
+ */
+function switchLocale(l: Locale, refresh: () => void) {
+  saveLocale(l);
+  const { pathname, search, hash } = window.location;
+  if (PREFIX.test(pathname)) window.location.assign((pathname.replace(PREFIX, "") || "/") + search + hash);
+  else refresh();
+}
+
 type Suggestion = { question: string; yes: string; close: string };
 
 /** 위쪽 줄 오른쪽의 언어 고르기 (🌐 한국어 ▾) */
@@ -24,8 +37,7 @@ export function LanguageSwitcher() {
       <select
         value={locale}
         onChange={(e) => {
-          saveLocale(e.target.value as Locale);
-          router.refresh();
+          switchLocale(e.target.value as Locale, router.refresh);
         }}
         className="cursor-pointer bg-transparent py-0.5 font-semibold outline-none"
       >
@@ -76,9 +88,8 @@ export function LanguageSuggestion({ suggestions }: { suggestions: Partial<Recor
         <button
           type="button"
           onClick={() => {
-            saveLocale(target);
             setTarget(null);
-            router.refresh();
+            switchLocale(target, router.refresh);
           }}
           className="bg-lilac-500 px-3 py-1 font-bold text-white hover:bg-lilac-700"
         >

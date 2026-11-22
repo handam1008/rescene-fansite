@@ -8,6 +8,7 @@ import { SITE_URL } from "@/lib/site-url";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { unstable_cache } from "next/cache";
 import { createPublicClient } from "@/lib/supabase/public";
+import { localeAlternates } from "@/lib/seo";
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   await setRequestLocale(params);
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
   return {
     title: m.event.title,
     description: m.event.desc,
-    alternates: { canonical: "/event" },
+    alternates: await localeAlternates("/event"),
     openGraph: { title: m.event.title, description: m.event.desc, url: `${SITE_URL}/event`, images: [{ url: image, width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image", title: m.event.title, description: m.event.desc, images: [image] },
   };

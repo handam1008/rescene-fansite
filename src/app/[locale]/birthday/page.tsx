@@ -7,11 +7,12 @@ import { birthdayPapers } from "@/data/birthday-papers";
 import { getMember, nameOf } from "@/data/members";
 import { fmt } from "@/i18n/config";
 import { getI18n, setRequestLocale, type LocaleParams } from "@/i18n/server";
+import { localeAlternates } from "@/lib/seo";
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   await setRequestLocale(params);
   const { m } = await getI18n();
-  return { title: m.bday.title, description: m.bday.desc, alternates: { canonical: "/birthday" } };
+  return { title: m.bday.title, description: m.bday.desc, alternates: await localeAlternates("/birthday") };
 }
 
 /** 생일 롤링페이퍼 목록: 멤버별 판으로 가는 카드 */

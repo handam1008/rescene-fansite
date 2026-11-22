@@ -26,6 +26,7 @@ import { localizeComeback } from "@/lib/localize";
 import { getSchedule } from "@/lib/schedule";
 import { formatDate } from "@/lib/format";
 import { SITE_URL } from "@/lib/site-url";
+import { localeAlternates } from "@/lib/seo";
 
 /**
  * 구글 검색 결과 위에 "Vercel" 대신 사이트 이름이 나오게 하는 정보 (구글 사이트 이름 구조화 데이터, 홈에만)
@@ -157,5 +158,5 @@ export default async function HomePage({ params }: LocaleParams) {
 
 /** 대표 주소: 미리 만든 페이지는 실제 경로가 /ko 같은 언어 경로라서, 언어 없는 주소로 직접 적어 줌 */
 export async function generateMetadata(props: Parameters<typeof pageMetadata>[0]): Promise<Metadata> {
-  return { ...(await pageMetadata(props)), alternates: { canonical: "/" } };
+  return { ...(await pageMetadata(props)), alternates: await localeAlternates("/") };
 }

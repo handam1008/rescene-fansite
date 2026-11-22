@@ -4,8 +4,12 @@ import ScheduleList from "@/components/ScheduleList";
 import { PageHeader } from "@/components/ui";
 import { getI18n, setRequestLocale, type LocaleParams } from "@/i18n/server";
 import { getSchedule } from "@/lib/schedule";
+import { localeAlternates } from "@/lib/seo";
 
-export const metadata: Metadata = { alternates: { canonical: "/live" }, title: "LIVE" };
+export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
+  await setRequestLocale(params);
+  return { alternates: await localeAlternates("/live"), title: "LIVE" };
+}
 
 // 아래 "다가오는 방송·행사"가 날짜에 따라 바뀌므로 5분마다 다시 생성 (LIVE 여부는 브라우저에서 계산)
 export const revalidate = 300;
