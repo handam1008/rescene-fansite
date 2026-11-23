@@ -179,22 +179,22 @@ export const news: NewsItem[] = [
     until: "2026-11-18T00:00:00+09:00",
   },
   {
-    // 쿠팡플레이 공식 보도자료(2026-11-11, 쿠팡 뉴스룸)로 확정, 2026-11-17 확인. 처음엔 텐아시아 단독 보도(2026-11-10)
-    // 2027-02-19~21 서울 올림픽공원 올림픽홀. 예매는 12월 쿠팡플레이 앱 (정확한 날짜·회차 시간·가격은 추후 공개)
+    // 쿠팡플레이 공식 보도자료(2026-11-11)로 콘서트 확정, 2026-11-23 보도자료(쿠팡 뉴스룸 68924)로 예매 일정 공개.
+    // 2027-02-19~21 서울 올림픽공원 올림픽홀. 회차 시간·가격은 아직 미공개. 일반 예매 다음 날까지 표시
     id: "2027-02-concert-report",
-    emoji: "🎤",
+    emoji: "🎟️",
     text: {
-      ko: "리센느 첫 단독 콘서트 확정! 2027년 2/19~2/21 올림픽홀",
-      ja: "RESCENE初の単独コンサート決定！2027年2/19〜2/21 オリンピックホール",
-      en: "RESCENE's first solo concert confirmed! Feb 19–21, 2027 at Olympic Hall",
+      ko: "리센느 첫 단독 콘서트 예매 일정 공개! 선예매 12/10(목)·일반 12/11(금) 오후 8시",
+      ja: "RESCENE初の単独コンサート、チケット日程発表！先行12/10（木）・一般12/11（金）20時",
+      en: "RESCENE's first solo concert tickets: presale Dec 10 (Thu), general sale Dec 11 (Fri), 8 PM KST",
     },
     note: {
-      ko: "2027 RESCENE CONCERT <NOTES : BLOOMING> IN SEOUL · 예매는 12월 쿠팡플레이 앱 (날짜·시간·가격은 추후 공개)",
-      ja: "2027 RESCENE CONCERT <NOTES : BLOOMING> IN SEOUL・チケットは12月にCoupang Playアプリで（日程・時間・価格は後日発表）",
-      en: "2027 RESCENE CONCERT <NOTES : BLOOMING> IN SEOUL · Tickets in December on the Coupang Play app (date, times and prices TBA)",
+      ko: "쿠팡플레이 앱·와우회원 · 선예매는 REMINE 가입+사전 서베이 제출 · 회차별 1인 2매 · 공연 2027/2/19~21 올림픽홀",
+      ja: "Coupang Playアプリ・WOW会員・先行はREMINE加入＋事前アンケート提出・各公演1人2枚まで・公演 2027/2/19〜21 オリンピックホール",
+      en: "Coupang Play app, WOW members only · Presale: REMINE members who submitted the survey · Max 2 per show · Shows Feb 19–21, 2027 at Olympic Hall",
     },
-    href: "https://news.coupang.com/archives/68452/",
-    until: "2026-12-01T00:00:00+09:00",
+    href: "https://news.coupang.com/archives/68924/",
+    until: "2026-12-12T00:00:00+09:00",
   },
   {
     id: "with-melon-1",

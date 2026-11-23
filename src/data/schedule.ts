@@ -59,6 +59,7 @@ export const placeI18n: Record<string, { ja: string; en: string }> = {
   "서울 고척스카이돔": { ja: "ソウル 高尺スカイドーム", en: "Gocheok Sky Dome, Seoul" },
   "일본 오사카 교세라 돔": { ja: "大阪 京セラドーム", en: "Kyocera Dome Osaka, Japan" },
   "대만 가오슝 내셔널 스타디움": { ja: "台湾 高雄国家体育場", en: "Kaohsiung National Stadium, Taiwan" },
+  "쿠팡플레이 앱": { ja: "Coupang Playアプリ", en: "Coupang Play app" },
   "서울 올림픽공원 올림픽홀": { ja: "ソウル オリンピック公園 オリンピックホール", en: "Olympic Hall, Olympic Park, Seoul" },
   "프랑스 파리 라데팡스 아레나": { ja: "フランス パリ ラ・デファンス・アリーナ", en: "Paris La Défense Arena, France" },
   "안원잘부 몰 (helloiamwoni.com)": { ja: "안원잘부 モール（helloiamwoni.com）", en: "안원잘부 Mall (helloiamwoni.com)" },
@@ -451,6 +452,28 @@ export const schedule: ScheduleEvent[] = [
     link: "https://www.koreadaily.com/article/20261012172027290",
   },
 
+  // 콘서트 티켓 예매: 쿠팡플레이 보도자료(2026-11-23, 쿠팡 뉴스룸 68924)·톱스타뉴스 보도, 2026-11-23 확인.
+  // 쿠팡플레이 앱에서만, 와우회원 대상. 선예매는 REMINE 가입 + 사전 서베이 제출 + 앱에서 멤버십 번호 인증. 회차별 1인 2매
+  {
+    id: "2026-12-10-concert-presale",
+    date: "2026-12-10T20:00:00+09:00",
+    important: true,
+    title: "리센느 콘서트 팬클럽(REMINE) 선예매",
+    i18n: { ja: "RESCENEコンサート ファンクラブ（REMINE）先行予約", en: "RESCENE concert fan club (REMINE) presale" },
+    type: "event",
+    place: "쿠팡플레이 앱",
+    link: "https://news.coupang.com/archives/68924/",
+  },
+  {
+    id: "2026-12-11-concert-general-sale",
+    date: "2026-12-11T20:00:00+09:00",
+    important: true,
+    title: "리센느 콘서트 일반 예매",
+    i18n: { ja: "RESCENEコンサート 一般予約", en: "RESCENE concert general ticket sale" },
+    type: "event",
+    place: "쿠팡플레이 앱",
+    link: "https://news.coupang.com/archives/68924/",
+  },
   // 첫 단독 콘서트: 쿠팡플레이 공식 보도자료(2026-11-11, 쿠팡 뉴스룸)·톱스타뉴스 보도, 2026-11-17 확인.
   // 회차별 시작 시간은 추후 공개라 allDay. 시간이 나오면 date 를 고치고 allDay 를 빼 주세요
   {
