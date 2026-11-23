@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState, useTransition } from "react";
-import { checkVote } from "@/app/[locale]/votes/actions";
+import { checkVote, uncheckVote } from "@/app/[locale]/votes/actions";
 import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/config";
 import { sfx } from "@/lib/sfx";
@@ -70,6 +70,22 @@ export default function VoteChecklist({ votes, showHowTo = true, className = "" 
     });
   }
 
+  function onUncheck(id: string) {
+    setBusy(id);
+    start(async () => {
+      const r = await uncheckVote(id);
+      setBusy(null);
+      if (!r.ok) return setMsg({ text: d.undoError, error: true });
+      setDone((prev) => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      });
+      setStreak(r.streak);
+      setMsg({ text: r.lost > 0 ? fmt(d.undoneExp, { n: r.lost }) : d.undone });
+    });
+  }
+
   const total = votes.length;
   const doneCount = votes.filter((v) => done.has(v.id)).length;
   const allDone = total > 0 && doneCount === total;
@@ -120,7 +136,18 @@ export default function VoteChecklist({ votes, showHowTo = true, className = "" 
                     )}
                     {me &&
                       (checked ? (
-                        <span className="px-3 py-1.5 text-sm font-bold text-emerald-700">{d.done}</span>
+                        <span className="flex items-center gap-1">
+                          <span className="px-2 py-1.5 text-sm font-bold text-emerald-700">{d.done}</span>
+                          <button
+                            type="button"
+                            onClick={() => onUncheck(v.id)}
+                            disabled={busy !== null}
+                            aria-label={fmt(d.undoLabel, { title: v.title })}
+                            className="btn border border-ink-soft/30 bg-surface px-2 py-1 text-xs font-semibold text-ink-soft hover:border-red-300 hover:text-red-600 disabled:opacity-60"
+                          >
+                            {busy === v.id ? d.checking : d.undo}
+                          </button>
+                        </span>
                       ) : (
                         <button
                           type="button"
