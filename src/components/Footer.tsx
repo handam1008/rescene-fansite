@@ -26,6 +26,15 @@ export default async function Footer() {
             {m.footer.contact}
           </Link>
         </p>
+        {/* 언어별 주소로 가는 진짜 링크: 구글이 /ja·/en 페이지를 찾아가게 (버튼 전환은 쿠키라 검색엔진이 못 따라감) */}
+        <p className="mt-2 space-x-3" lang="und">
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- 언어 쿠키가 바뀌도록 새로 불러오기 */}
+          <a href="/ko" hrefLang="ko" className="underline">한국어</a>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a href="/ja" hrefLang="ja" className="underline">日本語</a>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a href="/en" hrefLang="en" className="underline">English</a>
+        </p>
       </div>
     </footer>
   );
