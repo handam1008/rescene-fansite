@@ -78,9 +78,10 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
   const nameById = new Map(comments.map((c) => [c.id, c.profiles?.nickname ?? m.home.unknownUser]));
   const CommentRow = ({ c, reply = false }: { c: PostComment; reply?: boolean }) => (
     <div className="flex flex-col gap-1 px-4 py-2.5 text-sm sm:flex-row sm:gap-4 sm:px-5">
-      <span className="flex shrink-0 items-start gap-1 font-semibold sm:w-36">
+      {/* 칭호 배지가 길면 닉네임이 다음 줄로 (좁은 칸에서 배지가 본문을 덮고 닉네임이 잘리던 문제) */}
+      <span className="flex min-w-0 shrink-0 items-start gap-1 font-semibold sm:w-48">
         {reply && <span aria-hidden className="text-lilac-400">↳</span>}
-        <Nickname author={c.profiles} />
+        <Nickname author={c.profiles} full />
       </span>
       <div className="min-w-0 flex-1">
         <p className="break-words whitespace-pre-wrap">
