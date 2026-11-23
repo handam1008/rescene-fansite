@@ -60,6 +60,7 @@ export const placeI18n: Record<string, { ja: string; en: string }> = {
   "일본 오사카 교세라 돔": { ja: "大阪 京セラドーム", en: "Kyocera Dome Osaka, Japan" },
   "대만 가오슝 내셔널 스타디움": { ja: "台湾 高雄国家体育場", en: "Kaohsiung National Stadium, Taiwan" },
   "쿠팡플레이 앱": { ja: "Coupang Playアプリ", en: "Coupang Play app" },
+  "서울 무신사 개러지": { ja: "ソウル MUSINSA GARAGE", en: "MUSINSA GARAGE, Seoul" },
   "서울 올림픽공원 올림픽홀": { ja: "ソウル オリンピック公園 オリンピックホール", en: "Olympic Hall, Olympic Park, Seoul" },
   "프랑스 파리 라데팡스 아레나": { ja: "フランス パリ ラ・デファンス・アリーナ", en: "Paris La Défense Arena, France" },
   "안원잘부 몰 (helloiamwoni.com)": { ja: "안원잘부 モール（helloiamwoni.com）", en: "안원잘부 Mall (helloiamwoni.com)" },
@@ -452,6 +453,18 @@ export const schedule: ScheduleEvent[] = [
     link: "https://www.koreadaily.com/article/20261012172027290",
   },
 
+  // 멜론 프라이빗 팬밋업 STAGE 99: 지디넷코리아·뉴시스 보도(2026-11-04), 2026-11-23 확인.
+  // 멜론 뮤직웨이브 리센느 채널 친밀도 99도 달성자 중 추첨 560명. 시작 시간은 기사에 없어서 allDay
+  {
+    id: "2026-11-24-melon-stage99",
+    date: "2026-11-24T00:00:00+09:00",
+    allDay: true,
+    title: "멜론 프라이빗 팬밋업 'STAGE 99'",
+    i18n: { ja: "Melon プライベートファンミート『STAGE 99』", en: "Melon private fan meetup 'STAGE 99'" },
+    type: "event",
+    place: "서울 무신사 개러지",
+    link: "https://zdnet.co.kr/view/?no=20261104160841",
+  },
   // 콘서트 티켓 예매: 쿠팡플레이 보도자료(2026-11-23, 쿠팡 뉴스룸 68924)·톱스타뉴스 보도, 2026-11-23 확인.
   // 쿠팡플레이 앱에서만, 와우회원 대상. 선예매는 REMINE 가입 + 사전 서베이 제출 + 앱에서 멤버십 번호 인증. 회차별 1인 2매
   {
