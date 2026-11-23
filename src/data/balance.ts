@@ -119,6 +119,37 @@ export const balanceQuestions: BalanceQuestion[] = [
     { ko: "신조어 다 아는 최애", ja: "新語に詳しい推し", en: "Bias who knows all the slang" },
     { ko: "신조어 하나도 모르는 최애", ja: "新語を全く知らない推し", en: "Bias who knows zero slang" },
   ),
+  // 2026-11-23 운영자 요청: 내일(#21)부터 더 웃긴 질문을 먼저. 아직 안 나온 #21~#26 은 뒤로 미룸(표 0개라 순서만 바꿈)
+  q(
+    "bal-gallery-or-search",
+    { ko: "최애가 내 폰 사진첩 구경하기", ja: "推しが私のスマホのアルバムを見る", en: "Your bias scrolls through your photo gallery" },
+    { ko: "최애가 내 검색 기록 구경하기", ja: "推しが私の検索履歴を見る", en: "Your bias reads your search history" },
+  ),
+  q(
+    "bal-fan-account-found",
+    { ko: "최애가 내 덕질 계정 발견", ja: "推しが私のオタ垢を発見", en: "Your bias finds your stan account" },
+    { ko: "엄마가 내 덕질 계정 발견", ja: "母が私のオタ垢を発見", en: "Your mom finds your stan account" },
+  ),
+  q(
+    "bal-live-comment-typo",
+    { ko: "라이브에서 내 댓글 읽힘, 근데 오타 범벅", ja: "ライブで私のコメントが読まれる、でも誤字だらけ", en: "Your comment gets read on live, full of typos" },
+    { ko: "완벽한 댓글인데 끝까지 안 읽힘", ja: "完璧なコメントなのに最後まで読まれない", en: "A perfect comment that never gets read" },
+  ),
+  q(
+    "bal-alarm-ringtone",
+    { ko: "평생 알람 소리가 최애 노래", ja: "一生アラーム音が推しの曲", en: "Your bias's song as your alarm forever" },
+    { ko: "평생 벨소리가 최애 노래 (수업·회의 중에도)", ja: "一生着信音が推しの曲（授業・会議中も）", en: "Your bias's song as your ringtone forever (even in class)" },
+  ),
+  q(
+    "bal-classmate-or-coworker",
+    { ko: "최애랑 같은 반 짝꿍, 근데 시험 기간", ja: "推しと同じクラスの隣の席、でもテスト期間", en: "Bias is your desk mate, but it's exam week" },
+    { ko: "최애랑 같은 알바, 근데 마감조", ja: "推しと同じバイト、でも閉店シフト", en: "Bias works your part-time job, on closing shift" },
+  ),
+  q(
+    "bal-fanchant-rhythm",
+    { ko: "응원법 완벽 마스터, 근데 박치", ja: "掛け声は完璧、でもリズム音痴", en: "Know every fanchant, but zero rhythm" },
+    { ko: "응원법 하나도 모름, 근데 목청 최강", ja: "掛け声は全然知らない、でも声量は最強", en: "Know no fanchants, but the loudest voice" },
+  ),
   q(
     "bal-live-miss",
     { ko: "음방 1위 순간 생방 놓치기", ja: "1位の瞬間の生放送を見逃す", en: "Miss the live moment of a win" },
@@ -148,6 +179,31 @@ export const balanceQuestions: BalanceQuestion[] = [
     "bal-past-videos",
     { ko: "입덕 전 영상 전부 정주행", ja: "沼る前の動画を全部見る", en: "Binge every video from before you joined" },
     { ko: "앞으로 나올 영상만 보기", ja: "これからの動画だけ見る", en: "Only watch what comes next" },
+  ),
+  q(
+    "bal-fansign-name",
+    { ko: "팬싸에서 최애 앞에서 내 이름 까먹기", ja: "サイン会で推しの前で自分の名前を忘れる", en: "Forget your own name at a fansign" },
+    { ko: "팬싸에서 최애 이름 잘못 부르기", ja: "サイン会で推しの名前を言い間違える", en: "Call your bias the wrong name at a fansign" },
+  ),
+  q(
+    "bal-front-row-or-eye",
+    { ko: "콘서트 1열인데 최애가 반대쪽만 봄", ja: "コンサート最前列なのに推しが反対側ばかり見る", en: "Front row, but bias only looks the other way" },
+    { ko: "2층 맨 끝인데 최애랑 눈 마주침 (아마도)", ja: "2階の一番後ろなのに推しと目が合う（たぶん）", en: "Last row upstairs, but you lock eyes (probably)" },
+  ),
+  q(
+    "bal-pc-luck",
+    { ko: "포카 무한 랜덤, 근데 최애 확률 1%", ja: "トレカ無限ランダム、でも推し確率1%", en: "Unlimited random photocards, 1% bias odds" },
+    { ko: "최애 포카 확정, 근데 평생 딱 1장", ja: "推しトレカ確定、でも一生で1枚だけ", en: "Guaranteed bias card, but only one ever" },
+  ),
+  q(
+    "bal-wait-or-fancam",
+    { ko: "추운 날 6시간 대기하고 무대 3분 직관", ja: "寒い中6時間待って3分のステージを生で見る", en: "Wait 6 hours in the cold for a 3-minute live stage" },
+    { ko: "따뜻한 이불 속에서 직캠 100번 보기", ja: "暖かい布団の中で直カムを100回見る", en: "Watch the fancam 100 times under a warm blanket" },
+  ),
+  q(
+    "bal-goods-or-letter",
+    { ko: "최애가 내가 만든 굿즈를 들고 나옴", ja: "推しが私の作ったグッズを持って登場", en: "Your bias shows up with goods you made" },
+    { ko: "최애가 내 팬레터를 소리 내서 읽음", ja: "推しが私のファンレターを声に出して読む", en: "Your bias reads your fan letter out loud" },
   ),
 ];
 
