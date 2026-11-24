@@ -33,6 +33,9 @@ export default function SuneungExam() {
   const [error, setError] = useState<string>();
   const [rows, setRows] = useState<Row[] | null>(null);
   const [open, setOpen] = useState(true);
+  // 마감 뒤 정답 공개 (0063 suneung_answer_key) + 내가 낸 답
+  const [key, setKey] = useState<{ q: number; answer: number; points: number }[] | null>(null);
+  const [myAnswers, setMyAnswers] = useState<string | null>(null);
 
   const loadRanking = useCallback(async () => {
     const { data } = await createClient().rpc("suneung_ranking", { p_limit: 50 });
@@ -40,16 +43,26 @@ export default function SuneungExam() {
   }, []);
 
   useEffect(() => {
-    setOpen(Date.now() < new Date(SUNEUNG_CLOSES).getTime());
+    const isOpen = Date.now() < new Date(SUNEUNG_CLOSES).getTime();
+    setOpen(isOpen);
     if (!isSupabaseConfigured) return;
     void loadRanking();
     const supabase = createClient();
+    if (!isOpen) {
+      supabase.rpc("suneung_answer_key").then(({ data }) => {
+        if (Array.isArray(data) && data.length === 20) setKey(data as { q: number; answer: number; points: number }[]);
+      });
+    }
     supabase.auth.getSession().then(async ({ data }) => {
       const user = data.session?.user;
       if (!user) return setMe(null);
       setMe({ id: user.id });
       const { data: s } = await supabase.rpc("my_suneung");
       if (s) setMine(s as Mine);
+      if (!isOpen) {
+        const { data: sub } = await supabase.from("suneung_submissions").select("answers").eq("user_id", user.id).maybeSingle();
+        if (sub?.answers) setMyAnswers(String(sub.answers));
+      }
     });
     // 풀던 답은 이 기기에 잠깐 기억 (새로고침해도 안 날아가게)
     try {
@@ -113,8 +126,29 @@ export default function SuneungExam() {
             {mine!.pos && <span className="text-sm font-semibold">{fmt(t.rank, { pos: mine!.pos, total: mine!.total })}</span>}
           </div>
           {mine!.grade && <p className="mt-2 text-sm font-bold text-lilac-700">🎟️ {fmt(t.myTickets, { n: TICKETS[mine!.grade] ?? 0 })}</p>}
-          <p className="mt-2 text-xs text-ink-soft">{t.answerLater}</p>
+          {open && <p className="mt-2 text-xs text-ink-soft">{t.answerLater}</p>}
           <ShareButtons text={fmt(t.share, { n: mine!.score! })} path="/suneung" className="mt-4 justify-center" />
+        </section>
+      )}
+
+      {/* 마감 뒤 정답 공개 */}
+      {key && (
+        <section className="card p-4 sm:p-5">
+          <h2 className="font-bold">{t.keyTitle}</h2>
+          {myAnswers && <p className="mt-1 text-xs text-ink-soft">{t.keyMine}</p>}
+          <ol className="mt-3 grid grid-cols-4 gap-2 text-center text-sm sm:grid-cols-5">
+            {key.map((k) => {
+              const my = myAnswers ? Number(myAnswers[k.q - 1]) : 0;
+              const ok = my === k.answer;
+              return (
+                <li key={k.q} className={`border p-2 ${!my ? "border-lilac-200" : ok ? "border-emerald-300 bg-emerald-50" : "border-red-200 bg-red-50"}`}>
+                  <p className="text-xs text-ink-soft">{fmt(t.keyQ, { n: k.q, p: k.points })}</p>
+                  <p className="text-lg font-extrabold text-lilac-700">{CIRCLED[k.answer - 1]}</p>
+                  {my > 0 && <p className={`text-xs font-bold ${ok ? "text-emerald-700" : "text-red-600"}`}>{ok ? "✓" : fmt(t.keyMy, { a: CIRCLED[my - 1] })}</p>}
+                </li>
+              );
+            })}
+          </ol>
         </section>
       )}
 

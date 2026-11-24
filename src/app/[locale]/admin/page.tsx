@@ -1524,7 +1524,7 @@ async function EventSection() {
   return (
     <div className="space-y-8">
       <section className="card space-y-2 p-4 text-sm">
-        <h2 className="font-bold">📝 리센느 수능 EXP 지급 (12/13 마감 뒤 한 번)</h2>
+        <h2 className="font-bold">📝 리센느 수능 EXP 지급 (11/24 마감, 지급 완료 · 다시 눌러도 중복 없음)</h2>
         <p className="text-ink-soft">1등급 500 · 2등급 300 · 3등급 100 EXP. 티켓은 자동 반영이라 따로 할 일 없어요. 여러 번 눌러도 한 사람에게 한 번만 들어가요.</p>
         <form action={awardSuneungExp}>
           <button type="submit" className="border border-lilac-500 bg-lilac-500 px-3 py-1.5 font-bold text-white">EXP 지급하기</button>
