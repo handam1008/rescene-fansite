@@ -17,7 +17,7 @@ import type { CatalogCard } from "@/types";
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   await setRequestLocale(params);
   const { m } = await getI18n();
-  return { title: m.pokedex.title, alternates: await localeAlternates("/photocards") };
+  return { title: m.pokedex.title, description: m.pokedex.desc, alternates: await localeAlternates("/photocards") };
 }
 
 /*
