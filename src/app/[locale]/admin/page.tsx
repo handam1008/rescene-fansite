@@ -1477,9 +1477,9 @@ function QuizPlayer({ r, badge, strong = false }: { r: QuizGameRow; badge?: stri
         {r.score}/10 · {(r.ms / 1000).toFixed(3)}초
       </span>
       {badge && <span className={`text-xs ${strong ? "font-bold text-lilac-700" : "text-ink-soft"}`}>{badge}</span>}
-      {/* 맞힌 문제당 0.6초보다 빠르면 사람이 풀기 어려움 (0038 SQL 랭킹 기준과 같음) */}
-      {r.score > 0 && r.ms < 600 * r.score && (
-        <span className="bg-red-100 px-1 text-xs font-bold text-red-700" title="맞힌 문제당 0.6초보다 빠름: 매크로 의심, 랭킹에는 안 올라감">
+      {/* 맞힌 문제당 0.5초보다 빠르면 사람이 풀기 어려움 (0064 SQL 랭킹 기준과 같음) */}
+      {r.score > 0 && r.ms < 500 * r.score && (
+        <span className="bg-red-100 px-1 text-xs font-bold text-red-700" title="맞힌 문제당 0.5초보다 빠름: 매크로 의심, 랭킹에는 안 올라감">
           ⚠️ 매크로 의심
         </span>
       )}
