@@ -9,6 +9,8 @@ import { countryName, flagOf } from "@/lib/countries";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import AdminBadge from "./AdminBadge";
+import BirthdayLetterFlight from "./BirthdayLetterFlight";
+import { getMember } from "@/data/members";
 
 type Note = {
   id: number;
@@ -56,6 +58,7 @@ export default function BirthdayWall({ paper, name }: { paper: BirthdayPaper; na
   const [pending, setPending] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string }>();
   const [open, setOpen] = useState(true);
+  const [flying, setFlying] = useState(false);
 
   useEffect(() => {
     setOpen(Date.now() < new Date(paper.closes).getTime());
@@ -207,6 +210,29 @@ export default function BirthdayWall({ paper, name }: { paper: BirthdayPaper; na
           </Link>
         ) : null}
       </section>
+
+      {/* 편지 날려 보내기: 지금은 운영자만 보이는 미리보기 */}
+      {me?.admin && (
+        <section className="card flex flex-wrap items-center justify-between gap-2 border-dashed border-lilac-400 p-4">
+          <span className="text-xs font-bold text-lilac-700">🔒 {t.flyAdminOnly}</span>
+          <button
+            type="button"
+            onClick={() => setFlying(true)}
+            className="rounded-full bg-gradient-to-r from-[#f0609f] to-[#8d6ae0] px-6 py-2 text-sm font-bold text-white"
+          >
+            {t.flySend}
+          </button>
+        </section>
+      )}
+      {flying && (
+        <BirthdayLetterFlight
+          notes={notes.map((n) => ({ id: n.id, content: n.content, color: n.color, sticker: n.sticker, nickname: n.profiles?.nickname ?? m.home.unknownUser }))}
+          total={total}
+          name={name}
+          kicker={fmt(t.flyKicker, { en: (getMember(paper.slug)?.english ?? paper.slug).toUpperCase(), date: paper.birthday.slice(5).replace("-", ".") })}
+          onClose={() => setFlying(false)}
+        />
+      )}
 
       {/* 판 */}
       <section>
