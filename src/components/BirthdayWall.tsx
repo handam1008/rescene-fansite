@@ -59,6 +59,14 @@ export default function BirthdayWall({ paper, name }: { paper: BirthdayPaper; na
   const [msg, setMsg] = useState<{ ok: boolean; text: string }>();
   const [open, setOpen] = useState(true);
   const [flying, setFlying] = useState(false);
+  // 편지 날려 보내기: 생일 당일(한국 날짜) 0시부터 모두에게, 그 전에는 운영자만 미리보기
+  const [flyOpen, setFlyOpen] = useState(false);
+  useEffect(() => {
+    const check = () => setFlyOpen(kstDay(new Date()) >= paper.birthday);
+    check();
+    const id = setInterval(check, 60_000);
+    return () => clearInterval(id);
+  }, [paper.birthday]);
 
   useEffect(() => {
     setOpen(Date.now() < new Date(paper.closes).getTime());
@@ -211,10 +219,10 @@ export default function BirthdayWall({ paper, name }: { paper: BirthdayPaper; na
         ) : null}
       </section>
 
-      {/* 편지 날려 보내기: 지금은 운영자만 보이는 미리보기 */}
-      {me?.admin && (
-        <section className="card flex flex-wrap items-center justify-between gap-2 border-dashed border-lilac-400 p-4">
-          <span className="text-xs font-bold text-lilac-700">🔒 {t.flyAdminOnly}</span>
+      {/* 편지 날려 보내기: 생일 당일부터 모두에게, 그 전엔 운영자만 */}
+      {(flyOpen || me?.admin) && notes.length > 0 && (
+        <section className={`card flex flex-wrap items-center gap-2 p-4 ${flyOpen ? "justify-center border-lilac-400" : "justify-between border-dashed border-lilac-400"}`}>
+          {!flyOpen && <span className="text-xs font-bold text-lilac-700">🔒 {t.flyAdminOnly}</span>}
           <button
             type="button"
             onClick={() => setFlying(true)}
