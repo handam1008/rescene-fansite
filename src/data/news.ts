@@ -12,11 +12,51 @@ export type NewsItem = {
   note?: Record<Locale, string>;
   href?: string;
   until?: string;
+  /** 이 시각부터 보임 (생략하면 바로). 홈은 10분마다 다시 만들어서 최대 10분 늦게 뜰 수 있음 */
+  from?: string;
   /** true 면 홈 맨 위(대문 사진보다 위)에 따로 표시 */
   pin?: boolean;
 };
 
 export const news: NewsItem[] = [
+  {
+    // 제나 생일 당일 (11/27 0시~24시): 롤링페이퍼 '편지 날려 보내기'(BirthdayLetterFlight) 공개와 같이 맨 위 고정
+    id: "2026-zena-birthday-day",
+    emoji: "🎂",
+    text: {
+      ko: "오늘은 제나 생일! 모인 편지를 제나에게 날려 보내요 💌",
+      ja: "今日はジェナの誕生日！集まった手紙をジェナへ飛ばそう 💌",
+      en: "It's Zena's birthday! Send everyone's letters flying to her 💌",
+    },
+    note: {
+      ko: "롤링페이퍼에 쪽지 남기고 '편지 날려 보내기' 눌러 보기 · 쪽지는 11/30까지",
+      ja: "ローリングペーパーにメッセージを書いて「手紙を飛ばす」を押してみて・11/30まで",
+      en: "Leave a note on the rolling paper and tap 'Send the letters flying' · Notes until Nov 30",
+    },
+    href: "/birthday/zena",
+    pin: true,
+    from: "2026-11-27T00:00:00+09:00",
+    until: "2026-11-28T00:00:00+09:00",
+  },
+  {
+    // 미나미 생일 당일 (11/29 0시~24시)
+    id: "2026-minami-birthday-day",
+    emoji: "🎂",
+    text: {
+      ko: "오늘은 미나미 생일! 모인 편지를 미나미에게 날려 보내요 💌",
+      ja: "今日はミナミの誕生日！集まった手紙をミナミへ飛ばそう 💌",
+      en: "It's Minami's birthday! Send everyone's letters flying to her 💌",
+    },
+    note: {
+      ko: "롤링페이퍼에 쪽지 남기고 '편지 날려 보내기' 눌러 보기 · 쪽지는 12/2까지",
+      ja: "ローリングペーパーにメッセージを書いて「手紙を飛ばす」を押してみて・12/2まで",
+      en: "Leave a note on the rolling paper and tap 'Send the letters flying' · Notes until Dec 2",
+    },
+    href: "/birthday/minami",
+    pin: true,
+    from: "2026-11-29T00:00:00+09:00",
+    until: "2026-11-30T00:00:00+09:00",
+  },
   {
     // 운영자 공지: 11/21 기능 중단과 Supabase Pro 업그레이드 (갤러리 공지 글 84번). 맨 위 고정, 일주일
     id: "2026-11-22-server-upgrade-notice",
@@ -215,5 +255,5 @@ export const news: NewsItem[] = [
 ];
 
 export function currentNews(now: Date = new Date()) {
-  return news.filter((n) => !n.until || new Date(n.until) > now);
+  return news.filter((n) => (!n.until || new Date(n.until) > now) && (!n.from || new Date(n.from) <= now));
 }
