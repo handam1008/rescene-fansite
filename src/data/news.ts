@@ -112,24 +112,6 @@ export const news: NewsItem[] = [
     until: "2026-11-21T00:00:00+09:00",
   },
   {
-    // 리센느 수능 (/suneung, 0059·0063 SQL). 운영자 요청으로 11/24 14:00 조기 마감·EXP 지급. 결과 발표로 바꿔 3일 고정
-    id: "2027-rescene-suneung",
-    emoji: "📝",
-    text: {
-      ko: "리센느 수능 마감! 성적표와 정답이 공개됐어요",
-      ja: "RESCENE修能 締め切り！成績表と正解を公開しました",
-      en: "The RESCENE CSAT has closed! Scores and the answer key are out",
-    },
-    note: {
-      ko: "25명 응시 · 1~3등급 응모 티켓·EXP 지급 완료",
-      ja: "25人受験・1〜3等級に応募チケット・EXP付与済み",
-      en: "25 test-takers · Tickets and EXP given to grades 1–3",
-    },
-    href: "/suneung",
-    pin: true,
-    until: "2026-11-27T00:00:00+09:00",
-  },
-  {
     // MAMA 생방송 대상 실시간 투표 예고 (votes.ts mama2026-live-fans-choice-of-the-year, 음원총공팀 공지 2026-11-20). 맨 위 고정, 오늘 밤까지만
     id: "2026-mama-live-vote-enhypen",
     emoji: "🗳️",

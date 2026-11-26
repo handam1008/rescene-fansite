@@ -16,7 +16,6 @@ import today from "./today";
 import birthday from "./birthday";
 import goal from "./goal";
 import welcome from "./welcome";
-import suneung from "./suneung";
 import videos from "./videos";
 
 /*
@@ -24,7 +23,7 @@ import videos from "./videos";
  * ja·en 은 ko 와 같은 모양이어야 해서, 빠진 문구가 있으면 타입 검사에서 걸림.
  */
 function build(l: Locale) {
-  return { ...shell[l], ...home[l], ...pages[l], ...pokedex[l], ...board[l], ...account[l], ...contact[l], ...today[l], ...fun[l], ...guide[l], ...battle[l], ...attendance[l], ...daily[l], ...event[l], ...birthday[l], ...goal[l], ...welcome[l], ...suneung[l], ...videos[l] };
+  return { ...shell[l], ...home[l], ...pages[l], ...pokedex[l], ...board[l], ...account[l], ...contact[l], ...today[l], ...fun[l], ...guide[l], ...battle[l], ...attendance[l], ...daily[l], ...event[l], ...birthday[l], ...goal[l], ...welcome[l], ...videos[l] };
 }
 
 export const dictionaries = { ko: build("ko"), ja: build("ja"), en: build("en") };
