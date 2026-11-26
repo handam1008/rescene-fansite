@@ -7,6 +7,52 @@ import type { Vote } from "@/types";
  */
 export const votes: Vote[] = [
   {
+    // ASEA 2027 본선 1차 투표: 싱글리스트·뉴스엔 보도(2026-11-26) + 포도알 공식 공지 이미지(운영자 제보) 기준. 11/26 11:00 ~ 12/13.
+    // 마감 시각은 보도에 없어서 12/13 23:59 로 표시하고 앱 공지 확인 안내. 3개 앱 합산 → 상위 20팀이 2차(12/17~1/3, 뉴스엔), 시상식은 2027년 1월 타이베이
+    id: "asea2027-round1-best-group-female",
+    i18n: {
+      ja: {
+        awardName: "ASEA 2027（アジアスターエンターテイナーアワード）本選1次投票",
+        category: "ザ・ベストグループ（女性）",
+        steps: [
+          "アイドルチャンプ・Mubeat・podoal のどれか（全部でもOK）のアプリを開きます。",
+          "ASEA 2027 投票 →「ザ・ベストグループ（女性）」部門に入ります。",
+          "RESCENE（리센느）を選んで投票します。アプリごとに別々に投票できます。",
+        ],
+        note: "1アカウントあたり各部門1日最大200票。3つのアプリの合計で集計され、上位20組が2次投票（12/17〜1/3）へ。締切時刻はアプリの告知を確認してください。結果は asea.kr で見られます。",
+        alert: "上位20組に入らないと2次投票に進めません！12/13まで毎日3つのアプリで投票をお願いします。",
+      },
+      en: {
+        awardName: "ASEA 2027 (Asia Star Entertainer Awards) main vote, round 1",
+        category: "The Best Group (Female)",
+        steps: [
+          "Open IDOLCHAMP, Mubeat or podoal (or all three).",
+          "Go to ASEA 2027 vote → 'The Best Group (Female)'.",
+          "Pick RESCENE and vote. You can vote separately in each app.",
+        ],
+        note: "Up to 200 votes per account per category per day. Votes from the 3 apps are added up and the top 20 go to round 2 (Dec 17 – Jan 3). Check each app for the exact closing time. Results at asea.kr.",
+        alert: "Only the top 20 make round 2! Please vote every day on all 3 apps until Dec 13.",
+      },
+    },
+    awardName: "ASEA 2027 (아시아스타엔터테이너어워즈) 본선 1차 투표",
+    category: "더 베스트 그룹(여)",
+    alert: "상위 20팀 안에 들어야 2차 투표에 올라가요! 12/13까지 매일 앱 3곳에서 투표해 주세요.",
+    startDate: "2026-11-26T11:00:00+09:00",
+    endDate: "2026-12-13T23:59:00+09:00",
+    links: [
+      { label: "아이돌챔프", url: "https://www.idolchamp.co.kr/" },
+      { label: "뮤빗", url: "https://www.mubeat.tv/" },
+      { label: "포도알", url: "https://www.podoal.com/" },
+      { label: "ASEA 공식", url: "https://asea.kr/" },
+    ],
+    steps: [
+      "아이돌챔프·뮤빗·포도알 중 하나(셋 다 해도 돼요) 앱을 열어요.",
+      "ASEA 2027 투표 → '더 베스트 그룹(여)' 부문으로 들어가요.",
+      "리센느를 골라 투표해요. 앱마다 따로 투표할 수 있어요.",
+    ],
+    note: "계정당 각 부문 하루 최대 200표. 앱 3곳 표를 합쳐서 상위 20팀이 2차 투표(12/17~1/3)로 가요. 마감 시각은 앱 공지를 확인해 주세요. 결과는 asea.kr 에서 볼 수 있어요.",
+  },
+  {
     // 리센느 음원총공팀(@ResceneStream) 공지(2026-11-20): MAMA 1일 차 생방송 중 FANS' CHOICE OF THE YEAR(대상) 실시간 투표는 엔하이픈과 연합.
     // 끝나는 시각은 방송 종료라 정확한 시각이 공지되지 않음 → 그날 밤까지로 표시. 세부 방법·인증은 총공팀 추가 공지를 따름
     id: "mama2026-live-fans-choice-of-the-year",
