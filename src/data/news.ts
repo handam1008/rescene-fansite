@@ -20,6 +20,24 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    // 스타뉴스 단독 보도(2026-11-26 12:20, 운영자 제보 캡처로 확인): 미나미, 2026 MBC 방송연예대상 MC (전현무·장도연과 함께).
+    // MBC 공식 발표 전이라 "보도" 로 표기. 시상식 날짜는 아직 미확인이라 안 적음. 3일 표시
+    id: "2026-minami-mbc-entertainment-awards-mc",
+    emoji: "🎙️",
+    text: {
+      ko: "미나미, 2026 MBC 방송연예대상 MC 발탁! (보도)",
+      ja: "ミナミ、2026 MBC放送芸能大賞のMCに抜擢！（報道）",
+      en: "Minami to host the 2026 MBC Entertainment Awards! (report)",
+    },
+    note: {
+      ko: "전현무·장도연과 함께 진행 · 스타뉴스 단독 (11/26)",
+      ja: "チョン・ヒョンム、チャン・ドヨンと共に進行・スターニュース単独（11/26）",
+      en: "Co-hosting with Jun Hyun-moo & Jang Do-yeon · Star News exclusive (Nov 26)",
+    },
+    href: "https://search.naver.com/search.naver?where=news&query=%EB%AF%B8%EB%82%98%EB%AF%B8%20MBC%20%EB%B0%A9%EC%86%A1%EC%97%B0%EC%98%88%EB%8C%80%EC%83%81%20MC",
+    until: "2026-11-29T00:00:00+09:00",
+  },
+  {
     // 제나 생일 당일 (11/27 0시~24시): 롤링페이퍼 '편지 날려 보내기'(BirthdayLetterFlight) 공개와 같이 맨 위 고정
     id: "2026-zena-birthday-day",
     emoji: "🎂",
