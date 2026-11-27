@@ -26,6 +26,8 @@ export type ReferralStatus = {
   /** 받은 추천 (0055): 11/14 이후 내 글이 받은 추천 수, 그걸로 받은 티켓(최대 10) */
   received_votes?: number;
   recv_tickets?: number;
+  /** 오늘(한국 날짜) 받은 추천 수 (0066) */
+  today_received?: number;
   /** 리센느 수능 (0059): 등급 티켓 (1등급 5 · 2등급 3 · 3등급 1, 지금 순위 기준) */
   suneung_tickets?: number;
   can_claim: boolean;

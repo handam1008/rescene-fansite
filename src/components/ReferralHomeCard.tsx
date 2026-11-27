@@ -55,8 +55,9 @@ export default function ReferralHomeCard() {
   const [pre, post] = e.cardTitle.split("{n}");
   const step = days % 3; // 다음 출석 티켓까지 채운 칸 (0~2)
   const votes = Math.min(data.st.today_votes ?? 0, 5);
-  const recv = data.st.received_votes ?? 0;
-  const recvMax = (data.st.recv_tickets ?? 0) >= 10;
+  // 받은 추천 (0066): 11/27 부터 하루에 받은 추천 5개마다 1장, 하루 최대 2장
+  const recvToday = Math.min(data.st.today_received ?? 0, 10);
+  const recvMax = recvToday >= 10;
 
   return (
     // 테두리: 움직이는 그라데이션 띠 (움직임 줄이기 설정이면 멈춤)
@@ -97,10 +98,10 @@ export default function ReferralHomeCard() {
             icon="✍️"
             title={e.wayRecv}
             reward={e.reward1}
-            sub={recvMax ? e.wayRecvMax : fmt(e.wayRecvSub, { n: recv, m: 5 - (recv % 5) })}
+            sub={recvMax ? e.wayRecvMax : fmt(e.wayRecvSub, { n: recvToday })}
             done={recvMax}
-            filled={recvMax ? 5 : recv % 5}
-            total={5}
+            filled={recvToday}
+            total={10}
             action={
               recvMax ? null : (
                 <Link href="/board/new" prefetch={false} className="shrink-0 rounded-lg bg-lilac-500 px-2.5 py-1.5 text-xs font-bold text-white">
