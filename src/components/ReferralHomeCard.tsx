@@ -157,16 +157,16 @@ function Way({
         {icon}
       </span>
       <div className="min-w-0 flex-1">
-        <p className="flex items-center gap-1.5 text-sm font-extrabold">
+        <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-sm font-extrabold">
           {title}
           <span className="rounded-full bg-gradient-to-r from-[#f0609f] to-[#8d6ae0] px-1.5 py-px text-[11px] font-black text-white">{reward}</span>
         </p>
         {total ? (
-          <div className="mt-1 flex items-center gap-2">
+          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
             {/* 진행 칸: 빈 칸도 바탕과 구분되게 글자색을 옅게 깐 색 */}
-            <span className="flex gap-1" aria-hidden>
+            <span className="flex shrink-0 gap-1" aria-hidden>
               {Array.from({ length: total }, (_, i) => (
-                <span key={i} className={`h-1.5 w-4 rounded-full ${i < (filled ?? 0) ? "bg-gradient-to-r from-[#f7c04a] to-[#f0609f]" : "bg-ink/15"}`} />
+                <span key={i} className={`h-1.5 ${total > 5 ? "w-2.5" : "w-4"} rounded-full ${i < (filled ?? 0) ? "bg-gradient-to-r from-[#f7c04a] to-[#f0609f]" : "bg-ink/15"}`} />
               ))}
             </span>
             <span className={`text-xs ${done ? "font-bold text-emerald-700" : "text-ink-soft"}`}>{sub}</span>
