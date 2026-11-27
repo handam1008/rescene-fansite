@@ -14,6 +14,8 @@ export type NewsItem = {
   until?: string;
   /** 이 시각부터 보임 (생략하면 바로). 홈은 10분마다 다시 만들어서 최대 10분 늦게 뜰 수 있음 */
   from?: string;
+  /** 멤버 slug: 누르면 이동 대신 그 멤버 생일 롤링페이퍼 쪽지가 날아가는 모션 (BirthdayLettersBanner) */
+  letters?: string;
   /** true 면 홈 맨 위(대문 사진보다 위)에 따로 표시 */
   pin?: boolean;
 };
@@ -47,11 +49,12 @@ export const news: NewsItem[] = [
       en: "It's Zena's birthday! Send everyone's letters flying to her 💌",
     },
     note: {
-      ko: "롤링페이퍼에 쪽지 남기고 '편지 날려 보내기' 눌러 보기 · 쪽지는 11/30까지",
-      ja: "ローリングペーパーにメッセージを書いて「手紙を飛ばす」を押してみて・11/30まで",
-      en: "Leave a note on the rolling paper and tap 'Send the letters flying' · Notes until Nov 30",
+      ko: "이 띠를 누르면 리마인들의 편지가 제나에게 날아가요 · 쪽지는 11/30까지",
+      ja: "この帯を押すとREMINEの手紙がジェナへ飛んでいきます・11/30まで",
+      en: "Tap this banner to send REMINE's letters flying to Zena · Notes until Nov 30",
     },
     href: "/birthday/zena",
+    letters: "zena",
     pin: true,
     from: "2026-11-27T00:00:00+09:00",
     until: "2026-11-28T00:00:00+09:00",
@@ -66,11 +69,12 @@ export const news: NewsItem[] = [
       en: "It's Minami's birthday! Send everyone's letters flying to her 💌",
     },
     note: {
-      ko: "롤링페이퍼에 쪽지 남기고 '편지 날려 보내기' 눌러 보기 · 쪽지는 12/2까지",
-      ja: "ローリングペーパーにメッセージを書いて「手紙を飛ばす」を押してみて・12/2まで",
-      en: "Leave a note on the rolling paper and tap 'Send the letters flying' · Notes until Dec 2",
+      ko: "이 띠를 누르면 리마인들의 편지가 미나미에게 날아가요 · 쪽지는 12/2까지",
+      ja: "この帯を押すとREMINEの手紙がミナミへ飛んでいきます・12/2まで",
+      en: "Tap this banner to send REMINE's letters flying to Minami · Notes until Dec 2",
     },
     href: "/birthday/minami",
+    letters: "minami",
     pin: true,
     from: "2026-11-29T00:00:00+09:00",
     until: "2026-11-30T00:00:00+09:00",

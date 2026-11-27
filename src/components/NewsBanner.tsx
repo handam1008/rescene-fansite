@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { currentNews } from "@/data/news";
+import BirthdayLettersBanner from "./BirthdayLettersBanner";
 import type { Locale } from "@/i18n/config";
 
 /** 홈 맨 위 소식 띠 (data/news.ts) */
@@ -9,6 +10,7 @@ export default function NewsBanner({ locale, pinned = false }: { locale: Locale;
   return (
     <div className="space-y-2">
       {items.map((n) => {
+        if (n.letters) return <BirthdayLettersBanner key={n.id} id={n.id} slug={n.letters} emoji={n.emoji} text={n.text[locale]} note={n.note?.[locale]} />;
         const body = (
           <>
             <span className="text-xl" aria-hidden>
