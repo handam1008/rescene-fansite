@@ -18,9 +18,27 @@ export type PokedexSet = {
 };
 
 /** 도감 위쪽 출처 탭 순서 (여기 없는 출처는 맨 뒤에 붙음) */
-export const pokedexSources = ["앨범", "CU 콜라보", "나랑드사이다", "할리스", "MLB", "도미노피자", "그레인온", "팬클럽"];
+export const pokedexSources = ["앨범", "안원잘부", "CU 콜라보", "나랑드사이다", "할리스", "MLB", "도미노피자", "그레인온", "팬클럽"];
 
 export const pokedexSets: Record<string, PokedexSet> = {
+  "안원잘부 다이어리": {
+    how: "2027 안원잘부 다이어리(멤버별 5종 · 5종 세트) 구성품 · 장면별 등급이 매겨진 미공개 포토카드 3장 동봉(같은 확률) · 인쇄 사인 포토카드 · 오픈 기념 100명 추첨 친필 사인 포토카드 1종",
+    note: "임시 구성이에요. 미공개 포토카드는 전체 몇 종인지, 등급이 B~S까지 있는지 아직 공개되지 않아 확인된 카드(A등급 '뷰 감상')만 넣었어요. 인쇄 사인 포토카드는 멤버별 1장씩으로 추정했고, 어느 멤버 카드인지 모르는 것은 '단체'로 두었어요. 공식 안내가 나오면 고칠게요.",
+    link: "https://helloiamwoni.com/",
+    i18n: {
+      ja: { how: "2027 안원잘부 ダイアリー（メンバー別5種・5種セット）の同梱品・場面別に等級がついた未公開トレカ3枚封入（同確率）・印刷サイントレカ・オープン記念100名抽選の直筆サイントレカ1種", note: "仮の構成です。未公開トレカの全種類数や、等級がB〜Sまであるかはまだ公開されていないため、確認できたカード（A等級『뷰 감상』）のみ入れました。印刷サイントレカはメンバー1枚ずつと推定、誰のカードか不明なものは「グループ」にしています。公式案内が出たら直します。" },
+      en: { how: "Included with the 2027 안원잘부 diary (5 member editions / 5-set) · 3 unreleased photocards with scene-based grades (equal odds) · printed-signature photocard · 1 handwritten-signature card for a 100-person opening draw", note: "Provisional lineup. The total number of unreleased cards and whether grades run B–S haven't been announced, so only the confirmed card (grade A 'View appreciation') is listed. Printed-signature cards are assumed one per member; cards whose member is unknown are filed under 'Group'. We'll fix it once the official notice is out." },
+    },
+  },
+  "안원잘부 의류·잡화": {
+    how: "안원잘부 의류·잡화 굿즈 구매 시 품목별 미공개 포토카드 1종 동봉 · 니무 볼캡·피디니무 후드는 판매 중, 나머지 6종(징검다리 오가나이저·그립감 좋은 컵·니가 뭔데 장갑·안원잘부 보조배터리·백화요란 키링·모찌 왕뿌볼)은 출시 예정",
+    note: "임시 구성이에요. 확인된 카드는 니무 볼캡의 A등급 '중대장'(메이) 한 장뿐이고, 나머지는 어느 멤버 카드인지 몰라 '단체'로 두었어요. 카드 이름과 등급은 공식 안내가 나오면 고칠게요.",
+    link: "https://helloiamwoni.com/",
+    i18n: {
+      ja: { how: "안원잘부 衣類・雑貨グッズ購入時に品目別の未公開トレカ1種を同梱・니무 볼캡と피디니무 후드は販売中、残り6種（징검다리 오가나이저・그립감 좋은 컵・니가 뭔데 장갑・안원잘부 보조배터리・백화요란 키링・모찌 왕뿌볼）は発売予定", note: "仮の構成です。確認できたカードは니무 볼캡のA等級『중대장』（メイ）の1枚だけで、残りは誰のカードか不明のため「グループ」にしています。名前と等級は公式案内が出たら直します。" },
+      en: { how: "Each 안원잘부 apparel/goods item comes with 1 unreleased photocard · the 니무 cap and 피디니무 hoodie are on sale, 6 more items (organizer, comfy cup, gloves, power bank, keyring, mochi ball) are coming", note: "Provisional lineup. The only confirmed card is the grade A 'Company commander' (May) from the 니무 cap; the others are filed under 'Group' because the member isn't known yet. Names and grades will be fixed once the official notice is out." },
+    },
+  },
   "REMINE 얼리버드 팬클럽": {
     how: "글로벌 공식 팬클럽 REMINE 얼리버드 가입자 실물 특전 · 멤버 포토카드 5종 세트",
     note: "일반 멤버십의 디지털 혜택과 구분한 얼리버드 실물 구성품이에요. 멤버별 1장씩이에요.",
@@ -154,6 +172,7 @@ const SOURCE_NAMES: Record<string, Record<"ja" | "en", string>> = {
   그레인온: { ja: "GRAINON", en: "GRAINON" },
   팬클럽: { ja: "ファンクラブ", en: "Fanclub" },
   앨범: { ja: "アルバム", en: "Album" },
+  안원잘부: { ja: "안원잘부", en: "안원잘부" },
   "CU 콜라보": { ja: "CUコラボ", en: "CU collab" },
   나랑드사이다: { ja: "ナランドサイダー", en: "Narangd Cider" },
   할리스: { ja: "HOLLYS", en: "HOLLYS" },
@@ -165,6 +184,8 @@ const SET_NAMES: Record<string, Record<"ja" | "en", string>> = {
   "할리스몰 오픈 기념 증정": { ja: "HOLLYSモール オープン特典", en: "HOLLYS Mall opening gift" },
   "그레인온 리센느 에디션": { ja: "GRAINON RESCENEエディション", en: "GRAINON RESCENE edition" },
   "REMINE 얼리버드 팬클럽": { ja: "REMINE 早期入会特典", en: "REMINE early-bird fanclub" },
+  "안원잘부 다이어리": { ja: "안원잘부 ダイアリー", en: "안원잘부 diary" },
+  "안원잘부 의류·잡화": { ja: "안원잘부 衣類・雑貨", en: "안원잘부 apparel & goods" },
   "CU 리센느빵 1탄": { ja: "CU RESCENEパン 第1弾", en: "CU RESCENE Bread vol.1" },
   "CU 리센느빵 2탄": { ja: "CU RESCENEパン 第2弾", en: "CU RESCENE Bread vol.2" },
   "CU 원이 도시락": { ja: "CU ウォニ弁当", en: "CU Wonee lunch box" },
@@ -176,6 +197,11 @@ const SET_NAMES: Record<string, Record<"ja" | "en", string>> = {
 
 /** 긴 말부터 바꿈 ("단체 투명 포토카드" 가 "포토카드" 보다 먼저) */
 const CARD_WORDS: [string, Record<"ja" | "en", string>][] = [
+  ["미공개 포토카드", { ja: "未公開トレカ", en: "Unreleased photocard" }],
+  ["인쇄 사인 포토카드", { ja: "印刷サイントレカ", en: "Printed-signature photocard" }],
+  ["친필 사인 포토카드", { ja: "直筆サイントレカ", en: "Handwritten-signature photocard" }],
+  ["오픈 기념 100명 추첨", { ja: "オープン記念100名抽選", en: "opening 100-person draw" }],
+  ["등급", { ja: "等級", en: " grade" }],
   ["단체 투명 포토카드", { ja: "グループ クリアトレカ", en: "Group clear photocard" }],
   ["스페셜 투명 포토카드", { ja: "スペシャル クリアトレカ", en: "Special clear photocard" }],
   ["2차 방문포장 증정 포토카드", { ja: "2次テイクアウト特典トレカ", en: "Takeout gift photocard (2nd round)" }],
