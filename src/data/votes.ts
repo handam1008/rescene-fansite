@@ -7,6 +7,36 @@ import type { Vote } from "@/types";
  */
 export const votes: Vote[] = [
   {
+    // KBS N 브랜드어워즈 2026 K-POP 대상 1위 결정전: THE FAN(thefan.kr) 공식 인스타 게시물(운영자 제보 캡처, 2026-11-28 확인) 기준.
+    // 오늘 23:59 마감. 시작 시각·하루 투표 횟수·앱 안의 정확한 경로는 게시물에 없어 투표 화면 안내를 따르도록 적음. 표 수는 계속 바뀌어서 적지 않음
+    id: "kbsn-brand-awards-2026-kpop-daesang-final",
+    i18n: {
+      ja: {
+        awardName: "KBS N ブランドアワーズ 2026",
+        category: "K-POP 大賞 1位決定戦（THE FAN 公式投票アプリ）",
+        steps: ["THE FAN アプリを開き、KBS N ブランドアワーズ 2026 の K-POP 大賞の投票に入ります。", "RESCENE（리센느）に投票します。"],
+        note: "開始時刻や1日の投票回数は、投票画面の案内を確認してください。",
+        alert: "今夜23:59締切、最終日です！最後まで THE FAN アプリで投票をお願いします。",
+      },
+      en: {
+        awardName: "KBS N Brand Awards 2026",
+        category: "K-POP Daesang — final for #1 (THE FAN official voting app)",
+        steps: ["Open the THE FAN app and go to the KBS N Brand Awards 2026 K-POP Daesang vote.", "Vote for RESCENE (리센느)."],
+        note: "Check the vote screen for the start time and the daily vote limit.",
+        alert: "Last day — closes tonight at 23:59 KST! Please vote on the THE FAN app until the end.",
+      },
+    },
+    awardName: "KBS N 브랜드어워즈 2026",
+    category: "K-POP 대상 1위 결정전 (THE FAN 공식 투표앱)",
+    alert: "오늘 밤 23:59 마감, 마지막 날이에요! 끝까지 THE FAN 앱에서 투표해 주세요.",
+    startDate: "2026-11-28T00:00:00+09:00",
+    startUnknown: true,
+    endDate: "2026-11-28T23:59:00+09:00",
+    links: [{ label: "THE FAN 공식 인스타", url: "https://www.instagram.com/thefan.kr/" }],
+    steps: ["THE FAN 앱을 열고 KBS N 브랜드어워즈 2026 K-POP 대상 투표로 들어가요.", "리센느를 선택해 투표해요."],
+    note: "시작 시각과 하루 투표 횟수는 투표 화면 안내를 확인해 주세요.",
+  },
+  {
     // ASEA 2027 본선 1차 투표: 싱글리스트·뉴스엔 보도(2026-11-26) + 포도알 공식 공지 이미지(운영자 제보) 기준. 11/26 11:00 ~ 12/13.
     // 마감 시각은 보도에 없어서 12/13 23:59 로 표시하고 앱 공지 확인 안내. 3개 앱 합산 → 상위 20팀이 2차(12/17~1/3, 뉴스엔), 시상식은 2027년 1월 타이베이
     id: "asea2027-round1-best-group-female",
