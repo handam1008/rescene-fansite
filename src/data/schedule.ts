@@ -378,6 +378,16 @@ export const schedule: ScheduleEvent[] = [
     place: "메이크스타",
     link: "https://gall.dcinside.com/mgallery/board/view/?id=rescene1&no=781241",
   },
+  // 엠넷플러스 리센느 공식 스케줄(12월)에 올라온 항목. 나무위키엔 12/10·12/27도 있으나 공식 확인 전이라 뺌
+  {
+    id: "2026-12-08-withmuu-videocall",
+    date: "2026-12-08T20:00:00+09:00",
+    title: "[PULSE] 영상통화 팬사인회 by 위드뮤",
+    i18n: { ja: "[PULSE] ビデオ通話サイン会 by WITHMUU", en: "[PULSE] Video-call fan sign by WITHMUU" },
+    type: "event",
+    place: "위드뮤 (WITHMUU)",
+    link: "https://artist.mnetplus.world/main/stg/rescene-official/schedule/2026/12?eventId=6ae5f5805e04b81dc54f1f02",
+  },
   {
     id: "2026-12-05-aaa-redcarpet",
     date: "2026-12-05T16:00:00+09:00",
