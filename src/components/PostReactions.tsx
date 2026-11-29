@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useOptimistic, useState } from "react";
+import { useActionState, useState } from "react";
 import { reportPost, votePost } from "@/app/[locale]/board/actions";
 import { fmt } from "@/i18n/config";
 import { useI18n } from "@/i18n/client";
@@ -50,11 +50,15 @@ export default function PostReactions({
   };
   const [state, action, pending] = useActionState(reportPost, undefined);
   const loginHref = `/login?next=/board/${postId}`;
-  const [view, applyVote] = useOptimistic({ myVote, likes, dislikes }, (cur, value: 1 | -1) =>
-    cur.myVote !== 0
-      ? cur
-      : { myVote: value, likes: cur.likes + (value === 1 ? 1 : 0), dislikes: cur.dislikes + (value === -1 ? 1 : 0) },
-  );
+  // 글 페이지는 미리 만들어 둔 것이라 서버가 다시 내려주는 값이 옛날 값 → 누른 결과를 이 화면에 직접 보관
+  // (예전엔 useOptimistic 이라 응답이 오면 눌렀던 색이 원래 값으로 되돌아갔음)
+  const [view, setView] = useState({ myVote, likes, dislikes });
+  const applyVote = (value: 1 | -1) =>
+    setView((cur) =>
+      cur.myVote !== 0
+        ? cur
+        : { myVote: value, likes: cur.likes + (value === 1 ? 1 : 0), dislikes: cur.dislikes + (value === -1 ? 1 : 0) },
+    );
   const voted = view.myVote !== 0;
 
   const voteButton = (value: 1 | -1) => {
@@ -91,8 +95,14 @@ export default function PostReactions({
     return (
       <form
         action={async (formData) => {
+          const before = view;
           applyVote(value);
-          await votePost(formData);
+          try {
+            await votePost(formData);
+          } catch (e) {
+            setView(before);
+            throw e;
+          }
           if (value === 1) void showQuestToast();
         }}
       >
