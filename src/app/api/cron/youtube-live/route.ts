@@ -8,6 +8,7 @@ import { revalidateLocalized } from "@/lib/revalidate";
  * Supabase pg_cron 이 15분마다 부름. 유튜브 채널의 /live 주소가 진행 중인 라이브 영상으로 이어지는지로 판단 (API 키 필요 없음).
  *
  * - 라이브 중: 자동 항목이 없으면 새로 넣고(30분짜리), 있으면 끝 시각을 지금+30분으로 늘림 → 15분마다 다시 늘어남
+ * - 운영자가 같은 영상(영상 번호 기준)을 이미 넣었으면 자동으로 넣지 않음
  * - 라이브 끝: 자동 항목(auto = true)만 지금 끝난 걸로. 운영자가 직접 넣은 항목은 건드리지 않음
  * 비밀 값 없이 열려 있지만 유튜브 상태를 그대로 옮길 뿐이고, 유튜브 페이지는 5분 동안 저장해 둔 걸 써서 여러 번 불러도 부담 없음
  */
@@ -66,8 +67,8 @@ export async function GET() {
     if (same) {
       await db.from("live_links").update({ ends_at: until }).eq("id", same.id);
     } else {
-      // 운영자가 같은 주소를 이미 넣었으면 그대로 둠
-      const { data: manual } = await db.from("live_links").select("id").eq("url", url).gt("ends_at", now.toISOString()).limit(1);
+      // 운영자가 같은 영상을 이미 넣었으면 그대로 둠 (주소 모양이 달라도, 이미 끝났거나 시간이 지났어도 영상 번호가 같으면 같은 걸로 봄)
+      const { data: manual } = await db.from("live_links").select("id").ilike("url", `%${live.id}%`).eq("auto", false).limit(1);
       if (!manual?.length) {
         await db.from("live_links").insert({ title: `🔴 ${live.title}`.slice(0, 80), url, starts_at: now.toISOString(), ends_at: until, auto: true });
         changed = true;
