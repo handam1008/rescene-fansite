@@ -22,6 +22,25 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    // KBS N 브랜드어워즈 2026 K-POP 대상 결선 팬투표 1위: 공감신문(2026-11-30 15:45) 보도 기준. 팬투표(더팬·마이원픽 합산) 결과이고 최종 수상 확정은 아님 → "팬투표 1위"로만 표기.
+    // 득표 수는 기사에 리센느 몫이 없어서 적지 않음. 맨 위 고정, 4일 표시
+    id: "2026-kbsn-brand-awards-kpop-daesang-fanvote-1st",
+    emoji: "🏆",
+    text: {
+      ko: "KBS N 브랜드어워즈 K-POP 대상 팬투표 결선 1위! 리마인 고마워요 🎉",
+      ja: "KBS N ブランドアワーズ K-POP大賞ファン投票 決勝1位！REMINEありがとう 🎉",
+      en: "#1 in the KBS N Brand Awards K-POP Daesang final fan vote! Thank you, REMINE 🎉",
+    },
+    note: {
+      ko: "결선 팬투표(더팬·마이원픽 합산) 결과 · 공감신문 (11/30)",
+      ja: "決勝ファン投票（THE FAN・マイワンピック合算）の結果・コンガムシンムン（11/30）",
+      en: "Final fan-vote result (THE FAN + My1Pick combined) · Gonggam News (Nov 30)",
+    },
+    href: "https://www.gokorea.kr/news/articleView.html?idxno=887684",
+    pin: true,
+    until: "2026-12-04T00:00:00+09:00",
+  },
+  {
     // 스타뉴스 단독 보도(2026-11-26 12:20, 운영자 제보 캡처로 확인): 미나미, 2026 MBC 방송연예대상 MC (전현무·장도연과 함께).
     // MBC 공식 발표 전이라 "보도" 로 표기. 시상식 날짜는 아직 미확인이라 안 적음. 3일 표시
     id: "2026-minami-mbc-entertainment-awards-mc",
