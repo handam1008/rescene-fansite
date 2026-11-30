@@ -131,9 +131,9 @@ export type ShellMessages = typeof ko;
 
 const ja: ShellMessages = {
   meta: {
-    siteName: "RESCENE ファンサイト",
-    homeTitle: "RESCENE ファンコミュニティ | 日程・ニュース・トレカ図鑑",
-    description: "RESCENEファンのためのコミュニティです。カムバ日程とニュース、みんなで埋めるトレカ図鑑、今日の投票、REMINE同士の1:1クイズ対決など、さまざまな機能をひとつに。（非公式ファンサイト）",
+    siteName: "RESCENE（リセンヌ）ファンサイト",
+    homeTitle: "リセンヌ（RESCENE）ファンサイト | 日程・ニュース・トレカ図鑑・投票",
+    description: "リセンヌ（RESCENE）ファンのための非公式ファンサイトです。ミナミ・ウォニ・リブ・メイ・ジェナのカムバ日程とニュース、みんなで埋めるトレカ図鑑、今日の投票、REMINE同士の1:1クイズ対決など、さまざまな機能をひとつに。",
     ogLocale: "ja_JP",
   },
   nav: {

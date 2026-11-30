@@ -152,6 +152,9 @@ export default async function HomePage({ params }: LocaleParams) {
       {/* 사이트 목표: 리센느에게 닿는 날까지 (CLAUDE.md Site goal) */}
       <SiteGoalCard />
 
+      {/* 검색으로 처음 온 사람을 위한 짧은 소개 (일본어는 「リセンヌ」 표기로 검색하는 사람이 많아서 포함) */}
+      <p className="px-1 text-center text-xs leading-relaxed text-ink-soft">{m.home.seoIntro}</p>
+
     </div>
   );
 }
