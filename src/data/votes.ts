@@ -7,6 +7,33 @@ import type { Vote } from "@/types";
  */
 export const votes: Vote[] = [
   {
+    // 멜론 주간인기상 12월 1주차: 멜론 모바일 투표 화면(운영자 제보 캡처, 2026-12-01 오전 9:03 확인) 기준. 11/30 투표 시작, 화면 남은 시간 5일 14:56 → 12/6 밤 마감으로 계산.
+    // 하루 투표 횟수·시작 시각은 화면에 없어서 적지 않음. 득표 수·순위는 계속 바뀌어서 적지 않음 (곡: With)
+    id: "melon-weekly-popular-2026-12-w1",
+    i18n: {
+      ja: {
+        awardName: "Melon 週間人気賞（12月第1週）",
+        category: "週間人気賞 投票",
+        steps: ["Melonのアプリまたはモバイルサイトを開き、週間人気賞のページに入ります。", "RESCENE（리센느）の「投票する」を押して投票します。"],
+        note: "1日の投票回数と開始時刻は、投票画面の案内を確認してください。締切は画面のカウントダウンから計算した12/6の夜です。",
+      },
+      en: {
+        awardName: "Melon Weekly Popularity Award (Dec, week 1)",
+        category: "Weekly Popularity Award vote",
+        steps: ["Open the Melon app or mobile site and go to the Weekly Popularity Award page.", "Tap 'Vote' on RESCENE (리센느)."],
+        note: "Check the vote screen for the daily vote limit and start time. The closing time (night of Dec 6) is worked out from the on-screen countdown.",
+      },
+    },
+    awardName: "멜론 주간인기상 (12월 1주차)",
+    category: "주간인기상 투표",
+    startDate: "2026-11-30T00:00:00+09:00",
+    startUnknown: true,
+    endDate: "2026-12-06T23:59:00+09:00",
+    links: [{ label: "멜론", url: "https://www.melon.com/" }],
+    steps: ["멜론 앱(또는 모바일 웹)에서 주간인기상 페이지로 들어가요.", "리센느의 '투표하기'를 눌러 투표해요."],
+    note: "하루 투표 횟수와 시작 시각은 투표 화면 안내를 확인해 주세요. 마감은 화면의 남은 시간으로 계산한 12/6 밤이에요.",
+  },
+  {
     // KBS N 브랜드어워즈 2026 K-POP 대상 1위 결정전: THE FAN(thefan.kr) 공식 인스타 게시물(운영자 제보 캡처, 2026-11-28 확인) 기준.
     // 오늘 23:59 마감. 시작 시각·하루 투표 횟수·앱 안의 정확한 경로는 게시물에 없어 투표 화면 안내를 따르도록 적음. 표 수는 계속 바뀌어서 적지 않음
     id: "kbsn-brand-awards-2026-kpop-daesang-final",
