@@ -6,10 +6,30 @@ import { members, nameOf, type MemberSlug } from "@/data/members";
 import { testQuestions, testResults } from "@/data/member-test";
 import { fmt } from "@/i18n/config";
 import { useI18n } from "@/i18n/client";
+import { pollVoterId } from "@/lib/poll-voter";
+import { createClient } from "@/lib/supabase/client";
+import { isSupabaseConfigured } from "@/lib/supabase/env";
 import ShareButtons from "./ShareButtons";
 
+const POLL_ID = "member-test";
+
+/** 보기 번호들로 점수를 합쳐 1등 멤버를 정함 (점수가 같으면 members.ts 순서가 앞) */
+function winnerOf(picks: number[]): MemberSlug {
+  const sum: Record<string, number> = {};
+  picks.forEach((p, i) => {
+    for (const [slug, v] of Object.entries(testQuestions[i].options[p].score))
+      sum[slug] = (sum[slug] ?? 0) + (v ?? 0);
+  });
+  return members.reduce(
+    (best, cur) => ((sum[cur.slug] ?? 0) > (sum[best.slug] ?? 0) ? cur : best),
+    members[0],
+  ).slug;
+}
+type Row = { choice: string; votes: number };
+
 /**
- * 나와 닮은 리센느 멤버는? 테스트. 계산은 전부 브라우저에서 하고 아무것도 저장하지 않음 (서버 부담·개인정보 없음).
+ * 나와 닮은 리센느 멤버는? 테스트. 계산은 브라우저에서 하고, 나온 결과만 원클릭 투표(0017 SQL, poll_id "member-test")에 한 표로 넣어 퍼센트를 보여 줌.
+ * 브라우저마다 무작위 번호로 한 표 (다시 하면 결과를 바꿈), 로그인·이름 없음
  * 결과 주소 /member-test?r=minami 를 열면 그 결과를 보여 줌 (공유용)
  */
 export default function MemberTest() {
@@ -42,24 +62,36 @@ export default function MemberTest() {
   }, []);
 
   const total = testQuestions.length;
-  const scores = () => {
-    const sum: Record<string, number> = {};
-    picks.forEach((p, i) => {
-      for (const [slug, v] of Object.entries(testQuestions[i].options[p].score))
-        sum[slug] = (sum[slug] ?? 0) + (v ?? 0);
-    });
-    return sum;
-  };
-  const winner = (): MemberSlug => {
-    if (shared) return shared;
-    const sum = scores();
-    // 점수가 같으면 members.ts 순서가 앞인 멤버
-    return members.reduce(
-      (best, cur) =>
-        (sum[cur.slug] ?? 0) > (sum[best.slug] ?? 0) ? cur : best,
-      members[0],
-    ).slug;
-  };
+  const [rows, setRows] = useState<Row[] | null>(null);
+  const finished = step >= total;
+
+  // 결과 화면: 내 결과를 한 표로 넣고 전체 결과를 받음 (공유 링크로 들어온 사람은 보기만)
+  useEffect(() => {
+    if (!finished || !isSupabaseConfigured) return;
+    const mine = shared ?? winnerOf(picks);
+    let alive = true;
+    const done = ({ data }: { data: unknown }) => {
+      if (alive && Array.isArray(data))
+        setRows(
+          data.map((r: Row) => ({ choice: r.choice, votes: Number(r.votes) })),
+        );
+    };
+    const db = createClient();
+    if (shared)
+      void db.rpc("quick_poll_results", { p_poll: POLL_ID }).then(done);
+    else
+      void db
+        .rpc("cast_quick_vote", {
+          p_poll: POLL_ID,
+          p_choice: mine,
+          p_voter: pollVoterId(),
+        })
+        .then(done);
+    return () => {
+      alive = false;
+    };
+  }, [finished, shared, picks]);
+  const winner = (): MemberSlug => shared ?? winnerOf(picks);
 
   const reset = () => {
     setPicks([]);
@@ -126,20 +158,7 @@ export default function MemberTest() {
                   setStep(step + 1);
                   if (step + 1 === total) {
                     // 결과 주소에 결과를 남겨 두면 새로고침·공유해도 같은 결과가 보임
-                    const sum: Record<string, number> = {};
-                    next.forEach((p, qi) => {
-                      for (const [slug, v] of Object.entries(
-                        testQuestions[qi].options[p].score,
-                      ))
-                        sum[slug] = (sum[slug] ?? 0) + (v ?? 0);
-                    });
-                    const w = members.reduce(
-                      (best, cur) =>
-                        (sum[cur.slug] ?? 0) > (sum[best.slug] ?? 0)
-                          ? cur
-                          : best,
-                      members[0],
-                    );
+                    const w = { slug: winnerOf(next) };
                     window.history.replaceState(
                       null,
                       "",
@@ -188,6 +207,7 @@ export default function MemberTest() {
         </p>
         <p className="px-5 pb-4 text-xs text-ink-soft">{m.mtest.note}</p>
       </div>
+      {rows && <Stats rows={rows} mine={slug} />}
       <ShareButtons
         className="justify-center"
         text={fmt(m.mtest.shareText, { name, type: res.type[locale] })}
@@ -208,6 +228,51 @@ export default function MemberTest() {
           {m.mtest.visitSite}
         </Link>
       </div>
+    </div>
+  );
+}
+
+/** 참여한 사람들의 결과 퍼센트와 참여 인원 */
+function Stats({ rows, mine }: { rows: Row[]; mine: MemberSlug }) {
+  const { m, locale } = useI18n();
+  const counts = new Map(rows.map((r) => [r.choice, r.votes]));
+  const total = members.reduce((sum, x) => sum + (counts.get(x.slug) ?? 0), 0);
+  if (total === 0) return null;
+  const list = members
+    .map((x) => ({ x, n: counts.get(x.slug) ?? 0 }))
+    .sort((a, b) => b.n - a.n);
+  return (
+    <div className="card p-5">
+      <h3 className="text-sm font-bold">{m.mtest.statsTitle}</h3>
+      <ul className="mt-3 space-y-2">
+        {list.map(({ x, n }) => {
+          const pct = Math.round((n / total) * 100);
+          return (
+            <li key={x.slug} className="text-sm">
+              <div className="flex items-center justify-between gap-2">
+                <span className={x.slug === mine ? "font-bold" : ""}>
+                  {nameOf(x, locale)}
+                  {x.slug === mine && (
+                    <span className="ml-1 text-xs text-lilac-700">
+                      {m.mtest.statsMe}
+                    </span>
+                  )}
+                </span>
+                <span className="tabular-nums text-ink-soft">{pct}%</span>
+              </div>
+              <div className="mt-1 h-2 w-full bg-lilac-100" aria-hidden>
+                <div
+                  className="h-full"
+                  style={{ width: `${pct}%`, background: x.color }}
+                />
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-3 text-right text-xs text-ink-soft">
+        {fmt(m.mtest.statsTotal, { n: total.toLocaleString() })}
+      </p>
     </div>
   );
 }

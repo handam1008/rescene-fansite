@@ -18,6 +18,9 @@ const ko = {
     shareText: "나와 닮은 리센느 멤버는 {name}! ({type})",
     moreLink: "다른 멤버 결과 보기",
     visitSite: "리센느 팬사이트 둘러보기",
+    statsTitle: "참여한 사람들의 결과",
+    statsMe: "← 나",
+    statsTotal: "총 {n}명 참여",
   },
 };
 export type MtestMessages = typeof ko;
@@ -40,6 +43,9 @@ const ja: MtestMessages = {
     shareText: "私に似ているRESCENEのメンバーは{name}！（{type}）",
     moreLink: "ほかのメンバーの結果を見る",
     visitSite: "RESCENEファンサイトをのぞく",
+    statsTitle: "参加した人たちの結果",
+    statsMe: "← 私",
+    statsTotal: "合計{n}人が参加",
   },
 };
 
@@ -61,6 +67,9 @@ const en: MtestMessages = {
     shareText: "My RESCENE member type is {name}! ({type})",
     moreLink: "See other members' results",
     visitSite: "Explore the RESCENE fan site",
+    statsTitle: "Results from everyone who took it",
+    statsMe: "← you",
+    statsTotal: "{n} people took the quiz",
   },
 };
 
