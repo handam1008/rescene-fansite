@@ -22,23 +22,21 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
-    // KBS N 브랜드어워즈 2026 K-POP 대상 결선 팬투표 1위: 공감신문(2026-11-30 15:45) 보도 기준. 팬투표(더팬·마이원픽 합산) 결과이고 최종 수상 확정은 아님 → "팬투표 1위"로만 표기.
-    // 득표 수는 기사에 리센느 몫이 없어서 적지 않음. 맨 위 고정, 4일 표시
-    id: "2026-kbsn-brand-awards-kpop-daesang-fanvote-1st",
-    emoji: "🏆",
+    // 나와 닮은 리센느 멤버는? 테스트 (/member-test). 새 콘텐츠 홍보 띠, 맨 위 고정. 끝나는 날 없음 (내릴 때 운영자가 지움)
+    id: "2026-member-test",
+    emoji: "💜",
     text: {
-      ko: "KBS N 브랜드어워즈 K-POP 대상 팬투표 결선 1위! 리마인 고마워요 🎉",
-      ja: "KBS N ブランドアワーズ K-POP大賞ファン投票 決勝1位！REMINEありがとう 🎉",
-      en: "#1 in the KBS N Brand Awards K-POP Daesang final fan vote! Thank you, REMINE 🎉",
+      ko: "나와 닮은 리센느 멤버는? 지금 테스트해 보세요!",
+      ja: "私に似ているRESCENEのメンバーは？ 今すぐ診断！",
+      en: "Which RESCENE member are you? Take the quiz now!",
     },
     note: {
-      ko: "결선 팬투표(더팬·마이원픽 합산) 결과 · 공감신문 (11/30)",
-      ja: "決勝ファン投票（THE FAN・マイワンピック合算）の結果・コンガムシンムン（11/30）",
-      en: "Final fan-vote result (THE FAN + My1Pick combined) · Gonggam News (Nov 30)",
+      ko: "질문 8개 · 결과를 친구와 공유해 보세요",
+      ja: "8つの質問・結果を友だちとシェアしよう",
+      en: "8 questions · Share your result with friends",
     },
-    href: "https://www.gokorea.kr/news/articleView.html?idxno=887684",
+    href: "/member-test",
     pin: true,
-    until: "2026-12-04T00:00:00+09:00",
   },
   {
     // 스타뉴스 단독 보도(2026-11-26 12:20, 운영자 제보 캡처로 확인): 미나미, 2026 MBC 방송연예대상 MC (전현무·장도연과 함께).
