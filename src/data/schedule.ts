@@ -683,6 +683,16 @@ export const schedule: ScheduleEvent[] = [
     place: "유튜브 안녕하세요원이입니다잘부탁드립니다 · 이후 약 3주 휴재(컴백 활동·연말 무대 준비)",
     link: "https://www.youtube.com/watch?v=Ky4R8o5cTKQ",
   },
+  // 원이 유튜브 채널 고정 댓글 공지(운영자 제보 캡처, 2026-12-01): "원스트라다무스 영상은 12/6(일) 17시에 공개". 영상 주소는 공개 전이라 채널로 연결
+  {
+    id: "2026-12-06-anwonjalbu",
+    date: "2026-12-06T17:00:00+09:00",
+    title: "[안원잘부] 원스트라다무스",
+    i18n: { ja: "[안원잘부] ウォンストラダムス", en: "[안원잘부] Wonstradamus" },
+    type: "content",
+    place: "유튜브 안녕하세요원이입니다잘부탁드립니다",
+    link: "https://www.youtube.com/@helloiamwoninicetomeetyou",
+  },
 ];
 
 /**
