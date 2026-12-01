@@ -27,6 +27,7 @@ export function navItems(m: Messages): NavItem[] {
         { label: m.nav.songs, href: "/songs", desc: m.nav.songsDesc },
         { label: m.nav.votes, href: "/votes", desc: m.nav.votesDesc },
         { label: m.battle.title, href: "/battle", desc: m.battle.homeDesc },
+        { label: m.mtest.title, href: "/member-test", desc: m.mtest.homeDesc },
         { label: m.attend.title, href: "/attendance", desc: m.attend.navDesc },
         { label: m.nav.favorite, href: "/members", desc: m.nav.favoriteDesc },
       ],
