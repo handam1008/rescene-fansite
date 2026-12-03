@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 const KEY = "rescene-read-posts";
 const MAX = 300;
 
-function readIds(): number[] {
+export function readIds(): number[] {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) ?? "[]");
     return Array.isArray(v) ? v.filter((n) => typeof n === "number") : [];
