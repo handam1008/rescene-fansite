@@ -44,11 +44,6 @@ const paperlogy = localFont({
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
-/**
- * ko·ja·en 이 아닌 첫 주소 조각(/xyz.txt, /ads.txt, /contact.html 같은 없는 파일 요청)은 바로 404.
- * 예전엔 이런 요청이 [locale] 로 들어가 서버 오류(500)가 나면서 함수를 한 번씩 실행해, 일주일에 수백 건이 에러로 잡혔음 (2026-12-03)
- */
-export const dynamicParams = false;
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   await setRequestLocale(params);

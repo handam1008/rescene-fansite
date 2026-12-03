@@ -4,9 +4,8 @@ import { PageHeader, SupabaseNotice } from "@/components/ui";
 import VoteQuestBar from "@/components/VoteQuestBar";
 import { getCategory } from "@/data/board-categories";
 import { getI18n, setRequestLocale, type LocaleParams } from "@/i18n/server";
-import { cleanSearch, getPosts, type BoardTab } from "@/lib/community";
+import { cleanSearch, getPosts, getPostsCached, type BoardTab } from "@/lib/community";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
-import { getCurrentUser } from "@/lib/supabase/server";
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   await setRequestLocale(params);
@@ -14,7 +13,7 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
   return { title: m.board.title };
 }
 
-// 로그인 상태·최신 글을 매번 새로 불러옴
+// 목록 조건(?page ?tab ?q ?cat)마다 달라서 매번 그림 (DB 조회는 getPostsCached 가 5분 저장, 검색어가 있을 때만 바로 조회)
 export const dynamic = "force-dynamic";
 
 export default async function BoardPage({
@@ -39,7 +38,7 @@ export default async function BoardPage({
   const tab: BoardTab = params.tab === "best" ? "best" : "all";
   const q = cleanSearch(params.q);
   const category = getCategory(params.cat)?.key;
-  const [{ posts, total, notices }, user] = await Promise.all([getPosts(page, tab, undefined, q, category), getCurrentUser()]);
+  const { posts, total, notices } = q ? await getPosts(page, tab, undefined, q, category, true) : await getPostsCached(page, tab, category);
   const newPath = category ? `/board/new?cat=${category}` : "/board/new";
 
   return (
@@ -53,7 +52,8 @@ export default async function BoardPage({
         total={total}
         page={page}
         tab={tab}
-        writeHref={user ? newPath : `/login?next=${encodeURIComponent(newPath)}`}
+        // 로그인 안 했으면 글쓰기 페이지가 로그인으로 보내 줌
+        writeHref={newPath}
         q={q}
         category={category}
         showCategories
