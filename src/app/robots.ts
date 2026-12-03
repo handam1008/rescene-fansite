@@ -7,7 +7,10 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/admin", "/account", "/notifications", "/auth/", "/board/new", "/board/*/edit"],
+      // 일본어·영어 주소(/ja/…, /en/…)도 같은 규칙. 갤러리 검색 결과(?q=)는 끝없이 만들어질 수 있어 뺌
+      disallow: ["", "/ja", "/en"].flatMap((l) =>
+        ["/admin", "/account", "/notifications", "/auth/", "/board/new", "/board/*/edit"].map((p) => l + p),
+      ).concat(["/*?q=", "/*&q="]),
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };

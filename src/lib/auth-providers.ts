@@ -30,5 +30,7 @@ export function afterLoginPath(next: string, nicknameSet: boolean) {
 /** 다른 사이트로 튕겨나가지 않도록 내부 경로만 허용 */
 export function safeNext(value: unknown) {
   const next = typeof value === "string" ? value : "";
-  return next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : "/";
+  // 탭·줄바꿈 같은 제어 문자나 역슬래시는 브라우저가 지워서 "//다른사이트" 가 될 수 있어 막음
+  if (/[\u0000-\u001f\u007f\\]/.test(next)) return "/";
+  return next.startsWith("/") && !next.startsWith("//") ? next : "/";
 }
