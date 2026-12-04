@@ -425,6 +425,16 @@ export const schedule: ScheduleEvent[] = [
     link: "https://gall.dcinside.com/mgallery/board/view/?id=rescene1&no=781241",
   },
   {
+    // Mnet Plus 공식 인스타그램 발표 (2026-12-04 확인): 리센느의 첫 MAMA AWARDS 도전기
+    id: "2026-12-14-my-first-mama",
+    date: "2026-12-14T18:00:00+09:00",
+    title: "Mnet Plus 오리지널 'MY FIRST MAMA' 공개",
+    i18n: { ja: "Mnet Plusオリジナル『MY FIRST MAMA』公開", en: "Mnet Plus Original 'MY FIRST MAMA' premiere" },
+    type: "content",
+    place: "Mnet Plus 앱",
+    link: "https://www.instagram.com/mnetplus_official/",
+  },
+  {
     id: "2026-12-20-1000days",
     date: "2026-12-20T00:00:00+09:00",
     allDay: true,
