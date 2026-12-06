@@ -8,6 +8,7 @@ import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/config";
 import { createClient } from "@/lib/supabase/client";
 import { useViewer } from "@/lib/viewer";
+import { clearPokedexReturn, readPokedexReturn, savePokedexReturn } from "@/lib/pokedex-return";
 import type { CollectionEntry } from "@/types";
 import { EmptyState } from "./ui";
 
@@ -117,6 +118,19 @@ export default function PhotocardBrowser({
       members.map((x) => x.slug),
     ));
   }, [sources, members, search]);
+
+  // 카드 상세에서 돌아왔으면 보던 위치로 (필터가 적용돼 목록 길이가 맞춰진 다음 프레임에)
+  useEffect(() => {
+    const r = readPokedexReturn();
+    if (!r || r.url !== window.location.pathname + window.location.search) return;
+    // 아직 주소의 필터가 적용되기 전이면 (첫 렌더) 다음 번에
+    const want = readFilters(sources.map((x) => x.key), members.map((x) => x.slug));
+    if (want.source !== filters.source || want.member !== filters.member || want.needImage !== filters.needImage) return;
+    clearPokedexReturn();
+    // 이미지·내 수집 현황이 늦게 붙어 높이가 바뀔 수 있어 잠깐 동안 몇 번 맞춤
+    const timers = [0, 150, 400, 800].map((ms) => setTimeout(() => window.scrollTo(0, r.y), ms));
+    return () => timers.forEach(clearTimeout);
+  }, [filters, sources, members]);
 
   useEffect(() => {
     if (!viewer) return;
@@ -306,7 +320,7 @@ export default function PhotocardBrowser({
                     const badge = entry ? statusBadge[entry.status] : null;
                     return (
                       <li key={card.id}>
-                        <Link href={`/photocards/${card.id}`} prefetch={false} className="group block">
+                        <Link href={`/photocards/${card.id}`} prefetch={false} onClick={savePokedexReturn} className="group block">
                           <div className="relative">
                             {card.image}
                             {badge && (

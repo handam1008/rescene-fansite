@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import BanNotice from "@/components/BanNotice";
 import CardImage from "@/components/CardImage";
 import ProofForm from "@/components/ProofForm";
+import PokedexBackLink from "@/components/PokedexBackLink";
 import { SupabaseNotice } from "@/components/ui";
 import { pokedexMemberName } from "@/data/members";
 import { cardLabel, cardSourceUrl, setInfo, setName, sourceName } from "@/data/pokedex-sets";
@@ -61,9 +62,7 @@ export default async function PhotocardPage({ params }: { params: Promise<{ id: 
 
   return (
     <div className="space-y-5">
-      <Link href="/photocards" className="text-sm text-lilac-700 underline">
-        {m.pokedex.back}
-      </Link>
+      <PokedexBackLink label={m.pokedex.back} />
 
       <div className="grid gap-6 sm:grid-cols-[minmax(0,280px)_1fr]">
         <div className="mx-auto w-full max-w-[280px]">
