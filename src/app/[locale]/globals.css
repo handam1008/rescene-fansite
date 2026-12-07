@@ -448,3 +448,57 @@ body {
   .animate-letter-glow { animation: none; box-shadow: 0 0 18px 4px rgb(255 190 92 / 0.4); }
   .animate-letter-flicker { animation: none; }
 }
+
+/* 안 읽은 공지 반짝임 / 읽은 뒤 한 번 반짝 사라짐 (NoticeShine) */
+.notice-shine > :first-child { position: relative; overflow: hidden; }
+.notice-shine-shine > :first-child {
+  animation: notice-glow 1.6s ease-in-out infinite;
+}
+.notice-shine-shine > :first-child::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -60%;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.85), transparent);
+  animation: notice-sweep 2.2s ease-in-out infinite;
+}
+.notice-spark {
+  position: absolute;
+  pointer-events: none;
+  font-size: 10px;
+  line-height: 1;
+  color: #f5c542;
+  text-shadow: 0 0 4px rgb(245 197 66 / 0.9);
+}
+.notice-spark-1 { top: -7px; right: -6px; }
+.notice-spark-2 { bottom: -6px; left: -5px; font-size: 8px; }
+.notice-spark-3 { top: -6px; left: 40%; font-size: 8px; }
+.notice-shine-shine .notice-spark { animation: supporter-twinkle 1.4s ease-in-out infinite; }
+.notice-shine-shine .notice-spark-2 { animation-delay: 0.45s; }
+.notice-shine-shine .notice-spark-3 { animation-delay: 0.9s; }
+.notice-shine-fade > :first-child { animation: notice-pop 0.9s ease-out; }
+.notice-shine-fade .notice-spark { animation: notice-burst 0.9s ease-out forwards; }
+.notice-shine-fade .notice-spark-1 { --dx: 10px; --dy: -10px; }
+.notice-shine-fade .notice-spark-2 { --dx: -10px; --dy: 8px; }
+.notice-shine-fade .notice-spark-3 { --dx: 0px; --dy: -12px; }
+@keyframes notice-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(245 197 66 / 0); }
+  50% { box-shadow: 0 0 10px 2px rgb(245 197 66 / 0.75); }
+}
+@keyframes notice-sweep {
+  0%, 30% { left: -60%; }
+  100% { left: 130%; }
+}
+@keyframes notice-pop {
+  0% { box-shadow: 0 0 12px 4px rgb(245 197 66 / 0.9); transform: scale(1.15); }
+  100% { box-shadow: 0 0 0 0 rgb(245 197 66 / 0); transform: scale(1); }
+}
+@keyframes notice-burst {
+  0% { opacity: 1; transform: translate(0, 0) scale(1.2); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .notice-shine > :first-child, .notice-shine > :first-child::after, .notice-spark { animation: none !important; }
+  .notice-shine-shine > :first-child { box-shadow: 0 0 8px 2px rgb(245 197 66 / 0.7); }
+  .notice-shine-fade .notice-spark { display: none; }
+}

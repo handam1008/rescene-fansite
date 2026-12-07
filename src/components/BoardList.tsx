@@ -1,5 +1,6 @@
 import Link from "next/link";
 import NewMark from "./NewMark";
+import NoticeShine from "./NoticeShine";
 import { boardCategories, getCategory } from "@/data/board-categories";
 import { getMember, nameOf } from "@/data/members";
 import { fmt, type Locale } from "@/i18n/config";
@@ -309,7 +310,7 @@ export default async function BoardList({
               {notices.map((post) => (
                 <tr key={`notice-${post.id}`} className={`border-b border-lilac-100 ${post.id === currentPostId ? "bg-lilac-100" : "bg-lilac-50 hover:bg-lilac-100"}`}>
                   <td className="py-2 text-center">
-                    <span className="bg-lilac-500 px-1.5 py-0.5 text-[11px] font-bold text-white">{m.board.notice}</span>
+                    <NoticeShine postId={post.id}><span className="bg-lilac-500 px-1.5 py-0.5 text-[11px] font-bold text-white">{m.board.notice}</span></NoticeShine>
                   </td>
                   <td className="py-2 pr-3 font-bold">
                     <Link prefetch={false} href={`/board/${post.id}`} className="block hover:underline">
@@ -349,7 +350,7 @@ export default async function BoardList({
               <li key={`notice-${post.id}`} className={`border-b border-lilac-100 ${post.id === currentPostId ? "bg-lilac-100" : "bg-lilac-50"}`}>
                 <Link prefetch={false} href={`/board/${post.id}`} className="block px-3 py-2.5">
                   <span className="flex items-center gap-1.5 text-[15px] font-bold">
-                    <span className="shrink-0 bg-lilac-500 px-1.5 py-0.5 text-[11px] text-white">{m.board.notice}</span>
+                    <NoticeShine postId={post.id}><span className="shrink-0 bg-lilac-500 px-1.5 py-0.5 text-[11px] text-white">{m.board.notice}</span></NoticeShine>
                     <PostTitle post={post} now={now} showMember={showMember} m={m} locale={locale} translated={titles.get(post.id)} />
                   </span>
                 </Link>
