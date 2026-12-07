@@ -1,20 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import BanNotice from "@/components/BanNotice";
 import CardImage from "@/components/CardImage";
-import ProofForm from "@/components/ProofForm";
+import PhotocardMine from "@/components/PhotocardMine";
 import PokedexBackLink from "@/components/PokedexBackLink";
 import { SupabaseNotice } from "@/components/ui";
 import { pokedexMemberName } from "@/data/members";
 import { cardLabel, cardSourceUrl, setInfo, setName, sourceName } from "@/data/pokedex-sets";
 import { fmt } from "@/i18n/config";
 import { getI18n, setRequestLocale, type LocaleParams } from "@/i18n/server";
-import { getCatalog, getCatalogCard, getMyCollections, getNicknames, proofImageUrls } from "@/lib/community";
-import { formatFullDateTime } from "@/lib/format";
+import { getCatalog, getCatalogCard, getNicknames } from "@/lib/community";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
-import { getCurrentUser } from "@/lib/supabase/server";
-import { cancelProof } from "../actions";
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   await setRequestLocale(params);
@@ -22,8 +18,14 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
   return { title: m.pokedex.title };
 }
 
-// 내 인증 상태를 매번 새로 불러옴
-export const dynamic = "force-dynamic";
+/*
+ * 카드 정보는 미리 만들어 두고(ISR) 10분마다, 또는 운영자가 카드를 바꿀 때 바로 새로 만듦.
+ * 예전엔 방문할 때마다 서버가 다시 그렸음(Vercel CPU, 2026-12-03). 내 인증 상태·폼은 PhotocardMine 이 브라우저에서 그림.
+ */
+export const revalidate = 600;
+export async function generateStaticParams() {
+  return [];
+}
 
 export default async function PhotocardPage({ params }: { params: Promise<{ id: string; locale: string }> }) {
   await setRequestLocale(params);
@@ -32,22 +34,16 @@ export default async function PhotocardPage({ params }: { params: Promise<{ id: 
   const id = Number((await params).id);
   if (!Number.isInteger(id) || id < 1) notFound();
 
-  const [card, user] = await Promise.all([getCatalogCard(id), getCurrentUser()]);
+  const card = await getCatalogCard(id);
   if (!card) notFound();
 
-  const [collections, names, catalog] = await Promise.all([
-    getMyCollections(user?.id),
-    getNicknames([card.first_contributor, card.image_contributor]),
-    getCatalog(),
-  ]);
+  const [names, catalog] = await Promise.all([getNicknames([card.first_contributor, card.image_contributor]), getCatalog()]);
   const firstName = card.first_contributor ? names.get(card.first_contributor) : undefined;
   // 사진이 교체돼 지금 사진을 찍은 사람이 첫 제공자와 다를 때
   const photoName =
     card.image_path && card.image_contributor && card.image_contributor !== card.first_contributor
       ? names.get(card.image_contributor)
       : undefined;
-  const entry = collections.get(card.id);
-  const proofUrl = entry ? (await proofImageUrls([entry.photo_path])).get(entry.photo_path) : undefined;
   const { m, locale } = await getI18n();
   const memberName = pokedexMemberName(card.member, locale);
   const setDesc = setInfo(card.album, locale);
@@ -115,62 +111,7 @@ export default async function PhotocardPage({ params }: { params: Promise<{ id: 
             </details>
           )}
 
-          {!card.image_path && entry?.status !== "approved" && (
-            <div className="mt-4 border border-lilac-500 bg-lilac-50 px-4 py-3 text-sm">
-              <p className="font-bold text-lilac-700">{m.pokedex.nobodyTitle}</p>
-              <p className="mt-1 text-xs leading-relaxed text-ink-soft">{m.pokedex.nobodyDesc}</p>
-            </div>
-          )}
-
-          <div className="card mt-5 p-5">
-            {!user ? (
-              <p className="text-sm">
-                <Link href={`/login?next=/photocards/${card.id}`} className="font-semibold text-lilac-700 underline">
-                  {m.pokedex.login}
-                </Link>
-                {m.pokedex.loginToSubmit}
-              </p>
-            ) : user.bannedUntil && entry?.status !== "approved" ? (
-              <BanNotice until={user.bannedUntil} reason={user.banReason} />
-            ) : entry?.status === "approved" ? (
-              <div>
-                <p className="text-lg font-extrabold text-lilac-700">{m.pokedex.collected}</p>
-                <p className="mt-1 text-xs text-ink-soft">
-                  {entry.reviewed_at && fmt(m.pokedex.reviewedAt, { date: formatFullDateTime(entry.reviewed_at) })}
-                </p>
-              </div>
-            ) : entry?.status === "pending" ? (
-              <div className="space-y-3">
-                <p className="font-bold text-sky-700">{m.pokedex.reviewing}</p>
-                {proofUrl && (
-                  // eslint-disable-next-line @next/next/no-img-element -- 비공개 인증 사진(임시 주소)
-                  <img src={proofUrl} alt={m.pokedex.myProofAlt} className="max-h-56 border border-lilac-200" />
-                )}
-                <form action={cancelProof}>
-                  <input type="hidden" name="id" value={entry.id} />
-                  <input type="hidden" name="cardId" value={card.id} />
-                  <button type="submit" className="text-xs text-ink-soft underline hover:text-ink">
-                    {m.pokedex.cancelProof}
-                  </button>
-                </form>
-              </div>
-            ) : (
-              <div className="space-y-3">
-                {entry?.status === "rejected" && (
-                  <p className="border border-blush-400 bg-blush-100 px-3 py-2 text-sm">
-                    {fmt(m.pokedex.rejected, { reason: entry.reject_reason ?? m.pokedex.rejectedDefault })}
-                  </p>
-                )}
-                <p className="text-sm font-semibold">{m.pokedex.haveIt}</p>
-                <ProofForm
-                  userId={user.id}
-                  card={card}
-                  previous={entry ? { id: entry.id, photo_path: entry.photo_path } : undefined}
-                />
-                <p className="text-xs text-ink-soft">{m.pokedex.privacyNote}</p>
-              </div>
-            )}
-          </div>
+          <PhotocardMine card={card} />
         </div>
       </div>
     </div>

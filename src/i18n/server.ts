@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { notFound } from "next/navigation";
 import { cache } from "react";
 import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE, type Locale } from "./config";
 import { dictionaries } from "./messages";
@@ -17,7 +18,9 @@ export type LocaleParams = { params: Promise<{ locale: string }> };
 /** 레이아웃·페이지·generateMetadata 맨 앞에서: await setRequestLocale(params) */
 export async function setRequestLocale(params: Promise<{ locale: string }> | { locale: string }) {
   const { locale } = await params;
-  if (isLocale(locale)) requestLocale().value = locale;
+  // ko·ja·en 이 아닌 주소 조각(/ads.txt 같은 없는 파일 요청)은 여기서 바로 404: 안 그러면 쿠키를 읽다가 서버 오류(500)가 나서 함수가 한 번씩 헛돌았음 (2026-12-03)
+  if (!isLocale(locale)) notFound();
+  requestLocale().value = locale;
 }
 
 /** 서버 컴포넌트에서 지금 언어 */

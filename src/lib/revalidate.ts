@@ -1,4 +1,4 @@
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { LOCALES } from "@/i18n/config";
 
 /**
@@ -6,5 +6,8 @@ import { LOCALES } from "@/i18n/config";
  * 주소 하나를 새로 고치려면 세 언어 모두 지워야 함
  */
 export function revalidateLocalized(path: string, type?: "layout" | "page") {
+  // 갤러리 목록·포카 카드는 DB 조회 결과를 잠깐 저장해 두고 쓰므로(unstable_cache) 같이 비움
+  if (path === "/board" || path.startsWith("/board/") || path === "/") revalidateTag("board-list");
+  if (path === "/" || path === "/photocards" || path.startsWith("/photocards/")) revalidateTag("photocard-catalog");
   for (const l of LOCALES) revalidatePath(`/${l}${path === "/" ? "" : path}`, type);
 }

@@ -55,6 +55,7 @@ export const placeI18n: Record<string, { ja: string; en: string }> = {
   킨텍스: { ja: "KINTEX", en: "KINTEX" },
   "프랑스 파리 플레니튀드 아레나": { ja: "フランス パリ・プレニチュード・アリーナ", en: "Paris Plenitude Arena, France" },
   MBC: { ja: "MBC", en: "MBC" },
+  "베트남 하노이 VEC 야외 특설무대": { ja: "ベトナム ハノイ VEC 野外特設ステージ", en: "VEC outdoor stage, Hanoi, Vietnam" },
   "각종 음원 사이트": { ja: "各音楽配信サイト", en: "Major streaming platforms" },
   "서울 고척스카이돔": { ja: "ソウル 高尺スカイドーム", en: "Gocheok Sky Dome, Seoul" },
   "일본 오사카 교세라 돔": { ja: "大阪 京セラドーム", en: "Kyocera Dome Osaka, Japan" },
@@ -471,6 +472,32 @@ export const schedule: ScheduleEvent[] = [
     type: "event",
     place: "프랑스 파리 플레니튀드 아레나",
     link: "https://www.koreadaily.com/article/20261012172027290",
+  },
+  // 제41회 골든디스크어워즈 1차 라인업(주최 HLL, 2026-11-26 발표): 리센느 포함. 코리아데일리·톱스타뉴스 보도, 2026-12-03 확인.
+  // 1/9~1/10 중 어느 날 무대인지·시간은 미공개라 이틀 구간 allDay
+  {
+    id: "2027-01-09-golden-disc",
+    date: "2027-01-09T00:00:00+09:00",
+    endDate: "2027-01-10T23:59:00+09:00",
+    allDay: true,
+    title: "제41회 골든디스크어워즈 출연 (1/9~1/10 중 하루)",
+    i18n: { ja: "第41回ゴールデンディスクアワード 出演（1/9〜1/10のいずれか）", en: "41st Golden Disc Awards (performing on Jan 9 or 10)" },
+    type: "event",
+    place: "베트남 하노이 VEC 야외 특설무대",
+    link: "https://www.topstarnews.net/news/articleView.html?idxno=16286931",
+  },
+  // 2026 MBC 방송연예대상: 스타뉴스 보도(2026-11-26)로 미나미 MC·12/29 생방송. MBC 공식 발표 전이라 tentative. 2026-12-03 확인
+  {
+    id: "2026-12-29-mbc-entertainment-awards",
+    date: "2026-12-29T00:00:00+09:00",
+    allDay: true,
+    tentative: true,
+    members: ["minami"],
+    title: "2026 MBC 방송연예대상 MC (보도)",
+    i18n: { ja: "2026 MBC放送芸能大賞 MC（報道）", en: "MC at the 2026 MBC Entertainment Awards (report)" },
+    type: "broadcast",
+    place: "MBC",
+    link: "https://www.starnewskorea.com/en/broadcast-show/2026/11/26/2026112614030439254",
   },
 
   // 멜론 프라이빗 팬밋업 STAGE 99: 지디넷코리아·뉴시스 보도(2026-11-04), 2026-11-23 확인.

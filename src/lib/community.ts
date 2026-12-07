@@ -76,6 +76,16 @@ export async function getPosts(page: number, tab: BoardTab = "all", member?: str
 }
 
 /**
+ * 갤러리 목록(검색어 없을 때) 5분 저장. 글·댓글이 바뀌면 revalidateLocalized 가 "board-list" 태그로 바로 비움.
+ * 목록 페이지는 쿼리(?page ?tab ?cat) 때문에 매번 그려지지만, DB 조회는 같은 조건이면 5분에 한 번만 함 (Vercel CPU, 2026-12-03)
+ */
+export const getPostsCached = unstable_cache(
+  (page: number, tab: BoardTab, category: string | undefined) => getPosts(page, tab, undefined, undefined, category, true),
+  ["public-board-list-v1"],
+  { revalidate: 300, tags: ["board-list"] },
+);
+
+/**
  * 이번 주 인기글: 한국 시간 이번 주(월요일 0시부터) 작성된 일반 글만 조회수 높은 순. 부족해도 지난주 글로 채우지 않음.
  * 쿠키 없는 클라이언트를 써서 홈 페이지를 정적으로 유지하고, 실패해도 홈이 깨지지 않게 빈 배열을 돌려줍니다.
  * cache: 홈 본문과 사이드바가 한 화면에서 같이 불러도 DB 조회는 한 번만
@@ -204,7 +214,7 @@ export const getCatalog = unstable_cache(async (): Promise<CatalogCard[]> => {
   const { data, error } = await supabase.from("photocard_catalog").select("*").order("sort").order("id");
   if (error) return [];
   return sortByMember((data ?? []) as CatalogCard[]);
- }, ["public-photocard-catalog-v1"], { revalidate: 600 }); // 운영자가 바꾸면 revalidatePath 로 바로 갱신됨
+ }, ["public-photocard-catalog-v1"], { revalidate: 600, tags: ["photocard-catalog"] }); // 운영자가 바꾸면 revalidatePath 로 바로 갱신됨
 
 /** 앨범은 나온 순서대로 (나중에 등록해도 제자리에). 여기 없는 세트는 처음 나온 순 */
 const RELEASE_ORDER = ["Re:Scene", "SCENEDROME", "Glow Up", "Dearest", "lip bomb", "PULSE"];
@@ -230,7 +240,7 @@ export const getCatalogCard = unstable_cache(async (id: number): Promise<Catalog
   const supabase = createPublicClient();
   const { data } = await supabase.from("photocard_catalog").select("*").eq("id", id).maybeSingle();
   return (data as CatalogCard | null) ?? null;
- }, ["public-photocard-card-v1"], { revalidate: 60 });
+ }, ["public-photocard-card-v1"], { revalidate: 600, tags: ["photocard-catalog"] }); // 포카 상세 페이지(ISR 10분)와 맞춤: 짧으면 페이지가 그 주기로 다시 만들어짐. 운영자가 바꾸면 revalidatePath 로 바로 갱신
 
 /* 아래 셋은 공개 데이터라 쿠키 없는 클라이언트로 읽음 (홈 화면을 정적으로 유지). 실패하면 빈 값 */
 

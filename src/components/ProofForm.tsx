@@ -19,11 +19,14 @@ export default function ProofForm({
   userId,
   card,
   previous,
+  onDone,
 }: {
   userId: string;
   card: UploadCard;
   /** 거절된 이전 인증이 있으면 지우고 다시 신청 */
   previous?: { id: number; photo_path: string };
+  /** 신청이 끝나면 부르는 함수 (미리 만든 페이지에서는 내 상태를 다시 불러오려고) */
+  onDone?: () => void;
 }) {
   const router = useRouter();
   const { m, locale } = useI18n();
@@ -86,6 +89,7 @@ export default function ProofForm({
       }
 
       router.refresh();
+      onDone?.();
     } catch {
       setError(m.pokedex.errSubmit);
     } finally {
