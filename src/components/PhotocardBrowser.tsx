@@ -8,6 +8,7 @@ import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/config";
 import { createClient } from "@/lib/supabase/client";
 import { useViewer } from "@/lib/viewer";
+import { pokedexCategories, type PokedexCategory } from "@/data/pokedex-sets";
 import { clearPokedexReturn, readPokedexReturn, savePokedexReturn } from "@/lib/pokedex-return";
 import type { CollectionEntry } from "@/types";
 import { EmptyState } from "./ui";
@@ -41,7 +42,21 @@ export type PcSet = {
   cards: PcCard[];
 };
 
-type Filters = { source: string; member: string; needImage: boolean };
+type Filters = { cat: string; source: string; member: string; needImage: boolean };
+type SourceTab = { key: string; name: string; category: PokedexCategory };
+
+const CAT_LABEL = {
+  album: "catAlbum",
+  benefit: "catBenefit",
+  fansign: "catFansign",
+  seasons: "catSeasons",
+  fanmeeting: "catFanmeeting",
+  concert: "catConcert",
+  md: "catMd",
+  collab: "catCollab",
+  fanclub: "catFanclub",
+  etc: "catEtc",
+} as const satisfies Record<PokedexCategory, string>;
 
 const statusBadge: Record<CollectionEntry["status"], { label: "statusApproved" | "statusPending" | "statusRejected"; className: string }> = {
   approved: { label: "statusApproved", className: "bg-lilac-500 text-white" },
@@ -53,19 +68,22 @@ function readFilters(sources: string[], members: string[]): Filters {
   try {
     const q = new URLSearchParams(window.location.search);
     const source = q.get("source") ?? "";
+    const cat = q.get("cat") ?? "";
     const member = q.get("member") ?? "";
     return {
+      cat: (pokedexCategories as readonly string[]).includes(cat) ? cat : "",
       source: sources.includes(source) ? source : "",
       member: members.includes(member) ? member : "",
       needImage: q.get("need") === "image",
     };
   } catch {
-    return { source: "", member: "", needImage: false };
+    return { cat: "", source: "", member: "", needImage: false };
   }
 }
 
 function writeFilters(f: Filters) {
   const q = new URLSearchParams();
+  if (f.cat) q.set("cat", f.cat);
   if (f.source) q.set("source", f.source);
   if (f.member) q.set("member", f.member);
   if (f.needImage) q.set("need", "image");
@@ -99,14 +117,14 @@ export default function PhotocardBrowser({
   missing,
 }: {
   sets: PcSet[];
-  sources: { key: string; name: string }[];
+  sources: SourceTab[];
   members: { slug: string; name: string }[];
   total: number;
   missing: number;
 }) {
   const { m, locale } = useI18n();
   const viewer = useViewer();
-  const [filters, setFilters] = useState<Filters>({ source: "", member: "", needImage: false });
+  const [filters, setFilters] = useState<Filters>({ cat: "", source: "", member: "", needImage: false });
   const [mine, setMine] = useState<Map<number, CollectionEntry>>(new Map());
 
   // 주소에 적힌 필터는 화면이 뜬 뒤에 적용 (미리 만든 페이지는 필터 없는 전체 목록).
@@ -125,7 +143,7 @@ export default function PhotocardBrowser({
     if (!r || r.url !== window.location.pathname + window.location.search) return;
     // 아직 주소의 필터가 적용되기 전이면 (첫 렌더) 다음 번에
     const want = readFilters(sources.map((x) => x.key), members.map((x) => x.slug));
-    if (want.source !== filters.source || want.member !== filters.member || want.needImage !== filters.needImage) return;
+    if (want.cat !== filters.cat || want.source !== filters.source || want.member !== filters.member || want.needImage !== filters.needImage) return;
     clearPokedexReturn();
     // 이미지·내 수집 현황이 늦게 붙어 높이가 바뀔 수 있어 잠깐 동안 몇 번 맞춤
     const timers = [0, 150, 400, 800].map((ms) => setTimeout(() => window.scrollTo(0, r.y), ms));
@@ -152,11 +170,14 @@ export default function PhotocardBrowser({
   };
 
   const allCards = useMemo(() => sets.flatMap((s) => s.cards), [sets]);
+  const catOf = useMemo(() => new Map(sources.map((x) => [x.key, x.category])), [sources]);
+  const cats = pokedexCategories.filter((c) => sources.some((x) => x.category === c));
+  const sourceTabs = filters.cat ? sources.filter((x) => x.category === filters.cat) : sources;
   const visible = sets
     .map((s) => ({
       ...s,
       cards: s.cards.filter(
-        (c) => (!filters.source || s.source === filters.source) && (!filters.member || c.member === filters.member) && (!filters.needImage || !c.hasImage),
+        (c) => (!filters.cat || catOf.get(s.source) === filters.cat) && (!filters.source || s.source === filters.source) && (!filters.member || c.member === filters.member) && (!filters.needImage || !c.hasImage),
       ),
     }))
     .filter((s) => s.cards.length > 0);
@@ -231,10 +252,23 @@ export default function PhotocardBrowser({
         )}
       </section>
 
+      {/* 큰 분류 (앨범 / 협업 / 특전 / 굿즈·기타). 고르면 아래 출처 탭이 그 분류 것만 */}
+      <nav aria-label={m.pokedex.categoryFilter} className="no-scrollbar -mx-4 mb-2 overflow-x-auto px-4">
+        <ul className="flex gap-1.5 whitespace-nowrap">
+          {[{ key: "", name: m.pokedex.all }, ...cats.map((c) => ({ key: c, name: m.pokedex[CAT_LABEL[c]] }))].map((c) => (
+            <li key={c.key || "all"}>
+              <button type="button" onClick={() => change({ cat: c.key, source: "" })} aria-pressed={filters.cat === c.key} className={chip(filters.cat === c.key)}>
+                {c.name}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       {/* 출처 탭 (전체 / 앨범 / CU 리센느빵 / 할리스 …) */}
       <div className="mb-2 flex border-b-2 border-lilac-500">
         <div className="no-scrollbar flex overflow-x-auto">
-          {[{ key: "", name: m.pokedex.all }, ...sources].map((t) => (
+          {[{ key: "", name: m.pokedex.all }, ...sourceTabs].map((t) => (
             <button
               key={t.key || "all"}
               type="button"

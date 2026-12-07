@@ -20,6 +20,30 @@ export type PokedexSet = {
 /** 도감 위쪽 출처 탭 순서 (여기 없는 출처는 맨 뒤에 붙음) */
 export const pokedexSources = ["앨범", "안원잘부", "CU 콜라보", "나랑드사이다", "할리스", "MLB", "도미노피자", "그레인온", "팬클럽"];
 
+/**
+ * 도감 큰 분류 (회원 건의로 2026-12-07 추가, 포카마켓 앱의 카테고리를 따름). 출처마다 하나씩 정함, DB 변경 없음.
+ * 새 출처를 넣으면 여기에도 적어 주세요. 안 적은 출처는 "기타". 카드가 없는 분류는 화면에 안 나옴.
+ * 예) 메이크스타·위드뮤 판매처 특전 → "benefit", 팬사인회 → "fansign", 시즌그리팅 → "seasons"
+ */
+export const pokedexCategories = ["album", "benefit", "fansign", "seasons", "fanmeeting", "concert", "md", "collab", "fanclub", "etc"] as const;
+export type PokedexCategory = (typeof pokedexCategories)[number];
+
+const SOURCE_CATEGORY: Record<string, PokedexCategory> = {
+  앨범: "album",
+  안원잘부: "md",
+  "CU 콜라보": "collab",
+  나랑드사이다: "collab",
+  할리스: "collab",
+  MLB: "collab",
+  도미노피자: "collab",
+  그레인온: "collab",
+  팬클럽: "fanclub",
+};
+
+export function pokedexCategoryOf(source: string): PokedexCategory {
+  return SOURCE_CATEGORY[source] ?? "etc";
+}
+
 export const pokedexSets: Record<string, PokedexSet> = {
   "안원잘부 다이어리": {
     how: "2027 안원잘부 다이어리(멤버별 5종 · 5종 세트) 구성품 · 장면별 등급이 매겨진 미공개 포토카드 3장 동봉(같은 확률) · 인쇄 사인 포토카드 · 오픈 기념 100명 추첨 친필 사인 포토카드 1종",
