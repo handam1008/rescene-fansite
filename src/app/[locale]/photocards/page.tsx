@@ -6,7 +6,7 @@ import PhotocardBrowser, { type PcSet } from "@/components/PhotocardBrowser";
 import PokedexRanking from "@/components/PokedexRanking";
 import { PageHeader, SupabaseNotice } from "@/components/ui";
 import { pokedexMemberName, pokedexMembersFor } from "@/data/members";
-import { cardLabel, cardSourceUrl, pokedexSets, pokedexSources, setInfo, setName, sourceName } from "@/data/pokedex-sets";
+import { cardLabel, cardSourceUrl, pokedexSets, pokedexSources, setInfo, setName, sourceName, pokedexCategoryOf } from "@/data/pokedex-sets";
 import { fmt } from "@/i18n/config";
 import { getI18n, setRequestLocale, type LocaleParams } from "@/i18n/server";
 import { getCatalog, getContributorRanking, getNicknames } from "@/lib/community";
@@ -132,7 +132,7 @@ export default async function PhotocardsPage({ params: localeParams }: LocalePar
 
       <PhotocardBrowser
         sets={sets}
-        sources={sources.map((s) => ({ key: s, name: sourceName(s, locale) }))}
+        sources={sources.map((s) => ({ key: s, name: sourceName(s, locale), category: pokedexCategoryOf(s) }))}
         members={memberList.map((x) => ({ slug: x.slug, name: x.name }))}
         total={catalog.length}
         missing={missingImages}
