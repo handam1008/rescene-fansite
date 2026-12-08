@@ -47,3 +47,10 @@ export function similarity(v: Float32Array, b64: string): number {
   }
   return dot;
 }
+
+/** 정규화된 특징값 → DB 저장용 int8 base64 (scripts/embed-catalog.mjs 와 같은 방식) */
+export function toInt8Base64(v: Float32Array): string {
+  let s = "";
+  for (const x of v) s += String.fromCharCode(Math.max(-127, Math.min(127, Math.round(x * 127))) & 0xff);
+  return btoa(s);
+}
