@@ -1,11 +1,13 @@
 /*
- * 브라우저 AI 포카 찾기: CLIP 이미지 모델을 회원 기기에서 돌려 사진의 특징값(512개)을 구함.
+ * 브라우저 AI 포카 찾기: DINOv2(small) 이미지 모델을 회원 기기에서 돌려 사진의 특징값(384개, CLS)을 구함.
+ * (2026-12-08 CLIP → DINOv2: 같은 사진 찾기 시험 5장 중 2장 → 5장, 비슷한 구도의 다른 카드도 잘 구분)
  * 모델 파일은 Hugging Face CDN 에서 받고 브라우저가 저장해 둠 (Vercel·Supabase 전송량 안 씀).
  * scripts/embed-catalog.mjs 와 같은 모델·같은 int8 방식이어야 비교가 맞음.
  */
-const MODEL = "Xenova/clip-vit-base-patch32";
+const MODEL = "onnx-community/dinov2-small";
+export const EMBED_DIM = 384;
 
-type Extractor = (img: unknown) => Promise<{ data: Float32Array }>;
+type Extractor = (img: unknown) => Promise<{ data: Float32Array; dims: number[] }>;
 let loading: Promise<Extractor> | null = null;
 
 export function loadEmbedder(onProgress?: (pct: number) => void): Promise<Extractor> {
@@ -29,7 +31,8 @@ export function loadEmbedder(onProgress?: (pct: number) => void): Promise<Extrac
 export async function embedImage(url: string, onProgress?: (pct: number) => void): Promise<Float32Array> {
   const [extract, { RawImage }] = await Promise.all([loadEmbedder(onProgress), import("@huggingface/transformers")]);
   const out = await extract(await RawImage.fromURL(url));
-  const v = Float32Array.from(out.data);
+  // [1, 토큰 수, 384] → 맨 앞 CLS 토큰만
+  const v = Float32Array.from(out.data.subarray(0, EMBED_DIM));
   let n = 0;
   for (const x of v) n += x * x;
   n = Math.sqrt(n) || 1;

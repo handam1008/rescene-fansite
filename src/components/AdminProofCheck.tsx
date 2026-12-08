@@ -1,16 +1,23 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { moveProof } from "@/app/[locale]/admin/actions";
+import { pokedexMemberName } from "@/data/members";
 import { embedImage, similarity } from "@/lib/card-embed";
 import { createClient } from "@/lib/supabase/client";
 
 /*
- * 운영자 인증 확인 도우미: 회원 인증 사진을 운영자 브라우저의 AI(CLIP)로 도감 사진들과 비교해 참고 결과를 보여줌.
- * 비용 없음, 사진은 밖으로 안 나감. 판단은 운영자가 (참고용)
+ * 운영자 인증 확인 도우미: 회원 인증 사진을 운영자 브라우저의 AI(DINOv2)로 도감 사진 전체와 비교.
+ * 회원이 고른 카드가 1등이 아니면 AI 추천 카드로 바로 옮기는 버튼(moveProof)을 보여줌.
+ * 비용 없음, 사진은 밖으로 안 나감. 최종 판단은 운영자가
  */
 type Ref = { id: number; vec: string; name: string };
+type Ranked = Ref & { s: number };
 let refs: Promise<Ref[]> | null = null;
 let queue: Promise<unknown> = Promise.resolve();
+
+// 1등과 2등의 점수 차 기준 (DINOv2 시험 사진: 맞는 카드가 0.03~0.16 앞섬)
+const CLEAR_GAP = 0.03;
 
 function loadRefs() {
   refs ??= (async () => {
@@ -19,14 +26,15 @@ function loadRefs() {
       supabase.from("photocard_embeddings").select("card_id, vec"),
       supabase.from("photocard_catalog").select("id, album, member, label"),
     ]);
-    const names = new Map((c ?? []).map((x) => [x.id as number, `${x.album} · ${x.member} · ${x.label}`]));
+    const names = new Map((c ?? []).map((x) => [x.id as number, `${x.album} · ${pokedexMemberName(x.member as string)} · ${x.label}`]));
     return (e ?? []).map((x) => ({ id: x.card_id as number, vec: x.vec as string, name: names.get(x.card_id as number) ?? `#${x.card_id}` }));
   })();
   return refs;
 }
 
-export default function AdminProofCheck({ photoUrl, cardId }: { photoUrl: string; cardId: number }) {
-  const [result, setResult] = useState<{ tone: "ok" | "warn" | "info"; text: string } | null>(null);
+export default function AdminProofCheck({ proofId, photoUrl, cardId }: { proofId: number; photoUrl: string; cardId: number }) {
+  const [ranked, setRanked] = useState<Ranked[] | null>(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -34,46 +42,73 @@ export default function AdminProofCheck({ photoUrl, cardId }: { photoUrl: string
     queue = queue.then(async () => {
       try {
         const [list, v] = await Promise.all([loadRefs(), embedImage(photoUrl)]);
-        const ranked = list.map((r) => ({ ...r, s: similarity(v, r.vec) })).sort((a, b) => b.s - a.s);
-        const own = ranked.find((r) => r.id === cardId);
-        const best = ranked[0];
-        const pct = (s: number) => `${Math.round(s * 100)}점`;
-        let out: { tone: "ok" | "warn" | "info"; text: string };
-        if (own) {
-          if (best && best.id !== cardId && best.s >= 0.8 && best.s > own.s + 0.03) {
-            out = { tone: "warn", text: `다른 카드와 더 비슷해요: ${best.name} (${pct(best.s)}, 이 카드 ${pct(own.s)})` };
-          } else if (own.s >= 0.85) {
-            out = { tone: "ok", text: `도감 사진과 같은 카드로 보여요 (${pct(own.s)})` };
-          } else if (own.s >= 0.75) {
-            out = { tone: "info", text: `비슷하지만 확실하지 않아요 (${pct(own.s)}) · 직접 확인해 주세요` };
-          } else {
-            out = { tone: "warn", text: `도감 사진과 달라 보여요 (${pct(own.s)})` };
-          }
-        } else if (best && best.s >= 0.85) {
-          out = { tone: "warn", text: `빈 카드 인증인데, 이미 있는 다른 카드와 같아 보여요: ${best.name} (${pct(best.s)})` };
-        } else {
-          out = { tone: "info", text: "도감에 사진이 없는 카드라 비교할 대상이 없어요 · 직접 확인해 주세요" };
-        }
-        if (alive) setResult(out);
+        const r = list.map((x) => ({ ...x, s: similarity(v, x.vec) })).sort((a, b) => b.s - a.s);
+        if (alive) setRanked(r);
       } catch {
-        if (alive) setResult({ tone: "info", text: "AI 검사를 하지 못했어요" });
+        if (alive) setFailed(true);
       }
     });
     return () => {
       alive = false;
     };
-  }, [photoUrl, cardId]);
+  }, [photoUrl]);
 
-  const color = !result
-    ? "border-lilac-200 bg-lilac-50"
-    : result.tone === "ok"
-      ? "border-mint-dream-200 bg-mint-dream-100"
-      : result.tone === "warn"
-        ? "border-blush-400 bg-blush-100"
-        : "border-lilac-200 bg-lilac-50";
-  return (
-    <p className={`border px-2 py-1.5 text-xs dark:bg-transparent ${color}`}>
-      🤖 AI 참고: {result ? result.text : "검사 중… (처음엔 모델을 받느라 조금 걸려요)"}
-    </p>
+  const box = (tone: "ok" | "warn" | "info", children: React.ReactNode) => (
+    <div
+      className={`space-y-1.5 border px-2 py-1.5 text-xs dark:bg-transparent ${
+        tone === "ok" ? "border-mint-dream-200 bg-mint-dream-100" : tone === "warn" ? "border-blush-400 bg-blush-100" : "border-lilac-200 bg-lilac-50"
+      }`}
+    >
+      {children}
+    </div>
+  );
+
+  if (failed) return box("info", "🤖 AI 검사를 하지 못했어요");
+  if (!ranked) return box("info", "🤖 AI 검사 중… (처음엔 모델을 받느라 조금 걸려요)");
+  if (!ranked.length) return box("info", "🤖 비교할 도감 사진이 아직 없어요");
+
+  const [first, second] = ranked;
+  const gap = second ? first.s - second.s : 1;
+  const ownIndex = ranked.findIndex((r) => r.id === cardId);
+  const hasOwn = ownIndex >= 0;
+  const pct = (s: number) => `${Math.round(s * 100)}점`;
+
+  if (hasOwn && ownIndex === 0) {
+    return box(
+      gap >= CLEAR_GAP ? "ok" : "info",
+      <p>
+        🤖 AI: 고른 카드가 1등이에요 ({pct(first.s)}){gap >= CLEAR_GAP ? " · 같은 카드로 보여요" : ` · 2등 ${second.name}(${pct(second.s)})과 차이가 작아요, 직접 확인`}
+      </p>,
+    );
+  }
+
+  // 고른 카드가 1등이 아님(또는 사진 없는 빈 카드): 추천 3장 + 옮기기
+  const picks = ranked.filter((r) => r.id !== cardId).slice(0, 3);
+  return box(
+    hasOwn ? "warn" : "info",
+    <>
+      <p>
+        🤖 AI:{" "}
+        {hasOwn
+          ? `고른 카드는 ${ownIndex + 1}등(${pct(ranked[ownIndex].s)})이에요. 아래 카드일 수 있어요.`
+          : "도감 사진이 없는 빈 카드라 직접 비교는 못 해요. 이미 있는 카드 중 비슷한 것:"}
+      </p>
+      <ul className="space-y-1">
+        {picks.map((r, i) => (
+          <li key={r.id} className="flex flex-wrap items-center gap-2">
+            <span>
+              {i + 1}. {r.name} <span className="text-ink-soft">({pct(r.s)})</span>
+            </span>
+            <form action={moveProof}>
+              <input type="hidden" name="id" value={proofId} />
+              <input type="hidden" name="cardId" value={r.id} />
+              <button type="submit" className="border border-lilac-300 bg-surface px-2 py-0.5 font-semibold hover:bg-lilac-50">
+                이 카드로 옮기기
+              </button>
+            </form>
+          </li>
+        ))}
+      </ul>
+    </>,
   );
 }

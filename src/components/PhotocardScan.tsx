@@ -11,15 +11,14 @@ import PhotocardSuggest from "./PhotocardSuggest";
 import { buttonClass, FormMessage } from "./ui";
 
 export type ScanCard = { id: number; member: string; category: string; title: string; image: string | null };
-type Match = { id: number; score: number };
+type Match = { id: number; score: number; level: "high" | "medium" | "low" };
 
-// 유사도 기준 (CLIP 코사인). 실제 포카 사진으로 보며 조정
-const HIGH = 0.9;
-const MEDIUM = 0.82;
-const LOW = 0.7;
+// DINOv2 점수는 맞는 카드도 0.77~0.84 정도라 절대값 대신 "1등이 2등보다 얼마나 앞서나"로 판단 (시험 사진 기준)
+const CLEAR_GAP = 0.05;
+const SOME_GAP = 0.02;
 
 /**
- * 사진으로 포카 찾기: 멤버(필수)·분류(선택)를 고르고 사진을 올리면 브라우저 안의 AI(CLIP)가 도감 사진들과 비교해 후보를 고름.
+ * 사진으로 포카 찾기: 멤버(필수)·분류(선택)를 고르고 사진을 올리면 브라우저 안의 AI(DINOv2)가 도감 사진들과 비교해 후보를 고름.
  * 사진은 기기 밖으로 나가지 않음. 도감 사진 특징값은 photocard_embeddings (0070)
  * 후보를 누르면 그 카드 페이지로 가서 평소처럼 인증 신청 (관리자 승인 흐름 그대로)
  */
@@ -68,7 +67,13 @@ export default function PhotocardScan({
         const ranked = (data ?? [])
           .map((r) => ({ id: r.card_id as number, score: similarity(v, r.vec as string) }))
           .sort((a, b) => b.score - a.score);
-        setMatches(ranked.filter((r) => r.score >= LOW).slice(0, 3));
+        const gap = ranked.length > 1 ? ranked[0].score - ranked[1].score : 1;
+        setMatches(
+          ranked.slice(0, 3).map((r, i) => ({
+            ...r,
+            level: i === 0 && gap >= CLEAR_GAP ? "high" : i === 0 && gap >= SOME_GAP ? "medium" : "low",
+          })),
+        );
       } finally {
         URL.revokeObjectURL(url);
       }
@@ -162,7 +167,7 @@ export default function PhotocardScan({
                           <div className="flex aspect-[55/85] w-full items-center justify-center bg-lilac-100 text-xs text-ink-soft">?</div>
                         )}
                         <p className="mt-1 text-xs font-semibold">{c.title}</p>
-                        <p className="text-xs text-lilac-700">{x.score >= HIGH ? m.pokedex.scanHigh : x.score >= MEDIUM ? m.pokedex.scanMedium : m.pokedex.scanLow}</p>
+                        <p className="text-xs text-lilac-700">{x.level === "high" ? m.pokedex.scanHigh : x.level === "medium" ? m.pokedex.scanMedium : m.pokedex.scanLow}</p>
                         <p className="mt-1 text-xs font-semibold text-lilac-700 underline">{m.pokedex.scanOpen}</p>
                       </Link>
                     </li>
