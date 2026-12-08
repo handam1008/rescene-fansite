@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { pokedexMemberName } from "@/data/members";
 import { getCatalog } from "@/lib/community";
@@ -14,8 +13,6 @@ import { createClient, getCurrentUser } from "@/lib/supabase/server";
 export const maxDuration = 60;
 
 const MODEL = "gemini-flash-latest";
-// 배포 후 동작 확인용 임시 시험 열쇠의 해시 (확인 끝나면 지움)
-const TEST_HASH = "b097a9e6c22b9ae6bbe3945081ca266a5eb443d4ff5787630579359d35a6ef98";
 
 type Answer = { match_id: number | null; guess: string; confidence: "high" | "medium" | "low" };
 
@@ -55,12 +52,8 @@ async function ask(image: string, mime: string, member: string): Promise<Answer>
 
 export async function POST(req: Request) {
   if (!process.env.GEMINI_API_KEY) return NextResponse.json({ error: "disabled" }, { status: 503 });
-  const body = (await req.json().catch(() => null)) as { proofId?: number; test?: string; image?: string; member?: string } | null;
+  const body = (await req.json().catch(() => null)) as { proofId?: number } | null;
   try {
-    // 임시 시험: 열쇠가 맞으면 보낸 사진으로 바로 물어봄
-    if (body?.test && createHash("sha256").update(body.test).digest("hex") === TEST_HASH && body.image && body.member) {
-      return NextResponse.json(await ask(body.image, "image/jpeg", body.member));
-    }
     const user = await getCurrentUser();
     if (!user?.isAdmin) return NextResponse.json({ error: "admin" }, { status: 403 });
     const supabase = await createClient();
