@@ -7,6 +7,32 @@ import type { Vote } from "@/types";
  */
 export const votes: Vote[] = [
   {
+    // 제41회 골든디스크어워즈 '골든디스크 최애돌 인기상': 스포츠경향·싱글리스트·톱스타뉴스 보도(2026-12-08 확인) 기준.
+    // 12/8 0시 ~ 2027-01-03 23:30 KST. 리센느는 본상 부문 후보. 매일 부문별 하트 순위로 점수 → 누적 합산, 투표 100%. 하루 한도는 기사에 없어 적지 않음
+    id: "gda41-choeaedol-popularity-2027",
+    i18n: {
+      ja: {
+        awardName: "第41回ゴールデンディスクアワード「ゴールデンディスク CHOEAEDOL 人気賞」",
+        category: "本賞部門",
+        steps: ["CHOEAEDOL（최애돌）アプリを開きます。", "ゴールデンディスクアワードの投票ページ、またはRESCENEのコミュニティでハートを使って投票します。"],
+        note: "毎日の部門別ハート順位で点数がつき、最終日までの累積点数で決まります（投票100%）。毎日少しずつでも続けるのが大事！授賞式は2027年1月9〜10日、ハノイ。",
+      },
+      en: {
+        awardName: "41st Golden Disc Awards — Golden Disc CHOEAEDOL Popularity Award",
+        category: "Bonsang category",
+        steps: ["Open the CHOEAEDOL (최애돌) app.", "Vote with hearts on the Golden Disc Awards vote page or in RESCENE's community."],
+        note: "Points are given each day by the daily heart ranking per category, and the total at the end decides the winner (100% fan vote). Voting a little every day matters! Ceremony: Jan 9–10, 2027, Hanoi.",
+      },
+    },
+    awardName: "제41회 골든디스크어워즈 '골든디스크 최애돌 인기상'",
+    category: "본상 부문",
+    startDate: "2026-12-08T00:00:00+09:00",
+    endDate: "2027-01-03T23:30:00+09:00",
+    links: [{ label: "최애돌", url: "https://play.google.com/store/apps/details?id=net.ib.mn" }],
+    steps: ["최애돌 앱을 열어요.", "골든디스크어워즈 투표 페이지나 리센느 커뮤니티에서 하트로 투표해요."],
+    note: "매일 부문별 하트 순위로 점수가 쌓이고, 마지막 날까지 누적 점수로 결정돼요(팬 투표 100%). 하루도 빠지지 않는 게 중요해요! 시상식은 2027년 1월 9~10일 하노이.",
+  },
+  {
     // 멜론 주간인기상 12월 1주차: 멜론 모바일 투표 화면(운영자 제보 캡처, 2026-12-01 오전 9:03 확인) 기준. 11/30 투표 시작, 화면 남은 시간 5일 14:56 → 12/6 밤 마감으로 계산.
     // 하루 투표 횟수·시작 시각은 화면에 없어서 적지 않음. 득표 수·순위는 계속 바뀌어서 적지 않음 (곡: With)
     id: "melon-weekly-popular-2026-12-w1",
