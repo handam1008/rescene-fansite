@@ -62,13 +62,13 @@ export default function AdminProofCheck({ proofId, photoUrl, cardId }: { proofId
   if (failed) return box("info", "🤖 AI 검사를 하지 못했어요");
   if (!j) return box("info", "🤖 AI 검사 중… (처음엔 모델을 받느라 조금 걸려요)");
 
-  if (j.kind === "same") return box("ok", <p>🤖 AI: 도감 사진과 같은 카드로 보여요 ({pct(j.own!.s)}, 같은 멤버 카드 중 1등)</p>);
+  if (j.kind === "same") return box("ok", <p>🤖 AI 참고(정확하지 않음): 도감 사진과 가장 비슷해요 ({pct(j.own!.s)}, 같은 멤버 카드 중 1등) · 꼭 직접 비교해 주세요</p>);
 
   if (j.kind === "other" && j.pick)
     return box(
       "warn",
       <>
-        <p>🤖 AI: 고른 카드보다 이 카드와 확실히 같아 보여요{j.own ? ` (고른 카드 ${pct(j.own.s)})` : ""}</p>
+        <p>🤖 AI 참고(정확하지 않음): 고른 카드보다 이 카드와 더 비슷해 보여요{j.own ? ` (고른 카드 ${pct(j.own.s)})` : ""}</p>
         <ul>
           <MoveButton proofId={proofId} card={j.pick} extra={pct(j.pick.s)} />
         </ul>
