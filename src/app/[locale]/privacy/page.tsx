@@ -146,6 +146,12 @@ export default async function PrivacyPage({ params }: LocaleParams) {
                   <td className={td}>번역할 글 제목·본문 또는 댓글 내용 (닉네임·계정 정보는 보내지 않음)</td>
                   <td className={td}>독일 (EU)</td>
                 </tr>
+                <tr>
+                  <td className={td}>Anthropic PBC (미국)</td>
+                  <td className={td}>포카 도감 &quot;사진으로 포카 찾기&quot; (회원이 AI 찾기를 누를 때)</td>
+                  <td className={td}>올린 포카 사진 1장과 고른 멤버·분류 (닉네임·계정 정보는 보내지 않음, 사이트에는 사진을 저장하지 않고 사용 시각만 하루 횟수 제한용으로 남김)</td>
+                  <td className={td}>미국</td>
+                </tr>
               </tbody>
             </table>
           </div>
