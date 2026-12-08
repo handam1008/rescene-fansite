@@ -486,18 +486,16 @@ export const schedule: ScheduleEvent[] = [
     place: "베트남 하노이 VEC 야외 특설무대",
     link: "https://www.topstarnews.net/news/articleView.html?idxno=16286931",
   },
-  // 2026 MBC 방송연예대상: 스타뉴스 보도(2026-11-26)로 미나미 MC·12/29 생방송. MBC 공식 발표 전이라 tentative. 2026-12-03 확인
+  // 2026 MBC 방송연예대상: 스타뉴스 보도(2026-11-26) 후 MBC 공식 기사(enews.imbc.com 526827)로 12/29(화) 20:50 방송·미나미 MC(전현무·장도연과 함께) 확인. 2026-12-08 확인
   {
     id: "2026-12-29-mbc-entertainment-awards",
-    date: "2026-12-29T00:00:00+09:00",
-    allDay: true,
-    tentative: true,
+    date: "2026-12-29T20:50:00+09:00",
     members: ["minami"],
-    title: "2026 MBC 방송연예대상 MC (보도)",
-    i18n: { ja: "2026 MBC放送芸能大賞 MC（報道）", en: "MC at the 2026 MBC Entertainment Awards (report)" },
+    title: "2026 MBC 방송연예대상 MC",
+    i18n: { ja: "2026 MBC放送芸能大賞 MC", en: "MC at the 2026 MBC Entertainment Awards" },
     type: "broadcast",
     place: "MBC",
-    link: "https://www.starnewskorea.com/en/broadcast-show/2026/11/26/2026112614030439254",
+    link: "https://enews.imbc.com/News/ViewAmp/526827",
   },
 
   // 멜론 프라이빗 팬밋업 STAGE 99: 지디넷코리아·뉴시스 보도(2026-11-04), 2026-11-23 확인.
