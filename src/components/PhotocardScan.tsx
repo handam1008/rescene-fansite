@@ -5,14 +5,21 @@ import { useEffect, useState } from "react";
 import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/config";
 import { shrinkImage } from "@/lib/image";
-import { useViewer } from "@/lib/viewer";
+import { embedImage, similarity } from "@/lib/card-embed";
+import { createClient } from "@/lib/supabase/client";
 import { buttonClass, FormMessage } from "./ui";
 
-export type ScanCard = { id: number; member: string; title: string; image: string | null };
-type Match = { id: number; confidence: "high" | "medium" | "low"; reason: string };
+export type ScanCard = { id: number; member: string; category: string; title: string; image: string | null };
+type Match = { id: number; score: number };
+
+// 유사도 기준 (CLIP 코사인). 실제 포카 사진으로 보며 조정
+const HIGH = 0.9;
+const MEDIUM = 0.82;
+const LOW = 0.7;
 
 /**
- * 사진으로 포카 찾기: 멤버(필수)·분류(선택)를 고르고 사진을 올리면 /api/pokedex/scan 이 도감 카드 후보를 돌려줌.
+ * 사진으로 포카 찾기: 멤버(필수)·분류(선택)를 고르고 사진을 올리면 브라우저 안의 AI(CLIP)가 도감 사진들과 비교해 후보를 고름.
+ * 사진은 기기 밖으로 나가지 않음. 도감 사진 특징값은 photocard_embeddings (0070)
  * 후보를 누르면 그 카드 페이지로 가서 평소처럼 인증 신청 (관리자 승인 흐름 그대로)
  */
 export default function PhotocardScan({
@@ -25,7 +32,6 @@ export default function PhotocardScan({
   categories: { id: string; name: string }[];
 }) {
   const { m } = useI18n();
-  const viewer = useViewer();
   const [member, setMember] = useState("");
   const [category, setCategory] = useState("");
   const [file, setFile] = useState<File | null>(null);
@@ -33,7 +39,7 @@ export default function PhotocardScan({
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string>();
   const [matches, setMatches] = useState<Match[] | null>(null);
-  const [left, setLeft] = useState<number | null>(null);
+  const [progress, setProgress] = useState<number | null>(null);
 
   useEffect(() => {
     if (!file) return setPreview(null);
@@ -47,40 +53,35 @@ export default function PhotocardScan({
     setPending(true);
     setError(undefined);
     setMatches(null);
+    setProgress(null);
     try {
-      const small = await shrinkImage(file, 1024, 0.85);
-      const image = await new Promise<string>((resolve, reject) => {
-        const r = new FileReader();
-        r.onload = () => resolve(r.result as string);
-        r.onerror = reject;
-        r.readAsDataURL(small);
-      });
-      const res = await fetch("/api/pokedex/scan", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ image, member, category: category || undefined }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        const err = data.error as string | undefined;
-        setError(err === "login" ? m.pokedex.scanLogin : err === "limit" ? m.pokedex.scanLimit : err === "disabled" ? m.pokedex.scanDisabled : m.pokedex.scanError);
-        return;
+      const pool = cards.filter((c) => c.member === member && (!category || c.category === category) && c.image);
+      const { data, error: dbError } = await createClient()
+        .from("photocard_embeddings")
+        .select("card_id, vec")
+        .in("card_id", pool.map((c) => c.id));
+      if (dbError) throw dbError;
+      const url = URL.createObjectURL(await shrinkImage(file, 640, 0.9));
+      try {
+        const v = await embedImage(url, setProgress);
+        const ranked = (data ?? [])
+          .map((r) => ({ id: r.card_id as number, score: similarity(v, r.vec as string) }))
+          .sort((a, b) => b.score - a.score);
+        setMatches(ranked.filter((r) => r.score >= LOW).slice(0, 3));
+      } finally {
+        URL.revokeObjectURL(url);
       }
-      setMatches(data.matches ?? []);
-      if (typeof data.remaining === "number") setLeft(data.remaining);
     } catch {
       setError(m.pokedex.scanError);
     } finally {
       setPending(false);
+      setProgress(null);
     }
   }
 
   const byId = new Map(cards.map((c) => [c.id, c]));
   const chip = (on: boolean) =>
     `border px-3 py-1.5 text-sm font-semibold ${on ? "border-lilac-600 bg-lilac-600 text-white" : "border-lilac-200 bg-surface hover:bg-lilac-50"}`;
-  const confLabel = { high: m.pokedex.scanHigh, medium: m.pokedex.scanMedium, low: m.pokedex.scanLow };
-
-  if (viewer === null) return <p className="card p-5 text-sm">{m.pokedex.scanLogin} <Link href="/login?next=/photocards/scan" className="font-semibold text-lilac-700 underline">→</Link></p>;
 
   return (
     <div className="space-y-5">
@@ -136,7 +137,7 @@ export default function PhotocardScan({
         <button type="button" onClick={run} disabled={pending || !file || !member} className={`${buttonClass} w-full`}>
           {pending ? m.pokedex.scanRunning : m.pokedex.scanRun}
         </button>
-        {left !== null && <p className="text-center text-xs text-ink-soft">{fmt(m.pokedex.scanLeft, { n: left })}</p>}
+        {progress !== null && progress < 100 && <p className="text-center text-xs text-ink-soft">{fmt(m.pokedex.scanModel, { n: progress })}</p>}
       </section>
 
       {matches && (
@@ -160,8 +161,7 @@ export default function PhotocardScan({
                           <div className="flex aspect-[55/85] w-full items-center justify-center bg-lilac-100 text-xs text-ink-soft">?</div>
                         )}
                         <p className="mt-1 text-xs font-semibold">{c.title}</p>
-                        <p className="text-xs text-lilac-700">{confLabel[x.confidence]}</p>
-                        <p className="text-xs text-ink-soft">{x.reason}</p>
+                        <p className="text-xs text-lilac-700">{x.score >= HIGH ? m.pokedex.scanHigh : x.score >= MEDIUM ? m.pokedex.scanMedium : m.pokedex.scanLow}</p>
                         <p className="mt-1 text-xs font-semibold text-lilac-700 underline">{m.pokedex.scanOpen}</p>
                       </Link>
                     </li>

@@ -25,6 +25,7 @@ export default async function PhotocardScanPage({ params }: LocaleParams) {
   const cards: ScanCard[] = catalog.map((c) => ({
     id: c.id,
     member: c.member,
+    category: pokedexCategoryOf(c.source ?? "앨범"),
     title: `${setName(c.album, locale)}${c.label ? " · " + cardLabel(c.label, locale) : ""}`,
     image: c.image_path ? optimizedImage(catalogImageUrl(c.image_path), 256) : null,
   }));
