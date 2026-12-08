@@ -1,3 +1,4 @@
+import AdminEmbedSync from "@/components/AdminEmbedSync";
 import { setRequestLocale, type LocaleParams } from "@/i18n/server";
 import type { Metadata } from "next";
 import { PROFILE_COLUMNS } from "@/lib/profile-columns";
@@ -107,6 +108,7 @@ export default async function AdminPage({ params, searchParams }: LocaleParams &
   return (
     <div className="space-y-8">
       <PageHeader eyebrow="Admin" title="운영자" description="운영자만 볼 수 있는 화면이에요. 통계를 보고 게시판·회원·포카 도감·라이브·문의를 관리해요." />
+      <AdminEmbedSync />
 
       <nav aria-label="운영자 메뉴" className="-mx-4 flex overflow-x-auto border-b-2 border-lilac-500 px-4 sm:mx-0 sm:px-0">
         {TABS.map((t) => (
