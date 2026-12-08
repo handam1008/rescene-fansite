@@ -22,6 +22,24 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    // 포카 도감 개편 공지 (2026-12-08): 사진으로 포카 찾기(브라우저 AI) + 도감에 없는 카드 제보 + 분류(특전·팬싸 등). 맨 위 고정, 2주 표시
+    id: "2026-pokedex-renewal",
+    emoji: "📸",
+    text: {
+      ko: "포카 도감 전격 개편! 사진만 찍으면 AI가 내 포카를 찾아 줘요",
+      ja: "トレカ図鑑を大幅リニューアル！写真を撮るだけでAIが自分のトレカを探します",
+      en: "Big pokedex update! Snap a photo and AI finds your photocard",
+    },
+    note: {
+      ko: "특전·팬싸 분류 추가 · 도감에 없는 카드는 바로 제보 · 사진은 기기 밖으로 안 나가요",
+      ja: "特典・サイン会の分類を追加・図鑑にないカードはその場で報告・写真は端末の外に出ません",
+      en: "New benefit & fansign categories · Report missing cards right away · Your photo never leaves your device",
+    },
+    href: "/photocards/scan",
+    pin: true,
+    until: "2026-12-22T00:00:00+09:00",
+  },
+  {
     // 나와 닮은 리센느 멤버는? 테스트 (/member-test). 새 콘텐츠 홍보 띠, 맨 위 고정. 끝나는 날 없음 (내릴 때 운영자가 지움)
     id: "2026-member-test",
     emoji: "💜",
