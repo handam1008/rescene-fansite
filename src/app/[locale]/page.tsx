@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import AttendanceWidget from "@/components/AttendanceWidget";
 import BattleBanner from "@/components/BattleBanner";
+import AnniversaryBanner from "@/components/AnniversaryBanner";
 import ComebackBanner from "@/components/ComebackBanner";
 import VoteChecklist from "@/components/VoteChecklist";
 import { getDailyVotes } from "@/lib/daily-votes";
@@ -91,6 +92,9 @@ export default async function HomePage({ params }: LocaleParams) {
 
       {/* 컴백 24시간 전부터: 빨간 카운트다운 띠 (공개 뒤 24시간은 "지금 공개!") */}
       {comeback && <ComebackBanner target={comeback.releaseDate} album={comeback.albumTitle} />}
+
+      {/* 데뷔 1000일 카운트다운 (data/anniversary.ts) */}
+      <AnniversaryBanner />
 
       {/* 오늘의 투표: 매일 들어올 이유 (체크·연속 기록·경험치, 안에 투표 알림 켜기) */}
       {dailyVotes.length > 0 && <VoteChecklist votes={dailyVotes} />}
