@@ -3,8 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { aiResolveProof } from "@/app/[locale]/admin/actions";
-import { embedImage } from "@/lib/card-embed";
-import { judge, loadCardRefs, SAME_MIN } from "@/lib/proof-ai";
+import { judgeProof, loadCardRefs } from "@/lib/proof-ai";
 
 /*
  * 인증 대기 AI 일괄 처리 (운영자 요청 2026-12-08). 운영자 브라우저의 AI(DINOv2)가 판단:
@@ -31,26 +30,22 @@ export default function AdminAiBatch({ proofs }: { proofs: BatchProof[] }) {
       for (const p of proofs) {
         const name = refs.get(p.cardId)?.name ?? `#${p.cardId}`;
         try {
-          const j = judge(await embedImage(p.photoUrl), p.cardId, refs);
+          const j = await judgeProof(p.photoUrl, p.cardId, refs);
           if (j.kind === "same") {
             await aiResolveProof(p.id, "approve");
-            add(`✅ ${name}: 같은 카드 → 승인`);
+            add(`✅ ${name}: 같은 인쇄물 확인 (일치 ${j.pick?.n}점) → 승인`);
           } else if (j.kind === "other" && j.pick) {
             const r = await aiResolveProof(p.id, "move", j.pick.id);
-            add(r === "moved" ? `↪️ ${name} → ${j.pick.name} 로 옮기고 승인` : `⚠️ ${name}: 옮기지 못함 (${r === "dup" ? "그 회원이 이미 인증한 카드" : "오류"}) · 직접 확인`);
-          } else if (!j.own) {
-            add(`⏸️ ${name}: 도감 사진이 없는 빈 칸이라 AI가 확인할 수 없어요 · 직접 확인`);
+            add(r === "moved" ? `↪️ ${name} → ${j.pick.name} (일치 ${j.pick.n}점) 로 옮기고 승인` : `⚠️ ${name}: 옮기지 못함 (${r === "dup" ? "그 회원이 이미 인증한 카드" : "오류"}) · 직접 확인`);
+          } else if (j.own === null) {
+            add(`⏸️ ${name}: 도감 사진이 없는 빈 칸이라 대조할 수 없어요 · 직접 확인`);
           } else if (j.empties.length) {
-            add(`⏸️ ${name}: 도감 사진과 다르고, 같은 세트에 사진 없는 칸이 ${j.empties.length}개 있어요 · 그중 하나일 수 있으니 직접 확인`);
-          } else if (j.own.rank > 1 && j.own.s < SAME_MIN && (j.top[0]?.s ?? 0) < SAME_MIN) {
-            if (!p.share) {
-              add(`⏸️ ${name}: 맞는 카드가 없어 보이지만 공개 동의를 안 해서 제보로 못 옮겨요 · 직접 확인`);
-            } else {
-              const r = await aiResolveProof(p.id, "suggest");
-              add(r === "suggested" ? `🆕 ${name}: 도감에 맞는 카드가 없어 제보 목록으로 옮김 (이름만 정해 승인)` : `⚠️ ${name}: 제보로 옮기지 못함 · 직접 확인`);
-            }
+            add(`⏸️ ${name}: 도감 사진과 다르고, 같은 세트에 사진 없는 칸이 ${j.empties.length}개 있어요 · 직접 확인`);
+          } else if (!p.share) {
+            add(`⏸️ ${name}: 맞는 카드가 없어 보이지만 공개 동의를 안 해서 제보로 못 옮겨요 · 직접 확인`);
           } else {
-            add(`⏸️ ${name}: 판단이 애매해요 · 직접 확인`);
+            const r = await aiResolveProof(p.id, "suggest");
+            add(r === "suggested" ? `🆕 ${name}: 도감에 같은 사진이 없어 제보 목록으로 옮김 (이름만 정해 승인)` : `⚠️ ${name}: 제보로 옮기지 못함 · 직접 확인`);
           }
         } catch {
           add(`⚠️ ${name}: AI 검사 실패 · 직접 확인`);
