@@ -431,3 +431,48 @@ export async function setShareRejected(formData: FormData) {
   revalidateLocalized("/admin");
 }
 
+
+/**
+ * 도감에 없는 카드 제보 승인 (0072): 운영자가 다듬은 출처·세트·멤버·구분으로 카드를 만들고(같은 카드가 있으면 그 카드),
+ * 제보자의 인증을 만든 뒤 기존 인증 승인으로 사진을 도감 이미지로 씀
+ */
+export async function approveSuggestion(formData: FormData) {
+  await requireAdmin();
+  const text = (k: string, max: number) => String(formData.get(k) ?? "").trim().slice(0, max);
+  const source = text("source", 40);
+  const album = text("album", 60);
+  const member = text("member", 20);
+  const label = text("label", 60);
+  if (!source || !album || !pokedexMembers.some((e) => e.slug === member)) throw new Error("출처·세트·멤버를 확인해 주세요.");
+  const supabase = await createClient();
+  const { data: proofId, error } = await supabase.rpc("accept_photocard_suggestion", {
+    p_id: Number(formData.get("id")),
+    p_source: source,
+    p_album: album,
+    p_member: member,
+    p_label: label,
+  });
+  if (error) throw new Error("제보를 승인하지 못했어요.");
+  if (proofId) {
+    const f = new FormData();
+    f.set("id", String(proofId));
+    await approveProof(f);
+  }
+  revalidateLocalized("/admin");
+  revalidateLocalized("/photocards", "layout");
+}
+
+/** 제보 반려: 기록은 반려로 남기고 올린 사진은 지움 */
+export async function rejectSuggestion(formData: FormData) {
+  await requireAdmin();
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("photocard_suggestions")
+    .update({ status: "rejected", reviewed_at: new Date().toISOString() })
+    .eq("id", Number(formData.get("id")))
+    .eq("status", "pending")
+    .select("photo_path")
+    .maybeSingle();
+  if (data?.photo_path) await supabase.storage.from(PROOF_BUCKET).remove([data.photo_path, sharePath(data.photo_path)]);
+  revalidateLocalized("/admin");
+}

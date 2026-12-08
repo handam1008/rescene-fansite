@@ -37,6 +37,8 @@ import {
   addLiveLink,
   adminDeletePost,
   approveProof,
+  approveSuggestion,
+  rejectSuggestion,
   moveProof,
   moveCatalogImage,
   banMember,
@@ -841,6 +843,70 @@ async function MembersSection({ q, myId, note }: { q: string; myId: string; note
 
 /* ───────── 포카 도감: 인증 확인, 카드 등록, 등록된 카드 ───────── */
 
+/** 도감에 없는 카드 제보 (0072). 이름을 다듬어 승인하면 새 카드 + 제보자 인증 + 도감 이미지 */
+async function SuggestionSection({ catalog }: { catalog: CatalogCard[] }) {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("photocard_suggestions")
+    .select("id, user_id, member, source, album, label, note, photo_path, created_at")
+    .eq("status", "pending")
+    .order("created_at")
+    .limit(50);
+  const list = data ?? [];
+  if (!list.length) return null;
+  const urls = await proofImageUrls(list.map((x) => x.photo_path as string));
+  const sources = [...new Set(catalog.map((c) => c.source ?? "앨범"))];
+  const albums = [...new Set(catalog.map((c) => c.album))];
+  return (
+    <section>
+      <h2 className="mb-3 border-b-2 border-lilac-500 pb-1.5 font-bold">
+        도감에 없는 카드 제보 <span className="text-lilac-500">{list.length}</span>건
+      </h2>
+      <p className="mb-3 text-xs text-ink-soft">출처·세트 이름은 아래 목록의 기존 이름과 맞추면 같은 탭·세트로 묶여요. 같은 카드가 이미 있으면 새로 만들지 않고 그 카드에 인증·사진이 들어가요.</p>
+      <datalist id="sug-sources">{sources.map((x) => <option key={x} value={x} />)}</datalist>
+      <datalist id="sug-albums">{albums.map((x) => <option key={x} value={x} />)}</datalist>
+      <ul className="space-y-3">
+        {list.map((x) => (
+          <li key={x.id} className="card flex flex-col gap-4 p-4 sm:flex-row">
+            <figure className="w-40 shrink-0">
+              {urls.get(x.photo_path) ? (
+                <a href={urls.get(x.photo_path)} target="_blank" rel="noopener noreferrer">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- 비공개 제보 사진(임시 주소) */}
+                  <img src={urls.get(x.photo_path)} alt="제보 사진" className="max-h-60 w-full border border-lilac-200 object-contain" />
+                </a>
+              ) : (
+                <div className="flex h-40 items-center justify-center bg-lilac-50 text-xs text-ink-soft">사진을 불러오지 못했어요</div>
+              )}
+            </figure>
+            <div className="min-w-0 flex-1 space-y-2 text-sm">
+              <p className="text-xs text-ink-soft">
+                {formatFullDateTime(x.created_at)} · 회원이 적은 것: {x.source} / {x.album} / {x.label || "-"}
+                {x.note && <span className="block">메모: {x.note}</span>}
+              </p>
+              <form action={approveSuggestion} className="grid gap-2 sm:grid-cols-2">
+                <input type="hidden" name="id" value={x.id} />
+                <label className="text-xs">출처 탭<input name="source" list="sug-sources" defaultValue={x.source} required className={inputClass} /></label>
+                <label className="text-xs">세트(앨범)<input name="album" list="sug-albums" defaultValue={x.album} required className={inputClass} /></label>
+                <label className="text-xs">멤버
+                  <select name="member" defaultValue={x.member} className={inputClass}>
+                    {pokedexMembers.map((mm) => <option key={mm.slug} value={mm.slug}>{mm.name}</option>)}
+                  </select>
+                </label>
+                <label className="text-xs">구분(버전)<input name="label" defaultValue={x.label} className={inputClass} /></label>
+                <button type="submit" className="border border-mint-dream-200 bg-mint-dream-100 px-3 py-2 text-sm font-semibold sm:col-span-2">승인 · 도감에 추가</button>
+              </form>
+              <form action={rejectSuggestion}>
+                <input type="hidden" name="id" value={x.id} />
+                <button type="submit" className="border border-blush-400 bg-blush-100 px-3 py-1.5 text-xs font-semibold">반려 (사진 삭제)</button>
+              </form>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 async function PokedexSection({ move }: { move?: string }) {
   const [pending, catalog] = await Promise.all([getPendingProofs(), getCatalog()]);
   const missingCards = missingCatalogCards(catalog);
@@ -866,6 +932,7 @@ async function PokedexSection({ move }: { move?: string }) {
           <form action={repairCatalog}><button type="submit" className="border border-lilac-300 bg-lilac-100 px-3 py-2 text-sm font-semibold">확인된 누락 카드 추가·복원</button></form>
         </section>
       )}
+      <SuggestionSection catalog={catalog} />
       {/* 인증 확인 */}
       <section>
         <h2 className="mb-3 border-b-2 border-lilac-500 pb-1.5 font-bold">
