@@ -96,6 +96,9 @@ export default async function PhotocardsPage({ params: localeParams }: LocalePar
     <>
       <PageHeader eyebrow="Photocard" title={m.pokedex.title} description={m.pokedex.desc} />
       <ShareButtons text={m.pokedex.title + " · RESCENE"} className="-mt-3 mb-5" />
+      <Link prefetch={false} href="/photocards/scan" className="mb-4 block border-2 border-lilac-400 bg-gradient-to-r from-lilac-100 to-blush-100 px-4 py-3 text-center font-bold text-lilac-800 hover:brightness-105 dark:from-transparent dark:to-transparent dark:text-lilac-200">
+        {m.pokedex.scanEntry}
+      </Link>
 
       {/* 다 같이 채우는 도감 */}
       <section className="mb-4 grid gap-4 md:grid-cols-[minmax(0,1fr)_300px]">
