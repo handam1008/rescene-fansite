@@ -13,10 +13,19 @@ import { buttonClass, FormMessage, inputClass } from "./ui";
  * "도감에 없는 카드" 제보 (0072 photocard_suggestions). AI 찾기에서 고른 사진·멤버를 그대로 씀.
  * 사진은 인증과 같은 방식: 원본은 비공개 저장소, 공개용 작은 사본(-share)도 함께 → 승인되면 도감 이미지
  */
-export default function PhotocardSuggest({ file, member }: { file: File | null; member: string }) {
+export default function PhotocardSuggest({
+  file,
+  member: initialMember,
+  members,
+}: {
+  file: File | null;
+  member: string;
+  members: { slug: string; name: string }[];
+}) {
   const { m } = useI18n();
   const viewer = useViewer();
   const [open, setOpen] = useState(false);
+  const [member, setMember] = useState(initialMember);
   const [source, setSource] = useState("");
   const [album, setAlbum] = useState("");
   const [label, setLabel] = useState("");
@@ -80,6 +89,17 @@ export default function PhotocardSuggest({ file, member }: { file: File | null; 
         </p>
       ) : (
         <>
+          <label className="block text-sm font-semibold">
+            {m.pokedex.scanMember}
+            <select className={`${inputClass} mt-1`} value={member} onChange={(e) => setMember(e.target.value)}>
+              <option value="">-</option>
+              {members.map((x) => (
+                <option key={x.slug} value={x.slug}>
+                  {x.name}
+                </option>
+              ))}
+            </select>
+          </label>
           <label className="block text-sm font-semibold">
             {m.pokedex.sugSource}
             <input className={`${inputClass} mt-1`} value={source} maxLength={40} placeholder={m.pokedex.sugSourcePh} onChange={(e) => setSource(e.target.value)} />
