@@ -1,3 +1,4 @@
+import AdminProofCheck from "@/components/AdminProofCheck";
 import AdminEmbedSync from "@/components/AdminEmbedSync";
 import { setRequestLocale, type LocaleParams } from "@/i18n/server";
 import type { Metadata } from "next";
@@ -974,6 +975,7 @@ async function PokedexSection({ move }: { move?: string }) {
                   </figure>
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col gap-2 text-sm">
+                  {proofUrls.get(p.photo_path) && <AdminProofCheck photoUrl={proofUrls.get(p.photo_path)!} cardId={p.card_id} />}
                   <p>
                     <b>{p.profiles?.nickname ?? "알 수 없음"}</b>
                     <span className="ml-2 text-xs text-ink-soft">{formatFullDateTime(p.created_at)}</span>
