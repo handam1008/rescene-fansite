@@ -1,4 +1,3 @@
-import AdminAiBatch from "@/components/AdminAiBatch";
 import AdminProofCheck from "@/components/AdminProofCheck";
 import AdminEmbedSync from "@/components/AdminEmbedSync";
 import { setRequestLocale, type LocaleParams } from "@/i18n/server";
@@ -952,11 +951,7 @@ async function PokedexSection({ move }: { move?: string }) {
               : "카드를 옮기지 못했어요. 이미 처리된 인증인지 확인해 주세요."}
           </p>
         )}
-        <AdminAiBatch
-          proofs={pending
-            .filter((p) => proofUrls.get(p.photo_path))
-            .map((p) => ({ id: p.id, cardId: p.card_id, photoUrl: proofUrls.get(p.photo_path)!, share: !!p.share_image, cardHasImage: !!p.photocard_catalog?.image_path }))}
-        />
+        {/* AI 일괄 처리는 판단이 틀려 잠시 꺼 둠 (2026-12-08 운영자 제보: 전혀 다른 카드를 같다고 함). 검증 방식 개선 후 다시 켜기 */}
         {pending.length === 0 ? (
           <EmptyState>확인할 인증이 없어요.</EmptyState>
         ) : (
