@@ -3,12 +3,11 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useI18n } from "@/i18n/client";
-import { fmt } from "@/i18n/config";
 import { ANNIVERSARY } from "@/data/anniversary";
 
 const DAY = 86_400_000;
 
-/** 데뷔 1000일 카운트다운 띠: D-n + 시:분:초, 당일엔 축하 띠, 다음 날 자동으로 사라짐 */
+/** 데뷔 1000일 카운트다운 카드 (예전 홈 컴백 카드와 같은 모양). 당일엔 축하 문구, 다음 날 자동으로 사라짐 */
 export default function AnniversaryBanner() {
   const { m } = useI18n();
   const t = new Date(ANNIVERSARY.date).getTime();
@@ -24,36 +23,40 @@ export default function AnniversaryBanner() {
 
   if (left <= 0) {
     return (
-      <Link
-        href="/board"
-        className="btn flex flex-wrap items-center justify-between gap-2 border-2 border-lilac-500 bg-gradient-to-r from-lilac-500 to-blush-400 px-5 py-4 font-extrabold text-white"
-      >
-        <span className="text-lg">{m.countdown.annivToday}</span>
-        <span className="text-sm">{m.countdown.annivTodayCta}</span>
-      </Link>
+      <section className="card flex flex-wrap items-center justify-between gap-2 p-5">
+        <p className="text-dreamy text-lg font-extrabold">{m.countdown.annivToday}</p>
+        <Link href="/board" className="text-sm font-semibold text-lilac-500 hover:underline">
+          {m.countdown.annivTodayCta}
+        </Link>
+      </section>
     );
   }
 
   const s = Math.floor(left / 1000);
-  const days = Math.floor(s / 86400);
-  const hh = String(Math.floor((s % 86400) / 3600)).padStart(2, "0");
-  const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
-  const ss = String(s % 60).padStart(2, "0");
+  const units: [string, number][] = [
+    [m.countdown.days, Math.floor(s / 86400)],
+    [m.countdown.hours, Math.floor((s % 86400) / 3600)],
+    [m.countdown.minutes, Math.floor((s % 3600) / 60)],
+    [m.countdown.seconds, s % 60],
+  ];
+  const days = units[0][1];
   return (
-    <Link
-      href="/schedule"
-      className="btn flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-2 border-lilac-400 bg-gradient-to-r from-lilac-500 via-blush-400 to-lilac-300 px-5 py-4 text-white"
-    >
-      <span>
-        <span className="block text-xs font-bold sm:text-sm">💜 {m.countdown.annivSoon}</span>
-        <span className="block text-2xl font-black sm:text-3xl">{fmt(m.countdown.annivDays, { n: days })}</span>
-      </span>
-      <span className="flex items-center gap-3">
-        <span className="font-mono text-2xl font-black tabular-nums sm:text-3xl" aria-live="off">
-          {days > 0 && `${days}d `}{hh}:{mm}:<span key={ss} className="animate-urgent-tick inline-block">{ss}</span>
-        </span>
-        <span className="hidden text-sm font-bold sm:inline">{m.countdown.annivCta}</span>
-      </span>
-    </Link>
+    <section className="card p-5">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="font-bold">{m.countdown.annivSoon}</h2>
+        <Link href="/schedule" className="text-sm font-semibold text-lilac-500 hover:underline">
+          {m.countdown.annivCta}
+        </Link>
+      </div>
+      <p className="text-dreamy mt-4 text-3xl font-extrabold">{days === 0 ? "D-DAY" : `D-${days}`}</p>
+      <div className="mt-2 grid grid-cols-4 gap-1.5" aria-live="off">
+        {units.map(([label, value]) => (
+          <div key={label} className="bg-lilac-50 py-1.5 text-center">
+            <p className="text-base font-bold tabular-nums">{String(value).padStart(2, "0")}</p>
+            <p className="text-[10px] text-ink-soft">{label}</p>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
