@@ -18,7 +18,7 @@ export type PokedexSet = {
 };
 
 /** 도감 위쪽 출처 탭 순서 (여기 없는 출처는 맨 뒤에 붙음) */
-export const pokedexSources = ["앨범", "안원잘부", "CU 콜라보", "나랑드사이다", "할리스", "MLB", "도미노피자", "그레인온", "팬클럽"];
+export const pokedexSources = ["앨범", "안원잘부", "CU 콜라보", "나랑드사이다", "할리스", "MLB", "도미노피자", "그레인온", "위드뮤 특전", "위드뮤 팬싸", "팬클럽"];
 
 /**
  * 도감 큰 분류 (회원 건의로 2026-12-07 추가, 포카마켓 앱의 카테고리를 따름). 출처마다 하나씩 정함, DB 변경 없음.
@@ -38,6 +38,8 @@ const SOURCE_CATEGORY: Record<string, PokedexCategory> = {
   도미노피자: "collab",
   그레인온: "collab",
   팬클럽: "fanclub",
+  "위드뮤 특전": "benefit",
+  "위드뮤 팬싸": "fansign",
 };
 
 export function pokedexCategoryOf(source: string): PokedexCategory {
@@ -61,6 +63,69 @@ export const pokedexSets: Record<string, PokedexSet> = {
     i18n: {
       ja: { how: "안원잘부 衣類・雑貨グッズ購入時に品目別の未公開トレカ1種を同梱・니무 볼캡と피디니무 후드は販売中、残り6種（징검다리 오가나이저・그립감 좋은 컵・니가 뭔데 장갑・안원잘부 보조배터리・백화요란 키링・모찌 왕뿌볼）は発売予定", note: "仮の構成です。確認できたカードは니무 볼캡のA等級『중대장』（メイ）の1枚だけで、残りは誰のカードか不明のため「グループ」にしています。名前と等級は公式案内が出たら直します。" },
       en: { how: "Each 안원잘부 apparel/goods item comes with 1 unreleased photocard · the 니무 cap and 피디니무 hoodie are on sale, 6 more items (organizer, comfy cup, gloves, power bank, keyring, mochi ball) are coming", note: "Provisional lineup. The only confirmed card is the grade A 'Company commander' (May) from the 니무 cap; the others are filed under 'Group' because the member isn't known yet. Names and grades will be fixed once the official notice is out." },
+    },
+  },
+  "위드뮤 Re:Scene 예약 특전": {
+    how: "위드뮤 온라인 몰 · 싱글 1집 Re:Scene 예약 판매 기간 구매자 · 미공개 포토카드 5종 중 1종 랜덤",
+    note: "공지에는 '미공개 포토카드 5종 중 1종 랜덤'이라고만 있어 멤버별 1장씩으로 넣었어요.",
+    link: "https://x.com/Withmuu_twt/status/1764893605049552951",
+    i18n: {
+      ja: { how: "WITHMUUオンラインモール・シングル1集『Re:Scene』予約販売期間の購入者・未公開トレカ5種のうち1種ランダム", note: "告知には「未公開トレカ5種のうち1種ランダム」とだけあるため、メンバー別1枚ずつで登録しています。" },
+      en: { how: "WITHMUU online mall · Re:Scene (1st single) pre-order buyers · 1 random out of 5 unreleased photocards", note: "The notice only says '1 random out of 5 unreleased photocards', so we listed one card per member." },
+    },
+  },
+  "위드뮤 Dearest 팬사인회": {
+    how: "싱글 2집 Dearest 영통 팬사인회 응모자 특전 · 단체 영통: 클로버 Ver. / 1:1 영통: 낙서 식빵 Ver. · 각각 미공개 포토카드 5종 중 1종 랜덤",
+    note: "공지에는 '미공개 포토카드 5종 중 1종 랜덤'이라고만 있어 멤버별 1장씩으로 넣었어요.",
+    link: "https://x.com/Withmuu_twt/status/1972904804700840073",
+    i18n: {
+      ja: { how: "シングル2集『Dearest』ビデオ通話サイン会の応募者特典・グループ: クローバーVer. / 1:1: 落書き食パンVer.・それぞれ未公開トレカ5種のうち1種ランダム", note: "告知には「未公開トレカ5種のうち1種ランダム」とだけあるため、メンバー別1枚ずつで登録しています。" },
+      en: { how: "Dearest (2nd single) video-call fansign entry gift · group call: Clover Ver. / 1:1 call: Doodle Bread Ver. · 1 random out of 5 each", note: "The notice only says '1 random out of 5 unreleased photocards', so we listed one card per member." },
+    },
+  },
+  "위드뮤 Glow Up 팬사인회": {
+    how: "미니 2집 Glow Up 팬사인회(5/25) 응모자 특전 · 당일 착장 미공개 포토카드 5종 중 1종 랜덤 (선물은 나야 Ver.)",
+    note: "공지에는 '미공개 포토카드 5종 중 1종 랜덤'이라고만 있어 멤버별 1장씩으로 넣었어요.",
+    link: "https://x.com/Withmuu_twt/status/1922532333431009648",
+    i18n: {
+      ja: { how: "ミニ2集『Glow Up』サイン会(5/25)の応募者特典・当日衣装の未公開トレカ5種のうち1種ランダム（선물은 나야 Ver.）", note: "告知には「未公開トレカ5種のうち1種ランダム」とだけあるため、メンバー別1枚ずつで登録しています。" },
+      en: { how: "Glow Up (2nd mini) fansign (May 25) entry gift · 1 random out of 5 unreleased same-day-outfit photocards ('선물은 나야' Ver.)", note: "The notice only says '1 random out of 5 unreleased photocards', so we listed one card per member." },
+    },
+  },
+  "위드뮤 Glow Up 공개 대면 팬사인회": {
+    how: "미니 2집 Glow Up 공개 대면 팬사인회(6/8) 응모자 특전 · 당일 착장 미공개 포토카드 5종 중 1종 랜덤 (리센스타 Ver.)",
+    note: "공지에는 '미공개 포토카드 5종 중 1종 랜덤'이라고만 있어 멤버별 1장씩으로 넣었어요.",
+    link: "https://x.com/Withmuu_twt/status/1927998353440170316",
+    i18n: {
+      ja: { how: "ミニ2集『Glow Up』公開対面サイン会(6/8)の応募者特典・当日衣装の未公開トレカ5種のうち1種ランダム（리센스타 Ver.）", note: "告知には「未公開トレカ5種のうち1種ランダム」とだけあるため、メンバー別1枚ずつで登録しています。" },
+      en: { how: "Glow Up (2nd mini) public in-person fansign (Jun 8) entry gift · 1 random out of 5 unreleased same-day-outfit photocards ('리센스타' Ver.)", note: "The notice only says '1 random out of 5 unreleased photocards', so we listed one card per member." },
+    },
+  },
+  "위드뮤 lip bomb 팬사인회 (1월)": {
+    how: "미니 3집 lip bomb 팬사인회(1/11) 응모자 특전 · 대면: 새복많 Ver. / 영통: 아기 말 Ver. · 각각 당일 착장 미공개 포토카드 5종 중 1종 랜덤",
+    note: "공지에는 '미공개 포토카드 5종 중 1종 랜덤'이라고만 있어 멤버별 1장씩으로 넣었어요.",
+    link: "https://x.com/Withmuu_twt/status/2008055871306367223",
+    i18n: {
+      ja: { how: "ミニ3集『lip bomb』サイン会(1/11)の応募者特典・対面: 새복많 Ver. / ビデオ通話: 아기 말 Ver.・それぞれ当日衣装の未公開トレカ5種のうち1種ランダム", note: "告知には「未公開トレカ5種のうち1種ランダム」とだけあるため、メンバー別1枚ずつで登録しています。" },
+      en: { how: "lip bomb (3rd mini) fansign (Jan 11) entry gift · in-person: '새복많' Ver. / video call: '아기 말' Ver. · 1 random out of 5 each", note: "The notice only says '1 random out of 5 unreleased photocards', so we listed one card per member." },
+    },
+  },
+  "위드뮤 lip bomb 팬사인회 (3월)": {
+    how: "미니 3집 lip bomb 팬사인회(3/22) 응모자 특전 · 영통: A Ver. / 대면: B Ver. · 각각 당일 착장 미공개 포토카드 5종 중 1종 랜덤",
+    note: "공지에는 '미공개 포토카드 5종 중 1종 랜덤'이라고만 있어 멤버별 1장씩으로 넣었어요.",
+    link: "https://x.com/Withmuu_twt/status/2033030432783216875",
+    i18n: {
+      ja: { how: "ミニ3集『lip bomb』サイン会(3/22)の応募者特典・ビデオ通話: A Ver. / 対面: B Ver.・それぞれ当日衣装の未公開トレカ5種のうち1種ランダム", note: "告知には「未公開トレカ5種のうち1種ランダム」とだけあるため、メンバー別1枚ずつで登録しています。" },
+      en: { how: "lip bomb (3rd mini) fansign (Mar 22) entry gift · video call: A Ver. / in-person: B Ver. · 1 random out of 5 each", note: "The notice only says '1 random out of 5 unreleased photocards', so we listed one card per member." },
+    },
+  },
+  "위드뮤 Runaway 팬사인회": {
+    how: "디지털 싱글 Runaway 팬사인회 응모자 특전 · 대면: A Ver. / 영통: B Ver. · 각각 당일 착장 미공개 포토카드 5종 중 1종 랜덤",
+    note: "공지에는 '미공개 포토카드 5종 중 1종 랜덤'이라고만 있어 멤버별 1장씩으로 넣었어요.",
+    link: "https://x.com/Withmuu_twt/status/2057340633854234698",
+    i18n: {
+      ja: { how: "デジタルシングル『Runaway』サイン会の応募者特典・対面: A Ver. / ビデオ通話: B Ver.・それぞれ当日衣装の未公開トレカ5種のうち1種ランダム", note: "告知には「未公開トレカ5種のうち1種ランダム」とだけあるため、メンバー別1枚ずつで登録しています。" },
+      en: { how: "Runaway (digital single) fansign entry gift · in-person: A Ver. / video call: B Ver. · 1 random out of 5 each", note: "The notice only says '1 random out of 5 unreleased photocards', so we listed one card per member." },
     },
   },
   "REMINE 얼리버드 팬클럽": {
@@ -195,6 +260,8 @@ export function cardSourceUrl(card: Pick<CatalogCard, "album" | "source_url">) {
 const SOURCE_NAMES: Record<string, Record<"ja" | "en", string>> = {
   그레인온: { ja: "GRAINON", en: "GRAINON" },
   팬클럽: { ja: "ファンクラブ", en: "Fanclub" },
+  "위드뮤 특전": { ja: "WITHMUU特典", en: "WITHMUU benefit" },
+  "위드뮤 팬싸": { ja: "WITHMUUサイン会", en: "WITHMUU fansign" },
   앨범: { ja: "アルバム", en: "Album" },
   안원잘부: { ja: "안원잘부", en: "안원잘부" },
   "CU 콜라보": { ja: "CUコラボ", en: "CU collab" },
@@ -204,6 +271,13 @@ const SOURCE_NAMES: Record<string, Record<"ja" | "en", string>> = {
 };
 
 const SET_NAMES: Record<string, Record<"ja" | "en", string>> = {
+  "위드뮤 Re:Scene 예약 특전": { ja: "WITHMUU Re:Scene 予約特典", en: "WITHMUU Re:Scene pre-order benefit" },
+  "위드뮤 Dearest 팬사인회": { ja: "WITHMUU Dearest サイン会", en: "WITHMUU Dearest fansign" },
+  "위드뮤 Glow Up 팬사인회": { ja: "WITHMUU Glow Up サイン会", en: "WITHMUU Glow Up fansign" },
+  "위드뮤 Glow Up 공개 대면 팬사인회": { ja: "WITHMUU Glow Up 公開対面サイン会", en: "WITHMUU Glow Up public in-person fansign" },
+  "위드뮤 lip bomb 팬사인회 (1월)": { ja: "WITHMUU lip bomb サイン会（1月）", en: "WITHMUU lip bomb fansign (Jan)" },
+  "위드뮤 lip bomb 팬사인회 (3월)": { ja: "WITHMUU lip bomb サイン会（3月）", en: "WITHMUU lip bomb fansign (Mar)" },
+  "위드뮤 Runaway 팬사인회": { ja: "WITHMUU Runaway サイン会", en: "WITHMUU Runaway fansign" },
   "도미노피자 2차 방문포장 증정": { ja: "ドミノ・ピザ 2次テイクアウト特典", en: "Domino's Pizza takeout gift (2nd round)" },
   "할리스몰 오픈 기념 증정": { ja: "HOLLYSモール オープン特典", en: "HOLLYS Mall opening gift" },
   "그레인온 리센느 에디션": { ja: "GRAINON RESCENEエディション", en: "GRAINON RESCENE edition" },
@@ -226,6 +300,15 @@ const CARD_WORDS: [string, Record<"ja" | "en", string>][] = [
   ["친필 사인 포토카드", { ja: "直筆サイントレカ", en: "Handwritten-signature photocard" }],
   ["오픈 기념 100명 추첨", { ja: "オープン記念100名抽選", en: "opening 100-person draw" }],
   ["등급", { ja: "等級", en: " grade" }],
+  ["예약 판매 특전", { ja: "予約販売特典", en: "Pre-order benefit" }],
+  ["단체 영통 응모 특전", { ja: "グループビデオ通話 応募特典", en: "Group video-call entry gift" }],
+  ["1:1 영통 응모 특전", { ja: "1:1ビデオ通話 応募特典", en: "1:1 video-call entry gift" }],
+  ["대면 응모 특전", { ja: "対面 応募特典", en: "In-person entry gift" }],
+  ["영통 응모 특전", { ja: "ビデオ通話 応募特典", en: "Video-call entry gift" }],
+  ["응모 특전", { ja: "応募特典", en: "Entry gift" }],
+  ["메이크스타 대면 특전", { ja: "MAKESTAR 対面特典", en: "MAKESTAR in-person benefit" }],
+  ["메이크스타 영통 특전", { ja: "MAKESTAR ビデオ通話特典", en: "MAKESTAR video-call benefit" }],
+  ["메이크스타 예약 특전", { ja: "MAKESTAR 予約特典", en: "MAKESTAR pre-order benefit" }],
   ["단체 투명 포토카드", { ja: "グループ クリアトレカ", en: "Group clear photocard" }],
   ["스페셜 투명 포토카드", { ja: "スペシャル クリアトレカ", en: "Special clear photocard" }],
   ["2차 방문포장 증정 포토카드", { ja: "2次テイクアウト特典トレカ", en: "Takeout gift photocard (2nd round)" }],
