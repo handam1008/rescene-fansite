@@ -146,6 +146,12 @@ export default async function PrivacyPage({ params }: LocaleParams) {
                   <td className={td}>번역할 글 제목·본문 또는 댓글 내용 (닉네임·계정 정보는 보내지 않음)</td>
                   <td className={td}>독일 (EU)</td>
                 </tr>
+                <tr>
+                  <td className={td}>Google LLC (미국)</td>
+                  <td className={td}>포카 인증 확인 보조 (운영자가 어떤 카드인지 확인이 어려운 인증에 한해 AI 판별을 요청할 때, Gemini)</td>
+                  <td className={td}>해당 인증 사진 1장과 그 멤버의 도감 카드 목록 (닉네임·계정 정보는 보내지 않음). 무료 등급 특성상 Google 이 서비스 개선에 이용할 수 있어요</td>
+                  <td className={td}>미국</td>
+                </tr>
               </tbody>
             </table>
           </div>
