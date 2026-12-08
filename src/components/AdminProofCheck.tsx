@@ -10,6 +10,42 @@ import { judgeProof, loadCardRefs, type CardRef, type Judgement } from "@/lib/pr
  */
 let queue: Promise<unknown> = Promise.resolve();
 
+/** 같은 사진이 없을 때만: 운영자가 눌러야 인증 사진을 Gemini 에 보내 어떤 카드인지 물어봄 (/api/admin/identify) */
+function AskGemini({ proofId, refs }: { proofId: number; refs: Map<number, CardRef> | null }) {
+  const [state, setState] = useState<"idle" | "asking" | "error">("idle");
+  const [a, setA] = useState<{ match_id: number | null; guess: string; confidence: string } | null>(null);
+  async function ask() {
+    setState("asking");
+    try {
+      const res = await fetch("/api/admin/identify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ proofId }) });
+      if (!res.ok) throw new Error();
+      setA(await res.json());
+      setState("idle");
+    } catch {
+      setState("error");
+    }
+  }
+  if (a) {
+    const card = a.match_id ? refs?.get(a.match_id) : undefined;
+    const conf = a.confidence === "high" ? "확신 높음" : a.confidence === "medium" ? "보통" : "낮음";
+    return (
+      <div className="space-y-1 border-t border-lilac-200 pt-1.5">
+        <p>🔮 Gemini 추정 ({conf}, 틀릴 수 있어요): {a.guess}</p>
+        {card && (
+          <ul>
+            <MoveButton proofId={proofId} card={card} />
+          </ul>
+        )}
+      </div>
+    );
+  }
+  return (
+    <button type="button" onClick={ask} disabled={state === "asking"} className="border border-lilac-300 bg-surface px-2 py-0.5 font-semibold hover:bg-lilac-50">
+      {state === "asking" ? "🔮 Gemini에게 묻는 중…" : state === "error" ? "🔮 다시 물어보기 (실패)" : "🔮 Gemini에게 어떤 카드인지 물어보기"}
+    </button>
+  );
+}
+
 function MoveButton({ proofId, card, extra }: { proofId: number; card: CardRef; extra?: string }) {
   return (
     <li className="flex flex-wrap items-center gap-2">
@@ -29,6 +65,7 @@ function MoveButton({ proofId, card, extra }: { proofId: number; card: CardRef; 
 
 export default function AdminProofCheck({ proofId, photoUrl, cardId }: { proofId: number; photoUrl: string; cardId: number }) {
   const [j, setJ] = useState<Judgement | null>(null);
+  const [refMap, setRefMap] = useState<Map<number, CardRef> | null>(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -37,6 +74,7 @@ export default function AdminProofCheck({ proofId, photoUrl, cardId }: { proofId
     queue = queue.then(async () => {
       try {
         const refs = await loadCardRefs();
+        if (alive) setRefMap(refs);
         const r = await judgeProof(photoUrl, cardId, refs);
         if (alive) setJ(r);
       } catch {
@@ -97,6 +135,7 @@ export default function AdminProofCheck({ proofId, photoUrl, cardId }: { proofId
       ) : (
         j.own !== null && <p>도감에 없는 카드일 수 있어요. 버전을 확인해 주세요.</p>
       )}
+      <AskGemini proofId={proofId} refs={refMap} />
     </>,
   );
 }
