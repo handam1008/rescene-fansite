@@ -2,12 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { moveProof } from "@/app/[locale]/admin/actions";
-import { embedImage } from "@/lib/card-embed";
-import { judge, loadCardRefs, type CardRef, type Judgement } from "@/lib/proof-ai";
+import { judgeProof, loadCardRefs, type CardRef, type Judgement } from "@/lib/proof-ai";
 
 /*
- * 운영자 인증 확인 도우미: 회원 인증 사진을 운영자 브라우저의 AI(DINOv2)로 같은 멤버의 도감 사진들과 비교 (lib/proof-ai).
- * 확실하면 같은/다른 카드를 알려 주고, 애매하면 같은 세트의 빈 칸을 옮기기 후보로. 비용 없음, 최종 판단은 운영자가
+ * 운영자 인증 확인 도우미: 회원 인증 사진을 같은 멤버의 도감 사진 전부와 '같은 인쇄물인지' 대조 (lib/proof-ai, lib/card-verify).
+ * 같으면 확인, 다른 카드와 같으면 옮기기, 아무것도 안 맞으면 같은 세트의 빈 칸을 후보로. 운영자 브라우저에서, 비용 없음
  */
 let queue: Promise<unknown> = Promise.resolve();
 
@@ -37,8 +36,9 @@ export default function AdminProofCheck({ proofId, photoUrl, cardId }: { proofId
     // 한 장씩 차례로 (여러 장을 동시에 돌리면 브라우저가 버벅임)
     queue = queue.then(async () => {
       try {
-        const [refs, v] = await Promise.all([loadCardRefs(), embedImage(photoUrl)]);
-        if (alive) setJ(judge(v, cardId, refs));
+        const refs = await loadCardRefs();
+        const r = await judgeProof(photoUrl, cardId, refs);
+        if (alive) setJ(r);
       } catch {
         if (alive) setFailed(true);
       }
@@ -57,36 +57,35 @@ export default function AdminProofCheck({ proofId, photoUrl, cardId }: { proofId
       {children}
     </div>
   );
-  const pct = (s: number) => `${Math.round(s * 100)}점`;
+  if (failed) return box("info", "🤖 사진 대조를 하지 못했어요");
+  if (!j) return box("info", "🤖 도감 사진과 대조 중… (처음엔 도구를 받느라 조금 걸려요)");
 
-  if (failed) return box("info", "🤖 AI 검사를 하지 못했어요");
-  if (!j) return box("info", "🤖 AI 검사 중… (처음엔 모델을 받느라 조금 걸려요)");
-
-  if (j.kind === "same") return box("ok", <p>🤖 AI 참고(정확하지 않음): 도감 사진과 가장 비슷해요 ({pct(j.own!.s)}, 같은 멤버 카드 중 1등) · 꼭 직접 비교해 주세요</p>);
+  if (j.kind === "same" && j.pick)
+    return box("ok", <p>🤖 같은 카드 확인: 도감 사진과 같은 인쇄물이에요 (일치 {j.pick.n}점 · 다른 카드 최고 {j.second}점)</p>);
 
   if (j.kind === "other" && j.pick)
     return box(
       "warn",
       <>
-        <p>🤖 AI 참고(정확하지 않음): 고른 카드보다 이 카드와 더 비슷해 보여요{j.own ? ` (고른 카드 ${pct(j.own.s)})` : ""}</p>
+        <p>
+          🤖 다른 카드예요: 아래 카드와 같은 인쇄물이에요 (일치 {j.pick.n}점 · 고른 카드 {j.own ?? "사진 없음"}{j.own !== null ? "점" : ""})
+        </p>
         <ul>
-          <MoveButton proofId={proofId} card={j.pick} extra={pct(j.pick.s)} />
+          <MoveButton proofId={proofId} card={j.pick} />
         </ul>
       </>,
     );
 
   return box(
-    j.own && j.own.rank > 1 ? "warn" : "info",
+    j.own !== null ? "warn" : "info",
     <>
       <p>
-        🤖 AI:{" "}
-        {j.own
-          ? j.own.rank === 1
-            ? `고른 카드가 1등(${pct(j.own.s)})이지만 다른 카드와 차이가 작아요. 직접 확인해 주세요.`
-            : `고른 카드의 도감 사진과는 달라 보여요 (${pct(j.own.s)}). 도감 사진 중엔 확실히 같은 카드가 없어요.`
-          : "고른 카드는 도감 사진이 없는 빈 칸이라 직접 비교는 못 해요. 사진 있는 카드 중 확실히 같은 것도 없어요."}
+        🤖{" "}
+        {j.own !== null
+          ? `고른 카드의 도감 사진과 다른 사진이에요 (일치 ${j.own}점). 같은 멤버 도감 사진 중에도 같은 게 없어요 (최고 ${j.second}점).`
+          : `고른 카드는 도감 사진이 없는 빈 칸이라 대조할 수 없어요. 같은 멤버 도감 사진 중에 같은 것도 없어요 (최고 ${j.second}점).`}
       </p>
-      {j.empties.length > 0 && (
+      {j.empties.length > 0 ? (
         <>
           <p className="font-semibold">아직 사진이 없는 같은 세트 카드 중 하나일 수 있어요:</p>
           <ul className="space-y-1">
@@ -95,6 +94,8 @@ export default function AdminProofCheck({ proofId, photoUrl, cardId }: { proofId
             ))}
           </ul>
         </>
+      ) : (
+        j.own !== null && <p>도감에 없는 카드일 수 있어요. 버전을 확인해 주세요.</p>
       )}
     </>,
   );
