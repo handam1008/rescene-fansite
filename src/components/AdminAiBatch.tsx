@@ -3,22 +3,18 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { aiResolveProof } from "@/app/[locale]/admin/actions";
-import { pokedexMemberName } from "@/data/members";
-import { embedImage, similarity } from "@/lib/card-embed";
-import { createClient } from "@/lib/supabase/client";
+import { embedImage } from "@/lib/card-embed";
+import { judge, loadCardRefs, SAME_MIN } from "@/lib/proof-ai";
 
 /*
  * 인증 대기 AI 일괄 처리 (운영자 요청 2026-12-08). 운영자 브라우저의 AI(DINOv2)가 판단:
  * 1) 이미 도감 사진이 있는 카드: 그 사진과 같은 카드(1등이고 2등보다 확실히 앞섬) → 승인
- * 2) 다른 카드와 확실히 같음 → 그 카드로 옮기고 승인 (빈 카드면 도감 이미지로 채워짐)
+ * 2) 같은 멤버의 다른 카드와 확실히 같음 → 그 카드로 옮기고 승인 (멤버는 바꾸지 않음, lib/proof-ai)
  * 3) 고른 카드와 다르고 도감에 맞는 카드도 없음 → 새 카드가 필요 → 제보 목록으로 (이름만 정해 승인)
- * 빈 카드 인증처럼 AI 가 확인할 수 없는 건 건드리지 않고 남김
+ * 빈 카드 인증, 같은 세트에 사진 없는 칸이 있는 경우(그 칸일 수 있음), 애매한 건 건드리지 않고 남김
  */
 export type BatchProof = { id: number; cardId: number; photoUrl: string; share: boolean; cardHasImage: boolean };
 
-const CLEAR_GAP = 0.03;
-// 고른 카드 사진과 이 정도도 안 닮았으면 "다른 카드"로 봄 (DINOv2 시험: 같은 카드 0.77~0.84, 다른 유닛 카드끼리 0.50)
-const SAME_MIN = 0.7;
 
 export default function AdminAiBatch({ proofs }: { proofs: BatchProof[] }) {
   const router = useRouter();
@@ -29,40 +25,24 @@ export default function AdminAiBatch({ proofs }: { proofs: BatchProof[] }) {
     if (running) return;
     setRunning(true);
     setLog([]);
-    const add = (s: string) => setLog((l) => [...l, s]);
+    const add = (x: string) => setLog((l) => [...l, x]);
     try {
-      const supabase = createClient();
-      const [{ data: e }, { data: c }] = await Promise.all([
-        supabase.from("photocard_embeddings").select("card_id, vec"),
-        supabase.from("photocard_catalog").select("id, album, member, label"),
-      ]);
-      const names = new Map((c ?? []).map((x) => [x.id as number, `${x.album} · ${pokedexMemberName(x.member as string)} · ${x.label}`]));
-      const refs = e ?? [];
+      const refs = await loadCardRefs();
       for (const p of proofs) {
-        const name = names.get(p.cardId) ?? `#${p.cardId}`;
+        const name = refs.get(p.cardId)?.name ?? `#${p.cardId}`;
         try {
-          const v = await embedImage(p.photoUrl);
-          const ranked = refs.map((r) => ({ id: r.card_id as number, s: similarity(v, r.vec as string) })).sort((a, b) => b.s - a.s);
-          const [first, second] = ranked;
-          const gap = first && second ? first.s - second.s : 0;
-          const own = ranked.find((r) => r.id === p.cardId);
-
-          if (!p.cardHasImage || !own) {
-            if (first && first.id !== p.cardId && gap >= CLEAR_GAP && first.s >= SAME_MIN) {
-              const r = await aiResolveProof(p.id, "move", first.id);
-              add(r === "moved" ? `↪️ ${name} → ${names.get(first.id)} 로 옮기고 승인` : `⚠️ ${name}: 옮기지 못함 (${r === "dup" ? "그 회원이 이미 인증한 카드" : "오류"}) · 직접 확인`);
-            } else {
-              add(`⏸️ ${name}: 도감 사진이 없는 빈 카드라 AI가 확인할 수 없어요 · 직접 확인`);
-            }
-            continue;
-          }
-          if (first.id === p.cardId && gap >= CLEAR_GAP) {
+          const j = judge(await embedImage(p.photoUrl), p.cardId, refs);
+          if (j.kind === "same") {
             await aiResolveProof(p.id, "approve");
             add(`✅ ${name}: 같은 카드 → 승인`);
-          } else if (first.id !== p.cardId && gap >= CLEAR_GAP && first.s >= SAME_MIN) {
-            const r = await aiResolveProof(p.id, "move", first.id);
-            add(r === "moved" ? `↪️ ${name} → ${names.get(first.id)} 로 옮기고 승인` : `⚠️ ${name}: 옮기지 못함 (${r === "dup" ? "그 회원이 이미 인증한 카드" : "오류"}) · 직접 확인`);
-          } else if (own.s < SAME_MIN && first.s < SAME_MIN) {
+          } else if (j.kind === "other" && j.pick) {
+            const r = await aiResolveProof(p.id, "move", j.pick.id);
+            add(r === "moved" ? `↪️ ${name} → ${j.pick.name} 로 옮기고 승인` : `⚠️ ${name}: 옮기지 못함 (${r === "dup" ? "그 회원이 이미 인증한 카드" : "오류"}) · 직접 확인`);
+          } else if (!j.own) {
+            add(`⏸️ ${name}: 도감 사진이 없는 빈 칸이라 AI가 확인할 수 없어요 · 직접 확인`);
+          } else if (j.empties.length) {
+            add(`⏸️ ${name}: 도감 사진과 다르고, 같은 세트에 사진 없는 칸이 ${j.empties.length}개 있어요 · 그중 하나일 수 있으니 직접 확인`);
+          } else if (j.own.rank > 1 && j.own.s < SAME_MIN && (j.top[0]?.s ?? 0) < SAME_MIN) {
             if (!p.share) {
               add(`⏸️ ${name}: 맞는 카드가 없어 보이지만 공개 동의를 안 해서 제보로 못 옮겨요 · 직접 확인`);
             } else {
@@ -70,7 +50,7 @@ export default function AdminAiBatch({ proofs }: { proofs: BatchProof[] }) {
               add(r === "suggested" ? `🆕 ${name}: 도감에 맞는 카드가 없어 제보 목록으로 옮김 (이름만 정해 승인)` : `⚠️ ${name}: 제보로 옮기지 못함 · 직접 확인`);
             }
           } else {
-            add(`⏸️ ${name}: 판단이 애매해요 (1등 ${names.get(first.id)} ${Math.round(first.s * 100)}점) · 직접 확인`);
+            add(`⏸️ ${name}: 판단이 애매해요 · 직접 확인`);
           }
         } catch {
           add(`⚠️ ${name}: AI 검사 실패 · 직접 확인`);
