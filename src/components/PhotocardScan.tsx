@@ -7,6 +7,7 @@ import { fmt } from "@/i18n/config";
 import { shrinkImage } from "@/lib/image";
 import { embedImage, similarity } from "@/lib/card-embed";
 import { createClient } from "@/lib/supabase/client";
+import PhotocardSuggest from "./PhotocardSuggest";
 import { buttonClass, FormMessage } from "./ui";
 
 export type ScanCard = { id: number; member: string; category: string; title: string; image: string | null };
@@ -81,7 +82,7 @@ export default function PhotocardScan({
 
   const byId = new Map(cards.map((c) => [c.id, c]));
   const chip = (on: boolean) =>
-    `border px-3 py-1.5 text-sm font-semibold ${on ? "border-lilac-600 bg-lilac-600 text-white" : "border-lilac-200 bg-surface hover:bg-lilac-50"}`;
+    `border px-3 py-1.5 text-sm font-semibold ${on ? "border-lilac-500 bg-lilac-500 text-white" : "border-lilac-200 bg-surface hover:bg-lilac-50"}`;
 
   return (
     <div className="space-y-5">
@@ -172,6 +173,7 @@ export default function PhotocardScan({
           )}
         </section>
       )}
+      {matches && <PhotocardSuggest key={file?.name ?? ""} file={file} member={member} />}
     </div>
   );
 }
