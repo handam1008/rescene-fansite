@@ -1,3 +1,4 @@
+import AdminAiBatch from "@/components/AdminAiBatch";
 import AdminProofCheck from "@/components/AdminProofCheck";
 import AdminEmbedSync from "@/components/AdminEmbedSync";
 import { setRequestLocale, type LocaleParams } from "@/i18n/server";
@@ -951,6 +952,11 @@ async function PokedexSection({ move }: { move?: string }) {
               : "카드를 옮기지 못했어요. 이미 처리된 인증인지 확인해 주세요."}
           </p>
         )}
+        <AdminAiBatch
+          proofs={pending
+            .filter((p) => proofUrls.get(p.photo_path))
+            .map((p) => ({ id: p.id, cardId: p.card_id, photoUrl: proofUrls.get(p.photo_path)!, share: !!p.share_image, cardHasImage: !!p.photocard_catalog?.image_path }))}
+        />
         {pending.length === 0 ? (
           <EmptyState>확인할 인증이 없어요.</EmptyState>
         ) : (

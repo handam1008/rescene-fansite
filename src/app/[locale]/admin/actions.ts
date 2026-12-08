@@ -476,3 +476,27 @@ export async function rejectSuggestion(formData: FormData) {
   if (data?.photo_path) await supabase.storage.from(PROOF_BUCKET).remove([data.photo_path, sharePath(data.photo_path)]);
   revalidateLocalized("/admin");
 }
+
+/**
+ * AI 일괄 처리 한 건 (AdminAiBatch). 판단은 운영자 브라우저의 AI 가 하고, 여기서는 실행만.
+ * approve: 그대로 승인 / move: toId 카드로 옮긴 뒤 승인 / suggest: 맞는 카드가 없어 제보(0074)로 옮김
+ */
+export async function aiResolveProof(id: number, mode: "approve" | "move" | "suggest", toId?: number): Promise<string> {
+  await requireAdmin();
+  const supabase = await createClient();
+  if (mode === "suggest") {
+    const { data, error } = await supabase.rpc("proof_to_suggestion", { p_proof: id });
+    revalidateLocalized("/admin");
+    return error || !data ? "fail" : "suggested";
+  }
+  if (mode === "move") {
+    if (!toId) return "fail";
+    const { data, error } = await supabase.from("photocard_collections").update({ card_id: toId }).eq("id", id).eq("status", "pending").select("id").maybeSingle();
+    if (error) return error.code === "23505" ? "dup" : "fail";
+    if (!data) return "fail";
+  }
+  const f = new FormData();
+  f.set("id", String(id));
+  await approveProof(f);
+  return mode === "move" ? "moved" : "approved";
+}
