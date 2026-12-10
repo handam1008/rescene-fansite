@@ -26,7 +26,7 @@ Stack: Next.js 15 App Router, React 19, Tailwind v4, Supabase, Vercel. Vercel de
 ## Architecture
 
 ### Two kinds of content
-- **Editorial data lives in code** under `src/data/*.ts`: comeback, songs, votes, schedule, members, news banner, balance-game questions, quick poll, pokedex set descriptions, supporters, titles. Editing these files and deploying is how site content changes. `README.md` has a table of what each file holds.
+- **Editorial data lives in code** under `src/data/*.ts`: comeback, songs, votes, schedule, members, news banner, balance-game questions, quick poll, pokedex set descriptions, supporters, titles. Editing these files and deploying is how site content changes.
   - Dates are always written as `"YYYY-MM-DDTHH:mm:ss+09:00"`.
   - "Today" logic (daily votes, balance game, attendance) is computed in KST with `Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" })`.
   - Items expire on their own through `until` or end dates. Don't delete them by hand.
