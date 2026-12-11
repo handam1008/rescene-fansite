@@ -22,6 +22,24 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    // 콘서트 티켓 사기 주의 (2026-12-11 운영자 요청): SNS 에 BLOOMING 콘서트 양도·되팔이 글이 많이 돌고 사기 피해 제보가 있음. 콘서트 끝날 때까지 맨 위 고정
+    id: "2027-concert-ticket-scam-warning",
+    emoji: "🚨",
+    text: {
+      ko: "콘서트 티켓 사기 주의! SNS 양도·되팔이 글은 대부분 사기예요",
+      ja: "コンサートチケット詐欺に注意！SNSの譲渡・転売投稿はほとんどが詐欺です",
+      en: "Beware of concert ticket scams! Most resale posts on social media are scams",
+    },
+    note: {
+      ko: "선입금 요구·시세보다 싼 표·급처는 의심하기 · 공식 예매처 밖 거래는 보호받기 어려워요",
+      ja: "先払いの要求・相場より安いチケット・急ぎの処分は疑って・公式販売元以外の取引は保護されにくいです",
+      en: "Be wary of upfront payment, below-market prices and urgent sales · Deals outside the official seller are hard to protect",
+    },
+    href: "/schedule",
+    pin: true,
+    until: "2027-02-22T00:00:00+09:00",
+  },
+  {
     // 포카 도감 개편 공지 (2026-12-08): 사진으로 포카 찾기(브라우저 AI) + 도감에 없는 카드 제보 + 분류(특전·팬싸 등). 맨 위 고정, 2주 표시
     id: "2026-pokedex-renewal",
     emoji: "📸",
