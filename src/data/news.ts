@@ -22,6 +22,25 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    // 추천인 티켓 이벤트 마감 안내 (2026-12-13 운영자 요청): 12/14 0시 마감 직후부터 표시, 결과 발표 전까지 맨 위 고정. 발표하면 이 항목을 결과 띠로 바꾸기
+    id: "2026-referral-event-closed",
+    emoji: "🎟️",
+    text: {
+      ko: "응모 이벤트 마감! 참여해 주셔서 감사해요, 곧 당첨자를 발표할게요",
+      ja: "応募イベント締め切り！ご参加ありがとうございました。まもなく当選者を発表します",
+      en: "The ticket event has closed! Thank you for joining. Winners will be announced soon",
+    },
+    note: {
+      ko: "리센느 PULSE 앨범 2명 · 당첨자는 사이트 알림으로도 알려 드려요",
+      ja: "RESCENE『PULSE』アルバム2名・当選者にはサイトの通知でもお知らせします",
+      en: "RESCENE 'PULSE' album for 2 · Winners will also get a site notification",
+    },
+    href: "/event",
+    pin: true,
+    from: "2026-12-14T00:00:00+09:00",
+    until: "2026-12-21T00:00:00+09:00",
+  },
+  {
     // 콘서트 티켓 사기 주의 (2026-12-11 운영자 요청): SNS 에 BLOOMING 콘서트 양도·되팔이 글이 많이 돌고 사기 피해 제보가 있음. 콘서트 끝날 때까지 맨 위 고정
     id: "2027-concert-ticket-scam-warning",
     emoji: "🚨",
