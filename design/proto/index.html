@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
 <title>리센느 다마고치 시제품</title>
 <meta name="claude:search" content="알 모양 휴대용 기기를 옮긴 웹 육성 게임 시제품 v4. 아이콘 8개(밥·불·놀이·약·화장실·상태·타이르기·호출)를 A·B·C 버튼으로 고르고, 부를 때 1시간 안에 돌보지 않으면 돌봄 실수가 쌓여 어른 모습이 달라진다. 똥, 밤 불 끄기, 훈육, 간식 배탈, 수명과 앨범이 있다. 다마고치 같은 가상 펫 게임.">
 <style>
@@ -92,7 +93,7 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
 .keyhelp{display:flex;justify-content:center;gap:9%;font-size:11px;margin-top:10px}
 .keyhelp span{width:58px;text-align:center}
 .keyhelp span:nth-child(2){position:relative;top:10px}
-.brand{text-align:center;font-size:11px;font-weight:700;letter-spacing:1px;margin-top:4%;opacity:.6}
+.brand{text-align:center;font-size:11px;margin-top:1%}
 /* 테스트 도구 */
 .panel{margin:26px 0 20px;width:min(94vw,390px);font-size:13px;background:#fff;border:2px dashed #c9b6aa;border-radius:12px;padding:10px}
 .panel b{display:block;margin-bottom:6px}
@@ -121,11 +122,41 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
 .dbg{font-size:12px;margin-top:6px;line-height:1.5}
 .menu .txt{font-size:12px;line-height:1.55}
 body.px .pet img,body.px .menu img{image-rendering:pixelated}
+
+/* ── 도트 기기: 둥근 모서리 대신 계단 모서리, 도트 글꼴 ── */
+:root{--p:4px}
+body{font-family:"Galmuri11","Galmuri9",system-ui,sans-serif}
+.device{background:none;border:0;box-shadow:none;border-radius:0}
+.shell{position:absolute;inset:0;z-index:-1}
+.shell i{position:absolute;inset:0;background:var(--ink)}
+.shell b{position:absolute;inset:0;background:var(--c);transition:background .4s}
+.shell em{position:absolute;inset:0;background:linear-gradient(transparent 70%,rgba(0,0,0,.12))}
+.chain{border-radius:0;border:0;box-shadow:0 -5px 0 var(--ink),0 5px 0 var(--ink),-5px 0 0 var(--ink),5px 0 0 var(--ink);top:-18px;width:22px;height:22px;margin-left:-11px}
+.bezel{border:0;border-radius:0;box-shadow:0 -4px 0 var(--ink),0 4px 0 var(--ink),-4px 0 0 var(--ink),4px 0 0 var(--ink)}
+.screen{border:0;border-radius:0;box-shadow:0 -3px 0 var(--ink),0 3px 0 var(--ink),-3px 0 0 var(--ink),3px 0 0 var(--ink)}
+.key{border:0;border-radius:0;width:54px;height:54px;font-family:inherit;
+  clip-path:polygon(0 12px,4px 12px,4px 8px,8px 8px,8px 4px,12px 4px,12px 0,calc(100% - 12px) 0,calc(100% - 12px) 4px,calc(100% - 8px) 4px,calc(100% - 8px) 8px,calc(100% - 4px) 8px,calc(100% - 4px) 12px,100% 12px,100% calc(100% - 12px),calc(100% - 4px) calc(100% - 12px),calc(100% - 4px) calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) calc(100% - 4px),calc(100% - 12px) calc(100% - 4px),calc(100% - 12px) 100%,12px 100%,12px calc(100% - 4px),8px calc(100% - 4px),8px calc(100% - 8px),4px calc(100% - 8px),4px calc(100% - 12px),0 calc(100% - 12px));
+  background:var(--ink);box-shadow:none;position:relative}
+.key::before{content:"";position:absolute;inset:4px;z-index:-0;background:#fff;
+  clip-path:inherit}
+.key span{position:relative}
+.key:active{transform:translateY(3px)}
+.keyhelp span{width:54px}
+.ic{border-radius:0}
+.ic img{width:78%;image-rendering:pixelated}
+.ic.sel img{filter:invert(1) brightness(1.6)}
+.guide,.panel,.push,.bubble,.more,.guide button,.panel button{border-radius:0!important}
+.bubble{border:0;box-shadow:0 -2px 0 var(--ink),0 2px 0 var(--ink),-2px 0 0 var(--ink),2px 0 0 var(--ink)}
+.menu .it{border-radius:0}
+.sw{border-radius:0}
+.bar{border-radius:0}
+.poop svg,.dust svg{shape-rendering:crispEdges}
 </style>
 </head>
 <body>
 <div class="push" id="push" hidden></div>
 <div class="device" id="device">
+  <div class="shell" id="shell"><i></i><b></b><em></em></div>
   <div class="chain"></div>
   <div class="bezel">
     <div class="screen off" id="screen">
@@ -139,9 +170,9 @@ body.px .pet img,body.px .menu img{image-rendering:pixelated}
     </div>
   </div>
   <div class="keys">
-    <button class="key" id="kA" aria-label="A 고르기">A</button>
-    <button class="key" id="kB" aria-label="B 결정">B</button>
-    <button class="key" id="kC" aria-label="C 취소">C</button>
+    <button class="key" id="kA" data-l="A" aria-label="A 고르기"><span>A</span></button>
+    <button class="key" id="kB" data-l="B" aria-label="B 결정"><span>B</span></button>
+    <button class="key" id="kC" data-l="C" aria-label="C 취소"><span>C</span></button>
   </div>
   <div class="keyhelp"><span>고르기</span><span>결정</span><span>취소</span></div>
   <div class="brand"><button class="more" id="more">꾸미기 · 일기 · 투표 (C 길게)</button></div>
@@ -416,6 +447,21 @@ function C(){beep(1200);if(game)return;if(menu&&!menu.lock){closeMenu();render()
 function run(k){if(S.asleep&&!['light','meter'].includes(k)){say('쿨쿨… 자는 중이에요');return}
   if(!S.light&&k!=='light'){say('불이 꺼져 있어요');return}
   ACT[k]();save();render()}
+
+// 도트 기기: 알 모양 테두리를 계단식으로, 아이콘도 도트로
+function eggPoly(W,Hh,ins){const st=6,cx=W/2;
+  const f=y=>{y=Math.max(0,Math.min(Hh,y));const t=y/Hh;const r=t<.6?Math.sqrt(Math.max(0,1-((.6-t)/.6)**2)):Math.sqrt(Math.max(0,1-((t-.6)/.4)**2));return cx*r};
+  const L=[],R=[];for(let y=ins;y<Hh-ins;y+=st){const y2=Math.min(y+st,Hh-ins);let w=Math.min(f(y+st/2-ins),f(y+st/2),f(y+st/2+ins))-ins;
+    w=Math.max(0,Math.floor(w/st)*st);R.push([cx+w,y],[cx+w,y2]);L.push([cx-w,y],[cx-w,y2])}
+  return 'polygon('+[...R,...L.reverse()].map(([x,y])=>`${x}px ${y}px`).join(',')+')'}
+function shell(){const sh=$('shell'),W=sh.clientWidth,Hh=sh.clientHeight;if(!W)return;
+  sh.children[0].style.clipPath=eggPoly(W,Hh,0);sh.children[1].style.clipPath=sh.children[2].style.clipPath=eggPoly(W,Hh,6)}
+addEventListener('resize',shell);requestAnimationFrame(shell);
+function pxIcon(svg){return new Promise(r=>{const im=new Image();im.onload=()=>{const N=14,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');
+  x.drawImage(im,0,0,N,N);const d=x.getImageData(0,0,N,N),p=d.data;for(let i=0;i<p.length;i+=4){const on=p[i+3]>70;p[i]=59;p[i+1]=36;p[i+2]=24;p[i+3]=on?255:0}
+  x.putImageData(d,0,0);r(c.toDataURL())};
+  im.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter">${svg}</svg>`)})}
+document.querySelectorAll('.ic').forEach(async e=>{const u=await pxIcon(SVG[e.dataset.k]);e.innerHTML=`<img src="${u}" alt="">`});
 $('petImg').addEventListener('load',placeProp);$('propImg').addEventListener('load',placeProp);
 $('kA').onclick=A;$('kB').onclick=B;
 // C 길게 누르면 더 보기
