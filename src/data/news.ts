@@ -22,23 +22,23 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
-    // 추천인 티켓 이벤트 마감 안내 (2026-12-13 운영자 요청): 12/14 0시 마감 직후부터 표시, 결과 발표 전까지 맨 위 고정. 발표하면 이 항목을 결과 띠로 바꾸기
+    // 추천인 티켓 이벤트 마감 안내 (2026-12-13 운영자 요청): 12/14 0시 마감 직후부터 표시, 12/19(토) 17시 유튜브 라이브 핀볼 추첨 예고. 결과 발표 전까지 맨 위 고정. 발표하면 이 항목을 결과 띠로 바꾸기
     id: "2026-referral-event-closed",
     emoji: "🎟️",
     text: {
-      ko: "응모 이벤트 마감! 참여해 주셔서 감사해요, 곧 당첨자를 발표할게요",
-      ja: "応募イベント締め切り！ご参加ありがとうございました。まもなく当選者を発表します",
-      en: "The ticket event has closed! Thank you for joining. Winners will be announced soon",
+      ko: "응모 마감! 12/19(토) 오후 5시 유튜브 라이브로 당첨자를 뽑아요",
+      ja: "応募締め切り！12/19（土）17時（韓国時間）にYouTubeライブで当選者を抽選します",
+      en: "Entries closed! Winners will be drawn live on YouTube, Sat Dec 19, 5 PM KST",
     },
     note: {
-      ko: "리센느 PULSE 앨범 2명 · 당첨자는 사이트 알림으로도 알려 드려요",
-      ja: "RESCENE『PULSE』アルバム2名・当選者にはサイトの通知でもお知らせします",
-      en: "RESCENE 'PULSE' album for 2 · Winners will also get a site notification",
+      ko: "리센느 PULSE 앨범 2명 · 티켓 수만큼 공이 들어가는 핀볼 추첨 · 참여해 주셔서 감사해요",
+      ja: "RESCENE『PULSE』アルバム2名・チケットの数だけボールが入るピンボール抽選・ご参加ありがとうございました",
+      en: "RESCENE 'PULSE' album for 2 · Pinball draw with one ball per ticket · Thank you for joining",
     },
     href: "/event",
     pin: true,
     from: "2026-12-14T00:00:00+09:00",
-    until: "2026-12-21T00:00:00+09:00",
+    until: "2026-12-20T00:00:00+09:00",
   },
   {
     // 콘서트 티켓 사기 주의 (2026-12-11 운영자 요청): SNS 에 BLOOMING 콘서트 양도·되팔이 글이 많이 돌고 사기 피해 제보가 있음. 콘서트 끝날 때까지 맨 위 고정
