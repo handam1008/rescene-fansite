@@ -120,6 +120,7 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
 .guide button{font:inherit;font-size:13px;margin-top:6px;padding:4px 10px;border:2px solid var(--ink);border-radius:999px;background:#fff;cursor:pointer;color:var(--ink)}
 .dbg{font-size:12px;margin-top:6px;line-height:1.5}
 .menu .txt{font-size:12px;line-height:1.55}
+body.px .pet img,body.px .menu img{image-rendering:pixelated}
 </style>
 </head>
 <body>
@@ -155,6 +156,7 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
   <button data-ff="1440">⏩ 하루</button>
   <button id="sickBtn">아프게</button>
   <button id="reset">처음부터</button>
+  <button id="pxBtn">픽셀 ↔ 일러스트</button>
   <div class="dbg" id="dbg"></div>
   <div class="note">돌봄 실수 수는 실제 게임에선 숨겨져요 · 아직 없는 그림(청소년, 똥, 아기 잠, 수면 안대)은 임시 그림 · 비공식 팬 프로젝트 · 기록은 이 브라우저에만 저장</div>
 </div>
@@ -170,6 +172,8 @@ const T={hatch:5*MIN,baby:60*MIN,nap:10*MIN,dropBaby:10*MIN,drop:90*MIN,poopBaby
 const FORMS={stage:['무대형','prop-stick','응원봉'],practice:['연습형','prop-phones','헤드폰'],sleepy:['잠꾸러기형','mask','수면 안대(임시)']};
 const STAGE_KO={egg:'알',baby:'아기',child:'어린이',teen:'청소년',adult:'어른',gone:'별'};
 const $=id=>document.getElementById(id);
+let PX=localStorage.getItem('rt-px')!=='0';
+const I=n=>PX?`px/${n}.png`:`img/${n}.webp`;
 let S,offset=0;const now=()=>Date.now()+offset;
 const SVG={
  meal:'<path d="M5 11h14a7 7 0 0 1-14 0z"/><path d="M9 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/>',
@@ -262,7 +266,7 @@ function tint(src,color){const key=src+color;if(tinted[key])return Promise.resol
     for(let i=0;i<p.length;i+=4){if(p[i+3]>200&&p[i]>238&&p[i+1]>238&&p[i+2]>232){const k=(p[i]+p[i+1]+p[i+2])/765;p[i]=R*k;p[i+1]=G*k;p[i+2]=B*k}}
     x.putImageData(d,0,0);r(tinted[key]=c.toDataURL())};im.src=src})}
 let ribbonProp=null;
-function makeRibbonProp(){return tint('img/egg-0.webp',S.ribbon).then(u=>new Promise(r=>{const im=new Image();im.onload=()=>{
+function makeRibbonProp(){return tint(I('egg-0'),S.ribbon).then(u=>new Promise(r=>{const im=new Image();im.onload=()=>{
   const c=document.createElement('canvas'),w=im.width,h=im.height;const sx=w*.28,sy=h*.41,sw=w*.45,sh=h*.35;
   c.width=sw;c.height=sh;const x=c.getContext('2d');x.drawImage(im,sx,sy,sw,sh,0,0,sw,sh);
   const d=x.getImageData(0,0,sw,sh),p=d.data;for(let i=0;i<p.length;i+=4){if(p[i]>225&&p[i+1]>200&&p[i+2]>160&&p[i]-p[i+2]>15)p[i+3]=0}
@@ -270,22 +274,22 @@ function makeRibbonProp(){return tint('img/egg-0.webp',S.ribbon).then(u=>new Pro
 const ANC={"adult-liv": [0.03, 0.224, 0.808], "adult-may": [0.113, 0.089, 0.756], "adult-minami": [0.113, 0.106, 0.796], "adult-wonee": [0.107, 0.222, 0.894], "adult-zena": [0.11, 0.084, 0.751], "baby-liv": [0.047, 0.249, 0.808], "baby-may": [0.117, 0.14, 0.791], "baby-minami": [0.115, 0.15, 0.815], "baby-wonee": [0.112, 0.209, 0.867], "baby-zena": [0.115, 0.116, 0.783], "child-liv": [0.039, 0.232, 0.781], "child-may": [0.117, 0.131, 0.783], "child-minami": [0.095, 0.138, 0.82], "child-wonee": [0.095, 0.212, 0.874], "child-zena": [0.11, 0.108, 0.786], "liv-bored": [0.059, 0.383, 0.852], "liv-critical": [0.131, 0.142, 0.671], "liv-eat": [0.071, 0.255, 0.718], "liv-glad": [0.052, 0.231, 0.774], "liv-happy": [0.067, 0.276, 0.774], "liv-idle": [0.071, 0.377, 0.84], "liv-sick": [0.069, 0.231, 0.703], "liv-sleep": [0.069, 0.154, 0.647], "may-bored": [0.051, 0.335, 0.862], "may-critical": [0.159, 0.144, 0.718], "may-eat": [0.065, 0.245, 0.769], "may-glad": [0.053, 0.237, 0.823], "may-happy": [0.06, 0.268, 0.814], "may-idle": [0.063, 0.33, 0.856], "may-sick": [0.058, 0.225, 0.758], "may-sleep": [0.058, 0.2, 0.741], "minami-bored": [0.053, 0.365, 0.863], "minami-critical": [0.148, 0.146, 0.695], "minami-eat": [0.061, 0.261, 0.758], "minami-glad": [0.046, 0.247, 0.799], "minami-happy": [0.058, 0.266, 0.786], "minami-idle": [0.061, 0.365, 0.86], "minami-sick": [0.061, 0.261, 0.758], "minami-sleep": [0.056, 0.165, 0.67], "wonee-bored": [0.057, 0.336, 0.866], "wonee-critical": [0.18, 0.131, 0.702], "wonee-eat": [0.062, 0.241, 0.768], "wonee-glad": [0.042, 0.238, 0.827], "wonee-happy": [0.059, 0.271, 0.824], "wonee-idle": [0.059, 0.315, 0.842], "wonee-sick": [0.062, 0.232, 0.768], "wonee-sleep": [0.057, 0.188, 0.732], "zena-bored": [0.039, 0.374, 0.873], "zena-critical": [0.17, 0.138, 0.66], "zena-eat": [0.041, 0.275, 0.771], "zena-glad": [0.054, 0.249, 0.803], "zena-happy": [0.041, 0.278, 0.8], "zena-idle": [0.041, 0.371, 0.868], "zena-sick": [0.054, 0.257, 0.753], "zena-sleep": [0.034, 0.184, 0.694]};
 const MASK='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 30"><rect x="2" y="4" width="96" height="22" rx="11" fill="#6b5fa8" stroke="#3b2418" stroke-width="3"/><path d="M22 15q8 6 16 0M62 15q8 6 16 0" stroke="#fff" stroke-width="3" fill="none"/></svg>');
 function placeProp(){const b=$('petImg'),pr=$('propImg');if(pr.hidden||!b.naturalWidth||!pr.naturalWidth)return;
-  const key=(b.getAttribute('src')||'').replace(/^img\//,'').replace(/\.webp$/,'');const a=ANC[key];if(!a)return;
+  const key=(b.getAttribute('src')||'').replace(/^(img|px)\//,'').replace(/\.(webp|png)$/,'');const a=ANC[key];if(!a)return;
   const [t,l,r]=a,ar=b.naturalWidth/b.naturalHeight,pa=pr.naturalHeight/pr.naturalWidth,k=curProp();
   const w=(r-l)*(k==='ribbon'?.4:k==='mask'?.7:.78),h=w*ar*pa;
   pr.style.width=w*100+'%';pr.style.left=(k==='ribbon'?r-.1:(l+r)/2)*100+'%';
   pr.style.top=(k==='ribbon'?t+.02:k==='mask'?t+.09:t-h*.62)*100+'%'}
 function curProp(){if(S.stage==='egg'||S.stage==='gone')return null;if(S.prop)return S.prop;if(S.stage==='adult'&&S.form)return S.form==='sleepy'?'mask':S.form==='stage'?'stick':'phones';return null}
-const PROPS={ribbon:()=>ribbonProp,beret:()=>'img/prop-beret.webp',crown:()=>'img/prop-crown.webp',cat:()=>'img/prop-cat.webp',
-  stick:()=>'img/prop-stick.webp',phones:()=>'img/prop-phones.webp',mask:()=>MASK};
+const PROPS={ribbon:()=>ribbonProp,beret:()=>I('prop-beret'),crown:()=>I('prop-crown'),cat:()=>I('prop-cat'),
+  stick:()=>I('prop-stick'),phones:()=>I('prop-phones'),mask:()=>MASK};
 
 function face(){if(S.sick)return 'sick';if(S.asleep)return 'sleep';if(S.hunger===0||S.happy===0)return S.hunger+S.happy===0?'critical':'bored';return 'idle'}
 function petSrc(f){const m=S.member;
-  if(S.stage==='egg'){const p=(now()-S.eggStart)/T.hatch;return 'img/egg-'+(p<.4?0:p<.7?1:p<.9?2:3)+'.webp'}
-  if(S.stage==='gone')return 'img/star.webp';
-  if(S.stage==='baby')return 'img/baby-'+m+'.webp';
-  if(S.stage==='child'||S.stage==='teen')return 'img/child-'+m+'.webp';
-  return 'img/'+m+'-'+(f||face())+'.webp'}
+  if(S.stage==='egg'){const p=(now()-S.eggStart)/T.hatch;return I('egg-'+(p<.4?0:p<.7?1:p<.9?2:3))}
+  if(S.stage==='gone')return I('star');
+  if(S.stage==='baby')return I('baby-'+m);
+  if(S.stage==='child'||S.stage==='teen')return I('child-'+m);
+  return I(m+'-'+(f||face()))}
 
 let tempFace=null,tempUntil=0,menu=null,game=null;
 async function render(){
@@ -356,7 +360,7 @@ function notifMenu(){openMenu('알림을 허용해야 시작해요',[{html:'🔔
     try{if('Notification' in window)Notification.requestPermission().catch(()=>{})}catch{}
     S.notif=true;closeMenu();save();render()},
   {lock:true,pre:'<div class="txt">진짜 다마고치처럼 배고프거나 아프면 불러요. 알림이 꺼져 있으면 부르는 걸 알 수 없어 시작할 수 없어요.<br><br>📱 아이폰은 사파리 공유 버튼 → <b>홈 화면에 추가</b> 후 그 앱으로 열어야 알림이 와요.</div>',hint:'B 허용 (시제품에선 거절해도 진행돼요)'})}
-function pickMenu(){openMenu('어떤 알을 키울까요?',Object.entries(MEMBERS).map(([k,v])=>({k,html:`<img src="img/baby-${k}.webp" alt="">${v.n}`})),
+function pickMenu(){openMenu('어떤 알을 키울까요?',Object.entries(MEMBERS).map(([k,v])=>({k,html:`<img src="${I('baby-'+k)}" alt="">${v.n}`})),
   it=>{S.member=it.k;S.step='ribbon';closeMenu();save();render()},{grid:true,lock:true,hint:'A 고르기 · B 결정'})}
 function ribbonMenu(){openMenu('알 리본 색',RIBBONS.map(([c,n])=>({c,html:`<span class="sw" style="background:${c}"></span>${n}`})),
   it=>{S.ribbon=it.c;S.step='main';S.eggStart=now();S.at=now();closeMenu();makeRibbonProp();save();render()},{lock:true,hint:'A 고르기 · B 결정'})}
@@ -397,7 +401,7 @@ function lrGame(){let r=0,w=0;const g=document.createElement('div');g.className=
 // 꾸미기 · 일기 · 투표 (C 길게 또는 아래 버튼)
 function moreMenu(){if(!S.power||!S.notif||S.step!=='main'||game)return;
   openMenu('더 보기',[{k:'dress',html:'🎀 꾸미기'},{k:'diary',html:'📔 일기'},{k:'album',html:'⭐ 앨범'},{k:'vote',html:'📊 오늘의 투표 확인하기'}],it=>{
-    if(it.k==='dress')return openMenu('소품',[['ribbon','알 리본',ribbonProp],['beret','베레모','img/prop-beret.webp'],['crown','왕관','img/prop-crown.webp'],['cat','고양이 귀','img/prop-cat.webp'],[null,'기본','']]
+    if(it.k==='dress')return openMenu('소품',[['ribbon','알 리본',ribbonProp],['beret','베레모',I('prop-beret')],['crown','왕관',I('prop-crown')],['cat','고양이 귀',I('prop-cat')],[null,'기본','']]
       .map(([k,n,s])=>({k,html:`${s?`<img src="${s}" alt="">`:''}${n}`})),x=>{S.prop=x.k;closeMenu();save();render();fx('🎀')},{grid:true});
     if(it.k==='diary')return infoScreen('일기',`<div class="diary">${S.diary.slice(0,40).map(e=>`${e.sp?'★':'·'} ${e.d} ${e.t}`).join('<br>')||'아직 없어요'}</div>`);
     if(it.k==='album')return infoScreen('앨범',`<div class="diary">${S.album.map(a=>`⭐ ${MEMBERS[a.m].n} · ${a.age}살${a.form?' · '+FORMS[a.form][0]:''} · ${a.d}<br>&nbsp;&nbsp;${a.why}${a.neglect?' (부활권 가능)':''}`).join('<br>')||'아직 없어요'}</div>`);
@@ -424,8 +428,10 @@ $('pet').onclick=()=>{if(!S.power||menu||game||S.stage==='egg'||S.asleep||S.sick
 
 document.querySelectorAll('[data-ff]').forEach(b=>b.onclick=()=>{offset+=b.dataset.ff*MIN;render()});
 $('sickBtn').onclick=()=>{if(['egg','gone'].includes(S.stage))return;makeSick(now(),'아파요');render()};
+$('pxBtn').onclick=()=>{PX=!PX;try{localStorage.setItem('rt-px',PX?'1':'0')}catch{}location.reload()};
 $('reset').onclick=()=>{offset=0;closeMenu();if(game){game.el.remove();game=null}fresh();save();render()};
 
+document.body.classList.toggle('px',PX);
 load();if(!S){fresh()}else{offset=S.offset||0}
 if(S.ribbon)makeRibbonProp().then(render);
 render();setInterval(()=>{if(!menu&&!game)render()},1000);
