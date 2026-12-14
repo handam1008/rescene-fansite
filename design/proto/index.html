@@ -38,9 +38,10 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
 .room{position:absolute;left:0;right:0;top:16%;bottom:16%}
 .pet{position:absolute;bottom:4%;left:50%;height:86%;transform:translateX(-50%);z-index:2}
 .pet .in{height:100%;position:relative}
+.pet.baby{height:62%}.pet.child{height:78%}.pet.adult{height:96%}.pet.egg{height:66%}
 .pet img.body{height:100%;display:block}
-.pet .prop{position:absolute;left:50%;top:-14%;width:48%;transform:translateX(-50%)}
-.pet .prop.ribbon{left:72%;top:-2%;width:34%;transform:translateX(-50%) rotate(14deg)}
+.pet .prop{position:absolute;transform:translateX(-50%)}
+.pet .prop.ribbon{transform:translateX(-50%) rotate(14deg)}
 .pet.walk{animation:walk 9s steps(18) infinite}
 .pet.walk .in{animation:flip 9s steps(1) infinite}
 @keyframes walk{0%,100%{left:50%}25%{left:30%}50%{left:50%}75%{left:70%}}
@@ -193,6 +194,13 @@ function makeRibbonProp(){return tint('img/egg-0.webp',S.ribbon).then(u=>new Pro
   c.width=sw;c.height=sh;const x=c.getContext('2d');x.drawImage(im,sx,sy,sw,sh,0,0,sw,sh);
   const d=x.getImageData(0,0,sw,sh),p=d.data;for(let i=0;i<p.length;i+=4){if(p[i]>225&&p[i+1]>200&&p[i+2]>160&&p[i]-p[i+2]>15)p[i+3]=0}
   x.putImageData(d,0,0);r(ribbonProp=c.toDataURL())};im.src=u}))}
+const ANC={"adult-liv": [0.03, 0.224, 0.808], "adult-may": [0.113, 0.089, 0.756], "adult-minami": [0.113, 0.106, 0.796], "adult-wonee": [0.107, 0.222, 0.894], "adult-zena": [0.11, 0.084, 0.751], "baby-liv": [0.047, 0.249, 0.808], "baby-may": [0.117, 0.14, 0.791], "baby-minami": [0.115, 0.15, 0.815], "baby-wonee": [0.112, 0.209, 0.867], "baby-zena": [0.115, 0.116, 0.783], "child-liv": [0.039, 0.232, 0.781], "child-may": [0.117, 0.131, 0.783], "child-minami": [0.095, 0.138, 0.82], "child-wonee": [0.095, 0.212, 0.874], "child-zena": [0.11, 0.108, 0.786], "liv-bored": [0.059, 0.383, 0.852], "liv-critical": [0.131, 0.142, 0.671], "liv-eat": [0.071, 0.255, 0.718], "liv-glad": [0.052, 0.231, 0.774], "liv-happy": [0.067, 0.276, 0.774], "liv-idle": [0.071, 0.377, 0.84], "liv-sick": [0.069, 0.231, 0.703], "liv-sleep": [0.069, 0.154, 0.647], "may-bored": [0.051, 0.335, 0.862], "may-critical": [0.159, 0.144, 0.718], "may-eat": [0.065, 0.245, 0.769], "may-glad": [0.053, 0.237, 0.823], "may-happy": [0.06, 0.268, 0.814], "may-idle": [0.063, 0.33, 0.856], "may-sick": [0.058, 0.225, 0.758], "may-sleep": [0.058, 0.2, 0.741], "minami-bored": [0.053, 0.365, 0.863], "minami-critical": [0.148, 0.146, 0.695], "minami-eat": [0.061, 0.261, 0.758], "minami-glad": [0.046, 0.247, 0.799], "minami-happy": [0.058, 0.266, 0.786], "minami-idle": [0.061, 0.365, 0.86], "minami-sick": [0.061, 0.261, 0.758], "minami-sleep": [0.056, 0.165, 0.67], "wonee-bored": [0.057, 0.336, 0.866], "wonee-critical": [0.18, 0.131, 0.702], "wonee-eat": [0.062, 0.241, 0.768], "wonee-glad": [0.042, 0.238, 0.827], "wonee-happy": [0.059, 0.271, 0.824], "wonee-idle": [0.059, 0.315, 0.842], "wonee-sick": [0.062, 0.232, 0.768], "wonee-sleep": [0.057, 0.188, 0.732], "zena-bored": [0.039, 0.374, 0.873], "zena-critical": [0.17, 0.138, 0.66], "zena-eat": [0.041, 0.275, 0.771], "zena-glad": [0.054, 0.249, 0.803], "zena-happy": [0.041, 0.278, 0.8], "zena-idle": [0.041, 0.371, 0.868], "zena-sick": [0.054, 0.257, 0.753], "zena-sleep": [0.034, 0.184, 0.694]};
+// 머리 위치에 맞춰 소품 놓기 (그림마다 머리 꼭대기·너비를 미리 재 둠)
+function placeProp(){const b=$('petImg'),pr=$('propImg');if(pr.hidden||!b.naturalWidth||!pr.naturalWidth)return;
+  const key=(b.getAttribute('src')||'').replace(/^img\//,'').replace(/\.webp$/,'');const a=ANC[key];if(!a)return;
+  const [t,l,r]=a,ar=b.naturalWidth/b.naturalHeight,pa=pr.naturalHeight/pr.naturalWidth,rib=S.prop==='ribbon';
+  const w=(r-l)*(rib?.4:.78),h=w*ar*pa;
+  pr.style.width=w*100+'%';pr.style.left=(rib?r-.1:(l+r)/2)*100+'%';pr.style.top=(rib?t+.02:t-h*.62)*100+'%'}
 const PROPS={ribbon:()=>ribbonProp,beret:()=>'img/prop-beret.webp',crown:()=>'img/prop-crown.webp',cat:()=>'img/prop-cat.webp'};
 
 const night=()=>new Date(now()).getHours()<7;
@@ -217,9 +225,10 @@ async function render(){
   let src=S.eggStart?petSrc(f):'';if(S.stage==='egg'&&src)src=await tint(src,S.ribbon);
   if(src&&$('petImg').getAttribute('src')!==src)$('petImg').src=src;
   const pp=S.prop&&S.stage!=='egg'?PROPS[S.prop]():null;
-  $('propImg').hidden=!pp;$('propImg').className='prop '+(S.prop||'');if(pp)$('propImg').src=pp;
+  $('propImg').hidden=!pp;$('propImg').className='prop '+(S.prop||'');if(pp&&$('propImg').getAttribute('src')!==pp)$('propImg').src=pp;placeProp();
   const sleeping=S.stage!=='egg'&&night();
   $('screen').classList.toggle('night',sleeping);
+  ['egg','baby','child','adult'].forEach(k=>$('pet').classList.toggle(k,S.stage===k));
   $('pet').classList.toggle('walk',S.stage!=='egg'&&!sleeping&&!S.sick&&!f&&!game);
   // 먼지
   $('room').querySelectorAll('.dust,.zz').forEach(e=>e.remove());
@@ -293,6 +302,7 @@ function C(){beep(1200);if(game)return;if(menu&&!menu.lock){closeMenu();render()
 function run(k){if(night()&&k!=='meter'&&k!=='diary'){say('쿨쿨… 자는 중이에요');return}
   if(S.sick&&!S.medAt&&(k==='play')){say('아파서 놀 수 없어요');return}ACT[k]();save();render()}
 function pokeEgg(){if(!S.eggStart)return;S.eggBonus=Math.min(S.eggBonus+5000,90000);anim('shake');fx('💗');save();render()}
+$('petImg').addEventListener('load',placeProp);$('propImg').addEventListener('load',placeProp);
 $('kA').onclick=A;$('kB').onclick=B;$('kC').onclick=C;
 document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='a'||k==='arrowright')A();else if(k==='b'||k==='enter'||k===' ')B();else if(k==='c'||k==='escape')C()});
 document.querySelectorAll('.ic:not(.call)').forEach(e=>e.onclick=()=>{if(!S.power||menu||game||S.stage==='egg')return;beep(2200);sel=ORDER.indexOf(e.dataset.k);drawSel();run(e.dataset.k)});
