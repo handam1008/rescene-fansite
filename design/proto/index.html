@@ -52,6 +52,8 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
 @keyframes shake{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
 .dust{position:absolute;bottom:4%;width:15%;z-index:3}
 .dust svg{width:100%;fill:#b9ad94;stroke:var(--ink);stroke-width:2}
+.guide{position:absolute;left:4%;right:4%;bottom:0;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:3px 7px;font-size:12px;line-height:1.35;z-index:9;text-align:center}
+.ic.target{opacity:1;animation:blink .8s steps(1) infinite;outline:2px dashed var(--ink)}
 .zz{position:absolute;right:16%;top:6%;font-weight:800;font-size:22px;animation:blink 1.4s steps(1) infinite}
 .bubble{position:absolute;left:50%;top:2%;transform:translateX(-50%);background:#fff;border:2px solid var(--ink);border-radius:12px;padding:3px 9px;font-size:13px;white-space:nowrap;z-index:6;display:none}
 .fx{position:absolute;font-size:24px;z-index:6;pointer-events:none;animation:up 1s steps(5) forwards}
@@ -103,7 +105,7 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
     <div class="screen off" id="screen">
       <div class="icons top" id="iconsTop"></div>
       <div class="room" id="room">
-        <div class="bubble" id="bubble"></div>
+        <div class="bubble" id="bubble"></div><div class="guide" id="guide" hidden></div>
         <div class="pet" id="pet"><div class="in"><img class="body" id="petImg" alt=""><img class="prop" id="propImg" alt="" hidden></div></div>
       </div>
       <div class="icons bot" id="iconsBot"></div>
@@ -218,7 +220,7 @@ async function render(){
   if(!S.power)return;
   if(S.step==='pick'&&!menu)return pickMenu();
   if(S.step==='ribbon'&&!menu)return ribbonMenu();
-  if(S.stage==='egg'&&S.eggStart&&now()-S.eggStart+S.eggBonus>=HATCH_MS){S.stage='baby';S.born=now();S.at=now();S.dustAt=now();
+  if(S.stage==='egg'&&S.eggStart&&now()-S.eggStart+S.eggBonus>=HATCH_MS){S.stage='baby';S.born=now();S.at=now();S.dustAt=now();S.full=40;S.mood=40;S.tut=1;
     log(MEMBERS[S.member].n+'와(과) 처음 만난 날',true);say('안녕! 반가워',3000);fx('✨');beep(2400,200);save()}
   if(S.stage!=='egg')tick();
   const f=(tempFace&&now()<tempUntil)?tempFace:null;
@@ -236,8 +238,18 @@ async function render(){
     d.innerHTML='<svg viewBox="0 0 24 16"><path d="M2 14c0-4 3-5 5-5 0-4 4-6 7-4 3-2 7 0 7 4 2 0 3 2 1 5z"/></svg>';$('room').appendChild(d)}
     if(sleeping){const z=document.createElement('div');z.className='zz';z.textContent='z Z';$('room').appendChild(z)}}
   document.querySelector('.ic.call').classList.toggle('on',needs());
-  drawSel();
+  drawSel();guide();
 }
+// 처음 하는 사람용 안내: 해야 할 아이콘이 깜빡이고 아래에 설명
+const TUT={1:['feed','배고파 보여요! <b>A</b>로 깜빡이는 밥 아이콘을 고르고 <b>B</b>로 밥 주기'],
+  2:['play','이번엔 놀아 줘요. <b>A</b>로 공 아이콘 → <b>B</b>. 공이 점선 칸에 오면 <b>B</b>!'],
+  3:['meter','<b>상태</b>에서 하트를 볼 수 있어요. 오른쪽 아래 <b>!</b>가 깜빡이면 여기부터 확인'],
+  4:[null,'<b>C</b>로 돌아가요. 하루 한 번 밥·놀이·청소면 충분해요. 이제 자유롭게!']};
+function guide(){const g=$('guide');document.querySelectorAll('.ic.target').forEach(e=>e.classList.remove('target'));
+  if(S.stage==='egg'&&S.eggStart){g.hidden=false;g.innerHTML='알을 <b>A</b>나 <b>B</b>로 톡톡! 따뜻하게 해 주면 빨리 깨어나요';return}
+  const t=S.tut&&TUT[S.tut];if(!t||menu&&S.tut!==4){g.hidden=true;return}
+  g.hidden=false;g.innerHTML=t[1];if(t[0])document.querySelector(`.ic[data-k="${t[0]}"]`).classList.add('target')}
+function tutNext(k){if(S.tut&&TUT[S.tut]&&TUT[S.tut][0]===k){S.tut++;save()}}
 function say(t,ms){const b=$('bubble');b.textContent=t;b.style.display='block';clearTimeout(say.t);say.t=setTimeout(()=>b.style.display='none',ms||2000)}
 function fx(t){const e=document.createElement('div');e.className='fx';e.textContent=t;e.style.left=(35+Math.random()*30)+'%';e.style.top='25%';$('room').appendChild(e);setTimeout(()=>e.remove(),1000)}
 function anim(c){const p=$('pet');p.classList.remove('hop','shake');void p.offsetWidth;p.classList.add(c);setTimeout(()=>p.classList.remove(c),1000)}
@@ -246,7 +258,7 @@ function show(f,ms){tempFace=f;tempUntil=now()+(ms||1800);render();setTimeout(re
 // 화면 안 메뉴: A=다음, B=결정, C=닫기 (항목을 직접 눌러도 됨)
 function openMenu(title,items,onPick,opt={}){closeMenu();const m=document.createElement('div');m.className='menu';
   m.innerHTML=`<h4>${title}</h4><div class="${opt.grid?'grid':'list'}">`+items.map((it,i)=>`<div class="it" data-i="${i}">${it.html}</div>`).join('')+`</div>${opt.hint?`<div class="hint">${opt.hint}</div>`:''}`;
-  $('screen').appendChild(m);menu={el:m,items,i:0,onPick,lock:opt.lock};
+  $('screen').appendChild(m);menu={el:m,items,i:0,onPick,lock:opt.lock};guide();
   m.querySelectorAll('.it').forEach(e=>e.onclick=()=>{menu.i=+e.dataset.i;drawMenu();beep();pickMenuItem()});drawMenu()}
 function drawMenu(){if(!menu)return;menu.el.querySelectorAll('.it').forEach((e,i)=>e.classList.toggle('sel',i===menu.i));menu.el.querySelector('.it.sel')?.scrollIntoView({block:'nearest'})}
 function pickMenuItem(){const m=menu;if(!m)return;if(!m.items.length){closeMenu();return}m.onPick(m.items[m.i],m.i)}
@@ -256,11 +268,11 @@ function infoScreen(title,html){openMenu(title,[],()=>{});menu.el.insertAdjacent
 function pickMenu(){openMenu('어떤 알을 키울까요?',Object.entries(MEMBERS).map(([k,v])=>({k,html:`<img src="img/baby-${k}.webp" alt="">${v.n}`})),
   it=>{S.member=it.k;S.step='ribbon';closeMenu();save();render()},{grid:true,lock:true,hint:'A 고르기 · B 결정'})}
 function ribbonMenu(){openMenu('알 리본 색 (부화하면 첫 소품)',RIBBONS.map(([c,n])=>({c,html:`<span class="sw" style="background:${c}"></span>${n}`})),
-  it=>{S.ribbon=it.c;S.step='first';S.eggStart=now();closeMenu();save();render();say('알을 톡톡 눌러 주세요',3000)},{lock:true,hint:'A 고르기 · B 결정'})}
+  it=>{S.ribbon=it.c;S.step='first';S.eggStart=now();closeMenu();save();render()},{lock:true,hint:'A 고르기 · B 결정'})}
 
 const ACT={
-  feed(){tick();if(S.full>=95){say('배불러요');return}S.full=Math.min(100,S.full+50);markCare();S.fedOnce=true;anim('hop');fx('🍙');show('eat');say('냠냠!');log('밥을 맛있게 먹었어요');firstDone()},
-  play(){ballGame()},
+  feed(){tick();if(S.full>=85){say('배불러요! 하트가 비면 주세요');anim('shake');return}S.full=Math.min(100,S.full+50);markCare();S.fedOnce=true;anim('hop');fx('🍙');show('eat');say('냠냠!');log('밥을 맛있게 먹었어요');firstDone()},
+  play(){const k=dayKey(now());if(S.playDay!==k){S.playDay=k;S.plays=0}if(S.plays>=3){say('오늘은 많이 놀았어요. 피곤해요');return}S.plays++;ballGame()},
   clean(){if(!S.dust){say('이미 깨끗해요');return}S.dust=0;S.dustAt=now();markCare();fx('✨');show('happy');say('반짝반짝!')},
   med(){if(!S.sick){say('아프지 않아요');return}if(S.medAt){say('약은 이미 먹었어요. 며칠 돌봐 주세요');return}
     S.medAt=now();markCare();fx('💊');say('조금 나아졌어요…');log('약을 먹고 쉬었어요')},
@@ -286,7 +298,7 @@ function ballGame(){const g=document.createElement('div');g.className='ballgame'
 function catchBall(){const g=game;if(!g)return;const y=g.y(),H=g.H;const ok=y>H*0.62-20&&y<H*0.82;game=null;g.el.remove();tick();
   S.mood=Math.min(100,S.mood+(ok?45:30));markCare();S.playedOnce=true;beep(ok?2400:900,ok?150:250);
   if(ok){fx('⭐');say('잡았다!');show('happy')}else{fx('💦');say('아깝다! 그래도 재밌어');show('glad')}
-  log(ok?'공놀이에서 멋지게 공을 잡았어요':'공놀이를 했어요');save();render();firstDone()}
+  log(ok?'공놀이에서 멋지게 공을 잡았어요':'공놀이를 했어요');tutNext('play');save();render();firstDone()}
 
 async function firstDone(){if(S.step!=='first'||!S.fedOnce||!S.playedOnce)return;S.step='main';
   await makeRibbonProp();S.prop='ribbon';save();render();
@@ -298,9 +310,10 @@ function A(){beep();if(!S.power)return;if(game)return;if(menu){if(!menu.items.le
   if(S.stage==='egg'){pokeEgg();return}sel=(sel+1)%ORDER.length;drawSel()}
 function B(){beep(2200);if(!S.power){S.power=true;save();render();return}if(game){catchBall();return}if(menu){pickMenuItem();return}
   if(S.stage==='egg'){pokeEgg();return}if(sel<0){say('A로 메뉴를 골라요');return}run(ORDER[sel])}
-function C(){beep(1200);if(game)return;if(menu&&!menu.lock){closeMenu();render();return}sel=-1;drawSel()}
+function C(){beep(1200);if(game)return;if(menu&&!menu.lock){closeMenu();if(S.tut===4){S.tut=0;save()}render();return}sel=-1;drawSel()}
 function run(k){if(night()&&k!=='meter'&&k!=='diary'){say('쿨쿨… 자는 중이에요');return}
-  if(S.sick&&!S.medAt&&(k==='play')){say('아파서 놀 수 없어요');return}ACT[k]();save();render()}
+  if(S.sick&&!S.medAt&&(k==='play')){say('아파서 놀 수 없어요');return}ACT[k]();if(k!=='play')tutNext(k);save();render()}
+
 function pokeEgg(){if(!S.eggStart)return;S.eggBonus=Math.min(S.eggBonus+5000,90000);anim('shake');fx('💗');save();render()}
 $('petImg').addEventListener('load',placeProp);$('propImg').addEventListener('load',placeProp);
 $('kA').onclick=A;$('kB').onclick=B;$('kC').onclick=C;
