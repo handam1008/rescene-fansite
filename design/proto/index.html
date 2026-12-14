@@ -4,122 +4,182 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>리센느 다마고치 시제품</title>
-<meta name="claude:search" content="알 모양 기기 화면에서 SD 캐릭터를 알부터 키우는 웹 육성 게임 시제품. 알과 리본 색을 고르고, 알을 눌러 부화시킨 뒤 밥·공놀이·청소·꾸미기로 돌본다. 배부름·기분·청결 아이콘과 자동 일기가 있다. 다마고치 같은 가상 펫 게임.">
+<meta name="claude:search" content="알 모양 휴대용 기기를 그대로 옮긴 웹 육성 게임 시제품. 작은 화면 위아래의 아이콘 메뉴를 A·B·C 버튼으로 골라 밥·공놀이·청소·약·상태 확인을 하고, 캐릭터가 화면 안을 돌아다닌다. 알을 골라 부화시키고 일기와 꾸미기가 있다. 다마고치 같은 가상 펫 게임.">
 <style>
-:root{--c:#ff9ec0;--ink:#3b2418}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:#f6eee9;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink)}
-.device{position:relative;width:min(92vw,400px);aspect-ratio:.82;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;
-  background:var(--c);box-shadow:inset 0 -14px 0 rgba(0,0,0,.08),inset 0 10px 0 rgba(255,255,255,.35),0 10px 30px rgba(0,0,0,.12);
-  border:4px solid var(--ink);padding:16% 9% 0;transition:background .4s}
-.screen{position:relative;width:100%;aspect-ratio:1;border:4px solid var(--ink);border-radius:22px;background:#fffaf3;overflow:hidden}
-.screen.night{background:#2b2a4a}
-.screen.stage{background:url(img/bg-stage.jpg) center/cover}
-.stats{position:absolute;left:8px;top:8px;display:flex;flex-direction:column;gap:4px;z-index:3}
-.stat{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.85);border:2px solid var(--ink);border-radius:10px;padding:1px 6px;font-size:13px}
-.stat i{display:inline-block;width:9px;height:9px;border-radius:3px;border:1.5px solid var(--ink);background:#fff}
-.stat i.on{background:var(--ink)}
-.stat.low{animation:blink 1s infinite}
-@keyframes blink{50%{background:#ffd3d3}}
-.stage-label{position:absolute;right:8px;top:8px;font-size:12px;background:rgba(255,255,255,.85);border:2px solid var(--ink);border-radius:10px;padding:2px 7px;z-index:3}
-.pet{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);height:62%;z-index:2}
+:root{--c:#ff9ec0;--ink:#3b2418;--lcd:#f4f1de}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 0;
+  background:#f3ebe5;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink)}
+/* 기기 본체 */
+.device{position:relative;width:min(94vw,390px);aspect-ratio:.8;border-radius:50% 50% 47% 47%/60% 60% 40% 40%;
+  background:var(--c);border:5px solid var(--ink);padding:17% 13% 0;transition:background .4s;
+  box-shadow:inset 0 -16px 0 rgba(0,0,0,.1),inset 0 12px 0 rgba(255,255,255,.4),0 14px 30px rgba(0,0,0,.15)}
+.chain{position:absolute;left:50%;top:-22px;width:30px;height:30px;margin-left:-15px;border:5px solid var(--ink);border-radius:50%;background:transparent}
+.bezel{background:#fff;border:4px solid var(--ink);border-radius:26px;padding:7px}
+.screen{position:relative;aspect-ratio:1;border:3px solid var(--ink);border-radius:12px;background:var(--lcd);overflow:hidden}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:20;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.035) 0 1px,transparent 1px 3px)}
+.screen.off{background:#c9c5ad}
+.screen.off>*{visibility:hidden}
+.screen.off::before{content:"B 버튼을 눌러 켜기";position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:#6d6852}
+.screen.night{background:#8d8b7c}
+/* 아이콘 줄 */
+.icons{position:absolute;left:0;right:0;display:flex;justify-content:space-around;padding:3px 4px;z-index:5}
+.icons.top{top:0;border-bottom:2px solid rgba(59,36,24,.25)}
+.icons.bot{bottom:0;border-top:2px solid rgba(59,36,24,.25)}
+.ic{width:15%;aspect-ratio:1;border-radius:6px;display:grid;place-items:center;opacity:.35;cursor:pointer}
+.ic svg{width:80%;height:80%;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ic.sel{opacity:1;background:var(--ink)}
+.ic.sel svg{stroke:var(--lcd)}
+.ic.call{cursor:default}
+.ic.call.on{opacity:1;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:.2}}
+/* 놀이 공간 */
+.room{position:absolute;left:0;right:0;top:16%;bottom:16%}
+.pet{position:absolute;bottom:4%;left:50%;height:86%;transform:translateX(-50%);z-index:2}
+.pet .in{height:100%;position:relative}
 .pet img.body{height:100%;display:block}
 .pet .prop{position:absolute;left:50%;top:-14%;width:48%;transform:translateX(-50%)}
 .pet .prop.ribbon{left:72%;top:-2%;width:34%;transform:translateX(-50%) rotate(14deg)}
-.pet.bounce{animation:bounce .5s}
-.pet.shake{animation:shake .6s}
-@keyframes bounce{40%{transform:translate(-50%,-14%)}}
-@keyframes shake{20%{transform:translateX(-54%) rotate(-6deg)}60%{transform:translateX(-46%) rotate(6deg)}}
-.bubble{position:absolute;left:50%;top:9%;transform:translateX(-50%);background:#fff;border:2px solid var(--ink);border-radius:14px;padding:4px 10px;font-size:14px;white-space:nowrap;z-index:4;display:none}
-.fx{position:absolute;font-size:28px;z-index:5;pointer-events:none;animation:up 1s forwards}
-@keyframes up{to{transform:translateY(-50px);opacity:0}}
-.btns{display:flex;justify-content:center;gap:4px;margin-top:7%}
-.btns button{display:flex;flex-direction:column;align-items:center;font:inherit;font-size:11px;border:3px solid var(--ink);background:#fff;border-radius:16px;padding:5px 7px;cursor:pointer;color:var(--ink);line-height:1.2}
-.btns button b{font-size:18px}
-.panel button{font:inherit;font-size:14px;border:3px solid var(--ink);background:#fff;border-radius:999px;padding:7px 11px;cursor:pointer;color:var(--ink)}
-.btns button:active{transform:translateY(2px)}
-.btns button:disabled{opacity:.35}
-.abc{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);display:flex;gap:16px}
-.abc span{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--ink);opacity:.8}
-.overlay{position:absolute;inset:0;background:rgba(255,250,243,.96);z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;text-align:center}
-.overlay h3{margin:0;font-size:16px}
-.choices{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-.choices button{border:3px solid var(--ink);border-radius:14px;background:#fff;padding:4px;cursor:pointer;font:inherit;font-size:12px;color:var(--ink)}
-.choices button img{height:56px;display:block;margin:auto}
-.sw{width:34px;height:34px;border-radius:50%!important}
-.ballgame{position:absolute;inset:0;z-index:6;background:rgba(255,255,255,.5)}
-.ball{position:absolute;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 18%,#ff7aa8 19%);border:3px solid var(--ink)}
-.zone{position:absolute;left:0;right:0;bottom:22%;height:16%;background:rgba(255,220,120,.35);border-top:2px dashed var(--ink);border-bottom:2px dashed var(--ink)}
-.card{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:12px;width:88%}
-.card img{height:110px}
-.card p{margin:6px 0 0;font-size:14px}
-.panel{margin:18px 0 30px;width:min(92vw,400px);font-size:13px;background:#fff;border:2px dashed #c9b6aa;border-radius:12px;padding:10px}
+.pet.walk{animation:walk 9s steps(18) infinite}
+.pet.walk .in{animation:flip 9s steps(1) infinite}
+@keyframes walk{0%,100%{left:50%}25%{left:30%}50%{left:50%}75%{left:70%}}
+@keyframes flip{0%,50%{transform:scaleX(1)}25%,75%{transform:scaleX(-1)}}
+.pet.hop .in{animation:hop .45s steps(3) 2}
+@keyframes hop{50%{transform:translateY(-12%)}}
+.pet.shake .in{animation:shake .5s steps(4) 2}
+@keyframes shake{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.dust{position:absolute;bottom:4%;width:15%;z-index:3}
+.dust svg{width:100%;fill:#b9ad94;stroke:var(--ink);stroke-width:2}
+.zz{position:absolute;right:16%;top:6%;font-weight:800;font-size:22px;animation:blink 1.4s steps(1) infinite}
+.bubble{position:absolute;left:50%;top:2%;transform:translateX(-50%);background:#fff;border:2px solid var(--ink);border-radius:12px;padding:3px 9px;font-size:13px;white-space:nowrap;z-index:6;display:none}
+.fx{position:absolute;font-size:24px;z-index:6;pointer-events:none;animation:up 1s steps(5) forwards}
+@keyframes up{to{transform:translateY(-40px);opacity:0}}
+/* 화면 안 메뉴 */
+.menu{position:absolute;inset:0;background:var(--lcd);z-index:8;display:flex;flex-direction:column;padding:8px 10px;font-size:14px}
+.menu h4{margin:0 0 6px;font-size:14px;text-align:center;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.menu .list{display:flex;flex-direction:column;gap:3px;overflow:auto}
+.menu .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.menu .it{display:flex;align-items:center;gap:6px;padding:3px 6px;border-radius:6px;cursor:pointer;border:2px solid transparent}
+.menu .grid .it{flex-direction:column;gap:0;font-size:12px}
+.menu .it img{height:40px}
+.menu .it.sel{border-color:var(--ink);background:rgba(59,36,24,.08)}
+.menu .it.sel::before{content:"▶";font-size:10px}
+.menu .grid .it.sel::before{content:none}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);display:inline-block}
+.meter{display:flex;flex-direction:column;gap:7px;padding:4px 6px}
+.meter div{display:flex;justify-content:space-between;align-items:center}
+.hearts{letter-spacing:2px;font-size:16px}
+.hint{font-size:11px;text-align:center;margin-top:auto;opacity:.7}
+.card{text-align:center}
+.card img{height:90px}
+.diary{font-size:12px;line-height:1.6}
+.ballgame{position:absolute;inset:0;z-index:7}
+.ball{position:absolute;width:13%;aspect-ratio:1;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.zone{position:absolute;left:0;right:0;bottom:20%;height:18%;border-top:2px dashed var(--ink);border-bottom:2px dashed var(--ink);background:rgba(59,36,24,.06)}
+/* 물리 버튼 */
+.keys{display:flex;justify-content:center;gap:9%;margin-top:9%}
+.key{width:58px;height:58px;border-radius:50%;border:4px solid var(--ink);background:#fff;font:800 16px system-ui;color:var(--ink);cursor:pointer;
+  box-shadow:0 5px 0 var(--ink);position:relative;top:0}
+.key:nth-child(2){top:10px}
+.key:active{box-shadow:0 1px 0 var(--ink);transform:translateY(4px)}
+.keyhelp{display:flex;justify-content:center;gap:9%;font-size:11px;margin-top:10px}
+.keyhelp span{width:58px;text-align:center}
+.keyhelp span:nth-child(2){position:relative;top:10px}
+.brand{text-align:center;font-size:11px;font-weight:700;letter-spacing:1px;margin-top:4%;opacity:.6}
+/* 테스트 도구 */
+.panel{margin:26px 0 20px;width:min(94vw,390px);font-size:13px;background:#fff;border:2px dashed #c9b6aa;border-radius:12px;padding:10px}
 .panel b{display:block;margin-bottom:6px}
-.panel button{font-size:12px;padding:4px 8px;margin:2px;border-width:2px}
-.diary{max-height:120px;overflow:auto;margin-top:6px;font-size:12px;line-height:1.6}
-.note{font-size:11px;color:#8a7366;margin-top:10px}
+.panel button{font:inherit;font-size:12px;padding:5px 9px;margin:2px;border:2px solid var(--ink);background:#fff;border-radius:999px;cursor:pointer;color:var(--ink)}
+.note{font-size:11px;color:#8a7366;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.pet.walk,.pet.walk .in{animation:none}}
 </style>
 </head>
 <body>
 <div class="device" id="device">
-  <div class="screen" id="screen">
-    <div class="stats" id="stats"></div>
-    <div class="stage-label" id="stageLabel"></div>
-    <div class="bubble" id="bubble"></div>
-    <div class="pet" id="pet"><img class="body" id="petImg" alt=""><img class="prop" id="propImg" alt="" hidden></div>
+  <div class="chain"></div>
+  <div class="bezel">
+    <div class="screen off" id="screen">
+      <div class="icons top" id="iconsTop"></div>
+      <div class="room" id="room">
+        <div class="bubble" id="bubble"></div>
+        <div class="pet" id="pet"><div class="in"><img class="body" id="petImg" alt=""><img class="prop" id="propImg" alt="" hidden></div></div>
+      </div>
+      <div class="icons bot" id="iconsBot"></div>
+    </div>
   </div>
-  <div class="btns" id="btns">
-    <button data-a="feed"><b>🍙</b>밥</button>
-    <button data-a="play"><b>⚽</b>놀이</button>
-    <button data-a="clean"><b>🫧</b>청소</button>
-    <button data-a="dress"><b>🎀</b>꾸미기</button>
-    <button data-a="diary"><b>📔</b>일기</button>
+  <div class="keys">
+    <button class="key" id="kA" aria-label="A 고르기">A</button>
+    <button class="key" id="kB" aria-label="B 결정">B</button>
+    <button class="key" id="kC" aria-label="C 취소">C</button>
   </div>
+  <div class="keyhelp"><span>고르기</span><span>결정</span><span>취소</span></div>
 </div>
 
 <div class="panel">
   <b>🔧 시제품 테스트 도구 (실제 게임에는 없음)</b>
-  <button id="ff">⏩ 1분 앞으로</button>
-  <button id="ffDay">⏩ 하루 앞으로</button>
+  <button id="ff">⏩ 1분</button>
+  <button id="ffHour">⏩ 6시간</button>
+  <button id="ffDay">⏩ 하루</button>
   <button id="toChild">어린이로</button>
   <button id="toAdult">어른으로</button>
-  <button id="sickBtn">아픔 상태</button>
+  <button id="sickBtn">아프게</button>
   <button id="reset">처음부터</button>
-  <div class="diary" id="diaryLog"></div>
-  <div class="note">비공식 팬 프로젝트 · 공식 이미지 미사용 · 시제품이라 기록은 이 브라우저에만 저장돼요</div>
+  <div class="note">아이콘을 직접 눌러도 돼요 · 비공식 팬 프로젝트 · 시제품이라 기록은 이 브라우저에만 저장돼요</div>
 </div>
 
 <script>
+{
 const MEMBERS={wonee:{n:'원이',c:'#ff9ec0'},liv:{n:'리브',c:'#9ec5ff'},minami:{n:'미나미',c:'#ffd77a'},may:{n:'메이',c:'#93dba0'},zena:{n:'제나',c:'#d1b0ff'}};
-const RIBBONS=['#ff6f9f','#5aa9ff','#ffc93c','#4cc38a','#a77bff'];
+const RIBBONS=[['#ff6f9f','핑크'],['#5aa9ff','파랑'],['#ffc93c','노랑'],['#4cc38a','초록'],['#a77bff','보라']];
 const HATCH_MS=5*60*1000, DAY=86400000;
-const RATE={full:60/DAY,mood:50/DAY}; // 깨어 있는 시간 기준 하루 감소량
+const RATE={full:60/DAY,mood:50/DAY};
 const $=id=>document.getElementById(id);
-let S, offset=0; // offset: 테스트용 시간 이동
+let S, offset=0;
 const now=()=>Date.now()+offset;
 
-function load(){try{S=JSON.parse(localStorage.getItem('rt-proto'))}catch{S=null}}
-function save(){try{localStorage.setItem('rt-proto',JSON.stringify({...S,offset}))}catch{}}
-function fresh(){S={step:'pick',member:null,ribbon:null,born:null,eggStart:null,eggBonus:0,
-  full:80,mood:80,clean:100,at:null,cleanAt:null,stage:'egg',careDays:[],fedOnce:false,playedOnce:false,
-  prop:null,diary:[],sick:false}}
+// 아이콘 (실제 기기처럼 위 4개, 아래 4개)
+const SVG={
+ feed:'<path d="M12 3 4 18h16z"/><path d="M8 13h8v5H8z"/>',
+ play:'<circle cx="12" cy="12" r="8"/><path d="M4 12c4-3 12-3 16 0M12 4c-3 4-3 12 0 16"/>',
+ clean:'<path d="M12 3v6M12 15v6M3 12h6M15 12h6"/><path d="M7 7l2 2M15 15l2 2M17 7l-2 2M9 15l-2 2"/>',
+ med:'<rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/>',
+ meter:'<path d="M5 20V12M10 20V7M15 20v-5M20 20V4"/>',
+ dress:'<path d="M12 12 4 7v10zM12 12l8-5v10z"/><circle cx="12" cy="12" r="2"/>',
+ diary:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',
+ call:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>'};
+const TOP=['feed','play','clean','med'], BOT=['meter','dress','diary','call'];
+const NAMES={feed:'밥',play:'놀이',clean:'청소',med:'약',meter:'상태',dress:'꾸미기',diary:'일기'};
+const ORDER=[...TOP,...BOT.slice(0,3)];
+$('iconsTop').innerHTML=TOP.map(k=>`<div class="ic" data-k="${k}" title="${NAMES[k]}"><svg viewBox="0 0 24 24">${SVG[k]}</svg></div>`).join('');
+$('iconsBot').innerHTML=BOT.map(k=>`<div class="ic${k==='call'?' call':''}" data-k="${k}" title="${NAMES[k]||'호출'}"><svg viewBox="0 0 24 24">${SVG[k]}</svg></div>`).join('');
+let sel=-1; // 고른 아이콘 (-1 = 없음)
+function drawSel(){document.querySelectorAll('.ic').forEach(e=>e.classList.toggle('sel',ORDER[sel]===e.dataset.k))}
 
-// 상태 계산: 저장된 값 + 지난 시간 (밤 0~7시는 거의 줄지 않음)
+// 소리 (버튼 누를 때 삑)
+let ac;function beep(f=1800,ms=60){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.value=.04;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+ms/1000)}catch{}}
+
+function load(){try{S=JSON.parse(localStorage.getItem('rt-proto2'))}catch{S=null}}
+function save(){try{localStorage.setItem('rt-proto2',JSON.stringify({...S,offset}))}catch{}}
+function fresh(){S={power:false,step:'pick',member:null,ribbon:null,born:null,eggStart:null,eggBonus:0,
+  full:80,mood:80,dust:0,dustAt:null,at:null,stage:'egg',careDays:[],fedOnce:false,playedOnce:false,
+  prop:null,diary:[],sick:false,healDays:[]}}
+
 function awakeMs(from,to){let ms=0,t=from;const step=600000;
-  while(t<to){const d=Math.min(step,to-t);const h=new Date(t).getHours();ms+=(h<7?0.1:1)*d;t+=d}return ms}
+  while(t<to){const d=Math.min(step,to-t);ms+=(new Date(t).getHours()<7?0.1:1)*d;t+=d}return ms}
 function tick(){if(!S.at)return;const t=now();const w=awakeMs(S.at,t);
   S.full=Math.max(0,S.full-RATE.full*w);S.mood=Math.max(0,S.mood-RATE.mood*w);
-  if(t-S.cleanAt>DAY){S.clean=Math.min(S.clean,30)}
+  if(t-S.dustAt>=DAY/2&&S.dust<3){const add=Math.floor((t-S.dustAt)/(DAY/2));S.dust=Math.min(3,S.dust+add);S.dustAt+=add*DAY/2}
   S.at=t}
-function dayKey(t){return new Date(t).toLocaleDateString('en-CA')}
-function markCare(){const k=dayKey(now());if(!S.careDays.includes(k)){S.careDays.push(k);
-  const n=S.careDays.length;
+const dayKey=t=>new Date(t).toLocaleDateString('en-CA');
+function markCare(){const k=dayKey(now());if(S.careDays.includes(k))return;S.careDays.push(k);const n=S.careDays.length;
   if(S.stage==='baby'&&n>=5){S.stage='child';log('어린이가 됐어요!',true)}
-  else if(S.stage==='child'&&n>=14){S.stage='adult';log('어른이 됐어요!',true)}}}
+  else if(S.stage==='child'&&n>=14){S.stage='adult';log('어른이 됐어요!',true)}
+  if(S.sick&&S.medAt){if(!S.healDays.includes(k))S.healDays.push(k);if(S.healDays.length>=3){S.sick=false;S.medAt=null;S.healDays=[];log('다시 건강해졌어요',true)}}}
 function log(t,special){S.diary.unshift({d:new Date(now()).toLocaleDateString('ko-KR',{month:'long',day:'numeric'}),t,special:!!special})}
+const needs=()=>S.stage!=='egg'&&(S.full<25||S.mood<25||S.dust>=2||S.sick);
 
-// 리본 색 칠하기: 알 그림의 흰 부분만 고른 색으로
+// 리본 색칠
 const tinted={};
 function tint(src,color){const key=src+color;if(tinted[key])return Promise.resolve(tinted[key]);
   return new Promise(r=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;
@@ -127,106 +187,129 @@ function tint(src,color){const key=src+color;if(tinted[key])return Promise.resol
     const [R,G,B]=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16));
     for(let i=0;i<p.length;i+=4){if(p[i+3]>200&&p[i]>238&&p[i+1]>238&&p[i+2]>232){const k=(p[i]+p[i+1]+p[i+2])/765;p[i]=R*k;p[i+1]=G*k;p[i+2]=B*k}}
     x.putImageData(d,0,0);r(tinted[key]=c.toDataURL())};im.src=src})}
-// 알 그림에서 리본 부분만 잘라 소품으로
 let ribbonProp=null;
 function makeRibbonProp(){return tint('img/egg-0.webp',S.ribbon).then(u=>new Promise(r=>{const im=new Image();im.onload=()=>{
   const c=document.createElement('canvas'),w=im.width,h=im.height;const sx=w*.28,sy=h*.41,sw=w*.45,sh=h*.35;
   c.width=sw;c.height=sh;const x=c.getContext('2d');x.drawImage(im,sx,sy,sw,sh,0,0,sw,sh);
-  const d=x.getImageData(0,0,sw,sh),p=d.data;for(let i=0;i<p.length;i+=4){if(p[i]>225&&p[i+1]>200&&p[i+2]>160&&p[i]-p[i+2]>15)p[i+3]=0}x.putImageData(d,0,0);r(ribbonProp=c.toDataURL())};im.src=u}))}
+  const d=x.getImageData(0,0,sw,sh),p=d.data;for(let i=0;i<p.length;i+=4){if(p[i]>225&&p[i+1]>200&&p[i+2]>160&&p[i]-p[i+2]>15)p[i+3]=0}
+  x.putImageData(d,0,0);r(ribbonProp=c.toDataURL())};im.src=u}))}
 const PROPS={ribbon:()=>ribbonProp,beret:()=>'img/prop-beret.webp',crown:()=>'img/prop-crown.webp',cat:()=>'img/prop-cat.webp'};
 
-function face(){ // 어린이·아기는 표정 그림이 없으므로 기본 그림
-  if(S.sick)return 'sick';if(new Date(now()).getHours()<7)return 'sleep';
-  if(S.full<25||S.mood<25)return 'bored';return 'idle'}
+const night=()=>new Date(now()).getHours()<7;
+function face(){if(S.sick)return 'sick';if(night())return 'sleep';if(S.full<25||S.mood<25)return 'bored';return 'idle'}
 function petSrc(f){const m=S.member;
   if(S.stage==='egg'){const p=(now()-S.eggStart+S.eggBonus)/HATCH_MS;return 'img/egg-'+(p<.4?0:p<.7?1:p<.9?2:3)+'.webp'}
   if(S.stage==='baby')return 'img/baby-'+m+'.webp';
   if(S.stage==='child')return 'img/child-'+m+'.webp';
   return 'img/'+m+'-'+(f||face())+'.webp'}
 
-let tempFace=null,tempUntil=0;
+let tempFace=null,tempUntil=0,menu=null,game=null;
 async function render(){
   document.documentElement.style.setProperty('--c',S.member?MEMBERS[S.member].c:'#ff9ec0');
-  const scr=$('screen');scr.querySelectorAll('.overlay.setup').forEach(e=>e.remove());
-  if(S.step==='pick')return pickScreen();
-  if(S.step==='ribbon')return ribbonScreen();
-  if(S.stage==='egg'&&now()-S.eggStart+S.eggBonus>=HATCH_MS){S.stage='baby';S.born=now();S.at=now();S.cleanAt=now();
-    log(MEMBERS[S.member].n+'와(과) 처음 만난 날',true);say('안녕! 반가워 💕',3000);fx('✨');save()}
+  $('screen').classList.toggle('off',!S.power);
+  if(!S.power)return;
+  if(S.step==='pick'&&!menu)return pickMenu();
+  if(S.step==='ribbon'&&!menu)return ribbonMenu();
+  if(S.stage==='egg'&&S.eggStart&&now()-S.eggStart+S.eggBonus>=HATCH_MS){S.stage='baby';S.born=now();S.at=now();S.dustAt=now();
+    log(MEMBERS[S.member].n+'와(과) 처음 만난 날',true);say('안녕! 반가워',3000);fx('✨');beep(2400,200);save()}
   if(S.stage!=='egg')tick();
   const f=(tempFace&&now()<tempUntil)?tempFace:null;
-  let src=petSrc(f);if(S.stage==='egg')src=await tint(src,S.ribbon);
-  if($('petImg').getAttribute('src')!==src)$('petImg').src=src;
+  let src=S.eggStart?petSrc(f):'';if(S.stage==='egg'&&src)src=await tint(src,S.ribbon);
+  if(src&&$('petImg').getAttribute('src')!==src)$('petImg').src=src;
   const pp=S.prop&&S.stage!=='egg'?PROPS[S.prop]():null;
   $('propImg').hidden=!pp;$('propImg').className='prop '+(S.prop||'');if(pp)$('propImg').src=pp;
-  scr.classList.toggle('night',S.stage!=='egg'&&new Date(now()).getHours()<7);
-  $('stageLabel').textContent={egg:'알',baby:'아기',child:'어린이',adult:'어른'}[S.stage]+(S.stage==='egg'?' · 부화까지 '+Math.max(0,Math.ceil((HATCH_MS-(now()-S.eggStart+S.eggBonus))/1000))+'초':' · 돌본 날 '+S.careDays.length);
-  const st=$('stats');
-  if(S.stage==='egg'){st.innerHTML='<div class="stat">알을 톡톡 눌러 주세요</div>'}
-  else st.innerHTML=[['🍙',S.full],['⭐',S.mood],['🫧',S.clean]].map(([ic,v])=>
-    `<div class="stat${v<25?' low':''}">${ic} ${[1,2,3].map(i=>`<i class="${v>=i*33-8?'on':''}"></i>`).join('')}</div>`).join('');
-  document.querySelectorAll('#btns button').forEach(b=>b.disabled=S.stage==='egg'||(S.step==='first'&&b.dataset.a!=='feed'&&b.dataset.a!=='play'));
-  $('diaryLog').innerHTML='<b>📔 일기</b>'+S.diary.map(e=>`${e.special?'⭐':'·'} ${e.d} — ${e.t}`).join('<br>');
-  if(S.stage!=='egg'&&!f){if(S.sick)say('몸이 안 좋아요…');else if(S.full<25)say('배고파요…');else if(S.mood<25)say('심심해요…')}
+  const sleeping=S.stage!=='egg'&&night();
+  $('screen').classList.toggle('night',sleeping);
+  $('pet').classList.toggle('walk',S.stage!=='egg'&&!sleeping&&!S.sick&&!f&&!game);
+  // 먼지
+  $('room').querySelectorAll('.dust,.zz').forEach(e=>e.remove());
+  if(S.stage!=='egg'){for(let i=0;i<S.dust;i++){const d=document.createElement('div');d.className='dust';d.style.left=(6+i*14)+'%';
+    d.innerHTML='<svg viewBox="0 0 24 16"><path d="M2 14c0-4 3-5 5-5 0-4 4-6 7-4 3-2 7 0 7 4 2 0 3 2 1 5z"/></svg>';$('room').appendChild(d)}
+    if(sleeping){const z=document.createElement('div');z.className='zz';z.textContent='z Z';$('room').appendChild(z)}}
+  document.querySelector('.ic.call').classList.toggle('on',needs());
+  drawSel();
 }
-function overlay(html,cls){const o=document.createElement('div');o.className='overlay '+(cls||'');o.innerHTML=html;$('screen').appendChild(o);return o}
-function pickScreen(){const o=overlay('<h3>어떤 알을 키울까요?</h3><div class="choices">'+Object.entries(MEMBERS).map(([k,v])=>
-  `<button data-m="${k}" style="background:${v.c}"><img src="img/baby-${k}.webp" alt="">${v.n}</button>`).join('')+'</div>','setup');
-  o.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.member=b.dataset.m;S.step='ribbon';save();render()})}
-function ribbonScreen(){const o=overlay('<h3>알 리본 색을 골라 주세요</h3><p style="margin:0;font-size:12px">부화하면 첫 소품이 돼요</p><div class="choices">'+
-  RIBBONS.map(c=>`<button class="sw" data-c="${c}" style="background:${c}"></button>`).join('')+'</div>','setup');
-  o.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.ribbon=b.dataset.c;S.step='first';S.eggStart=now();save();render()})}
+function say(t,ms){const b=$('bubble');b.textContent=t;b.style.display='block';clearTimeout(say.t);say.t=setTimeout(()=>b.style.display='none',ms||2000)}
+function fx(t){const e=document.createElement('div');e.className='fx';e.textContent=t;e.style.left=(35+Math.random()*30)+'%';e.style.top='25%';$('room').appendChild(e);setTimeout(()=>e.remove(),1000)}
+function anim(c){const p=$('pet');p.classList.remove('hop','shake');void p.offsetWidth;p.classList.add(c);setTimeout(()=>p.classList.remove(c),1000)}
+function show(f,ms){tempFace=f;tempUntil=now()+(ms||1800);render();setTimeout(render,(ms||1800)+60)}
 
-function say(t,ms){const b=$('bubble');b.textContent=t;b.style.display='block';clearTimeout(say.t);say.t=setTimeout(()=>b.style.display='none',ms||2200)}
-function fx(t){const e=document.createElement('div');e.className='fx';e.textContent=t;e.style.left=(35+Math.random()*30)+'%';e.style.top='30%';$('screen').appendChild(e);setTimeout(()=>e.remove(),1000)}
-function anim(c){const p=$('pet');p.classList.remove('bounce','shake');void p.offsetWidth;p.classList.add(c)}
-function show(f,ms){tempFace=f;tempUntil=now()+(ms||1800);render();setTimeout(render,(ms||1800)+50)}
+// 화면 안 메뉴: A=다음, B=결정, C=닫기 (항목을 직접 눌러도 됨)
+function openMenu(title,items,onPick,opt={}){closeMenu();const m=document.createElement('div');m.className='menu';
+  m.innerHTML=`<h4>${title}</h4><div class="${opt.grid?'grid':'list'}">`+items.map((it,i)=>`<div class="it" data-i="${i}">${it.html}</div>`).join('')+`</div>${opt.hint?`<div class="hint">${opt.hint}</div>`:''}`;
+  $('screen').appendChild(m);menu={el:m,items,i:0,onPick,lock:opt.lock};
+  m.querySelectorAll('.it').forEach(e=>e.onclick=()=>{menu.i=+e.dataset.i;drawMenu();beep();pickMenuItem()});drawMenu()}
+function drawMenu(){if(!menu)return;menu.el.querySelectorAll('.it').forEach((e,i)=>e.classList.toggle('sel',i===menu.i));menu.el.querySelector('.it.sel')?.scrollIntoView({block:'nearest'})}
+function pickMenuItem(){const m=menu;if(!m)return;if(!m.items.length){closeMenu();return}m.onPick(m.items[m.i],m.i)}
+function closeMenu(){if(menu){menu.el.remove();menu=null}}
+function infoScreen(title,html){openMenu(title,[],()=>{});menu.el.insertAdjacentHTML('beforeend',html+'<div class="hint">C 버튼으로 돌아가기</div>')}
 
-$('pet').onclick=()=>{if(S.step==='pick'||S.step==='ribbon')return;
-  if(S.stage==='egg'){S.eggBonus=Math.min(S.eggBonus+5000,90000);anim('shake');fx('💗');save();render();return}
-  if(S.sick)return;S.pets=(S.pets||0)+1;anim('bounce');fx('💕');show('happy',1200)};
+function pickMenu(){openMenu('어떤 알을 키울까요?',Object.entries(MEMBERS).map(([k,v])=>({k,html:`<img src="img/baby-${k}.webp" alt="">${v.n}`})),
+  it=>{S.member=it.k;S.step='ribbon';closeMenu();save();render()},{grid:true,lock:true,hint:'A 고르기 · B 결정'})}
+function ribbonMenu(){openMenu('알 리본 색 (부화하면 첫 소품)',RIBBONS.map(([c,n])=>({c,html:`<span class="sw" style="background:${c}"></span>${n}`})),
+  it=>{S.ribbon=it.c;S.step='first';S.eggStart=now();closeMenu();save();render();say('알을 톡톡 눌러 주세요',3000)},{lock:true,hint:'A 고르기 · B 결정'})}
 
 const ACT={
-  feed(){tick();S.full=Math.min(100,S.full+50);markCare();S.fedOnce=true;anim('bounce');fx('🍙');show('eat');say('냠냠!');if(S.diary.length<30)log('밥을 맛있게 먹었어요');firstDone()},
+  feed(){tick();if(S.full>=95){say('배불러요');return}S.full=Math.min(100,S.full+50);markCare();S.fedOnce=true;anim('hop');fx('🍙');show('eat');say('냠냠!');log('밥을 맛있게 먹었어요');firstDone()},
   play(){ballGame()},
-  clean(){S.clean=100;S.cleanAt=now();markCare();fx('✨');show('happy');say('반짝반짝!')},
-  dress(){const o=overlay('<h3>소품 고르기</h3><div class="choices">'+
-    [['ribbon','알 리본',ribbonProp],['beret','베레모','img/prop-beret.webp'],['crown','왕관','img/prop-crown.webp'],['cat','고양이 귀','img/prop-cat.webp'],[null,'빼기','']].map(([k,n,s])=>
-    `<button data-p="${k}">${s?`<img src="${s}" alt="">`:''}${n}</button>`).join('')+'</div>');
-    o.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{S.prop=b.dataset.p==='null'?null:b.dataset.p;o.remove();save();render()})},
-  diary(){const o=overlay('<h3>📔 일기</h3><div class="diary" style="max-height:70%;text-align:left">'+S.diary.map(e=>`${e.special?'⭐':'·'} ${e.d} — ${e.t}`).join('<br>')+'</div><button class="choices" id="cl">닫기</button>');o.querySelector('#cl').onclick=()=>o.remove()}
+  clean(){if(!S.dust){say('이미 깨끗해요');return}S.dust=0;S.dustAt=now();markCare();fx('✨');show('happy');say('반짝반짝!')},
+  med(){if(!S.sick){say('아프지 않아요');return}if(S.medAt){say('약은 이미 먹었어요. 며칠 돌봐 주세요');return}
+    S.medAt=now();markCare();fx('💊');say('조금 나아졌어요…');log('약을 먹고 쉬었어요')},
+  meter(){tick();const h=v=>'♥'.repeat(Math.round(v/25))+'♡'.repeat(4-Math.round(v/25));
+    infoScreen('상태',`<div class="meter">
+      <div><span>나이</span><b>${{baby:'아기',child:'어린이',adult:'어른'}[S.stage]} · 돌본 날 ${S.careDays.length}</b></div>
+      <div><span>배부름</span><span class="hearts">${h(S.full)}</span></div>
+      <div><span>기분</span><span class="hearts">${h(S.mood)}</span></div>
+      <div><span>청결</span><span class="hearts">${h(100-S.dust*34)}</span></div>
+      <div><span>건강</span><b>${S.sick?(S.medAt?'회복 중 '+S.healDays.length+'/3':'아파요'):'좋아요'}</b></div></div>`)},
+  dress(){openMenu('소품',[['ribbon','알 리본',ribbonProp],['beret','베레모','img/prop-beret.webp'],['crown','왕관','img/prop-crown.webp'],['cat','고양이 귀','img/prop-cat.webp'],[null,'빼기','']]
+    .map(([k,n,s])=>({k,html:`${s?`<img src="${s}" alt="">`:''}${n}`})),it=>{S.prop=it.k;closeMenu();save();render();fx('🎀')},{grid:true})},
+  diary(){infoScreen('일기',`<div class="diary">${S.diary.map(e=>`${e.special?'★':'·'} ${e.d} ${e.t}`).join('<br>')}</div>`)}
 };
-document.querySelectorAll('#btns button').forEach(b=>b.onclick=()=>{ACT[b.dataset.a]();save();render()});
 
-// 공놀이: 공이 노란 칸에 있을 때 누르면 성공 (실패해도 기분은 오름)
+// 공놀이: 공이 점선 칸에 올 때 B (또는 화면 누르기)
 function ballGame(){const g=document.createElement('div');g.className='ballgame';g.innerHTML='<div class="zone"></div><div class="ball"></div>';
-  $('screen').appendChild(g);const ball=g.querySelector('.ball');let y=0,v=0,x=40,vx=1.2,done=false;const H=g.clientHeight;
-  say('공이 노란 칸에 올 때 눌러요!',2500);
-  (function loop(){if(done)return;v+=0.35;y+=v;x+=vx;if(y>H-40){y=H-40;v=-11-Math.random()*3}if(x<10||x>g.clientWidth-44)vx*=-1;
+  $('room').appendChild(g);const ball=g.querySelector('.ball');let y=0,v=0,x=20,vx=1.4;const H=g.clientHeight;
+  game={el:g,y:()=>y,H};render();say('점선 칸에서 B!',2000);
+  (function loop(){if(!game)return;v+=0.32;y+=v;x+=vx;if(y>H-30){y=H-30;v=-9-Math.random()*2.5}if(x<4||x>g.clientWidth-40)vx*=-1;
     ball.style.top=y+'px';ball.style.left=x+'px';requestAnimationFrame(loop)})();
-  g.onclick=()=>{done=true;const ok=y>H*0.62-20&&y<H*0.78;g.remove();tick();
-    S.mood=Math.min(100,S.mood+(ok?45:30));markCare();S.playedOnce=true;
-    if(ok){fx('⭐');say('잡았다!');show('happy')}else{fx('💦');say('아깝다! 그래도 재밌어');show('glad')}
-    if(S.diary.length<30)log(ok?'공놀이에서 멋지게 공을 잡았어요':'공놀이를 했어요');
-    if(S.sick){S.sick=false;log('다시 건강해졌어요',true)}
-    save();render();firstDone()}}
+  g.onclick=catchBall}
+function catchBall(){const g=game;if(!g)return;const y=g.y(),H=g.H;const ok=y>H*0.62-20&&y<H*0.82;game=null;g.el.remove();tick();
+  S.mood=Math.min(100,S.mood+(ok?45:30));markCare();S.playedOnce=true;beep(ok?2400:900,ok?150:250);
+  if(ok){fx('⭐');say('잡았다!');show('happy')}else{fx('💦');say('아깝다! 그래도 재밌어');show('glad')}
+  log(ok?'공놀이에서 멋지게 공을 잡았어요':'공놀이를 했어요');save();render();firstDone()}
 
-// 첫 돌봄(밥+놀이) 끝나면 리본 장착 + 첫 추억 카드
 async function firstDone(){if(S.step!=='first'||!S.fedOnce||!S.playedOnce)return;S.step='main';
   await makeRibbonProp();S.prop='ribbon';save();render();
   const d=new Date(S.born).toLocaleDateString('ko-KR',{month:'long',day:'numeric'});
-  setTimeout(()=>{const o=overlay(`<div class="card"><img src="${petSrc('happy')}" alt=""><p><b>${d}</b><br>${MEMBERS[S.member].n}와(과) 처음 만난 날 🎀</p></div>
-    <p style="font-size:12px;margin:0">내일 또 돌보러 오면 처음으로 노래를 흥얼거려요</p><button id="ok" class="choices">좋아요</button>`);o.querySelector('#ok').onclick=()=>o.remove()},900)}
+  setTimeout(()=>infoScreen('추억 카드',`<div class="card"><img src="${petSrc('happy')}" alt=""><p><b>${d}</b><br>${MEMBERS[S.member].n}와(과) 처음 만난 날</p><p style="font-size:11px">리본을 달아 줬어요. 내일 또 와요!</p></div>`),1000)}
+
+// 버튼
+function A(){beep();if(!S.power)return;if(game)return;if(menu){if(!menu.items.length)return;menu.i=(menu.i+1)%menu.items.length;drawMenu();return}
+  if(S.stage==='egg'){pokeEgg();return}sel=(sel+1)%ORDER.length;drawSel()}
+function B(){beep(2200);if(!S.power){S.power=true;save();render();return}if(game){catchBall();return}if(menu){pickMenuItem();return}
+  if(S.stage==='egg'){pokeEgg();return}if(sel<0){say('A로 메뉴를 골라요');return}run(ORDER[sel])}
+function C(){beep(1200);if(game)return;if(menu&&!menu.lock){closeMenu();render();return}sel=-1;drawSel()}
+function run(k){if(night()&&k!=='meter'&&k!=='diary'){say('쿨쿨… 자는 중이에요');return}
+  if(S.sick&&!S.medAt&&(k==='play')){say('아파서 놀 수 없어요');return}ACT[k]();save();render()}
+function pokeEgg(){if(!S.eggStart)return;S.eggBonus=Math.min(S.eggBonus+5000,90000);anim('shake');fx('💗');save();render()}
+$('kA').onclick=A;$('kB').onclick=B;$('kC').onclick=C;
+document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='a'||k==='arrowright')A();else if(k==='b'||k==='enter'||k===' ')B();else if(k==='c'||k==='escape')C()});
+document.querySelectorAll('.ic:not(.call)').forEach(e=>e.onclick=()=>{if(!S.power||menu||game||S.stage==='egg')return;beep(2200);sel=ORDER.indexOf(e.dataset.k);drawSel();run(e.dataset.k)});
+$('pet').onclick=()=>{if(!S.power||menu||game)return;if(S.stage==='egg'){pokeEgg();return}if(S.sick||night())return;anim('hop');fx('💕');show('happy',1200)};
 
 $('ff').onclick=()=>{offset+=60000;save();render()};
+$('ffHour').onclick=()=>{offset+=DAY/4;save();render()};
 $('ffDay').onclick=()=>{offset+=DAY;save();render()};
 $('toChild').onclick=()=>{if(S.stage==='egg')return;S.stage='child';save();render()};
 $('toAdult').onclick=()=>{if(S.stage==='egg')return;S.stage='adult';save();render()};
-$('sickBtn').onclick=()=>{if(S.stage==='egg')return;S.sick=true;save();render()};
-$('reset').onclick=()=>{offset=0;fresh();save();render()};
+$('sickBtn').onclick=()=>{if(S.stage==='egg')return;S.sick=true;S.medAt=null;S.healDays=[];save();render()};
+$('reset').onclick=()=>{offset=0;closeMenu();game=null;fresh();save();render()};
 
 load();if(!S){fresh()}else{offset=S.offset||0}
 if(S.ribbon&&S.step==='main')makeRibbonProp().then(render);
-render();setInterval(()=>{if(!document.querySelector('.overlay')&&!document.querySelector('.ballgame'))render()},1000);
+render();setInterval(()=>{if(!menu&&!game)render()},1000);
+}
 </script>
 </body>
 </html>
