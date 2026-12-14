@@ -52,7 +52,10 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
 @keyframes shake{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
 .dust{position:absolute;bottom:4%;width:15%;z-index:3}
 .dust svg{width:100%;fill:#b9ad94;stroke:var(--ink);stroke-width:2}
-.guide{position:absolute;left:4%;right:4%;bottom:0;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:3px 7px;font-size:12px;line-height:1.35;z-index:9;text-align:center}
+.guide{width:min(94vw,390px);margin-top:14px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.45;text-align:center}
+.pet.egg .in{animation:wob 4s steps(1) infinite}
+@keyframes wob{0%,80%{transform:none}84%{transform:rotate(-8deg)}88%{transform:rotate(8deg)}92%{transform:rotate(-8deg)}96%{transform:rotate(8deg)}}
+.clock{font-size:44px;font-weight:800;text-align:center;letter-spacing:2px;margin:18px 0 6px}
 .ic.target{opacity:1;animation:blink .8s steps(1) infinite;outline:2px dashed var(--ink)}
 .zz{position:absolute;right:16%;top:6%;font-weight:800;font-size:22px;animation:blink 1.4s steps(1) infinite}
 .bubble{position:absolute;left:50%;top:2%;transform:translateX(-50%);background:#fff;border:2px solid var(--ink);border-radius:12px;padding:3px 9px;font-size:13px;white-space:nowrap;z-index:6;display:none}
@@ -105,7 +108,7 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
     <div class="screen off" id="screen">
       <div class="icons top" id="iconsTop"></div>
       <div class="room" id="room">
-        <div class="bubble" id="bubble"></div><div class="guide" id="guide" hidden></div>
+        <div class="bubble" id="bubble"></div>
         <div class="pet" id="pet"><div class="in"><img class="body" id="petImg" alt=""><img class="prop" id="propImg" alt="" hidden></div></div>
       </div>
       <div class="icons bot" id="iconsBot"></div>
@@ -118,6 +121,7 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
   </div>
   <div class="keyhelp"><span>고르기</span><span>결정</span><span>취소</span></div>
 </div>
+<div class="guide" id="guide" hidden></div>
 
 <div class="panel">
   <b>🔧 시제품 테스트 도구 (실제 게임에는 없음)</b>
@@ -246,7 +250,7 @@ const TUT={1:['feed','배고파 보여요! <b>A</b>로 깜빡이는 밥 아이�
   3:['meter','<b>상태</b>에서 하트를 볼 수 있어요. 오른쪽 아래 <b>!</b>가 깜빡이면 여기부터 확인'],
   4:[null,'<b>C</b>로 돌아가요. 하루 한 번 밥·놀이·청소면 충분해요. 이제 자유롭게!']};
 function guide(){const g=$('guide');document.querySelectorAll('.ic.target').forEach(e=>e.classList.remove('target'));
-  if(S.stage==='egg'&&S.eggStart){g.hidden=false;g.innerHTML='알을 <b>A</b>나 <b>B</b>로 톡톡! 따뜻하게 해 주면 빨리 깨어나요';return}
+  if(S.stage==='egg'&&S.eggStart){const m=Math.max(1,Math.ceil((HATCH_MS-(now()-S.eggStart))/60000));g.hidden=false;g.innerHTML=`알이 깨어나길 기다려요 (약 ${m}분). 실제 다마고치처럼 알일 땐 돌봄이 없어요.<br><b>B</b>를 누르면 시계를 볼 수 있어요`;return}
   const t=S.tut&&TUT[S.tut];if(!t||menu&&S.tut!==4){g.hidden=true;return}
   g.hidden=false;g.innerHTML=t[1];if(t[0])document.querySelector(`.ic[data-k="${t[0]}"]`).classList.add('target')}
 function tutNext(k){if(S.tut&&TUT[S.tut]&&TUT[S.tut][0]===k){S.tut++;save()}}
@@ -307,19 +311,20 @@ async function firstDone(){if(S.step!=='first'||!S.fedOnce||!S.playedOnce)return
 
 // 버튼
 function A(){beep();if(!S.power)return;if(game)return;if(menu){if(!menu.items.length)return;menu.i=(menu.i+1)%menu.items.length;drawMenu();return}
-  if(S.stage==='egg'){pokeEgg();return}sel=(sel+1)%ORDER.length;drawSel()}
+  if(S.stage==='egg'){clockScreen();return}sel=(sel+1)%ORDER.length;drawSel()}
 function B(){beep(2200);if(!S.power){S.power=true;save();render();return}if(game){catchBall();return}if(menu){pickMenuItem();return}
-  if(S.stage==='egg'){pokeEgg();return}if(sel<0){say('A로 메뉴를 골라요');return}run(ORDER[sel])}
+  if(S.stage==='egg'){clockScreen();return}if(sel<0){say('A로 메뉴를 골라요');return}run(ORDER[sel])}
 function C(){beep(1200);if(game)return;if(menu&&!menu.lock){closeMenu();if(S.tut===4){S.tut=0;save()}render();return}sel=-1;drawSel()}
 function run(k){if(night()&&k!=='meter'&&k!=='diary'){say('쿨쿨… 자는 중이에요');return}
   if(S.sick&&!S.medAt&&(k==='play')){say('아파서 놀 수 없어요');return}ACT[k]();if(k!=='play')tutNext(k);save();render()}
 
-function pokeEgg(){if(!S.eggStart)return;S.eggBonus=Math.min(S.eggBonus+5000,90000);anim('shake');fx('💗');save();render()}
+// 알일 때 A·B: 실제 기기처럼 시계 화면
+function clockScreen(){if(!S.eggStart)return;const d=new Date(now());infoScreen('시계',`<div class="clock">${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</div><div style="text-align:center;font-size:12px">알이 곧 깨어나요</div>`)}
 $('petImg').addEventListener('load',placeProp);$('propImg').addEventListener('load',placeProp);
 $('kA').onclick=A;$('kB').onclick=B;$('kC').onclick=C;
 document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='a'||k==='arrowright')A();else if(k==='b'||k==='enter'||k===' ')B();else if(k==='c'||k==='escape')C()});
 document.querySelectorAll('.ic:not(.call)').forEach(e=>e.onclick=()=>{if(!S.power||menu||game||S.stage==='egg')return;beep(2200);sel=ORDER.indexOf(e.dataset.k);drawSel();run(e.dataset.k)});
-$('pet').onclick=()=>{if(!S.power||menu||game)return;if(S.stage==='egg'){pokeEgg();return}if(S.sick||night())return;anim('hop');fx('💕');show('happy',1200)};
+$('pet').onclick=()=>{if(!S.power||menu||game)return;if(S.stage==='egg'){clockScreen();return}if(S.sick||night())return;anim('hop');fx('💕');show('happy',1200)};
 
 $('ff').onclick=()=>{offset+=60000;save();render()};
 $('ffHour').onclick=()=>{offset+=DAY/4;save();render()};
