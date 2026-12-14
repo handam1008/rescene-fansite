@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>리센느 다마고치 시제품</title>
-<meta name="claude:search" content="알 모양 휴대용 기기를 그대로 옮긴 웹 육성 게임 시제품. 작은 화면 위아래의 아이콘 메뉴를 A·B·C 버튼으로 골라 밥·공놀이·청소·약·상태 확인을 하고, 캐릭터가 화면 안을 돌아다닌다. 알을 골라 부화시키고 일기와 꾸미기가 있다. 다마고치 같은 가상 펫 게임.">
+<meta name="claude:search" content="알 모양 휴대용 기기를 옮긴 웹 육성 게임 시제품 v4. 아이콘 8개(밥·불·놀이·약·화장실·상태·타이르기·호출)를 A·B·C 버튼으로 고르고, 부를 때 1시간 안에 돌보지 않으면 돌봄 실수가 쌓여 어른 모습이 달라진다. 똥, 밤 불 끄기, 훈육, 간식 배탈, 수명과 앨범이 있다. 다마고치 같은 가상 펫 게임.">
 <style>
 :root{--c:#ff9ec0;--ink:#3b2418;--lcd:#f4f1de}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
@@ -99,9 +99,31 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
 .panel button{font:inherit;font-size:12px;padding:5px 9px;margin:2px;border:2px solid var(--ink);background:#fff;border-radius:999px;cursor:pointer;color:var(--ink)}
 .note{font-size:11px;color:#8a7366;margin-top:8px}
 @media (prefers-reduced-motion:reduce){.pet.walk,.pet.walk .in{animation:none}}
+.screen.dark{background:#2c2a22}
+.screen.dark .room>*:not(.zz){visibility:hidden}
+.screen.dark .zz{color:#f4f1de}
+.screen.dark .icons{opacity:.5}
+.ic.call.fake{animation:blink .5s steps(1) infinite}
+.pet.teen{height:88%}
+.tag{position:absolute;left:4px;top:2px;font-size:10px;background:#fff;border:1px solid var(--ink);border-radius:6px;padding:0 4px;z-index:6}
+.poop{position:absolute;bottom:3%;width:13%;z-index:3;font-size:0}
+.poop svg{width:100%}
+.flush{position:absolute;inset:0;z-index:7;background:repeating-linear-gradient(90deg,rgba(90,169,255,.35) 0 10px,transparent 10px 20px);animation:fl .9s steps(6) forwards}
+@keyframes fl{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.lr{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--lcd);font-size:14px}
+.lr .arrows{font-size:34px;font-weight:800;letter-spacing:30px}
+.bar{display:inline-block;width:110px;height:12px;border:2px solid var(--ink);border-radius:4px;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.push{position:fixed;top:10px;left:50%;transform:translateX(-50%);width:min(92vw,360px);background:#fff;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.2);padding:9px 12px;font-size:13px;z-index:50}
+.push b{display:block;font-size:12px;opacity:.6}
+.more{font:inherit;font-size:11px;background:none;border:2px solid var(--ink);border-radius:999px;padding:3px 10px;color:var(--ink);cursor:pointer}
+.guide button{font:inherit;font-size:13px;margin-top:6px;padding:4px 10px;border:2px solid var(--ink);border-radius:999px;background:#fff;cursor:pointer;color:var(--ink)}
+.dbg{font-size:12px;margin-top:6px;line-height:1.5}
+.menu .txt{font-size:12px;line-height:1.55}
 </style>
 </head>
 <body>
+<div class="push" id="push" hidden></div>
 <div class="device" id="device">
   <div class="chain"></div>
   <div class="bezel">
@@ -109,6 +131,7 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
       <div class="icons top" id="iconsTop"></div>
       <div class="room" id="room">
         <div class="bubble" id="bubble"></div>
+        <div class="tag" id="tag" hidden></div>
         <div class="pet" id="pet"><div class="in"><img class="body" id="petImg" alt=""><img class="prop" id="propImg" alt="" hidden></div></div>
       </div>
       <div class="icons bot" id="iconsBot"></div>
@@ -120,71 +143,115 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
     <button class="key" id="kC" aria-label="C 취소">C</button>
   </div>
   <div class="keyhelp"><span>고르기</span><span>결정</span><span>취소</span></div>
+  <div class="brand"><button class="more" id="more">꾸미기 · 일기 · 투표 (C 길게)</button></div>
 </div>
 <div class="guide" id="guide" hidden></div>
 
 <div class="panel">
   <b>🔧 시제품 테스트 도구 (실제 게임에는 없음)</b>
-  <button id="ff">⏩ 1분</button>
-  <button id="ffHour">⏩ 6시간</button>
-  <button id="ffDay">⏩ 하루</button>
-  <button id="toChild">어린이로</button>
-  <button id="toAdult">어른으로</button>
+  <button data-ff="10">⏩ 10분</button>
+  <button data-ff="60">⏩ 1시간</button>
+  <button data-ff="360">⏩ 6시간</button>
+  <button data-ff="1440">⏩ 하루</button>
   <button id="sickBtn">아프게</button>
   <button id="reset">처음부터</button>
-  <div class="note">아이콘을 직접 눌러도 돼요 · 비공식 팬 프로젝트 · 시제품이라 기록은 이 브라우저에만 저장돼요</div>
+  <div class="dbg" id="dbg"></div>
+  <div class="note">돌봄 실수 수는 실제 게임에선 숨겨져요 · 아직 없는 그림(청소년, 똥, 아기 잠, 수면 안대)은 임시 그림 · 비공식 팬 프로젝트 · 기록은 이 브라우저에만 저장</div>
 </div>
 
 <script>
 {
 const MEMBERS={wonee:{n:'원이',c:'#ff9ec0'},liv:{n:'리브',c:'#9ec5ff'},minami:{n:'미나미',c:'#ffd77a'},may:{n:'메이',c:'#93dba0'},zena:{n:'제나',c:'#d1b0ff'}};
 const RIBBONS=[['#ff6f9f','핑크'],['#5aa9ff','파랑'],['#ffc93c','노랑'],['#4cc38a','초록'],['#a77bff','보라']];
-const HATCH_MS=5*60*1000, DAY=86400000;
-const RATE={full:60/DAY,mood:50/DAY};
+const MIN=60000,H=60*MIN,DAY=24*H;
+// ★ 조정할 값 (기획안 v4)
+const T={hatch:5*MIN,baby:60*MIN,nap:10*MIN,dropBaby:10*MIN,drop:90*MIN,poopBaby:20*MIN,poop:3*H,poopSick:3*H,
+  callLimit:H,sickDeath:12*H,starveDeath:12*H,teenAge:3,adultAge:6,life:30,sleepH:22,wakeH:8,snackWin:H,snackMax:3};
+const FORMS={stage:['무대형','prop-stick','응원봉'],practice:['연습형','prop-phones','헤드폰'],sleepy:['잠꾸러기형','mask','수면 안대(임시)']};
+const STAGE_KO={egg:'알',baby:'아기',child:'어린이',teen:'청소년',adult:'어른',gone:'별'};
 const $=id=>document.getElementById(id);
-let S, offset=0;
-const now=()=>Date.now()+offset;
-
-// 아이콘 (실제 기기처럼 위 4개, 아래 4개)
+let S,offset=0;const now=()=>Date.now()+offset;
 const SVG={
- feed:'<path d="M12 3 4 18h16z"/><path d="M8 13h8v5H8z"/>',
+ meal:'<path d="M5 11h14a7 7 0 0 1-14 0z"/><path d="M9 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/>',
+ light:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
  play:'<circle cx="12" cy="12" r="8"/><path d="M4 12c4-3 12-3 16 0M12 4c-3 4-3 12 0 16"/>',
- clean:'<path d="M12 3v6M12 15v6M3 12h6M15 12h6"/><path d="M7 7l2 2M15 15l2 2M17 7l-2 2M9 15l-2 2"/>',
- med:'<rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/>',
+ med:'<path d="M10 3h4v4h4v4h-4v4h-4v-4H6V7h4z"/><path d="M5 20h14"/>',
+ toilet:'<path d="M3 15c3-3 6 3 9 0s6 3 9 0"/><path d="M3 20c3-3 6 3 9 0s6 3 9 0"/><path d="M12 3v7M9 7l3 3 3-3"/>',
  meter:'<path d="M5 20V12M10 20V7M15 20v-5M20 20V4"/>',
- dress:'<path d="M12 12 4 7v10zM12 12l8-5v10z"/><circle cx="12" cy="12" r="2"/>',
- diary:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',
+ disc:'<path d="M12 3v11"/><circle cx="12" cy="18.5" r="1.5"/><path d="M6 6l2 2M18 6l-2 2"/>',
  call:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>'};
-const TOP=['feed','play','clean','med'], BOT=['meter','dress','diary','call'];
-const NAMES={feed:'밥',play:'놀이',clean:'청소',med:'약',meter:'상태',dress:'꾸미기',diary:'일기'};
+const TOP=['meal','light','play','med'],BOT=['toilet','meter','disc','call'];
+const NAMES={meal:'밥',light:'불',play:'놀이',med:'약',toilet:'화장실',meter:'상태',disc:'타이르기',call:'호출'};
 const ORDER=[...TOP,...BOT.slice(0,3)];
 $('iconsTop').innerHTML=TOP.map(k=>`<div class="ic" data-k="${k}" title="${NAMES[k]}"><svg viewBox="0 0 24 24">${SVG[k]}</svg></div>`).join('');
-$('iconsBot').innerHTML=BOT.map(k=>`<div class="ic${k==='call'?' call':''}" data-k="${k}" title="${NAMES[k]||'호출'}"><svg viewBox="0 0 24 24">${SVG[k]}</svg></div>`).join('');
-let sel=-1; // 고른 아이콘 (-1 = 없음)
+$('iconsBot').innerHTML=BOT.map(k=>`<div class="ic${k==='call'?' call':''}" data-k="${k}" title="${NAMES[k]}"><svg viewBox="0 0 24 24">${SVG[k]}</svg></div>`).join('');
+let sel=-1;
 function drawSel(){document.querySelectorAll('.ic').forEach(e=>e.classList.toggle('sel',ORDER[sel]===e.dataset.k))}
-
-// 소리 (버튼 누를 때 삑)
 let ac;function beep(f=1800,ms=60){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.value=.04;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+ms/1000)}catch{}}
 
-function load(){try{S=JSON.parse(localStorage.getItem('rt-proto2'))}catch{S=null}}
-function save(){try{localStorage.setItem('rt-proto2',JSON.stringify({...S,offset}))}catch{}}
-function fresh(){S={power:false,step:'pick',member:null,ribbon:null,born:null,eggStart:null,eggBonus:0,
-  full:80,mood:80,dust:0,dustAt:null,at:null,stage:'egg',careDays:[],fedOnce:false,playedOnce:false,
-  prop:null,diary:[],sick:false,healDays:[]}}
-
-function awakeMs(from,to){let ms=0,t=from;const step=600000;
-  while(t<to){const d=Math.min(step,to-t);ms+=(new Date(t).getHours()<7?0.1:1)*d;t+=d}return ms}
-function tick(){if(!S.at)return;const t=now();const w=awakeMs(S.at,t);
-  S.full=Math.max(0,S.full-RATE.full*w);S.mood=Math.max(0,S.mood-RATE.mood*w);
-  if(t-S.dustAt>=DAY/2&&S.dust<3){const add=Math.floor((t-S.dustAt)/(DAY/2));S.dust=Math.min(3,S.dust+add);S.dustAt+=add*DAY/2}
-  S.at=t}
+const KEY='rt-proto4';
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch{S=null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({...S,offset}))}catch{}}
+function fresh(keep){S={power:false,notif:false,step:'pick',member:null,ribbon:null,eggStart:null,born:null,stage:'egg',at:null,
+  hunger:4,happy:4,disc:0,nextHunger:0,nextHappy:0,poops:[],nextPoop:0,sick:false,sickAt:0,doses:0,snacks:[],
+  light:true,asleep:false,call:null,fake:null,nextFake:0,mistakes:0,discMiss:0,zeroAt:0,form:null,
+  diary:[],album:keep||[],prop:null,voteDay:null,bonus:0,tut:0}}
 const dayKey=t=>new Date(t).toLocaleDateString('en-CA');
-function markCare(){const k=dayKey(now());if(S.careDays.includes(k))return;S.careDays.push(k);const n=S.careDays.length;
-  if(S.stage==='baby'&&n>=5){S.stage='child';log('어린이가 됐어요!',true)}
-  else if(S.stage==='child'&&n>=14){S.stage='adult';log('어른이 됐어요!',true)}
-  if(S.sick&&S.medAt){if(!S.healDays.includes(k))S.healDays.push(k);if(S.healDays.length>=3){S.sick=false;S.medAt=null;S.healDays=[];log('다시 건강해졌어요',true)}}}
-function log(t,special){S.diary.unshift({d:new Date(now()).toLocaleDateString('ko-KR',{month:'long',day:'numeric'}),t,special:!!special})}
-const needs=()=>S.stage!=='egg'&&(S.full<25||S.mood<25||S.dust>=2||S.sick);
+function log(t,sp){S.diary.unshift({d:new Date(now()).toLocaleDateString('ko-KR',{month:'long',day:'numeric'}),t,sp:!!sp})}
+const age=t=>S.born?1+Math.floor(((t||now())-S.born)/DAY):0;
+const isNight=t=>{const h=new Date(t).getHours();return h>=T.sleepH||h<T.wakeH};
+const dropMs=()=>S.stage==='baby'?T.dropBaby:T.drop;
+const counts=()=>S.stage!=='baby';
+
+// 푸시 알림 흉내 (실제는 서버가 웹 푸시로 보냄)
+function push(msg){S.lastPush={t:now(),msg};const p=$('push');p.hidden=false;p.innerHTML=`<b>🔔 리센느 다마고치 · 지금</b>${msg}`;clearTimeout(push.t);push.t=setTimeout(()=>p.hidden=true,4000)}
+
+// 1분씩 시간을 흘리며 규칙 적용
+function step(t){
+  const m=S.member&&MEMBERS[S.member].n;
+  if(S.stage==='egg'){if(S.eggStart&&t-S.eggStart>=T.hatch){S.stage='baby';S.born=t;S.hunger=1;S.happy=1;S.nextHunger=t+T.dropBaby;S.nextHappy=t+T.dropBaby;
+      S.nextPoop=t+T.poopBaby;S.tut=1;log(m+' 아기가 태어났어요',true);push(m+'가 태어났어요! 배고파해요')}return}
+  if(S.stage==='gone')return;
+  // 아기 → 낮잠 → 어린이
+  if(S.stage==='baby'&&!S.napEnd&&t-S.born>=T.baby){S.napEnd=t+T.nap;S.asleep=true;S.call=null;S.fake=null;log('아기가 낮잠을 자요')}
+  if(S.stage==='baby'&&S.napEnd&&t>=S.napEnd){S.stage='child';S.asleep=false;S.light=true;S.napEnd=null;S.tut=0;
+    S.nextHunger=t+T.drop;S.nextHappy=t+T.drop;S.nextPoop=t+T.poop;S.nextFake=t+3*H;log(m+'가 어린이가 됐어요!',true);push(m+'가 어린이가 됐어요')}
+  // 밤잠
+  if(S.stage!=='baby'){const n=isNight(t);
+    if(n&&!S.asleep){S.asleep=true;log('잠들었어요');if(S.light)push('잠들었어요. 불을 꺼 주세요')}
+    if(!n&&S.asleep){S.asleep=false;S.light=true;S.nextHunger=t+T.drop;S.nextHappy=t+T.drop;S.nextPoop=t+T.poop/2}}
+  // 나이에 따른 성장
+  const a=age(t);
+  if(S.stage==='child'&&a>=T.teenAge){S.stage='teen';log(m+'가 청소년이 됐어요!',true);push(m+'가 청소년이 됐어요')}
+  if(S.stage==='teen'&&a>=T.adultAge){S.stage='adult';
+    S.form=S.mistakes>=6?'sleepy':(S.mistakes<=2&&S.disc>=75)?'stage':'practice';
+    log(`${m}가 어른이 됐어요! ${FORMS[S.form][0]}`,true);push(`${m}가 ${FORMS[S.form][0]} 어른이 됐어요`)}
+  if(a>T.life){return goodbye(t,'수명을 다해 별로 돌아갔어요',false)}
+  if(!S.asleep){
+    if(t>=S.nextHunger){S.hunger=Math.max(0,S.hunger-1);S.nextHunger=t+dropMs()}
+    if(t>=S.nextHappy){S.happy=Math.max(0,S.happy-1);S.nextHappy=t+dropMs()}
+    if(t>=S.nextPoop&&S.poops.length<4){S.poops.push(t);S.nextPoop=t+(S.stage==='baby'?T.poopBaby:T.poop)}
+    // 가짜 호출 (훈육 기회)
+    if(S.stage!=='baby'&&!S.fake&&!S.call&&S.nextFake&&t>=S.nextFake&&S.hunger>=2&&S.happy>=2){S.fake={at:t};push(m+'가 불러요');S.nextFake=t+(4+Math.random()*4)*H}
+  }
+  // 병: 똥을 3시간 두거나 4개 쌓이면
+  if(!S.sick&&S.poops.length&&(t-S.poops[0]>=T.poopSick||S.poops.length>=4)){makeSick(t,'똥을 오래 둬서 아파요')}
+  if(S.sick&&t-S.sickAt>=T.sickDeath)return goodbye(t,'아픈 채로 오래 둬서 떠났어요',true);
+  if(S.hunger===0&&S.happy===0){if(!S.zeroAt)S.zeroAt=t;else if(t-S.zeroAt>=T.starveDeath)return goodbye(t,'오래 돌보지 못해 떠났어요',true)}else S.zeroAt=0;
+  // 호출과 돌봄 실수
+  const why=needWhy();
+  if(why&&!S.call){S.call={at:t,why,miss:false};push(`${m}가 불러요 (${why})`)}
+  if(!why&&S.call)S.call=null;
+  if(S.call&&!S.call.miss&&t-S.call.at>=T.callLimit){S.call.miss=true;if(counts()){S.mistakes++;log('부르는데 오지 않았어요')}}
+  if(S.fake&&t-S.fake.at>=T.callLimit){S.fake=null;S.discMiss++;log('투정을 그냥 넘겼어요')}
+}
+function needWhy(){if(S.stage==='egg'||S.stage==='gone')return null;
+  if(S.asleep)return (S.light&&!S.napEnd)?'불 끄기':null;
+  if(S.sick)return '아파요';if(S.hunger===0)return '배고파요';if(S.happy===0)return '심심해요';return null}
+function makeSick(t,why){S.sick=true;S.sickAt=t;S.doses=S.stage==='baby'?1:2;log(why)}
+function goodbye(t,why,neglect){S.stage='gone';S.call=null;S.fake=null;S.asleep=false;S.light=true;
+  S.album.unshift({m:S.member,d:new Date(t).toLocaleDateString('ko-KR'),age:age(t),form:S.form,why,neglect});log(why,true);push(MEMBERS[S.member].n+': '+why)}
+function tick(){if(!S.at){S.at=now();return}const t=now();let c=S.at;while(c+MIN<=t){c+=MIN;step(c)}S.at=c}
 
 // 리본 색칠
 const tinted={};
@@ -201,141 +268,166 @@ function makeRibbonProp(){return tint('img/egg-0.webp',S.ribbon).then(u=>new Pro
   const d=x.getImageData(0,0,sw,sh),p=d.data;for(let i=0;i<p.length;i+=4){if(p[i]>225&&p[i+1]>200&&p[i+2]>160&&p[i]-p[i+2]>15)p[i+3]=0}
   x.putImageData(d,0,0);r(ribbonProp=c.toDataURL())};im.src=u}))}
 const ANC={"adult-liv": [0.03, 0.224, 0.808], "adult-may": [0.113, 0.089, 0.756], "adult-minami": [0.113, 0.106, 0.796], "adult-wonee": [0.107, 0.222, 0.894], "adult-zena": [0.11, 0.084, 0.751], "baby-liv": [0.047, 0.249, 0.808], "baby-may": [0.117, 0.14, 0.791], "baby-minami": [0.115, 0.15, 0.815], "baby-wonee": [0.112, 0.209, 0.867], "baby-zena": [0.115, 0.116, 0.783], "child-liv": [0.039, 0.232, 0.781], "child-may": [0.117, 0.131, 0.783], "child-minami": [0.095, 0.138, 0.82], "child-wonee": [0.095, 0.212, 0.874], "child-zena": [0.11, 0.108, 0.786], "liv-bored": [0.059, 0.383, 0.852], "liv-critical": [0.131, 0.142, 0.671], "liv-eat": [0.071, 0.255, 0.718], "liv-glad": [0.052, 0.231, 0.774], "liv-happy": [0.067, 0.276, 0.774], "liv-idle": [0.071, 0.377, 0.84], "liv-sick": [0.069, 0.231, 0.703], "liv-sleep": [0.069, 0.154, 0.647], "may-bored": [0.051, 0.335, 0.862], "may-critical": [0.159, 0.144, 0.718], "may-eat": [0.065, 0.245, 0.769], "may-glad": [0.053, 0.237, 0.823], "may-happy": [0.06, 0.268, 0.814], "may-idle": [0.063, 0.33, 0.856], "may-sick": [0.058, 0.225, 0.758], "may-sleep": [0.058, 0.2, 0.741], "minami-bored": [0.053, 0.365, 0.863], "minami-critical": [0.148, 0.146, 0.695], "minami-eat": [0.061, 0.261, 0.758], "minami-glad": [0.046, 0.247, 0.799], "minami-happy": [0.058, 0.266, 0.786], "minami-idle": [0.061, 0.365, 0.86], "minami-sick": [0.061, 0.261, 0.758], "minami-sleep": [0.056, 0.165, 0.67], "wonee-bored": [0.057, 0.336, 0.866], "wonee-critical": [0.18, 0.131, 0.702], "wonee-eat": [0.062, 0.241, 0.768], "wonee-glad": [0.042, 0.238, 0.827], "wonee-happy": [0.059, 0.271, 0.824], "wonee-idle": [0.059, 0.315, 0.842], "wonee-sick": [0.062, 0.232, 0.768], "wonee-sleep": [0.057, 0.188, 0.732], "zena-bored": [0.039, 0.374, 0.873], "zena-critical": [0.17, 0.138, 0.66], "zena-eat": [0.041, 0.275, 0.771], "zena-glad": [0.054, 0.249, 0.803], "zena-happy": [0.041, 0.278, 0.8], "zena-idle": [0.041, 0.371, 0.868], "zena-sick": [0.054, 0.257, 0.753], "zena-sleep": [0.034, 0.184, 0.694]};
-// 머리 위치에 맞춰 소품 놓기 (그림마다 머리 꼭대기·너비를 미리 재 둠)
+const MASK='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 30"><rect x="2" y="4" width="96" height="22" rx="11" fill="#6b5fa8" stroke="#3b2418" stroke-width="3"/><path d="M22 15q8 6 16 0M62 15q8 6 16 0" stroke="#fff" stroke-width="3" fill="none"/></svg>');
 function placeProp(){const b=$('petImg'),pr=$('propImg');if(pr.hidden||!b.naturalWidth||!pr.naturalWidth)return;
   const key=(b.getAttribute('src')||'').replace(/^img\//,'').replace(/\.webp$/,'');const a=ANC[key];if(!a)return;
-  const [t,l,r]=a,ar=b.naturalWidth/b.naturalHeight,pa=pr.naturalHeight/pr.naturalWidth,rib=S.prop==='ribbon';
-  const w=(r-l)*(rib?.4:.78),h=w*ar*pa;
-  pr.style.width=w*100+'%';pr.style.left=(rib?r-.1:(l+r)/2)*100+'%';pr.style.top=(rib?t+.02:t-h*.62)*100+'%'}
-const PROPS={ribbon:()=>ribbonProp,beret:()=>'img/prop-beret.webp',crown:()=>'img/prop-crown.webp',cat:()=>'img/prop-cat.webp'};
+  const [t,l,r]=a,ar=b.naturalWidth/b.naturalHeight,pa=pr.naturalHeight/pr.naturalWidth,k=curProp();
+  const w=(r-l)*(k==='ribbon'?.4:k==='mask'?.7:.78),h=w*ar*pa;
+  pr.style.width=w*100+'%';pr.style.left=(k==='ribbon'?r-.1:(l+r)/2)*100+'%';
+  pr.style.top=(k==='ribbon'?t+.02:k==='mask'?t+.09:t-h*.62)*100+'%'}
+function curProp(){if(S.stage==='egg'||S.stage==='gone')return null;if(S.prop)return S.prop;if(S.stage==='adult'&&S.form)return S.form==='sleepy'?'mask':S.form==='stage'?'stick':'phones';return null}
+const PROPS={ribbon:()=>ribbonProp,beret:()=>'img/prop-beret.webp',crown:()=>'img/prop-crown.webp',cat:()=>'img/prop-cat.webp',
+  stick:()=>'img/prop-stick.webp',phones:()=>'img/prop-phones.webp',mask:()=>MASK};
 
-const night=()=>new Date(now()).getHours()<7;
-function face(){if(S.sick)return 'sick';if(night())return 'sleep';if(S.full<25||S.mood<25)return 'bored';return 'idle'}
+function face(){if(S.sick)return 'sick';if(S.asleep)return 'sleep';if(S.hunger===0||S.happy===0)return S.hunger+S.happy===0?'critical':'bored';return 'idle'}
 function petSrc(f){const m=S.member;
-  if(S.stage==='egg'){const p=(now()-S.eggStart+S.eggBonus)/HATCH_MS;return 'img/egg-'+(p<.4?0:p<.7?1:p<.9?2:3)+'.webp'}
+  if(S.stage==='egg'){const p=(now()-S.eggStart)/T.hatch;return 'img/egg-'+(p<.4?0:p<.7?1:p<.9?2:3)+'.webp'}
+  if(S.stage==='gone')return 'img/star.webp';
   if(S.stage==='baby')return 'img/baby-'+m+'.webp';
-  if(S.stage==='child')return 'img/child-'+m+'.webp';
+  if(S.stage==='child'||S.stage==='teen')return 'img/child-'+m+'.webp';
   return 'img/'+m+'-'+(f||face())+'.webp'}
 
 let tempFace=null,tempUntil=0,menu=null,game=null;
 async function render(){
   document.documentElement.style.setProperty('--c',S.member?MEMBERS[S.member].c:'#ff9ec0');
   $('screen').classList.toggle('off',!S.power);
-  if(!S.power)return;
-  if(S.step==='pick'&&!menu)return pickMenu();
+  if(S.power&&!S.notif&&!menu)return notifMenu();
+  if(S.power&&S.notif&&S.step==='pick'&&!menu)return pickMenu();
   if(S.step==='ribbon'&&!menu)return ribbonMenu();
-  if(S.stage==='egg'&&S.eggStart&&now()-S.eggStart+S.eggBonus>=HATCH_MS){S.stage='baby';S.born=now();S.at=now();S.dustAt=now();S.full=40;S.mood=40;S.tut=1;
-    log(MEMBERS[S.member].n+'와(과) 처음 만난 날',true);say('안녕! 반가워',3000);fx('✨');beep(2400,200);save()}
-  if(S.stage!=='egg')tick();
+  if(!S.power){guide();return}
+  tick();
   const f=(tempFace&&now()<tempUntil)?tempFace:null;
   let src=S.eggStart?petSrc(f):'';if(S.stage==='egg'&&src)src=await tint(src,S.ribbon);
   if(src&&$('petImg').getAttribute('src')!==src)$('petImg').src=src;
-  const pp=S.prop&&S.stage!=='egg'?PROPS[S.prop]():null;
-  $('propImg').hidden=!pp;$('propImg').className='prop '+(S.prop||'');if(pp&&$('propImg').getAttribute('src')!==pp)$('propImg').src=pp;placeProp();
-  const sleeping=S.stage!=='egg'&&night();
-  $('screen').classList.toggle('night',sleeping);
-  ['egg','baby','child','adult'].forEach(k=>$('pet').classList.toggle(k,S.stage===k));
-  $('pet').classList.toggle('walk',S.stage!=='egg'&&!sleeping&&!S.sick&&!f&&!game);
-  // 먼지
-  $('room').querySelectorAll('.dust,.zz').forEach(e=>e.remove());
-  if(S.stage!=='egg'){for(let i=0;i<S.dust;i++){const d=document.createElement('div');d.className='dust';d.style.left=(6+i*14)+'%';
-    d.innerHTML='<svg viewBox="0 0 24 16"><path d="M2 14c0-4 3-5 5-5 0-4 4-6 7-4 3-2 7 0 7 4 2 0 3 2 1 5z"/></svg>';$('room').appendChild(d)}
-    if(sleeping){const z=document.createElement('div');z.className='zz';z.textContent='z Z';$('room').appendChild(z)}}
-  document.querySelector('.ic.call').classList.toggle('on',needs());
-  drawSel();guide();
+  const k=curProp(),pp=k?PROPS[k]():null;
+  $('propImg').hidden=!pp;if(pp&&$('propImg').getAttribute('src')!==pp)$('propImg').src=pp;placeProp();
+  $('screen').classList.toggle('dark',!S.light);
+  $('screen').classList.toggle('night',S.asleep&&S.light);
+  ['egg','baby','child','teen','adult'].forEach(c=>$('pet').classList.toggle(c,S.stage===c));
+  $('pet').classList.toggle('adult',S.stage==='adult'||S.stage==='gone');
+  $('pet').classList.toggle('walk',['baby','child','teen','adult'].includes(S.stage)&&!S.asleep&&!S.sick&&!f&&!game);
+  $('tag').hidden=S.stage!=='teen';$('tag').textContent='청소년 (임시 그림)';
+  $('room').querySelectorAll('.poop,.zz').forEach(e=>e.remove());
+  S.poops.forEach((_,i)=>{const d=document.createElement('div');d.className='poop';d.style.left=(i%2?78:4)+(i>1?-3:0)+'%';d.style.bottom=(i>1?22:3)+'%';
+    d.innerHTML='<svg viewBox="0 0 24 22"><path d="M4 20c-3 0-3-5 1-5 0-4 4-5 6-3 0-3 2-5 4-6 0 2 2 3 2 5 3 0 4 3 2 4 3 1 3 5-1 5z" fill="#a8916a" stroke="#3b2418" stroke-width="1.8"/></svg>';$('room').appendChild(d)});
+  if(S.asleep){const z=document.createElement('div');z.className='zz';z.textContent='z Z';$('room').appendChild(z)}
+  const ce=document.querySelector('.ic.call');ce.classList.toggle('on',!!(S.call||S.fake));ce.classList.toggle('fake',!!S.fake&&!S.call);
+  $('dbg').innerHTML=S.born?`나이 ${age()}살 · ${STAGE_KO[S.stage]}${S.form?' ('+FORMS[S.form][0]+')':''} · 돌봄 실수 <b>${S.mistakes}</b> · 훈육 ${S.disc}% · 훈육 놓침 ${S.discMiss} · 시각 ${new Date(now()).toLocaleString('ko-KR',{weekday:'short',hour:'2-digit',minute:'2-digit'})}`:'';
+  drawSel();guide();save();
 }
-// 처음 하는 사람용 안내: 해야 할 아이콘이 깜빡이고 아래에 설명
-const TUT={1:['feed','배고파 보여요! <b>A</b>로 깜빡이는 밥 아이콘을 고르고 <b>B</b>로 밥 주기'],
-  2:['play','이번엔 놀아 줘요. <b>A</b>로 공 아이콘 → <b>B</b>. 공이 점선 칸에 오면 <b>B</b>!'],
-  3:['meter','<b>상태</b>에서 하트를 볼 수 있어요. 오른쪽 아래 <b>!</b>가 깜빡이면 여기부터 확인'],
-  4:[null,'<b>C</b>로 돌아가요. 하루 한 번 밥·놀이·청소면 충분해요. 이제 자유롭게!']};
-function guide(){const g=$('guide');document.querySelectorAll('.ic.target').forEach(e=>e.classList.remove('target'));
-  if(S.stage==='egg'&&S.eggStart){const m=Math.max(1,Math.ceil((HATCH_MS-(now()-S.eggStart))/60000));g.hidden=false;g.innerHTML=`알이 깨어나길 기다려요 (약 ${m}분). 실제 다마고치처럼 알일 땐 돌봄이 없어요.<br><b>B</b>를 누르면 시계를 볼 수 있어요`;return}
-  const t=S.tut&&TUT[S.tut];if(!t||menu&&S.tut!==4){g.hidden=true;return}
-  g.hidden=false;g.innerHTML=t[1];if(t[0])document.querySelector(`.ic[data-k="${t[0]}"]`).classList.add('target')}
-function tutNext(k){if(S.tut&&TUT[S.tut]&&TUT[S.tut][0]===k){S.tut++;save()}}
+// 아래 안내 (아기 1시간 동안 + 알)
+function target(k){document.querySelectorAll('.ic.target').forEach(e=>e.classList.remove('target'));if(k)document.querySelector(`.ic[data-k="${k}"]`)?.classList.add('target')}
+function guide(){const g=$('guide');target(null);g.hidden=true;
+  if(!S.power){g.hidden=false;g.innerHTML='<b>B</b> 버튼으로 켜요';return}
+  if(menu||game)return;
+  if(S.stage==='egg'&&S.eggStart){const mm=Math.max(1,Math.ceil((T.hatch-(now()-S.eggStart))/MIN));g.hidden=false;
+    g.innerHTML=`알이 깨어나길 기다려요 (약 ${mm}분)${S.voteDay===dayKey(now())?'<br>투표 확인 완료! 첫 간식이 준비됐어요 🍬':'<br>기다리는 동안 오늘의 투표를 확인하면 첫 간식을 받아요<br><button id="voteBtn">📊 오늘의 투표 확인하기</button>'}`;
+    $('voteBtn')&&($('voteBtn').onclick=vote);return}
+  if(S.stage==='gone'){g.hidden=false;g.innerHTML='별로 돌아갔어요. 앨범에 남았어요.<br><b>B</b>를 누르면 새 알을 골라요';return}
+  if(S.stage!=='baby')return;
+  g.hidden=false;
+  if(S.napEnd){g.innerHTML='아기가 낮잠을 자요. 깨어나면 어린이가 돼요. 이제부턴 부를 때 <b>1시간 안에</b> 돌봐야 해요';return}
+  const why=needWhy();
+  if(S.sick){target('med');g.innerHTML='아파요! <b>약</b> 아이콘을 골라 주세요';return}
+  if(S.poops.length){target('toilet');g.innerHTML='똥을 쌌어요. <b>화장실</b> 아이콘으로 치워 줘요. 오래 두면 아파요';return}
+  if(S.hunger<4&&why==='배고파요'||S.hunger===0){target('meal');g.innerHTML='배고파서 불러요! <b>A</b>로 <b>밥</b>을 고르고 <b>B</b> → 식사';return}
+  if(S.happy===0){target('play');g.innerHTML='심심해서 불러요! <b>놀이</b>: 왼쪽(A)·오른쪽(B) 중 어디로 볼지 맞혀요';return}
+  if(S.tut===1){target('meter');g.innerHTML='아기 1시간은 연습 시간이에요. 자주 부르니 조작을 익혀요.<br><b>상태</b>에서 하트를 확인할 수 있어요';return}
+  g.innerHTML='오른쪽 아래 <b>!</b>가 깜빡이면 부르는 거예요. 아기 때는 실수로 안 세요 (남은 시간 약 '+Math.max(1,Math.ceil((T.baby-(now()-S.born))/MIN))+'분)'}
+function vote(){S.voteDay=dayKey(now());S.bonus=(S.bonus||0)+1;save();render();
+  // 실제 사이트에선 /votes 로 이동
+  say('투표 확인! 간식 +1',2000)}
 function say(t,ms){const b=$('bubble');b.textContent=t;b.style.display='block';clearTimeout(say.t);say.t=setTimeout(()=>b.style.display='none',ms||2000)}
 function fx(t){const e=document.createElement('div');e.className='fx';e.textContent=t;e.style.left=(35+Math.random()*30)+'%';e.style.top='25%';$('room').appendChild(e);setTimeout(()=>e.remove(),1000)}
 function anim(c){const p=$('pet');p.classList.remove('hop','shake');void p.offsetWidth;p.classList.add(c);setTimeout(()=>p.classList.remove(c),1000)}
 function show(f,ms){tempFace=f;tempUntil=now()+(ms||1800);render();setTimeout(render,(ms||1800)+60)}
 
-// 화면 안 메뉴: A=다음, B=결정, C=닫기 (항목을 직접 눌러도 됨)
+// 화면 안 메뉴
 function openMenu(title,items,onPick,opt={}){closeMenu();const m=document.createElement('div');m.className='menu';
-  m.innerHTML=`<h4>${title}</h4><div class="${opt.grid?'grid':'list'}">`+items.map((it,i)=>`<div class="it" data-i="${i}">${it.html}</div>`).join('')+`</div>${opt.hint?`<div class="hint">${opt.hint}</div>`:''}`;
+  m.innerHTML=`<h4>${title}</h4>${opt.pre||''}<div class="${opt.grid?'grid':'list'}">`+items.map((it,i)=>`<div class="it" data-i="${i}">${it.html}</div>`).join('')+`</div>${opt.hint?`<div class="hint">${opt.hint}</div>`:''}`;
   $('screen').appendChild(m);menu={el:m,items,i:0,onPick,lock:opt.lock};guide();
   m.querySelectorAll('.it').forEach(e=>e.onclick=()=>{menu.i=+e.dataset.i;drawMenu();beep();pickMenuItem()});drawMenu()}
 function drawMenu(){if(!menu)return;menu.el.querySelectorAll('.it').forEach((e,i)=>e.classList.toggle('sel',i===menu.i));menu.el.querySelector('.it.sel')?.scrollIntoView({block:'nearest'})}
-function pickMenuItem(){const m=menu;if(!m)return;if(!m.items.length){closeMenu();return}m.onPick(m.items[m.i],m.i)}
+function pickMenuItem(){const m=menu;if(!m)return;if(!m.items.length){closeMenu();render();return}m.onPick(m.items[m.i],m.i)}
 function closeMenu(){if(menu){menu.el.remove();menu=null}}
 function infoScreen(title,html){openMenu(title,[],()=>{});menu.el.insertAdjacentHTML('beforeend',html+'<div class="hint">C 버튼으로 돌아가기</div>')}
 
+function notifMenu(){openMenu('알림을 허용해야 시작해요',[{html:'🔔 알림 허용하기'}],()=>{
+    try{if('Notification' in window)Notification.requestPermission().catch(()=>{})}catch{}
+    S.notif=true;closeMenu();save();render()},
+  {lock:true,pre:'<div class="txt">진짜 다마고치처럼 배고프거나 아프면 불러요. 알림이 꺼져 있으면 부르는 걸 알 수 없어 시작할 수 없어요.<br><br>📱 아이폰은 사파리 공유 버튼 → <b>홈 화면에 추가</b> 후 그 앱으로 열어야 알림이 와요.</div>',hint:'B 허용 (시제품에선 거절해도 진행돼요)'})}
 function pickMenu(){openMenu('어떤 알을 키울까요?',Object.entries(MEMBERS).map(([k,v])=>({k,html:`<img src="img/baby-${k}.webp" alt="">${v.n}`})),
   it=>{S.member=it.k;S.step='ribbon';closeMenu();save();render()},{grid:true,lock:true,hint:'A 고르기 · B 결정'})}
-function ribbonMenu(){openMenu('알 리본 색 (부화하면 첫 소품)',RIBBONS.map(([c,n])=>({c,html:`<span class="sw" style="background:${c}"></span>${n}`})),
-  it=>{S.ribbon=it.c;S.step='first';S.eggStart=now();closeMenu();save();render()},{lock:true,hint:'A 고르기 · B 결정'})}
+function ribbonMenu(){openMenu('알 리본 색',RIBBONS.map(([c,n])=>({c,html:`<span class="sw" style="background:${c}"></span>${n}`})),
+  it=>{S.ribbon=it.c;S.step='main';S.eggStart=now();S.at=now();closeMenu();makeRibbonProp();save();render()},{lock:true,hint:'A 고르기 · B 결정'})}
 
+const hearts=v=>'♥'.repeat(v)+'♡'.repeat(4-v);
 const ACT={
-  feed(){tick();if(S.full>=85){say('배불러요! 하트가 비면 주세요');anim('shake');return}S.full=Math.min(100,S.full+50);markCare();S.fedOnce=true;anim('hop');fx('🍙');show('eat');say('냠냠!');log('밥을 맛있게 먹었어요');firstDone()},
-  play(){const k=dayKey(now());if(S.playDay!==k){S.playDay=k;S.plays=0}if(S.plays>=3){say('오늘은 많이 놀았어요. 피곤해요');return}S.plays++;ballGame()},
-  clean(){if(!S.dust){say('이미 깨끗해요');return}S.dust=0;S.dustAt=now();markCare();fx('✨');show('happy');say('반짝반짝!')},
-  med(){if(!S.sick){say('아프지 않아요');return}if(S.medAt){say('약은 이미 먹었어요. 며칠 돌봐 주세요');return}
-    S.medAt=now();markCare();fx('💊');say('조금 나아졌어요…');log('약을 먹고 쉬었어요')},
-  meter(){tick();const h=v=>'♥'.repeat(Math.round(v/25))+'♡'.repeat(4-Math.round(v/25));
+  meal(){const items=[{k:'meal',html:'🍚 식사 (배고픔 ♥+1)'},{k:'snack',html:'🍬 간식 (행복 ♥+1)'}];
+    if(S.bonus)items.push({k:'bonus',html:`🎁 투표 간식 ×${S.bonus} (행복 ♥+2)`});
+    openMenu('밥',items,it=>{closeMenu();const t=now();
+      if(it.k==='meal'){if(S.hunger>=4){say('배불러요! 안 먹을래요');anim('shake')}else{S.hunger++;fx('🍚');show('eat');say('냠냠!')}}
+      else if(it.k==='bonus'){S.bonus--;S.happy=Math.min(4,S.happy+2);fx('🎁');show('happy');say('투표 간식이다!')}
+      else{S.snacks=S.snacks.filter(x=>t-x<T.snackWin);S.snacks.push(t);S.happy=Math.min(4,S.happy+1);fx('🍬');show('eat');say('달콤해!');
+        if(S.snacks.length>T.snackMax&&!S.sick){makeSick(t,'간식을 너무 많이 먹어 배탈이 났어요');S.snacks=[];setTimeout(()=>{say('배가 아파요…');render()},1900)}}
+      save();render()})},
+  light(){if(!S.asleep&&S.light){say('아직 졸리지 않아요');return}S.light=!S.light;beep(S.light?2000:600,120);if(!S.light)log('불을 꺼 줬어요')},
+  play(){if(S.asleep)return;if(S.sick){say('아파서 놀 수 없어요');anim('shake');return}lrGame()},
+  med(){if(!S.sick){say('아프지 않아요');anim('shake');return}S.doses--;fx('💊');if(S.doses<=0){S.sick=false;S.sickAt=0;say('다 나았어요!');show('glad');log('약을 먹고 나았어요')}else{say('한 번 더 먹어야 해요');show('sick')}},
+  toilet(){if(!S.poops.length){say('깨끗해요');return}S.poops=[];const f=document.createElement('div');f.className='flush';$('room').appendChild(f);setTimeout(()=>f.remove(),900);beep(900,300);show('happy',1200)},
+  meter(){if(S.tut===1)S.tut=2;const bar=v=>`<span class="bar"><i style="width:${v}%"></i></span>`;
     infoScreen('상태',`<div class="meter">
-      <div><span>나이</span><b>${{baby:'아기',child:'어린이',adult:'어른'}[S.stage]} · 돌본 날 ${S.careDays.length}</b></div>
-      <div><span>배부름</span><span class="hearts">${h(S.full)}</span></div>
-      <div><span>기분</span><span class="hearts">${h(S.mood)}</span></div>
-      <div><span>청결</span><span class="hearts">${h(100-S.dust*34)}</span></div>
-      <div><span>건강</span><b>${S.sick?(S.medAt?'회복 중 '+S.healDays.length+'/3':'아파요'):'좋아요'}</b></div></div>`)},
-  dress(){openMenu('소품',[['ribbon','알 리본',ribbonProp],['beret','베레모','img/prop-beret.webp'],['crown','왕관','img/prop-crown.webp'],['cat','고양이 귀','img/prop-cat.webp'],[null,'빼기','']]
-    .map(([k,n,s])=>({k,html:`${s?`<img src="${s}" alt="">`:''}${n}`})),it=>{S.prop=it.k;closeMenu();save();render();fx('🎀')},{grid:true})},
-  diary(){infoScreen('일기',`<div class="diary">${S.diary.map(e=>`${e.special?'★':'·'} ${e.d} ${e.t}`).join('<br>')}</div>`)}
+      <div><span>나이</span><b>${age()}살 · ${STAGE_KO[S.stage]}</b></div>
+      <div><span>배고픔</span><span class="hearts">${hearts(S.hunger)}</span></div>
+      <div><span>행복</span><span class="hearts">${hearts(S.happy)}</span></div>
+      <div><span>훈육</span>${bar(S.disc)}</div>
+      ${S.sick?'<div><span>건강</span><b>아파요 (약 '+S.doses+'번 더)</b></div>':''}</div>`)},
+  disc(){if(S.fake){S.fake=null;S.disc=Math.min(100,S.disc+25);fx('☝️');say('알겠어요… 미안해요');show('bored');log('타이르기로 투정을 고쳤어요')}
+    else{S.happy=Math.max(0,S.happy-1);say('왜요? 아무것도 안 했는데…');show('bored')}}
 };
 
-// 공놀이: 공이 점선 칸에 올 때 B (또는 화면 누르기)
-function ballGame(){const g=document.createElement('div');g.className='ballgame';g.innerHTML='<div class="zone"></div><div class="ball"></div>';
-  $('room').appendChild(g);const ball=g.querySelector('.ball');let y=0,v=0,x=20,vx=1.4;const H=g.clientHeight;
-  game={el:g,y:()=>y,H};render();say('점선 칸에서 B!',2000);
-  (function loop(){if(!game)return;v+=0.32;y+=v;x+=vx;if(y>H-30){y=H-30;v=-9-Math.random()*2.5}if(x<4||x>g.clientWidth-40)vx*=-1;
-    ball.style.top=y+'px';ball.style.left=x+'px';requestAnimationFrame(loop)})();
-  g.onclick=catchBall}
-function catchBall(){const g=game;if(!g)return;const y=g.y(),H=g.H;const ok=y>H*0.62-20&&y<H*0.82;game=null;g.el.remove();tick();
-  S.mood=Math.min(100,S.mood+(ok?45:30));markCare();S.playedOnce=true;beep(ok?2400:900,ok?150:250);
-  if(ok){fx('⭐');say('잡았다!');show('happy')}else{fx('💦');say('아깝다! 그래도 재밌어');show('glad')}
-  log(ok?'공놀이에서 멋지게 공을 잡았어요':'공놀이를 했어요');tutNext('play');save();render();firstDone()}
+// 놀이: 어느 쪽을 볼지 맞히기 5번 중 3번
+function lrGame(){let r=0,w=0;const g=document.createElement('div');g.className='lr';$('screen').appendChild(g);game={el:g,pick:null};
+  const draw=(msg)=>{g.innerHTML=`<div>${r+1}/5판 · 맞힌 수 ${w}</div><div class="arrows">◀▶</div><div>${msg||'어느 쪽을 볼까요? <b>A</b> 왼쪽 · <b>B</b> 오른쪽'}</div>`};draw();
+  game.pick=side=>{if(game.wait)return;const ans=Math.random()<.5?'L':'R',ok=side===ans;if(ok)w++;r++;beep(ok?2400:700,ok?140:240);
+    game.wait=true;draw(`${ans==='L'?'◀ 왼쪽':'오른쪽 ▶'}을 봤어요! ${ok?'맞혔다 ⭐':'틀렸어요'}`);
+    setTimeout(()=>{game.wait=false;if(r<5&&w<3&&r-w<3)return draw();g.remove();game=null;
+      if(w>=3){S.happy=Math.min(4,S.happy+1);fx('⭐');show('happy');say('이겼다! 행복 ♥+1')}else{show('bored');say('아쉬워요…')}save();render()},900)}}
 
-async function firstDone(){if(S.step!=='first'||!S.fedOnce||!S.playedOnce)return;S.step='main';
-  await makeRibbonProp();S.prop='ribbon';save();render();
-  const d=new Date(S.born).toLocaleDateString('ko-KR',{month:'long',day:'numeric'});
-  setTimeout(()=>infoScreen('추억 카드',`<div class="card"><img src="${petSrc('happy')}" alt=""><p><b>${d}</b><br>${MEMBERS[S.member].n}와(과) 처음 만난 날</p><p style="font-size:11px">리본을 달아 줬어요. 내일 또 와요!</p></div>`),1000)}
+// 꾸미기 · 일기 · 투표 (C 길게 또는 아래 버튼)
+function moreMenu(){if(!S.power||!S.notif||S.step!=='main'||game)return;
+  openMenu('더 보기',[{k:'dress',html:'🎀 꾸미기'},{k:'diary',html:'📔 일기'},{k:'album',html:'⭐ 앨범'},{k:'vote',html:'📊 오늘의 투표 확인하기'}],it=>{
+    if(it.k==='dress')return openMenu('소품',[['ribbon','알 리본',ribbonProp],['beret','베레모','img/prop-beret.webp'],['crown','왕관','img/prop-crown.webp'],['cat','고양이 귀','img/prop-cat.webp'],[null,'기본','']]
+      .map(([k,n,s])=>({k,html:`${s?`<img src="${s}" alt="">`:''}${n}`})),x=>{S.prop=x.k;closeMenu();save();render();fx('🎀')},{grid:true});
+    if(it.k==='diary')return infoScreen('일기',`<div class="diary">${S.diary.slice(0,40).map(e=>`${e.sp?'★':'·'} ${e.d} ${e.t}`).join('<br>')||'아직 없어요'}</div>`);
+    if(it.k==='album')return infoScreen('앨범',`<div class="diary">${S.album.map(a=>`⭐ ${MEMBERS[a.m].n} · ${a.age}살${a.form?' · '+FORMS[a.form][0]:''} · ${a.d}<br>&nbsp;&nbsp;${a.why}${a.neglect?' (부활권 가능)':''}`).join('<br>')||'아직 없어요'}</div>`);
+    if(it.k==='vote'){closeMenu();if(S.voteDay===dayKey(now()))say('오늘은 이미 확인했어요');else vote();render()}})}
 
-// 버튼
-function A(){beep();if(!S.power)return;if(game)return;if(menu){if(!menu.items.length)return;menu.i=(menu.i+1)%menu.items.length;drawMenu();return}
-  if(S.stage==='egg'){clockScreen();return}sel=(sel+1)%ORDER.length;drawSel()}
-function B(){beep(2200);if(!S.power){S.power=true;save();render();return}if(game){catchBall();return}if(menu){pickMenuItem();return}
-  if(S.stage==='egg'){clockScreen();return}if(sel<0){say('A로 메뉴를 골라요');return}run(ORDER[sel])}
-function C(){beep(1200);if(game)return;if(menu&&!menu.lock){closeMenu();if(S.tut===4){S.tut=0;save()}render();return}sel=-1;drawSel()}
-function run(k){if(night()&&k!=='meter'&&k!=='diary'){say('쿨쿨… 자는 중이에요');return}
-  if(S.sick&&!S.medAt&&(k==='play')){say('아파서 놀 수 없어요');return}ACT[k]();if(k!=='play')tutNext(k);save();render()}
-
-// 알일 때 A·B: 실제 기기처럼 시계 화면
-function clockScreen(){if(!S.eggStart)return;const d=new Date(now());infoScreen('시계',`<div class="clock">${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</div><div style="text-align:center;font-size:12px">알이 곧 깨어나요</div>`)}
+function A(){beep();if(!S.power)return;if(game){game.pick('L');return}if(menu){if(!menu.items.length)return;menu.i=(menu.i+1)%menu.items.length;drawMenu();return}
+  if(S.stage==='egg'||S.stage==='gone')return;sel=(sel+1)%ORDER.length;drawSel()}
+function B(){beep(2200);if(!S.power){S.power=true;save();render();return}if(game){game.pick('R');return}if(menu){pickMenuItem();return}
+  if(S.stage==='gone'){const al=S.album;fresh(al);S.power=true;S.notif=true;save();render();return}
+  if(S.stage==='egg')return;if(sel<0){say('A로 아이콘을 골라요');return}run(ORDER[sel])}
+function C(){beep(1200);if(game)return;if(menu&&!menu.lock){closeMenu();render();return}sel=-1;drawSel()}
+function run(k){if(S.asleep&&!['light','meter'].includes(k)){say('쿨쿨… 자는 중이에요');return}
+  if(!S.light&&k!=='light'){say('불이 꺼져 있어요');return}
+  ACT[k]();save();render()}
 $('petImg').addEventListener('load',placeProp);$('propImg').addEventListener('load',placeProp);
-$('kA').onclick=A;$('kB').onclick=B;$('kC').onclick=C;
-document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='a'||k==='arrowright')A();else if(k==='b'||k==='enter'||k===' ')B();else if(k==='c'||k==='escape')C()});
-document.querySelectorAll('.ic:not(.call)').forEach(e=>e.onclick=()=>{if(!S.power||menu||game||S.stage==='egg')return;beep(2200);sel=ORDER.indexOf(e.dataset.k);drawSel();run(e.dataset.k)});
-$('pet').onclick=()=>{if(!S.power||menu||game)return;if(S.stage==='egg'){clockScreen();return}if(S.sick||night())return;anim('hop');fx('💕');show('happy',1200)};
+$('kA').onclick=A;$('kB').onclick=B;
+// C 길게 누르면 더 보기
+let cT;$('kC').addEventListener('pointerdown',()=>{cT=setTimeout(()=>{cT=null;beep(1500,120);moreMenu()},600)});
+$('kC').addEventListener('pointerup',()=>{if(cT){clearTimeout(cT);cT=null;C()}});
+$('more').onclick=moreMenu;
+document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='a'||k==='arrowleft')A();else if(k==='b'||k==='enter'||k==='arrowright')B();else if(k==='c'||k==='escape')C();else if(k==='m')moreMenu()});
+document.querySelectorAll('.ic:not(.call)').forEach(e=>e.onclick=()=>{if(!S.power||menu||game||['egg','gone'].includes(S.stage))return;beep(2200);sel=ORDER.indexOf(e.dataset.k);drawSel();run(e.dataset.k)});
+$('pet').onclick=()=>{if(!S.power||menu||game||S.stage==='egg'||S.asleep||S.sick)return;anim('hop');fx('💕')};
 
-$('ff').onclick=()=>{offset+=60000;save();render()};
-$('ffHour').onclick=()=>{offset+=DAY/4;save();render()};
-$('ffDay').onclick=()=>{offset+=DAY;save();render()};
-$('toChild').onclick=()=>{if(S.stage==='egg')return;S.stage='child';save();render()};
-$('toAdult').onclick=()=>{if(S.stage==='egg')return;S.stage='adult';save();render()};
-$('sickBtn').onclick=()=>{if(S.stage==='egg')return;S.sick=true;S.medAt=null;S.healDays=[];save();render()};
-$('reset').onclick=()=>{offset=0;closeMenu();game=null;fresh();save();render()};
+document.querySelectorAll('[data-ff]').forEach(b=>b.onclick=()=>{offset+=b.dataset.ff*MIN;render()});
+$('sickBtn').onclick=()=>{if(['egg','gone'].includes(S.stage))return;makeSick(now(),'아파요');render()};
+$('reset').onclick=()=>{offset=0;closeMenu();if(game){game.el.remove();game=null}fresh();save();render()};
 
 load();if(!S){fresh()}else{offset=S.offset||0}
-if(S.ribbon&&S.step==='main')makeRibbonProp().then(render);
+if(S.ribbon)makeRibbonProp().then(render);
 render();setInterval(()=>{if(!menu&&!game)render()},1000);
 }
 </script>
