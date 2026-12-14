@@ -25,7 +25,7 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
 .screen.off::before{content:"B 버튼을 눌러 켜기";position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:#6d6852}
 .screen.night{background:#8d8b7c}
 /* 아이콘 줄 */
-.icons{position:absolute;left:0;right:0;display:flex;justify-content:space-around;padding:3px 4px;z-index:5}
+.icons{position:absolute;left:0;right:0;background:rgba(244,241,222,.82);display:flex;justify-content:space-around;padding:3px 4px;z-index:5}
 .icons.top{top:0;border-bottom:2px solid rgba(59,36,24,.25)}
 .icons.bot{bottom:0;border-top:2px solid rgba(59,36,24,.25)}
 .ic{width:15%;aspect-ratio:1;border-radius:6px;display:grid;place-items:center;opacity:.35;cursor:pointer}
@@ -181,6 +181,29 @@ body{font-family:"Galmuri11","Galmuri9",system-ui,sans-serif}
 .keyhelp span:nth-child(1)::before{content:"A"}.keyhelp span:nth-child(2)::before{content:"B"}.keyhelp span:nth-child(3)::before{content:"C"}
 .brand{margin-top:3%}
 .more{background:rgba(255,255,255,.6)}
+
+/* ── 리센느 느낌: 은은한 펄 본체 + 꽃잎·향기 분위기, 점 무늬 제거 ── */
+body{background:
+  radial-gradient(60% 40% at 15% 10%,rgba(255,214,230,.55),transparent 70%),
+  radial-gradient(50% 40% at 90% 85%,rgba(214,200,255,.5),transparent 70%),
+  linear-gradient(180deg,#fbf6f3,#f4eef8)}
+.device{background:
+   radial-gradient(70% 45% at 30% 18%,rgba(255,255,255,.85),transparent 60%),
+   linear-gradient(165deg,color-mix(in srgb,var(--c) 22%,#fff) 0%,color-mix(in srgb,var(--c) 45%,#fff) 55%,color-mix(in srgb,var(--c) 70%,#fff) 100%)!important;
+  box-shadow:inset 0 -12px 22px color-mix(in srgb,var(--c) 40%,transparent),inset 0 8px 16px rgba(255,255,255,.7),0 16px 34px rgba(120,90,140,.18)!important}
+.deco{position:absolute;inset:0;pointer-events:none}
+.deco svg{position:absolute}
+.logo{color:color-mix(in srgb,var(--c) 55%,#5a3d4a);text-shadow:none;font-family:"Galmuri11",serif;letter-spacing:3px}
+.logo small{letter-spacing:1px;opacity:.7}
+.bezel>svg.frame g,.bezel>svg.frame rect{fill:#fffafc}
+.bezel>svg.frame g{stroke:color-mix(in srgb,var(--c) 60%,#fff)}
+.bezel .screen{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 60%,#fff)}
+.key{background:radial-gradient(circle at 35% 30%,#fff,color-mix(in srgb,var(--c) 25%,#fff) 70%,color-mix(in srgb,var(--c) 50%,#fff))!important}
+/* 무대 배경 (도트) */
+body.px .screen .stagebg{position:absolute;inset:0;background:url(px/bg-stage.png) center 70%/cover;image-rendering:pixelated;opacity:.85;z-index:0}
+.screen .stagebg{display:none}
+body.px .screen .stagebg{display:block}
+.screen.dark .stagebg,.screen.night .stagebg{filter:brightness(.45)}
 </style>
 </head>
 <body>
@@ -189,9 +212,11 @@ body{font-family:"Galmuri11","Galmuri9",system-ui,sans-serif}
   <div class="shell" id="shell"><i></i><b></b><em></em></div>
   <div class="chain"></div>
   <svg class="ballchain" viewBox="0 0 120 120"><g fill="#8d9096" stroke="#55585e" stroke-width="1"><circle cx="21.3" cy="80.4" r="3.3"/><circle cx="20.4" cy="74.1" r="3.3"/><circle cx="20.0" cy="67.8" r="3.3"/><circle cx="20.1" cy="61.4" r="3.3"/><circle cx="20.7" cy="55.0" r="3.3"/><circle cx="21.8" cy="48.8" r="3.3"/><circle cx="23.3" cy="42.8" r="3.3"/><circle cx="25.3" cy="37.1" r="3.3"/><circle cx="27.7" cy="31.7" r="3.3"/><circle cx="30.5" cy="26.8" r="3.3"/><circle cx="33.7" cy="22.3" r="3.3"/><circle cx="37.2" cy="18.4" r="3.3"/><circle cx="40.9" cy="15.0" r="3.3"/><circle cx="44.9" cy="12.3" r="3.3"/><circle cx="49.1" cy="10.2" r="3.3"/><circle cx="53.4" cy="8.8" r="3.3"/><circle cx="57.8" cy="8.1" r="3.3"/><circle cx="62.2" cy="8.1" r="3.3"/><circle cx="66.6" cy="8.8" r="3.3"/><circle cx="70.9" cy="10.2" r="3.3"/><circle cx="75.1" cy="12.3" r="3.3"/><circle cx="79.1" cy="15.0" r="3.3"/><circle cx="82.8" cy="18.4" r="3.3"/><circle cx="86.3" cy="22.3" r="3.3"/><circle cx="89.5" cy="26.8" r="3.3"/><circle cx="92.3" cy="31.7" r="3.3"/><circle cx="94.7" cy="37.1" r="3.3"/><circle cx="96.7" cy="42.8" r="3.3"/><circle cx="98.2" cy="48.8" r="3.3"/><circle cx="99.3" cy="55.0" r="3.3"/><circle cx="99.9" cy="61.4" r="3.3"/><circle cx="100.0" cy="67.8" r="3.3"/><circle cx="99.6" cy="74.1" r="3.3"/><circle cx="98.7" cy="80.4" r="3.3"/></g><rect x="50" y="100" width="20" height="18" rx="4" fill="#8d9096" stroke="#55585e"/></svg>
+  <div class="deco"><svg style="left:16%;top:30%;width:12px" viewBox="0 0 10 10"><path d="M5 0Q5.6 4.4 10 5Q5.6 5.6 5 10Q4.4 5.6 0 5Q4.4 4.4 5 0z" fill="#fff"/></svg><svg style="left:82%;top:26%;width:9px" viewBox="0 0 10 10"><path d="M5 0Q5.6 4.4 10 5Q5.6 5.6 5 10Q4.4 5.6 0 5Q4.4 4.4 5 0z" fill="#fff"/></svg><svg style="left:12%;top:62%;width:8px" viewBox="0 0 10 10"><path d="M5 0Q5.6 4.4 10 5Q5.6 5.6 5 10Q4.4 5.6 0 5Q4.4 4.4 5 0z" fill="rgba(255,255,255,.8)"/></svg><svg style="left:84%;top:64%;width:9px;transform:rotate(30deg)" viewBox="0 0 10 14"><path d="M5 0C9 4 9 10 5 14C1 10 1 4 5 0z" fill="rgba(255,255,255,.75)"/></svg><svg style="left:20%;top:78%;width:8px;transform:rotate(-25deg)" viewBox="0 0 10 14"><path d="M5 0C9 4 9 10 5 14C1 10 1 4 5 0z" fill="rgba(255,255,255,.75)"/></svg><svg style="left:76%;top:82%;width:7px;transform:rotate(60deg)" viewBox="0 0 10 14"><path d="M5 0C9 4 9 10 5 14C1 10 1 4 5 0z" fill="rgba(255,255,255,.75)"/></svg></div>
   <div class="logo">리센느 키우기<small>비공식 팬 프로젝트</small></div>
   <div class="bezel"><svg class="frame" viewBox="0 0 100 100" preserveAspectRatio="none"><g fill="#f3ecf8" stroke="#b9a6c9" stroke-width="1"><circle cx="6.0" cy="6.0" r="4.2"/><circle cx="14.0" cy="6.0" r="4.2"/><circle cx="22.0" cy="6.0" r="4.2"/><circle cx="30.0" cy="6.0" r="4.2"/><circle cx="38.0" cy="6.0" r="4.2"/><circle cx="46.0" cy="6.0" r="4.2"/><circle cx="54.0" cy="6.0" r="4.2"/><circle cx="62.0" cy="6.0" r="4.2"/><circle cx="70.0" cy="6.0" r="4.2"/><circle cx="78.0" cy="6.0" r="4.2"/><circle cx="86.0" cy="6.0" r="4.2"/><circle cx="94.0" cy="6.0" r="4.2"/><circle cx="94.0" cy="14.0" r="4.2"/><circle cx="94.0" cy="22.0" r="4.2"/><circle cx="94.0" cy="30.0" r="4.2"/><circle cx="94.0" cy="38.0" r="4.2"/><circle cx="94.0" cy="46.0" r="4.2"/><circle cx="94.0" cy="54.0" r="4.2"/><circle cx="94.0" cy="62.0" r="4.2"/><circle cx="94.0" cy="70.0" r="4.2"/><circle cx="94.0" cy="78.0" r="4.2"/><circle cx="94.0" cy="86.0" r="4.2"/><circle cx="94.0" cy="94.0" r="4.2"/><circle cx="86.0" cy="94.0" r="4.2"/><circle cx="78.0" cy="94.0" r="4.2"/><circle cx="70.0" cy="94.0" r="4.2"/><circle cx="62.0" cy="94.0" r="4.2"/><circle cx="54.0" cy="94.0" r="4.2"/><circle cx="46.0" cy="94.0" r="4.2"/><circle cx="38.0" cy="94.0" r="4.2"/><circle cx="30.0" cy="94.0" r="4.2"/><circle cx="22.0" cy="94.0" r="4.2"/><circle cx="14.0" cy="94.0" r="4.2"/><circle cx="6.0" cy="94.0" r="4.2"/><circle cx="6.0" cy="86.0" r="4.2"/><circle cx="6.0" cy="78.0" r="4.2"/><circle cx="6.0" cy="70.0" r="4.2"/><circle cx="6.0" cy="62.0" r="4.2"/><circle cx="6.0" cy="54.0" r="4.2"/><circle cx="6.0" cy="46.0" r="4.2"/><circle cx="6.0" cy="38.0" r="4.2"/><circle cx="6.0" cy="30.0" r="4.2"/><circle cx="6.0" cy="22.0" r="4.2"/><circle cx="6.0" cy="14.0" r="4.2"/></g><rect x="6" y="6" width="88" height="88" fill="#f3ecf8"/></svg>
     <div class="screen off" id="screen">
+      <div class="stagebg"></div>
       <div class="icons top" id="iconsTop"></div>
       <div class="room" id="room">
         <div class="bubble" id="bubble"></div>
