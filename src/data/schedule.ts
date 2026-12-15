@@ -52,6 +52,7 @@ export const placeI18n: Record<string, { ja: string; en: string }> = {
   메이크스타: { ja: "MAKESTAR", en: "MAKESTAR" },
   "서울 강남권": { ja: "ソウル江南エリア", en: "Gangnam area, Seoul" },
   "일본 MUFG 스타디움(국립경기장)": { ja: "MUFGスタジアム（国立競技場）", en: "MUFG Stadium (Japan National Stadium)" },
+  "서울 여의도 KBS홀": { ja: "ソウル 汝矣島 KBSホール", en: "KBS Hall, Yeouido, Seoul" },
   킨텍스: { ja: "KINTEX", en: "KINTEX" },
   "프랑스 파리 플레니튀드 아레나": { ja: "フランス パリ・プレニチュード・アリーナ", en: "Paris Plenitude Arena, France" },
   MBC: { ja: "MBC", en: "MBC" },
@@ -454,6 +455,19 @@ export const schedule: ScheduleEvent[] = [
     type: "event",
     place: "킨텍스",
     link: "https://gall.dcinside.com/mgallery/board/view/?id=rescene1&no=781241",
+  },
+  // 2026 KBS 연예대상(12/26, 여의도 KBS홀) 40주년 축하 무대 라인업에 리센느 포함: 경향신문 보도(2026-12-10), 2026-12-15 확인.
+  // 기사 안에서 공연 팀 수 표기가 엇갈려 최종 라인업 확인 전까지 tentative. 방송 시간은 미공개라 allDay
+  {
+    id: "2026-12-26-kbs-entertainment-awards",
+    date: "2026-12-26T00:00:00+09:00",
+    allDay: true,
+    tentative: true,
+    title: "2026 KBS 연예대상 40주년 축하 무대",
+    i18n: { ja: "2026 KBS芸能大賞 40周年記念ステージ", en: "2026 KBS Entertainment Awards · 40th anniversary stage" },
+    type: "event",
+    place: "서울 여의도 KBS홀",
+    link: "https://sports.khan.co.kr/en/article/202612101143007",
   },
   {
     id: "2027-01-16-dawards",
