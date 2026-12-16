@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import BoardList from "@/components/BoardList";
 import Nickname from "@/components/Nickname";
 import { CommentComposer, CommentDelete, CommentReply, PostActionBar, PostReactionsLive } from "@/components/PostViewerParts";
+import PostVideo from "@/components/PostVideo";
 import PostEmbed from "@/components/PostEmbed";
 import ShareButtons from "@/components/ShareButtons";
 import TranslateButton from "@/components/TranslateButton";
@@ -39,12 +40,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 const smallButton = "btn border border-lilac-200 bg-surface px-3 py-1.5 text-sm hover:bg-lilac-50";
 
 /*
- * 글 보기는 미리 만들어 두고(ISR) 10분마다, 또는 댓글·추천·수정·삭제 때 바로 새로 만듦.
+ * 글 보기는 미리 만들어 두고(ISR) 1시간마다, 또는 댓글·추천·수정·삭제 때 바로 새로 만듦.
  * 예전엔 방문할 때마다 서버가 다시 그려서 Vercel CPU 를 많이 썼음 (2026-11-22).
  * 로그인한 사람마다 다른 부분(추천 상태·내 글 버튼·댓글 쓰기)은 PostViewerParts 가 브라우저에서 그림.
  * 숨긴 글은 공개 조회에서 빠져서 404 (운영자는 /admin 신고·숨김 목록에서 봄)
  */
-export const revalidate = 600;
+export const revalidate = 3600; // 최소 1시간 (2026-12-16 Vercel Hobby 대비)
 export async function generateStaticParams() {
   return [];
 }
@@ -154,13 +155,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
             </div>
           )}
           {post.video_path && (
-            <video
-              src={postVideoUrl(post.video_path)}
-              controls
-              playsInline
-              preload="none"
-              className="mx-auto mb-5 block max-h-[80vh] max-w-full bg-black"
-            />
+            <PostVideo src={postVideoUrl(post.video_path)} label={m.board.playVideo} />
           )}
           {images.length > 0 && (
             <div className="mb-5 space-y-3">

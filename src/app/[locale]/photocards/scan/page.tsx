@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
 }
 
 // 카드 목록만 미리 만들어 두고, 사진 올리기·AI 찾기는 브라우저에서 (/api/pokedex/scan)
-export const revalidate = 600;
+export const revalidate = 3600; // 최소 1시간 (2026-12-16 Vercel Hobby 대비)
 
 export default async function PhotocardScanPage({ params }: LocaleParams) {
   await setRequestLocale(params);

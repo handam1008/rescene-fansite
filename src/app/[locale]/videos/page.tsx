@@ -7,7 +7,7 @@ import { getOfficialVideos, OFFICIAL_CHANNEL_URL } from "@/lib/youtube-feed";
 import { localeAlternates } from "@/lib/seo";
 
 /** 영상 목록은 유튜브 RSS (1시간마다). 좋아요·소감 수는 브라우저에서 한 번에 불러옴 */
-export const revalidate = 1800;
+export const revalidate = 3600; // 최소 1시간 (2026-12-16 Vercel Hobby 대비)
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   await setRequestLocale(params);

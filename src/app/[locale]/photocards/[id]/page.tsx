@@ -19,10 +19,10 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
 }
 
 /*
- * 카드 정보는 미리 만들어 두고(ISR) 10분마다, 또는 운영자가 카드를 바꿀 때 바로 새로 만듦.
+ * 카드 정보는 미리 만들어 두고(ISR) 1시간마다, 또는 운영자가 카드를 바꿀 때 바로 새로 만듦.
  * 예전엔 방문할 때마다 서버가 다시 그렸음(Vercel CPU, 2026-12-03). 내 인증 상태·폼은 PhotocardMine 이 브라우저에서 그림.
  */
-export const revalidate = 600;
+export const revalidate = 3600; // 최소 1시간 (2026-12-16 Vercel Hobby 대비)
 export async function generateStaticParams() {
   return [];
 }

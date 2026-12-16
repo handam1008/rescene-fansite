@@ -48,7 +48,7 @@ async function pageMetadata({ params }: LocaleParams): Promise<Metadata> {
 }
 
 // 인기글·투표 상태가 시간에 따라 바뀌므로 10분마다 다시 생성 (5분 → 10분: Vercel CPU 줄이기, 2026-11-22)
-export const revalidate = 600;
+export const revalidate = 3600; // 최소 1시간 (2026-12-16 Vercel Hobby 대비)
 
 export default async function HomePage({ params }: LocaleParams) {
   await setRequestLocale(params);

@@ -2,9 +2,16 @@ import { NextResponse, type NextRequest } from "next/server";
 import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE } from "@/i18n/config";
 import { updateSession } from "@/lib/supabase/middleware";
 
-/** 로그인 상태(세션 쿠키 갱신)가 필요한 경로. 나머지는 세션을 건드리지 않아 가볍게 지나감 */
-const SESSION_PATHS = ["/login", "/signup", "/auth", "/photocards", "/board", "/members", "/admin", "/account", "/notifications", "/forgot-password"];
-const needsSession = (path: string) => SESSION_PATHS.some((p) => path === p || path.startsWith(p + "/"));
+/**
+ * 로그인 상태(세션 쿠키 갱신)가 필요한 경로: 서버가 로그인 정보를 읽어 그리는 화면만.
+ * 나머지는 세션을 건드리지 않아 가볍게 지나감.
+ * 포카 도감·갤러리 글처럼 미리 만들어 두는(ISR) 화면은 내 상태를 브라우저가 따로 확인하고(lib/viewer.ts getSession 이 토큰도 갱신)
+ * 서버는 로그인 정보를 쓰지 않아서 뺌 (2026-12-16, 방문마다 Supabase 로그인 확인 → Vercel CPU 절약)
+ */
+const SESSION_PATHS = ["/login", "/signup", "/auth", "/admin", "/account", "/notifications", "/forgot-password", "/board/new"];
+const SESSION_PATTERNS = [/^\/board\/\d+\/edit$/, /^\/members\/[^/]+\/board$/];
+const needsSession = (path: string) =>
+  SESSION_PATHS.some((p) => path === p || path.startsWith(p + "/")) || SESSION_PATTERNS.some((r) => r.test(path));
 
 /**
  * 언어: 한국어 주소는 그대로 두고(/songs) 쿠키(lang)를 보고 /ko/songs · /ja/songs 로 몰래 바꿔 보냄.

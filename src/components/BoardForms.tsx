@@ -20,7 +20,8 @@ const MAX_BYTES = 5 * 1024 * 1024;
 const ACCEPT = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 /** 영상 (0029 SQL 의 저장소 설정과 같게) */
 const VIDEO_ACCEPT = ["video/mp4", "video/webm", "video/quicktime"];
-const MAX_VIDEO_BYTES = 30 * 1024 * 1024;
+// 10MB: 영상은 재생할 때마다 Supabase 전송량(무료 월 5GB)을 그대로 써서 30MB → 10MB (2026-12-16). 긴 영상은 유튜브 링크 권장
+const MAX_VIDEO_BYTES = 10 * 1024 * 1024;
 
 /** 수정할 때 폼에 채워 넣는 원래 글 */
 export type EditablePost = {
@@ -353,13 +354,15 @@ export function PostForm({
               />
             </label>
           </div>
+          <p className="mt-1 text-xs text-ink-soft">{m.board.videoYoutubeTip}</p>
           {(videoPreview || keptVideo) && (
             <div className="relative mt-3 max-w-xs">
               <video
                 src={videoPreview ?? postVideoUrl(keptVideo!)}
                 controls
                 playsInline
-                preload="metadata"
+                // 새로 고른 영상은 내 기기 파일이라 미리 읽어도 되지만, 이미 올라간 영상은 누를 때만 받음 (Supabase 전송량)
+                preload={videoPreview ? "metadata" : "none"}
                 className="max-h-80 w-full border border-lilac-200 bg-black"
               />
               <button

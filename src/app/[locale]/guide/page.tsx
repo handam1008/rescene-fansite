@@ -22,7 +22,7 @@ async function pageMetadata({ params }: LocaleParams): Promise<Metadata> {
 }
 
 // 오늘 할 일·이번 주 일정이 날짜에 따라 바뀌므로 30분마다 다시 생성
-export const revalidate = 1800;
+export const revalidate = 3600; // 최소 1시간 (2026-12-16 Vercel Hobby 대비)
 
 const DAY = 24 * 60 * 60 * 1000;
 const WATCH_TYPES = new Set(["broadcast", "event", "content"]);

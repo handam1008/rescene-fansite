@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
 }
 
 // 아래 "다가오는 방송·행사"가 날짜에 따라 바뀌므로 15분마다 다시 생성 (LIVE 여부는 브라우저에서 계산)
-export const revalidate = 900;
+export const revalidate = 3600; // 최소 1시간 (2026-12-16 Vercel Hobby 대비)
 
 export default async function LivePage({ params }: LocaleParams) {
   await setRequestLocale(params);

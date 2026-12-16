@@ -30,7 +30,9 @@ export async function updateNickname(_prev: FormState, formData: FormData): Prom
   const { error } = await supabase.from("profiles").update({ nickname }).eq("id", user.id);
   if (error) return { error: error.code === "23505" ? m.authPage.errNickInUse : m.account.errNickChange };
 
-  revalidateLocalized("/", "layout");
+  // 예전엔 사이트 전체(모든 페이지·3개 언어)를 비웠음. 가입 직후 닉네임 정할 때도 매번 그래서 홈·갤러리 목록만 바로 바꾸고
+  // 나머지(글 상세·포카 등)는 1시간 안에 저절로 바뀜 (2026-12-16 Vercel Hobby 대비)
+  revalidateLocalized("/");
   const next = formData.get("next");
   if (next) redirect(safeNext(next));
   return { message: m.account.nickChanged };
@@ -50,7 +52,7 @@ export async function updateCountry(_prev: FormState, formData: FormData): Promi
 
   const { error } = await supabase.from("profiles").update({ country: raw || null }).eq("id", user.id);
   if (error) return { error: m.account.countryError };
-  revalidateLocalized("/", "layout");
+  revalidateLocalized("/"); // 닉네임과 같은 이유로 홈·갤러리 목록만 바로
   return { message: m.account.countrySaved };
 }
 

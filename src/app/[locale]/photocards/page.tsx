@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
  * 예전엔 내 수집 현황 때문에 방문마다 서버가 다시 그려서 Vercel CPU 를 많이 썼음 (2026-11-22).
  * 운영자가 카드를 바꾸면 admin actions 의 revalidate 로 바로 갱신됨
  */
-export const revalidate = 600;
+export const revalidate = 3600; // 최소 1시간 (2026-12-16 Vercel Hobby 대비)
 
 export default async function PhotocardsPage({ params: localeParams }: LocaleParams) {
   await setRequestLocale(localeParams);

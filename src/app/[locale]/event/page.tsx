@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
 }
 
 // 내 티켓 부분은 브라우저에서 불러오고, 나머지(규칙·순위)는 15분마다 새로 만듦
-export const revalidate = 900;
+export const revalidate = 3600; // 최소 1시간 (2026-12-16 Vercel Hobby 대비)
 
 /** 티켓 순위 TOP10: 모두에게 같은 내용이라 5분 동안 캐시 (방문마다 전체 티켓을 다시 계산하지 않게) */
 const getReferralBoard = unstable_cache(
@@ -33,7 +33,7 @@ const getReferralBoard = unstable_cache(
     return Array.isArray(data) ? data : [];
   },
   ["event-referral-board-v1"],
-  { revalidate: 900 },
+  { revalidate: 3600 },
 );
 
 /** 추천인 티켓 이벤트 (migration 0049) */

@@ -16,7 +16,7 @@ async function pageMetadata({ params }: LocaleParams): Promise<Metadata> {
 }
 
 // 달력·목록은 코드에 있는 일정으로 그리니 방문마다 다시 그릴 필요 없음 (오늘 표시·지난 일정 흐림은 30분마다 갱신)
-export const revalidate = 1800;
+export const revalidate = 3600; // 최소 1시간 (2026-12-16 Vercel Hobby 대비)
 
 /** 앞뒤로 미리 그려 두는 달 (그 밖의 달은 목록 보기에서) */
 const MONTHS_BEFORE = 3;
