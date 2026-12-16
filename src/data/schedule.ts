@@ -511,6 +511,27 @@ export const schedule: ScheduleEvent[] = [
     place: "MBC",
     link: "https://enews.imbc.com/News/ViewAmp/526827",
   },
+  // 2026 MBC 방송연예대상 원이 시상자: MBC 연예뉴스(enews.imbc.com 527409, 2026-12-08)·일간스포츠(2026-12-08) 보도, 2026-12-17 확인. 12/29(화) 20:50 방송
+  {
+    id: "2026-12-29-mbc-entertainment-awards-woni",
+    date: "2026-12-29T20:50:00+09:00",
+    members: ["woni"],
+    title: "2026 MBC 방송연예대상 시상자",
+    i18n: { ja: "2026 MBC放送芸能大賞 プレゼンター", en: "Presenter at the 2026 MBC Entertainment Awards" },
+    type: "broadcast",
+    place: "MBC",
+    link: "https://enews.imbc.com/News/ViewAmp/527409",
+  },
+  // 2026 MBC 가요대제전 : 샤라웃 37팀 라인업에 리센느 포함: MBC 연예뉴스(enews.imbc.com 528027, 2026-12-14) 보도, 2026-12-17 확인. 12/31 20:50 방송
+  {
+    id: "2026-12-31-mbc-gayo",
+    date: "2026-12-31T20:50:00+09:00",
+    title: "2026 MBC 가요대제전 : 샤라웃 출연",
+    i18n: { ja: "2026 MBC歌謡大祭典：SHOUT OUT 出演", en: "2026 MBC Gayo Daejejeon: SHOUT OUT" },
+    type: "event",
+    place: "MBC",
+    link: "https://enews.imbc.com/News/ViewAmp/528027",
+  },
 
   // 멜론 프라이빗 팬밋업 STAGE 99: 지디넷코리아·뉴시스 보도(2026-11-04), 2026-11-23 확인.
   // 멜론 뮤직웨이브 리센느 채널 친밀도 99도 달성자 중 추첨 560명. 시작 시간은 기사에 없어서 allDay

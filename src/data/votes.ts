@@ -7,6 +7,61 @@ import type { Vote } from "@/types";
  */
 export const votes: Vote[] = [
   {
+    // D AWARDS 2027 베스트 그룹(여) 결선: OSEN(미주중앙일보 게재, 2026-12-09) 보도로 리센느 본선 상위 5팀 결선 진출 확인,
+    // 기간은 스포츠경향(2026-11-17) 보도 기준 12/9 11:00 ~ 12/22 16:00 KST. 아이돌픽 앱, 팬 투표 100%. 하루 한도는 기사에 없어 적지 않음. 2026-12-17 확인
+    id: "dawards2027-best-group-female-final",
+    i18n: {
+      ja: {
+        awardName: "D AWARDS 2027 人気賞 決選投票",
+        category: "ベストグループ（女性）",
+        steps: ["アイドルピック（IDOLPICK）アプリを開きます。", "D AWARDS 2027 投票 →「ベストグループ（女性）」決選に入ります。", "RESCENE（리센느）を選んで投票します。"],
+        note: "本選上位5組による決選で、ファン投票100%で決まります。1日の投票回数はアプリの案内を確認してください。授賞式は2027年1月、パリ。",
+        alert: "12/22 16時（韓国時間）締め切り！毎日投票をお願いします。",
+      },
+      en: {
+        awardName: "D AWARDS 2027 Popularity Award final vote",
+        category: "Best Group (Female)",
+        steps: ["Open the IDOLPICK (아이돌픽) app.", "Go to D AWARDS 2027 vote → Best Group (Female) final.", "Pick RESCENE (리센느) and vote."],
+        note: "A final between the top 5 teams from the main round, decided 100% by fan votes. Check the app for the daily vote limit. Ceremony: January 2027, Paris.",
+        alert: "Closes Dec 22, 4 PM KST! Please vote every day.",
+      },
+    },
+    awardName: "D AWARDS 2027 인기상 결선 투표",
+    category: "베스트 그룹(여)",
+    alert: "12/22 오후 4시 마감! 매일 투표해 주세요.",
+    startDate: "2026-12-09T11:00:00+09:00",
+    endDate: "2026-12-22T16:00:00+09:00",
+    links: [{ label: "아이돌픽", url: "https://apps.apple.com/app/id1461429755" }],
+    steps: ["아이돌픽 앱을 열어요.", "D AWARDS 2027 투표 → '베스트 그룹(여)' 결선으로 들어가요.", "리센느를 골라 투표해요."],
+    note: "본선 상위 5팀이 겨루는 결선이고, 팬 투표 100%로 정해져요. 하루 투표 횟수는 앱 안내를 확인해 주세요. 시상식은 2027년 1월 파리.",
+  },
+  {
+    // D AWARDS 2027 아이돌픽 글로벌 초이스(여): OSEN(미주중앙일보 게재, 2026-12-09) 보도. 베스트 그룹 본선 상위 10팀 멤버 전원이 후보라 리센느 멤버도 후보.
+    // 12/10 11:00 ~ 12/23 16:00 KST. 하루 한도는 기사에 없어 적지 않음. 2026-12-17 확인
+    id: "dawards2027-global-choice-female",
+    i18n: {
+      ja: {
+        awardName: "D AWARDS 2027 IDOLPICK グローバルチョイス",
+        category: "グローバルチョイス（女性）",
+        steps: ["アイドルピック（IDOLPICK）アプリを開きます。", "D AWARDS 2027 投票 →「グローバルチョイス（女性）」に入ります。", "RESCENEのメンバーを選んで投票します。"],
+        note: "ベストグループ本選上位10組のメンバー全員が候補なので、RESCENEのメンバーも候補です。1日の投票回数はアプリの案内を確認してください。",
+      },
+      en: {
+        awardName: "D AWARDS 2027 IDOLPICK Global Choice",
+        category: "Global Choice (Female)",
+        steps: ["Open the IDOLPICK (아이돌픽) app.", "Go to D AWARDS 2027 vote → Global Choice (Female).", "Pick a RESCENE member and vote."],
+        note: "Every member of the top 10 Best Group teams is a candidate, so RESCENE's members are on the list. Check the app for the daily vote limit.",
+      },
+    },
+    awardName: "D AWARDS 2027 아이돌픽 글로벌 초이스",
+    category: "글로벌 초이스(여)",
+    startDate: "2026-12-10T11:00:00+09:00",
+    endDate: "2026-12-23T16:00:00+09:00",
+    links: [{ label: "아이돌픽", url: "https://apps.apple.com/app/id1461429755" }],
+    steps: ["아이돌픽 앱을 열어요.", "D AWARDS 2027 투표 → '글로벌 초이스(여)'로 들어가요.", "리센느 멤버를 골라 투표해요."],
+    note: "베스트 그룹 본선 상위 10팀 멤버 전원이 후보라 리센느 멤버들도 후보예요. 하루 투표 횟수는 앱 안내를 확인해 주세요.",
+  },
+  {
     // 제41회 골든디스크어워즈 '골든디스크 최애돌 인기상': 스포츠경향·싱글리스트·톱스타뉴스 보도(2026-12-08 확인) 기준.
     // 12/8 0시 ~ 2027-01-03 23:30 KST. 리센느는 본상 부문 후보. 매일 부문별 하트 순위로 점수 → 누적 합산, 투표 100%. 하루 한도는 기사에 없어 적지 않음
     id: "gda41-choeaedol-popularity-2027",
