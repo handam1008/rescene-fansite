@@ -1,6 +1,6 @@
 import Link from "next/link";
 import NewMark from "./NewMark";
-import NoticeShine from "./NoticeShine";
+import NoticeShine, { NoticeTitleShine } from "./NoticeShine";
 import { boardCategories, getCategory } from "@/data/board-categories";
 import { getMember, nameOf } from "@/data/members";
 import { fmt, type Locale } from "@/i18n/config";
@@ -314,7 +314,9 @@ export default async function BoardList({
                   </td>
                   <td className="py-2 pr-3 font-bold">
                     <Link prefetch={false} href={`/board/${post.id}`} className="block hover:underline">
-                      <PostTitle post={post} now={now} showMember={showMember} m={m} locale={locale} translated={titles.get(post.id)} />
+                      <NoticeTitleShine postId={post.id}>
+                        <PostTitle post={post} now={now} showMember={showMember} m={m} locale={locale} translated={titles.get(post.id)} />
+                      </NoticeTitleShine>
                     </Link>
                   </td>
                   <td className="py-2 text-center">
@@ -351,7 +353,9 @@ export default async function BoardList({
                 <Link prefetch={false} href={`/board/${post.id}`} className="block px-3 py-2.5">
                   <span className="flex items-center gap-1.5 text-[15px] font-bold">
                     <NoticeShine postId={post.id}><span className="shrink-0 bg-lilac-500 px-1.5 py-0.5 text-[11px] text-white">{m.board.notice}</span></NoticeShine>
-                    <PostTitle post={post} now={now} showMember={showMember} m={m} locale={locale} translated={titles.get(post.id)} />
+                    <NoticeTitleShine postId={post.id}>
+                      <PostTitle post={post} now={now} showMember={showMember} m={m} locale={locale} translated={titles.get(post.id)} />
+                    </NoticeTitleShine>
                   </span>
                 </Link>
               </li>

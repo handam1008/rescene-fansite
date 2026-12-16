@@ -58,3 +58,15 @@ export default function NoticeShine({ postId, children }: { postId: number; chil
     </span>
   );
 }
+
+/**
+ * 안 읽은 공지의 제목: 금색으로 은은하게 빛남 (읽으면 평범하게). 2026-12-16 운영자 요청.
+ * display: contents 라서 감싸도 목록 배치는 그대로
+ */
+export function NoticeTitleShine({ postId, children }: { postId: number; children: ReactNode }) {
+  const [unread, setUnread] = useState(false);
+  useEffect(() => {
+    setUnread(!readIds().includes(postId));
+  }, [postId]);
+  return <span className={unread ? "notice-title-shine contents" : "contents"}>{children}</span>;
+}
