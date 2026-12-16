@@ -45,6 +45,9 @@ export default async function AccountPage({ params, searchParams }: LocaleParams
   return (
     <div className="mx-auto max-w-xl space-y-6">
       <PageHeader eyebrow="Account" title={m.account.title} />
+      <Link href="/me" className="card block p-4 text-center text-sm font-bold text-lilac-700 hover:bg-lilac-50">
+        {m.me.backToActivity} →
+      </Link>
 
       <section className="card space-y-3 p-5">
         <h2 className="font-bold">{m.account.nickname}</h2>

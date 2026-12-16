@@ -136,7 +136,8 @@ export default function AuthStatus() {
       {needsNickname ? (
         <Action href="/account?setup=1" icon={<UserIcon />} label={m.auth.setNickname} short={m.auth.setNicknameShort} accent />
       ) : (
-        <Action href="/account" icon={<UserIcon />} label={nickname || m.auth.defaultNickname} short={m.auth.myPage} title={m.auth.myPage} />
+        // 닉네임(내 정보)을 누르면 내 활동(글·사진·댓글·포카 인증 모아 보기). 계정 설정은 그 화면 위쪽 버튼으로 (2026-12-16)
+        <Action href="/me" icon={<UserIcon />} label={nickname || m.auth.defaultNickname} short={m.auth.myPage} title={m.auth.myPage} />
       )}
       <Action
         icon={<LogoutIcon />}
