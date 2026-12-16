@@ -67,6 +67,7 @@ export async function approveProof(formData: FormData) {
     .eq("id", Number(formData.get("id")))
     .select("card_id, user_id, photo_path, share_image")
     .maybeSingle();
+  let imageChanged = false;
 
   if (entry?.share_image && formData.get("skipImage") !== "1") {
     const { data: card } = await supabase
@@ -88,12 +89,14 @@ export async function approveProof(formData: FormData) {
           .update({ image_path: dest, image_contributor: entry.user_id, ...first })
           .eq("id", entry.card_id);
         if (card.image_path) await supabase.storage.from(CATALOG_BUCKET).remove([card.image_path]);
+        imageChanged = true;
       }
     }
   }
-  revalidateLocalized("/admin");
-  revalidateLocalized("/photocards");
-  revalidateLocalized("/");
+  // 운영자 화면은 누른 칸을 바로 숨기므로(AdminQueueItem) 운영자 페이지 전체를 다시 그리지 않음.
+  // 도감 이미지가 바뀐 경우에만 카드 목록 저장분까지 비움
+  revalidateLocalized("/photocards", undefined, { keepData: !imageChanged });
+  revalidateLocalized("/", undefined, { keepData: !imageChanged });
 }
 
 /**
@@ -159,7 +162,6 @@ export async function rejectProof(formData: FormData) {
     .from("photocard_collections")
     .update({ status: "rejected", reject_reason: reason, reviewed_at: new Date().toISOString() })
     .eq("id", Number(formData.get("id")));
-  revalidateLocalized("/admin");
 }
 
 export async function deleteCatalogCard(formData: FormData) {
@@ -458,7 +460,6 @@ export async function approveSuggestion(formData: FormData) {
     f.set("id", String(proofId));
     await approveProof(f);
   }
-  revalidateLocalized("/admin");
   revalidateLocalized("/photocards", "layout");
 }
 
@@ -474,7 +475,6 @@ export async function rejectSuggestion(formData: FormData) {
     .select("photo_path")
     .maybeSingle();
   if (data?.photo_path) await supabase.storage.from(PROOF_BUCKET).remove([data.photo_path, sharePath(data.photo_path)]);
-  revalidateLocalized("/admin");
 }
 
 /**

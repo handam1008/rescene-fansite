@@ -1,3 +1,4 @@
+import AdminQueueItem from "@/components/AdminQueueItem";
 import AdminProofCheck from "@/components/AdminProofCheck";
 import AdminEmbedSync from "@/components/AdminEmbedSync";
 import { setRequestLocale, type LocaleParams } from "@/i18n/server";
@@ -868,7 +869,7 @@ async function SuggestionSection({ catalog }: { catalog: CatalogCard[] }) {
       <datalist id="sug-albums">{albums.map((x) => <option key={x} value={x} />)}</datalist>
       <ul className="space-y-3">
         {list.map((x) => (
-          <li key={x.id} className="card flex flex-col gap-4 p-4 sm:flex-row">
+          <AdminQueueItem key={x.id} className="card flex flex-col gap-4 p-4 sm:flex-row">
             <figure className="w-40 shrink-0">
               {urls.get(x.photo_path) ? (
                 <a href={urls.get(x.photo_path)} target="_blank" rel="noopener noreferrer">
@@ -884,7 +885,7 @@ async function SuggestionSection({ catalog }: { catalog: CatalogCard[] }) {
                 {formatFullDateTime(x.created_at)} · 회원이 적은 것: {x.source} / {x.album} / {x.label || "-"}
                 {x.note && <span className="block">메모: {x.note}</span>}
               </p>
-              <form action={approveSuggestion} className="grid gap-2 sm:grid-cols-2">
+              <form action={approveSuggestion} data-done className="grid gap-2 sm:grid-cols-2">
                 <input type="hidden" name="id" value={x.id} />
                 <label className="text-xs">출처 탭<input name="source" list="sug-sources" defaultValue={x.source} required className={inputClass} /></label>
                 <label className="text-xs">세트(앨범)<input name="album" list="sug-albums" defaultValue={x.album} required className={inputClass} /></label>
@@ -896,12 +897,12 @@ async function SuggestionSection({ catalog }: { catalog: CatalogCard[] }) {
                 <label className="text-xs">구분(버전)<input name="label" defaultValue={x.label} className={inputClass} /></label>
                 <button type="submit" className="border border-mint-dream-200 bg-mint-dream-100 px-3 py-2 text-sm font-semibold sm:col-span-2">승인 · 도감에 추가</button>
               </form>
-              <form action={rejectSuggestion}>
+              <form action={rejectSuggestion} data-done>
                 <input type="hidden" name="id" value={x.id} />
                 <button type="submit" className="border border-blush-400 bg-blush-100 px-3 py-1.5 text-xs font-semibold">반려 (사진 삭제)</button>
               </form>
             </div>
-          </li>
+          </AdminQueueItem>
         ))}
       </ul>
     </section>
@@ -957,7 +958,7 @@ async function PokedexSection({ move }: { move?: string }) {
         ) : (
           <ul className="space-y-3">
             {pending.map((p) => (
-              <li key={p.id} className="card flex flex-col gap-4 p-4 sm:flex-row">
+              <AdminQueueItem key={p.id} className="card flex flex-col gap-4 p-4 sm:flex-row">
                 <div className="flex gap-3">
                   <figure className="w-28 shrink-0">
                     {p.photocard_catalog && <CardImage card={p.photocard_catalog} />}
@@ -1016,14 +1017,14 @@ async function PokedexSection({ move }: { move?: string }) {
                     )}
                   </p>
                   <div className="mt-auto flex flex-wrap items-end gap-2">
-                    <form action={approveProof}>
+                    <form action={approveProof} data-done>
                       <input type="hidden" name="id" value={p.id} />
                       <button type="submit" className="border border-lilac-500 bg-lilac-500 px-4 py-1.5 font-bold text-white hover:bg-lilac-700">
                         {p.share_image && !p.photocard_catalog?.image_path ? "승인 + 도감 채우기" : "승인"}
                       </button>
                     </form>
                     {p.share_image && (
-                      <form action={approveProof}>
+                      <form action={approveProof} data-done>
                         <input type="hidden" name="id" value={p.id} />
                         {p.photocard_catalog?.image_path ? (
                           <input type="hidden" name="useAsImage" value="1" />
@@ -1035,7 +1036,7 @@ async function PokedexSection({ move }: { move?: string }) {
                         </button>
                       </form>
                     )}
-                    <form action={rejectProof} className="flex flex-1 gap-2">
+                    <form action={rejectProof} data-done className="flex flex-1 gap-2">
                       <input type="hidden" name="id" value={p.id} />
                       <input
                         name="reason"
@@ -1049,7 +1050,7 @@ async function PokedexSection({ move }: { move?: string }) {
                     </form>
                   </div>
                 </div>
-              </li>
+              </AdminQueueItem>
             ))}
           </ul>
         )}
