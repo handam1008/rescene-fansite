@@ -12,9 +12,10 @@ import { POST_IMAGE_BUCKET, PROOF_BUCKET } from "@/lib/supabase/env";
  */
 
 function credentials(): R2Credentials {
-  const accountId = process.env.R2_ACCOUNT_ID;
-  const accessKeyId = process.env.R2_ACCESS_KEY_ID;
-  const secretAccessKey = process.env.R2_SECRET_ACCESS_KEY;
+  // 붙여 넣을 때 섞인 앞뒤 공백 제거 (길이가 틀리면 R2 가 400 으로 거절함)
+  const accountId = process.env.R2_ACCOUNT_ID?.trim();
+  const accessKeyId = process.env.R2_ACCESS_KEY_ID?.trim();
+  const secretAccessKey = process.env.R2_SECRET_ACCESS_KEY?.trim();
   if (!accountId || !accessKeyId || !secretAccessKey) throw new Error("R2 환경 변수가 없습니다");
   return { accountId, accessKeyId, secretAccessKey };
 }

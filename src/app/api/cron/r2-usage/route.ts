@@ -40,7 +40,7 @@ const kst = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seou
 /** 이번 달 Class A·B 요청 수. 토큰이 없거나 실패하면 null */
 async function monthOperations(): Promise<{ classA: number; classB: number } | { error: string } | null> {
   const token = process.env.CLOUDFLARE_ANALYTICS_TOKEN;
-  const accountId = process.env.R2_ACCOUNT_ID;
+  const accountId = process.env.R2_ACCOUNT_ID?.trim();
   if (!token || !accountId) return null;
   const now = new Date();
   const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
@@ -54,7 +54,7 @@ async function monthOperations(): Promise<{ classA: number; classB: number } | {
   }`;
   const res = await fetch("https://api.cloudflare.com/client/v4/graphql", {
     method: "POST",
-    headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
+    headers: { authorization: `Bearer ${token.trim()}`, "content-type": "application/json" },
     body: JSON.stringify({ query, variables: { a: accountId, s: start.toISOString(), e: now.toISOString() } }),
     cache: "no-store",
   });
