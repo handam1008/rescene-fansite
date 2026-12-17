@@ -32,12 +32,31 @@ const args = process.argv.slice(2);
 const DRY = args.includes("--dry-run");
 const only = args.includes("--only") ? args[args.indexOf("--only") + 1] : null;
 const CONCURRENCY = 4;
+/** 요청 하나가 이 시간 안에 안 끝나면 실패로 처리 (멈춘 채로 있지 않게) */
+const TIMEOUT_MS = Number(process.env.COPY_TIMEOUT_MS) || 120_000;
+/** 제한 시간이 있는 fetch. 일반 타이머라 응답을 기다리는 동안 프로그램이 조용히 끝나 버리지 않음 */
+async function tfetch(url, init = {}) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(new Error(`응답 없음 (${TIMEOUT_MS / 1000}초)`)), TIMEOUT_MS);
+  try {
+    return await fetch(url, { ...init, signal: ctrl.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// 끝까지 못 가고 멈추면 이유를 꼭 보여 줌 (조용히 끝나는 일 없게)
+let finished = false;
+process.on("unhandledRejection", (e) => { console.error("\n예상 못 한 오류:", e?.message ?? e); process.exit(1); });
+process.on("uncaughtException", (e) => { console.error("\n예상 못 한 오류:", e?.message ?? e); process.exit(1); });
+process.on("exit", (code) => { if (!finished) console.error(`\n중간에 멈췄습니다 (종료 코드 ${code}, Node ${process.version}). 이 화면을 그대로 알려 주세요.`); });
 
 const missing = [["SUPABASE_SERVICE_ROLE_KEY", SERVICE_KEY], ["R2_ACCOUNT_ID", R2.accountId], ["R2_ACCESS_KEY_ID", R2.accessKeyId], ["R2_SECRET_ACCESS_KEY", R2.secretAccessKey]]
   .filter(([, v]) => !v)
   .map(([k]) => k);
 if (missing.length) {
   console.error(`환경 변수가 없습니다: ${missing.join(", ")}`);
+  finished = true;
   process.exit(1);
 }
 if (only && !BUCKETS[only]) {
@@ -47,10 +66,12 @@ if (only && !BUCKETS[only]) {
 
 /* ---------- R2 서명 (src/lib/r2-sign.ts 와 같은 방식, AWS SigV4) ---------- */
 const enc = new TextEncoder();
+// Node 18 에는 전역 crypto 가 없어서 node:crypto 에서 가져옴
+const subtle = (globalThis.crypto ?? (await import("node:crypto")).webcrypto).subtle;
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
-const sha256Hex = async (data) => hex(await crypto.subtle.digest("SHA-256", typeof data === "string" ? enc.encode(data) : data));
+const sha256Hex = async (data) => hex(await subtle.digest("SHA-256", typeof data === "string" ? enc.encode(data) : data));
 const hmac = async (key, data) =>
-  crypto.subtle.sign("HMAC", await crypto.subtle.importKey("raw", key, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]), enc.encode(data));
+  subtle.sign("HMAC", await subtle.importKey("raw", key, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]), enc.encode(data));
 const rfc3986 = (s) => encodeURIComponent(s).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
 
 async function r2Fetch(method, bucket, key, { headers = {}, body } = {}) {
@@ -70,7 +91,7 @@ async function r2Fetch(method, bucket, key, { headers = {}, body } = {}) {
   k = await hmac(k, "aws4_request");
   const sig = hex(await hmac(k, `AWS4-HMAC-SHA256\n${iso}\n${scope}\n${await sha256Hex(canonical)}`));
   delete all.host;
-  return fetch(`https://${host}${path}`, {
+  return tfetch(`https://${host}${path}`, {
     method,
     headers: { ...all, authorization: `AWS4-HMAC-SHA256 Credential=${R2.accessKeyId}/${scope}, SignedHeaders=${signed}, Signature=${sig}` },
     body,
@@ -84,7 +105,7 @@ const sbHeaders = { authorization: `Bearer ${SERVICE_KEY}`, apikey: SERVICE_KEY 
 async function listAll(bucket, prefix = "") {
   const out = [];
   for (let offset = 0; ; offset += 1000) {
-    const res = await fetch(`${SUPABASE_URL}/storage/v1/object/list/${bucket}`, {
+    const res = await tfetch(`${SUPABASE_URL}/storage/v1/object/list/${bucket}`, {
       method: "POST",
       headers: { ...sbHeaders, "content-type": "application/json" },
       body: JSON.stringify({ prefix, limit: 1000, offset, sortBy: { column: "name", order: "asc" } }),
@@ -102,7 +123,7 @@ async function listAll(bucket, prefix = "") {
 }
 
 async function download(bucket, path) {
-  const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${bucket}/${path.split("/").map(encodeURIComponent).join("/")}`, { headers: sbHeaders });
+  const res = await tfetch(`${SUPABASE_URL}/storage/v1/object/${bucket}/${path.split("/").map(encodeURIComponent).join("/")}`, { headers: sbHeaders });
   if (!res.ok) throw new Error(`Supabase 내려받기 실패 ${bucket}/${path}: ${res.status}`);
   return new Uint8Array(await res.arrayBuffer());
 }
@@ -116,13 +137,15 @@ async function copyBucket(sbBucket) {
   const total = files.reduce((s, f) => s + f.size, 0);
   console.log(`\n[${sbBucket}] Supabase 파일 ${files.length}개 (${mb(total)}) → R2 ${r2Bucket}/${sbBucket}/…`);
 
-  let copied = 0, skipped = 0, failed = 0, bytes = 0;
+  let copied = 0, skipped = 0, failed = 0, bytes = 0, done = 0;
   const queue = [...files];
   async function worker() {
     for (let f = queue.shift(); f; f = queue.shift()) {
       const key = `${sbBucket}/${f.path}`;
+      if (++done % 100 === 0) console.log(`  … ${done}/${files.length} 확인 중`);
       try {
         const head = await r2Fetch("HEAD", r2Bucket, key);
+        if (!head.ok && head.status !== 404) throw new Error(`R2 확인 실패 ${head.status}${head.status === 403 ? " (R2 키 또는 버킷 권한 확인)" : ""}`);
         if (head.ok && Number(head.headers.get("content-length")) === f.size) {
           skipped++;
           continue;
@@ -152,7 +175,19 @@ async function copyBucket(sbBucket) {
 }
 
 console.log(DRY ? "※ 미리보기(--dry-run): 아무것도 복사하지 않습니다" : "복사를 시작합니다 (Supabase 원본은 그대로 둠)");
+
+// R2 키 확인: 없는 파일을 HEAD 해서 404 가 오면 키·권한 정상
+for (const r2b of new Set(Object.entries(BUCKETS).filter(([b]) => !only || only === b).map(([, r]) => r))) {
+  const res = await r2Fetch("HEAD", r2b, "__key-check__");
+  if (res.status !== 404 && !res.ok) {
+    console.error(`R2 ${r2b} 접근 실패 (${res.status}). ${res.status === 403 ? "R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY 값과, 토큰에 이 버킷 권한이 있는지 확인해 주세요." : ""}`);
+    finished = true;
+    process.exit(1);
+  }
+  console.log(`R2 ${r2b} 키 확인 OK`);
+}
 let failures = 0;
 for (const b of Object.keys(BUCKETS)) if (!only || only === b) failures += await copyBucket(b);
 console.log(failures ? `\n실패 ${failures}개. 다시 실행하면 실패한 것만 다시 시도합니다.` : "\n완료");
+finished = true;
 process.exit(failures ? 1 : 0);
