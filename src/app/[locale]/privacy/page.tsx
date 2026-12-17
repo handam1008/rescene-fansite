@@ -141,6 +141,12 @@ export default async function PrivacyPage({ params }: LocaleParams) {
                   <td className={td}>일본 (도쿄) 및 전 세계 전송망</td>
                 </tr>
                 <tr>
+                  <td className={td}>Cloudflare, Inc. (미국)</td>
+                  <td className={td}>게시판 사진·영상, 포카 도감·인증 사진 저장과 전송 (Supabase 사진 저장소에서 차례로 옮기는 중)</td>
+                  <td className={td}>회원이 올린 사진·영상 파일 (인증 사진은 비공개로 보관)</td>
+                  <td className={td}>아시아·태평양 및 전 세계 전송망</td>
+                </tr>
+                <tr>
                   <td className={td}>DeepL SE (독일)</td>
                   <td className={td}>게시판 글·댓글 번역 (방문자가 번역 버튼을 누를 때)</td>
                   <td className={td}>번역할 글 제목·본문 또는 댓글 내용 (닉네임·계정 정보는 보내지 않음)</td>

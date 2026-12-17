@@ -51,6 +51,7 @@ Stack: Next.js 15 App Router, React 19, Tailwind v4, Supabase, Vercel. Vercel de
   - `pc-catalog` (public catalog images)
   - `pc-proofs` (private proof photos)
   - `post-images`, `post-videos`
+  - File access goes through `lib/files.ts` (browser: `fileStore(supabase, bucket)`) and `lib/files-server.ts` (server actions), never `supabase.storage` directly. When `NEXT_PUBLIC_FILES_URL` is set they use Cloudflare R2 (`lib/r2.ts`, `/api/files` signs uploads and mirrors the storage RLS); otherwise Supabase Storage. Setup: `docs/r2-setup.md`.
 
 ### i18n
 - The locale comes from the `lang` cookie (`src/i18n/config.ts`). `src/middleware.ts` rewrites every page request to `/{locale}/...` (the URL bar keeps `/songs`), and all routes live under `src/app/[locale]/`. This lets public pages be prerendered per locale (ISR) instead of rendering on every visit, which keeps Vercel CPU low. Rules:
