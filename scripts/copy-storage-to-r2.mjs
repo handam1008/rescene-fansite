@@ -17,11 +17,13 @@
  */
 
 const SUPABASE_URL = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "https://srpmyhrbimcysypfkoeh.supabase.co").replace(/\/+$/, "");
-const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+/** 앞뒤 공백·따옴표 제거 (Windows cmd 의 set 은 줄 끝 공백·따옴표까지 값에 넣음) */
+const env = (name) => (process.env[name] ?? "").trim().replace(/^["']|["']$/g, "").trim() || undefined;
+const SERVICE_KEY = env("SUPABASE_SERVICE_ROLE_KEY");
 const R2 = {
-  accountId: process.env.R2_ACCOUNT_ID,
-  accessKeyId: process.env.R2_ACCESS_KEY_ID,
-  secretAccessKey: process.env.R2_SECRET_ACCESS_KEY,
+  accountId: env("R2_ACCOUNT_ID"),
+  accessKeyId: env("R2_ACCESS_KEY_ID"),
+  secretAccessKey: env("R2_SECRET_ACCESS_KEY"),
 };
 const PUBLIC_BUCKET = process.env.R2_PUBLIC_BUCKET || "rescene-files";
 const PRIVATE_BUCKET = process.env.R2_PRIVATE_BUCKET || "rescene-proofs";
@@ -176,11 +178,21 @@ async function copyBucket(sbBucket) {
 
 console.log(DRY ? "※ 미리보기(--dry-run): 아무것도 복사하지 않습니다" : "복사를 시작합니다 (Supabase 원본은 그대로 둠)");
 
-// R2 키 확인: 없는 파일을 HEAD 해서 404 가 오면 키·권한 정상
+// R2 값 모양 확인 (값은 보여 주지 않고 글자 수만): 계정 ID 32자, Access Key ID 32자, Secret 64자
+const shape = [
+  ["R2_ACCOUNT_ID", R2.accountId, 32, "Cloudflare Account ID"],
+  ["R2_ACCESS_KEY_ID", R2.accessKeyId, 32, "토큰 화면의 Access Key ID (Token value 아님)"],
+  ["R2_SECRET_ACCESS_KEY", R2.secretAccessKey, 64, "토큰 화면의 Secret Access Key"],
+].filter(([, v, len]) => v.length !== len || !/^[0-9a-f]+$/.test(v));
+for (const [name, v, len, what] of shape) console.error(`⚠ ${name}: ${v.length}자 (보통 ${len}자, 영문 소문자·숫자만). ${what} 를 넣었는지 확인해 주세요.`);
+
+// R2 키 확인: 없는 파일을 GET 해서 404 가 오면 키·권한 정상. 아니면 R2 가 준 이유를 보여 줌
 for (const r2b of new Set(Object.entries(BUCKETS).filter(([b]) => !only || only === b).map(([, r]) => r))) {
-  const res = await r2Fetch("HEAD", r2b, "__key-check__");
+  const res = await r2Fetch("GET", r2b, "__key-check__");
   if (res.status !== 404 && !res.ok) {
-    console.error(`R2 ${r2b} 접근 실패 (${res.status}). ${res.status === 403 ? "R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY 값과, 토큰에 이 버킷 권한이 있는지 확인해 주세요." : ""}`);
+    const xml = await res.text().catch(() => "");
+    const reason = [xml.match(/<Code>([^<]*)</)?.[1], xml.match(/<Message>([^<]*)</)?.[1]].filter(Boolean).join(": ");
+    console.error(`R2 ${r2b} 접근 실패 (${res.status}${reason ? ` ${reason}` : ""}). ${res.status === 401 || res.status === 403 ? "R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY 값과, 토큰에 이 버킷 권한이 있는지 확인해 주세요." : ""}`);
     finished = true;
     process.exit(1);
   }
