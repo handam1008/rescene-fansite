@@ -59,6 +59,7 @@ Workers 미리보기 주소(`*.workers.dev`)를 쓰게 되면 그 주소도 `All
 | `R2_SECRET_ACCESS_KEY` | 토큰의 Secret Access Key | 비밀 |
 | `R2_PUBLIC_BUCKET` | `rescene-files` (다르게 만들었을 때만) | |
 | `R2_PRIVATE_BUCKET` | `rescene-proofs` (다르게 만들었을 때만) | |
+| `CLOUDFLARE_ANALYTICS_TOKEN` | 사용량 감시용 (선택, 아래 "사용량 감시") | 비밀 |
 
 `NEXT_PUBLIC_FILES_URL` 은 빌드할 때 코드에 박히고, 이미지 최적화 허용 목록(next.config)에도 쓰여서 **값을 넣은 뒤 다시 배포**해야 적용됩니다.
 
@@ -73,6 +74,23 @@ Workers 미리보기 주소(`*.workers.dev`)를 쓰게 되면 그 주소도 `All
 7. 글쓰기 사진·영상 업로드, 포카 인증, 내 인증 사진 보기, 운영자 승인(도감 이미지 복사), 글 삭제를 한 번씩 확인
 
 되돌리기: `NEXT_PUBLIC_FILES_URL` 을 지우고 다시 배포하면 Supabase 로 돌아갑니다. (단, 전환 뒤 R2 에만 올라간 파일은 Supabase 에 없음)
+
+## 사용량 감시 (요금 걱정 없이)
+
+무료 계정에는 Cloudflare 사용량 알림(Usage Based Billing, Pro 이상)과 지출 상한이 없어서 사이트가 직접 점검합니다.
+`/api/cron/r2-usage` 가 하루 한 번(한국 시각 오전 9시쯤, `vercel.json`) 돌고, 무료 한도의 **절반**을 넘으면 운영자 계정의 푸시 구독으로 알림을 보냅니다.
+넘어 있는 동안은 매일 옵니다. 기준은 `route.ts` 의 `ALERT_RATIO`.
+
+| 항목 | 무료 한도(월) | 알림 기준 | 필요한 것 |
+|---|---|---|---|
+| 저장 용량 | 10GB | 5GB | R2 키만 (두 버킷 목록을 읽어 합산) |
+| 쓰기 (Class A) | 100만 회 | 50만 회 | `CLOUDFLARE_ANALYTICS_TOKEN` |
+| 읽기 (Class B) | 1000만 회 | 500만 회 | `CLOUDFLARE_ANALYTICS_TOKEN` |
+
+- `CLOUDFLARE_ANALYTICS_TOKEN`: My Profile → API Tokens → Create Custom Token → 권한 **Account / Account Analytics / Read**, 이 계정만. 없으면 요청 수는 점검하지 않고 저장 용량만 봅니다.
+- 요청 수는 이번 달(UTC 1일부터) 계정 전체 합계라 Cloudflare 청구 주기와 며칠 다를 수 있습니다.
+- 운영자 계정에서 푸시 알림을 켜 둬야 받습니다.
+- 내려받기 전송량은 R2 에서 무료라 점검하지 않습니다.
 
 ## 참고
 

@@ -1,5 +1,6 @@
 import { BUCKET_RULES, type FileBucket } from "@/lib/files-config";
 import { presignUrl, signedFetch, type R2Credentials } from "@/lib/r2-sign";
+import { POST_IMAGE_BUCKET, PROOF_BUCKET } from "@/lib/supabase/env";
 
 /*
  * Cloudflare R2 서버 기능 (업로드 주소 서명·삭제·목록·내려받기·복사).
@@ -64,21 +65,47 @@ export async function r2Remove(bucket: FileBucket, paths: string[]) {
   );
 }
 
-/** 폴더(<회원 id>) 안의 파일 경로 목록. 반환 값은 DB 와 같은 "<폴더>/<이름>" 모양 */
-export async function r2List(bucket: FileBucket, folder: string) {
+/** R2 버킷 목록을 1000개씩 끝까지 읽으며 페이지(XML)마다 visit 호출. 목록 1번 = Class A 요청 1번 */
+async function listPages(r2BucketName: string, prefix: string, visit: (xml: string) => void) {
   const cred = credentials();
-  const out: string[] = [];
   let token: string | undefined;
   do {
-    const query: Record<string, string> = { "list-type": "2", prefix: `${bucket}/${folder}/`, "max-keys": "1000" };
+    const query: Record<string, string> = { "list-type": "2", "max-keys": "1000" };
+    if (prefix) query.prefix = prefix;
     if (token) query["continuation-token"] = token;
-    const res = await signedFetch(cred, { method: "GET", bucket: r2Bucket(bucket), query });
+    const res = await signedFetch(cred, { method: "GET", bucket: r2BucketName, query });
     if (!res.ok) throw new Error(`r2 list ${res.status}`);
     const xml = await res.text();
-    for (const m of xml.matchAll(/<Key>([^<]+)<\/Key>/g)) out.push(decodeXml(m[1]).slice(bucket.length + 1));
+    visit(xml);
     token = /<IsTruncated>true<\/IsTruncated>/.test(xml) ? decodeXml(xml.match(/<NextContinuationToken>([^<]+)</)?.[1] ?? "") : undefined;
   } while (token);
+}
+
+/** 폴더(<회원 id>) 안의 파일 경로 목록. 반환 값은 DB 와 같은 "<폴더>/<이름>" 모양 */
+export async function r2List(bucket: FileBucket, folder: string) {
+  const out: string[] = [];
+  await listPages(r2Bucket(bucket), `${bucket}/${folder}/`, (xml) => {
+    for (const m of xml.matchAll(/<Key>([^<]+)<\/Key>/g)) out.push(decodeXml(m[1]).slice(bucket.length + 1));
+  });
   return out;
+}
+
+/** 공개·비공개 R2 버킷의 파일 수와 전체 크기(바이트). 사용량 점검 크론용 */
+export async function r2StorageUsage() {
+  const names = [...new Set([r2Bucket(POST_IMAGE_BUCKET), r2Bucket(PROOF_BUCKET)])];
+  return Promise.all(
+    names.map(async (name) => {
+      let objects = 0;
+      let bytes = 0;
+      await listPages(name, "", (xml) => {
+        for (const m of xml.matchAll(/<Size>(\d+)<\/Size>/g)) {
+          objects++;
+          bytes += Number(m[1]);
+        }
+      });
+      return { name, objects, bytes };
+    }),
+  );
 }
 
 function decodeXml(s: string) {
