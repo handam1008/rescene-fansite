@@ -7,6 +7,7 @@ import { reportReasons } from "@/data/moderation";
 import { getI18n } from "@/i18n/server";
 import { POST_IMAGE_BUCKET, POST_VIDEO_BUCKET } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
+import { removeFiles } from "@/lib/files-server";
 
 // 글 작성은 사진 업로드 때문에 브라우저에서 바로 저장합니다 (components/BoardForms.tsx)
 
@@ -17,10 +18,11 @@ export async function deletePost(formData: FormData) {
   // RLS 덕분에 본인 글만 지워집니다. 지워진 글의 사진 파일도 함께 삭제
   const { data } = await supabase.from("posts").delete().eq("id", id).select("*").maybeSingle();
   const imagePaths: string[] = data?.image_paths ?? [];
-  if (imagePaths.length > 0) {
-    await supabase.storage.from(POST_IMAGE_BUCKET).remove(imagePaths);
+  if (data) {
+    // 글쓴이 폴더 안의 파일만 지움 (글에 남의 파일 경로를 적어 지우는 것 방지)
+    await removeFiles(supabase, POST_IMAGE_BUCKET, imagePaths, data.user_id);
+    if (data.video_path) await removeFiles(supabase, POST_VIDEO_BUCKET, [data.video_path], data.user_id);
   }
-  if (data?.video_path) await supabase.storage.from(POST_VIDEO_BUCKET).remove([data.video_path]);
 
   revalidateLocalized("/board");
   revalidateLocalized(`/board/${id}`);

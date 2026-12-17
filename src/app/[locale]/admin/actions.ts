@@ -8,6 +8,7 @@ import { CATALOG_BUCKET, POST_IMAGE_BUCKET, POST_VIDEO_BUCKET, PROOF_BUCKET } fr
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
 import { missingCatalogCards } from "@/data/catalog-maintenance";
 import { pokedexMembers } from "@/data/members";
+import { copyFile, removeFiles } from "@/lib/files-server";
 
 // 관리자 기능. 화면에서도 확인하지만, 실제로 막는 건 DB 보안 규칙(public.is_admin())입니다.
 
@@ -79,16 +80,14 @@ export async function approveProof(formData: FormData) {
     if (card && (!card.image_path || replace)) {
       // 공개 동의 때 함께 올린 작은 사본을 씀 (원본 화질은 공개하지 않음)
       const dest = `${CATALOG_FOLDER}/${crypto.randomUUID()}.jpg`;
-      const { error } = await supabase.storage
-        .from(PROOF_BUCKET)
-        .copy(sharePath(entry.photo_path), dest, { destinationBucket: CATALOG_BUCKET });
-      if (!error) {
+      const copied = await copyFile(supabase, PROOF_BUCKET, sharePath(entry.photo_path), CATALOG_BUCKET, dest);
+      if (copied) {
         const first = card.first_contributor ? {} : { first_contributor: entry.user_id, filled_at: new Date().toISOString() };
         await supabase
           .from("photocard_catalog")
           .update({ image_path: dest, image_contributor: entry.user_id, ...first })
           .eq("id", entry.card_id);
-        if (card.image_path) await supabase.storage.from(CATALOG_BUCKET).remove([card.image_path]);
+        if (card.image_path) await removeFiles(supabase, CATALOG_BUCKET, [card.image_path]);
         imageChanged = true;
       }
     }
@@ -267,8 +266,8 @@ export async function adminDeletePost(formData: FormData) {
   const supabase = await createClient();
   const { data } = await supabase.from("posts").delete().eq("id", id).select("image_paths, video_path").maybeSingle();
   const imagePaths: string[] = data?.image_paths ?? [];
-  if (imagePaths.length > 0) await supabase.storage.from(POST_IMAGE_BUCKET).remove(imagePaths);
-  if (data?.video_path) await supabase.storage.from(POST_VIDEO_BUCKET).remove([data.video_path]);
+  await removeFiles(supabase, POST_IMAGE_BUCKET, imagePaths);
+  if (data?.video_path) await removeFiles(supabase, POST_VIDEO_BUCKET, [data.video_path]);
   revalidateBoard(id);
   const back = String(formData.get("back") ?? "");
   if (back.startsWith("/")) redirect(back);
@@ -474,7 +473,7 @@ export async function rejectSuggestion(formData: FormData) {
     .eq("status", "pending")
     .select("photo_path")
     .maybeSingle();
-  if (data?.photo_path) await supabase.storage.from(PROOF_BUCKET).remove([data.photo_path, sharePath(data.photo_path)]);
+  if (data?.photo_path) await removeFiles(supabase, PROOF_BUCKET, [data.photo_path, sharePath(data.photo_path)]);
 }
 
 /**

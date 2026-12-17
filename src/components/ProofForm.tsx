@@ -9,6 +9,7 @@ import { createClient } from "@/lib/supabase/client";
 import { PROOF_BUCKET } from "@/lib/supabase/env";
 import CardUploadReview, { uploadText, type UploadCard } from "./CardUploadReview";
 import { buttonClass, FormMessage } from "./ui";
+import { fileStore } from "@/lib/files";
 
 /**
  * 실물 포카 인증 폼. 카드 정보와 선택한 사진을 확인한 뒤 등록합니다.
@@ -59,32 +60,31 @@ export default function ProofForm({
         return setError(m.pokedex.errType);
       }
       const path = storagePath(userId, photo);
-      const { error: uploadError } = await supabase.storage.from(PROOF_BUCKET).upload(path, photo, { contentType: photo.type });
+      const { error: uploadError } = await fileStore(supabase, PROOF_BUCKET).upload(path, photo, { contentType: photo.type });
       if (uploadError) {
         return setError(fmt(m.pokedex.errUpload, { msg: uploadError.message }));
       }
       // 도감 공개용 사본: 원본 화질은 공개하지 않도록 작게
       if (share) {
         const small = await shrinkImage(file, 600, 0.8);
-        const { error: shareError } = await supabase.storage
-          .from(PROOF_BUCKET)
+        const { error: shareError } = await fileStore(supabase, PROOF_BUCKET)
           .upload(sharePath(path), small, { contentType: "image/jpeg", cacheControl: LONG_CACHE });
         if (shareError) {
-          await supabase.storage.from(PROOF_BUCKET).remove([path]);
+          await fileStore(supabase, PROOF_BUCKET).remove([path]);
           return setError(fmt(m.pokedex.errUpload, { msg: shareError.message }));
         }
       }
 
       if (previous) {
         await supabase.from("photocard_collections").delete().eq("id", previous.id);
-        await supabase.storage.from(PROOF_BUCKET).remove([previous.photo_path, sharePath(previous.photo_path)]);
+        await fileStore(supabase, PROOF_BUCKET).remove([previous.photo_path, sharePath(previous.photo_path)]);
       }
 
       const { error: insertError } = await supabase
         .from("photocard_collections")
         .insert({ card_id: card.id, photo_path: path, share_image: share });
       if (insertError) {
-        await supabase.storage.from(PROOF_BUCKET).remove([path, sharePath(path)]);
+        await fileStore(supabase, PROOF_BUCKET).remove([path, sharePath(path)]);
         return setError(m.pokedex.errSubmit);
       }
 

@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/client";
 import { PROOF_BUCKET } from "@/lib/supabase/env";
 import { useViewer } from "@/lib/viewer";
 import { buttonClass, FormMessage, inputClass } from "./ui";
+import { fileStore } from "@/lib/files";
 
 /**
  * "도감에 없는 카드" 제보 (0072 photocard_suggestions). AI 찾기에서 고른 사진·멤버를 그대로 씀.
@@ -55,10 +56,10 @@ export default function PhotocardSuggest({
     try {
       const photo = await shrinkImage(file, 1280);
       path = storagePath(viewer.id, photo);
-      const up = await supabase.storage.from(PROOF_BUCKET).upload(path, photo, { contentType: photo.type });
+      const up = await fileStore(supabase, PROOF_BUCKET).upload(path, photo, { contentType: photo.type });
       if (up.error) throw up.error;
       const small = await shrinkImage(file, 600, 0.8);
-      const upShare = await supabase.storage.from(PROOF_BUCKET).upload(sharePath(path), small, { contentType: "image/jpeg", cacheControl: LONG_CACHE });
+      const upShare = await fileStore(supabase, PROOF_BUCKET).upload(sharePath(path), small, { contentType: "image/jpeg", cacheControl: LONG_CACHE });
       if (upShare.error) throw upShare.error;
       const { error: insertError } = await supabase.from("photocard_suggestions").insert({
         member,
@@ -71,7 +72,7 @@ export default function PhotocardSuggest({
       if (insertError) throw insertError;
       setDone(true);
     } catch {
-      if (path) await supabase.storage.from(PROOF_BUCKET).remove([path, sharePath(path)]);
+      if (path) await fileStore(supabase, PROOF_BUCKET).remove([path, sharePath(path)]);
       setError(m.pokedex.sugError);
     } finally {
       setPending(false);

@@ -3,6 +3,7 @@ import { pokedexMemberName } from "@/data/members";
 import { getCatalog } from "@/lib/community";
 import { PROOF_BUCKET } from "@/lib/supabase/env";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
+import { downloadFile } from "@/lib/files-server";
 
 /*
  * 운영자 전용: 인증 사진을 Gemini Flash(무료 등급)에게 보여 주고 어떤 카드인지 물어봄 (2026-12-08).
@@ -64,7 +65,7 @@ export async function POST(req: Request) {
       .maybeSingle();
     const member = (proof?.photocard_catalog as unknown as { member: string } | null)?.member;
     if (!proof || !member) return NextResponse.json({ error: "notfound" }, { status: 404 });
-    const { data: file } = await supabase.storage.from(PROOF_BUCKET).download(proof.photo_path);
+    const file = await downloadFile(supabase, PROOF_BUCKET, proof.photo_path);
     if (!file) return NextResponse.json({ error: "photo" }, { status: 404 });
     const image = Buffer.from(await file.arrayBuffer()).toString("base64");
     return NextResponse.json(await ask(image, file.type || "image/jpeg", member));

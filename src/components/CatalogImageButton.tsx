@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/client";
 import { CATALOG_BUCKET } from "@/lib/supabase/env";
 import CardUploadReview, { uploadText, type UploadCard } from "./CardUploadReview";
 import { buttonClass, FormMessage } from "./ui";
+import { fileStore } from "@/lib/files";
 
 /** 관리자: 도감 카드 하나에 이미지 올리기·바꾸기 */
 export default function CatalogImageButton({ card }: { card: UploadCard }) {
@@ -46,14 +47,14 @@ export default function CatalogImageButton({ card }: { card: UploadCard }) {
         return;
       }
       const path = storagePath(CATALOG_FOLDER, image);
-      const { error } = await supabase.storage.from(CATALOG_BUCKET).upload(path, image, { contentType: image.type, cacheControl: LONG_CACHE });
+      const { error } = await fileStore(supabase, CATALOG_BUCKET).upload(path, image, { contentType: image.type, cacheControl: LONG_CACHE });
       if (error) return setError(t.error);
       const { error: updateError } = await supabase.from("photocard_catalog").update({ image_path: path, image_contributor: null }).eq("id", card.id);
       if (updateError) {
-        await supabase.storage.from(CATALOG_BUCKET).remove([path]);
+        await fileStore(supabase, CATALOG_BUCKET).remove([path]);
         return setError(t.error);
       }
-      if (card.image_path) await supabase.storage.from(CATALOG_BUCKET).remove([card.image_path]);
+      if (card.image_path) await fileStore(supabase, CATALOG_BUCKET).remove([card.image_path]);
       setFile(null);
       router.refresh();
     } catch {

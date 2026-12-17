@@ -8,6 +8,7 @@ import { PROOF_BUCKET } from "@/lib/supabase/env";
 import { createPublicClient } from "@/lib/supabase/public";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
 import { PROFILE_COLUMNS } from "@/lib/profile-columns";
+import { signedFileUrls } from "@/lib/files-server";
 import { dateFormatter } from "@/lib/date-formatter";
 import type { CatalogCard, CollectionEntry, Post, PostComment, PostSummary } from "@/types";
 
@@ -310,12 +311,10 @@ export async function getMyCollections(userId: string | undefined) {
 export async function proofImageUrls(paths: string[]) {
   const urls = new Map<string, string>();
   if (paths.length === 0) return urls;
-  const supabase = await createClient();
-  const { data } = await supabase.storage.from(PROOF_BUCKET).createSignedUrls(paths, 600);
-  for (const item of data ?? []) {
-    if (item.path && item.signedUrl) urls.set(item.path, item.signedUrl);
-  }
-  return urls;
+  // R2 에는 저장소 보안 규칙이 없으므로 여기서 관리자만 허용 (지금은 운영자 화면에서만 씀)
+  const user = await getCurrentUser();
+  if (!user?.isAdmin) return urls;
+  return signedFileUrls(await createClient(), PROOF_BUCKET, paths, 600);
 }
 
 export type PendingProof = CollectionEntry & {

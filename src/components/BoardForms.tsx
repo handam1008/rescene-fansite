@@ -14,6 +14,7 @@ import { createClient } from "@/lib/supabase/client";
 import { POST_IMAGE_BUCKET, POST_VIDEO_BUCKET } from "@/lib/supabase/env";
 import { postImageUrl, postVideoUrl } from "@/lib/storage-url";
 import { buttonClass, FormMessage, inputClass } from "./ui";
+import { fileStore } from "@/lib/files";
 
 const MAX_IMAGES = 10;
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -129,11 +130,10 @@ export function PostForm({
 
     for (const file of files) {
       const path = storagePath(userId, file);
-      const { error: uploadError } = await supabase.storage
-        .from(POST_IMAGE_BUCKET)
+      const { error: uploadError } = await fileStore(supabase, POST_IMAGE_BUCKET)
         .upload(path, file, { contentType: file.type, cacheControl: LONG_CACHE });
       if (uploadError) {
-        if (uploaded.length) await supabase.storage.from(POST_IMAGE_BUCKET).remove(uploaded);
+        if (uploaded.length) await fileStore(supabase, POST_IMAGE_BUCKET).remove(uploaded);
         setPending(false);
         return setError(fmt(m.board.errUpload, { msg: uploadError.message }));
       }
@@ -144,16 +144,16 @@ export function PostForm({
     let videoPath: string | null = keptVideo;
     if (video) {
       const path = storagePath(userId, video);
-      const { error: videoError } = await supabase.storage.from(POST_VIDEO_BUCKET).upload(path, video, { contentType: video.type, cacheControl: LONG_CACHE });
+      const { error: videoError } = await fileStore(supabase, POST_VIDEO_BUCKET).upload(path, video, { contentType: video.type, cacheControl: LONG_CACHE });
       if (videoError) {
-        if (uploaded.length) await supabase.storage.from(POST_IMAGE_BUCKET).remove(uploaded);
+        if (uploaded.length) await fileStore(supabase, POST_IMAGE_BUCKET).remove(uploaded);
         setPending(false);
         return setError(fmt(m.board.errUpload, { msg: videoError.message }));
       }
       videoPath = path;
     }
     const dropNewVideo = async () => {
-      if (video && videoPath) await supabase.storage.from(POST_VIDEO_BUCKET).remove([videoPath]);
+      if (video && videoPath) await fileStore(supabase, POST_VIDEO_BUCKET).remove([videoPath]);
     };
 
     if (editing) {
@@ -162,14 +162,14 @@ export function PostForm({
         .update({ title, content, member: member || null, image_paths: [...kept, ...uploaded], category, video_path: videoPath, embed_url: embedUrl, ...(isAdmin ? { is_notice: notice } : {}) })
         .eq("id", editing.id);
       if (updateError) {
-        if (uploaded.length) await supabase.storage.from(POST_IMAGE_BUCKET).remove(uploaded);
+        if (uploaded.length) await fileStore(supabase, POST_IMAGE_BUCKET).remove(uploaded);
         await dropNewVideo();
         setPending(false);
         return setError(m.board.errEdit);
       }
       const removed = editing.image_paths.filter((p) => !kept.includes(p));
-      if (removed.length) await supabase.storage.from(POST_IMAGE_BUCKET).remove(removed);
-      if (editing.video_path && editing.video_path !== videoPath) await supabase.storage.from(POST_VIDEO_BUCKET).remove([editing.video_path]);
+      if (removed.length) await fileStore(supabase, POST_IMAGE_BUCKET).remove(removed);
+      if (editing.video_path && editing.video_path !== videoPath) await fileStore(supabase, POST_VIDEO_BUCKET).remove([editing.video_path]);
       // 글 보기 페이지는 미리 만들어 둔 거라, 고친 내용으로 새로 만들게 한 뒤 이동
       await refreshPost(editing.id).catch(() => {});
       router.push(`/board/${editing.id}`);
@@ -187,7 +187,7 @@ export function PostForm({
     if (isAdmin && notice) row.is_notice = true;
     const { data, error: insertError } = await supabase.from("posts").insert(row).select("id").single();
     if (insertError) {
-      if (uploaded.length) await supabase.storage.from(POST_IMAGE_BUCKET).remove(uploaded);
+      if (uploaded.length) await fileStore(supabase, POST_IMAGE_BUCKET).remove(uploaded);
       await dropNewVideo();
       setPending(false);
       return setError(m.board.errSave);

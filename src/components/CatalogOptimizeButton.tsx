@@ -7,6 +7,7 @@ import { catalogImageUrl } from "@/lib/storage-url";
 import { createClient } from "@/lib/supabase/client";
 import { CATALOG_BUCKET } from "@/lib/supabase/env";
 import { buttonClass } from "./ui";
+import { fileStore } from "@/lib/files";
 
 /**
  * 관리자: 예전에 올린 도감 사진("cards/" 폴더, 캐시 1시간·최대 1000px)을
@@ -42,8 +43,7 @@ export default function CatalogOptimizeButton({ remaining }: { remaining: number
         const original = new File([blob], "card.jpg", { type: blob.type || "image/jpeg" });
         const image = await shrinkImage(original, 700, 0.82);
         const path = storagePath(CATALOG_FOLDER, image);
-        const { error } = await supabase.storage
-          .from(CATALOG_BUCKET)
+        const { error } = await fileStore(supabase, CATALOG_BUCKET)
           .upload(path, image, { contentType: image.type, cacheControl: LONG_CACHE });
         if (error) throw error;
         // 다른 사람이 그사이 사진을 바꿨으면 덮어쓰지 않도록 기존 경로가 같을 때만 바꿈
@@ -54,10 +54,10 @@ export default function CatalogOptimizeButton({ remaining }: { remaining: number
           .eq("image_path", card.image_path)
           .select("id");
         if (updateError || !updated?.length) {
-          await supabase.storage.from(CATALOG_BUCKET).remove([path]);
+          await fileStore(supabase, CATALOG_BUCKET).remove([path]);
           throw updateError ?? new Error("changed");
         }
-        await supabase.storage.from(CATALOG_BUCKET).remove([card.image_path]);
+        await fileStore(supabase, CATALOG_BUCKET).remove([card.image_path]);
       } catch {
         failed++;
       }

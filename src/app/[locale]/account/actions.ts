@@ -11,6 +11,7 @@ import { isCountryCode } from "@/lib/countries";
 import { nicknameFormatOk } from "@/lib/nickname";
 import { POST_IMAGE_BUCKET, POST_VIDEO_BUCKET, PROOF_BUCKET } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
+import { listUserFiles, removeFiles } from "@/lib/files-server";
 
 export async function updateNickname(_prev: FormState, formData: FormData): Promise<FormState> {
   const nickname = String(formData.get("nickname") ?? "").trim();
@@ -74,10 +75,9 @@ export async function deleteAccount(_prev: FormState, formData: FormData): Promi
   if (!user) redirect("/login?next=/account");
 
   // 저장소에 있는 내 사진·영상(글 첨부·포카 인증). 내 폴더(<회원 id>/)만 지울 수 있음
-  for (const bucket of [POST_IMAGE_BUCKET, POST_VIDEO_BUCKET, PROOF_BUCKET]) {
-    const { data: files } = await supabase.storage.from(bucket).list(user.id, { limit: 1000 });
-    const paths = (files ?? []).map((f) => `${user.id}/${f.name}`);
-    if (paths.length > 0) await supabase.storage.from(bucket).remove(paths);
+  for (const bucket of [POST_IMAGE_BUCKET, POST_VIDEO_BUCKET, PROOF_BUCKET] as const) {
+    const paths = await listUserFiles(supabase, bucket, user.id).catch(() => [] as string[]);
+    await removeFiles(supabase, bucket, paths, user.id);
   }
 
   const { error } = await supabase.rpc("delete_my_account");

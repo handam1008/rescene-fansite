@@ -8,6 +8,7 @@ import { CATALOG_FOLDER, LONG_CACHE, shrinkImage, storagePath } from "@/lib/imag
 import { createClient } from "@/lib/supabase/client";
 import { CATALOG_BUCKET } from "@/lib/supabase/env";
 import { buttonClass, FormMessage, inputClass } from "./ui";
+import { fileStore } from "@/lib/files";
 
 /** 관리자: 도감에 공식 포토카드 등록 */
 export default function CatalogForm({ albums }: { albums: string[] }) {
@@ -36,7 +37,7 @@ export default function CatalogForm({ albums }: { albums: string[] }) {
     if (file instanceof File && file.size > 0) {
       const image = await shrinkImage(file, 700, 0.82);
       path = storagePath(CATALOG_FOLDER, image);
-      const { error: uploadError } = await supabase.storage.from(CATALOG_BUCKET).upload(path, image, { contentType: image.type, cacheControl: LONG_CACHE });
+      const { error: uploadError } = await fileStore(supabase, CATALOG_BUCKET).upload(path, image, { contentType: image.type, cacheControl: LONG_CACHE });
       if (uploadError) {
         setPending(false);
         return setError(`이미지를 올리지 못했어요: ${uploadError.message}`);
@@ -53,7 +54,7 @@ export default function CatalogForm({ albums }: { albums: string[] }) {
     });
     setPending(false);
     if (insertError) {
-      if (path) await supabase.storage.from(CATALOG_BUCKET).remove([path]);
+      if (path) await fileStore(supabase, CATALOG_BUCKET).remove([path]);
       return setError(
         insertError.code === "23505" ? "이미 같은 카드(출처·세트·멤버·구분)가 있어요." : `등록하지 못했어요: ${insertError.message}`,
       );

@@ -11,6 +11,7 @@ import { PROOF_BUCKET } from "@/lib/supabase/env";
 import { useViewer } from "@/lib/viewer";
 import type { CatalogCard, CollectionEntry } from "@/types";
 import ProofForm from "./ProofForm";
+import { fileStore } from "@/lib/files";
 
 /**
  * 포카 상세에서 사람마다 다른 부분(내 인증 상태·인증 폼). 카드 정보 자체는 미리 만들어 둔 페이지(ISR)이고
@@ -30,8 +31,7 @@ export default function PhotocardMine({ card }: { card: CatalogCard }) {
     const mine = (data as CollectionEntry | null) ?? null;
     let url: string | undefined;
     if (mine?.status === "pending" && mine.photo_path) {
-      const signed = await supabase.storage.from(PROOF_BUCKET).createSignedUrl(mine.photo_path, 600);
-      url = signed.data?.signedUrl;
+      url = await fileStore(supabase, PROOF_BUCKET).signedUrl(mine.photo_path, 600);
     }
     setProofUrl(url);
     setEntry(mine);

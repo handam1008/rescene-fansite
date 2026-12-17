@@ -15,11 +15,23 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
 ];
 
+// Cloudflare R2 파일 주소 (lib/files-config.ts). 넣었을 때만 이미지 최적화 허용 목록에 추가
+const filesHost = (() => {
+  try {
+    return process.env.NEXT_PUBLIC_FILES_URL ? new URL(process.env.NEXT_PUBLIC_FILES_URL).hostname : null;
+  } catch {
+    return null;
+  }
+})();
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Supabase 저장소 사진은 /_next/image 로 줄여서 보냄 (lib/storage-url.ts optimizedImage). 31일 캐시
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "srpmyhrbimcysypfkoeh.supabase.co", pathname: "/storage/v1/object/public/**" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "srpmyhrbimcysypfkoeh.supabase.co", pathname: "/storage/v1/object/public/**" },
+      ...(filesHost ? [{ protocol: "https" as const, hostname: filesHost, pathname: "/**" }] : []),
+    ],
     minimumCacheTTL: 2678400,
     formats: ["image/webp"],
   },
