@@ -63,6 +63,11 @@ export const placeI18n: Record<string, { ja: string; en: string }> = {
   "대만 가오슝 내셔널 스타디움": { ja: "台湾 高雄国家体育場", en: "Kaohsiung National Stadium, Taiwan" },
   "쿠팡플레이 앱": { ja: "Coupang Playアプリ", en: "Coupang Play app" },
   "서울 무신사 개러지": { ja: "ソウル MUSINSA GARAGE", en: "MUSINSA GARAGE, Seoul" },
+  "위드뮤 (WITHMUU)": { ja: "WITHMUU", en: "WITHMUU" },
+  마이스타굿즈: { ja: "MYSTARGOODS", en: "MYSTARGOODS" },
+  뮤직앤드라마: { ja: "Music&Drama", en: "Music&Drama" },
+  "ENA · 디즈니+": { ja: "ENA・ディズニープラス", en: "ENA · Disney+" },
+  "인천 남동체육관": { ja: "仁川 南洞体育館", en: "Namdong Gymnasium, Incheon" },
   "서울 올림픽공원 올림픽홀": { ja: "ソウル オリンピック公園 オリンピックホール", en: "Olympic Hall, Olympic Park, Seoul" },
   "프랑스 파리 라데팡스 아레나": { ja: "フランス パリ ラ・デファンス・アリーナ", en: "Paris La Défense Arena, France" },
   "안원잘부 몰 (helloiamwoni.com)": { ja: "안원잘부 モール（helloiamwoni.com）", en: "안원잘부 Mall (helloiamwoni.com)" },
@@ -380,7 +385,7 @@ export const schedule: ScheduleEvent[] = [
     place: "메이크스타",
     link: "https://gall.dcinside.com/mgallery/board/view/?id=rescene1&no=781241",
   },
-  // 엠넷플러스 리센느 공식 스케줄(12월)에 올라온 항목. 나무위키엔 12/10·12/27도 있으나 공식 확인 전이라 뺌
+  // 엠넷플러스 리센느 공식 스케줄(12월)에 올라온 항목
   {
     id: "2026-12-08-withmuu-videocall",
     date: "2026-12-08T20:00:00+09:00",
@@ -389,6 +394,50 @@ export const schedule: ScheduleEvent[] = [
     type: "event",
     place: "위드뮤 (WITHMUU)",
     link: "https://artist.mnetplus.world/main/stg/rescene-official/schedule/2026/12?eventId=6ae5f5805e04b81dc54f1f02",
+  },
+  // 엠넷플러스 리센느 공식 공지 제목 "[PULSE] 개인 영상통화 팬사인회 - 261210 위드뮤", 2026-12-18 확인. 시간은 공지 본문을 못 읽어서 allDay
+  {
+    id: "2026-12-10-withmuu-videocall",
+    date: "2026-12-10T00:00:00+09:00",
+    allDay: true,
+    title: "[PULSE] 개인 영상통화 팬사인회 by 위드뮤",
+    i18n: { ja: "[PULSE] 個人ビデオ通話サイン会 by WITHMUU", en: "[PULSE] Solo video-call fan sign by WITHMUU" },
+    type: "event",
+    place: "위드뮤 (WITHMUU)",
+    link: "https://artist.mnetplus.world/main/stg/rescene-official/contents/6afa800ccca8df50a046b66f",
+  },
+  // 엠넷플러스 리센느 공식 공지 제목 "[PULSE] 대면 사인회/개인 영상통화 팬사인회 - 261219 마이스타굿즈", 2026-12-18 확인. 시간·장소는 공지 본문을 못 읽어서 allDay
+  {
+    id: "2026-12-19-mystargoods",
+    date: "2026-12-19T00:00:00+09:00",
+    allDay: true,
+    title: "[PULSE] 마이스타굿즈 대면 팬사인회 · 개인 영상통화 팬사인회",
+    i18n: { ja: "[PULSE] MYSTARGOODS 対面サイン会・個人ビデオ通話サイン会", en: "[PULSE] MYSTARGOODS in-person & solo video-call fan sign" },
+    type: "event",
+    place: "마이스타굿즈",
+    link: "https://artist.mnetplus.world/main/stg/rescene-official/contents/6b0cdb4fb8da4710f67840f9",
+  },
+  // 엠넷플러스 리센느 공식 공지 제목 "2027 SEASON'S GREETINGS [PAGES OF YOUTH] 대면사인회 - 261227 위드뮤", 2026-12-18 확인. 시간·장소는 공지 본문을 못 읽어서 allDay
+  {
+    id: "2026-12-27-withmuu-seasons-greetings",
+    date: "2026-12-27T00:00:00+09:00",
+    allDay: true,
+    title: "2027 시즌 그리팅 [PAGES OF YOUTH] 대면 팬사인회 by 위드뮤",
+    i18n: { ja: "2027 シーズングリーティング [PAGES OF YOUTH] 対面サイン会 by WITHMUU", en: "2027 Season's Greetings [PAGES OF YOUTH] in-person fan sign by WITHMUU" },
+    type: "event",
+    place: "위드뮤 (WITHMUU)",
+    link: "https://artist.mnetplus.world/main/stg/rescene-official/tag/NOTICE",
+  },
+  // 엠넷플러스 리센느 공식 공지 제목 "[PULSE] 대면 사인회/개인 영상통화 팬사인회 - 270131 뮤직앤드라마", 2026-12-18 확인. 시간·장소는 공지 본문을 못 읽어서 allDay
+  {
+    id: "2027-01-31-musicndrama",
+    date: "2027-01-31T00:00:00+09:00",
+    allDay: true,
+    title: "[PULSE] 뮤직앤드라마 대면 팬사인회 · 개인 영상통화 팬사인회",
+    i18n: { ja: "[PULSE] Music&Drama 対面サイン会・個人ビデオ通話サイン会", en: "[PULSE] Music&Drama in-person & solo video-call fan sign" },
+    type: "event",
+    place: "뮤직앤드라마",
+    link: "https://artist.mnetplus.world/main/stg/rescene-official/tag/NOTICE",
   },
   {
     id: "2026-12-05-aaa-redcarpet",
@@ -456,36 +505,50 @@ export const schedule: ScheduleEvent[] = [
     place: "킨텍스",
     link: "https://gall.dcinside.com/mgallery/board/view/?id=rescene1&no=781241",
   },
-  // 2026 KBS 연예대상(12/26, 여의도 KBS홀) 40주년 축하 무대 라인업에 리센느 포함: 경향신문 보도(2026-12-10), 2026-12-15 확인.
-  // 기사 안에서 공연 팀 수 표기가 엇갈려 최종 라인업 확인 전까지 tentative. 방송 시간은 미공개라 allDay
+  // 2026 KBS 연예대상(12/26, 여의도 KBS홀) 40주년 축하 무대 라인업에 리센느 포함: 경향신문 보도(2026-12-10) 뒤
+  // 마이데일리(2026-12-17) 시상자 라인업 기사로 축하 공연 합류와 12/26 오후 9시 20분 KBS 2TV 생방송 확인, 2026-12-18 확인
   {
     id: "2026-12-26-kbs-entertainment-awards",
-    date: "2026-12-26T00:00:00+09:00",
-    allDay: true,
-    tentative: true,
+    date: "2026-12-26T21:20:00+09:00",
     title: "2026 KBS 연예대상 40주년 축하 무대",
     i18n: { ja: "2026 KBS芸能大賞 40周年記念ステージ", en: "2026 KBS Entertainment Awards · 40th anniversary stage" },
     type: "event",
     place: "서울 여의도 KBS홀",
-    link: "https://sports.khan.co.kr/en/article/202612101143007",
+    link: "https://www.mydaily.co.kr/page/view/2026121708043217595",
   },
+  // 2026 KBS 연예대상 시상자 라인업에 원이·미나미: 마이데일리 보도(2026-12-17), 2026-12-18 확인. 12/26 오후 9시 20분 KBS 2TV 생방송
+  {
+    id: "2026-12-26-kbs-entertainment-awards-presenters",
+    date: "2026-12-26T21:20:00+09:00",
+    members: ["woni", "minami"],
+    title: "2026 KBS 연예대상 시상자",
+    i18n: { ja: "2026 KBS芸能大賞 プレゼンター", en: "Presenters at the 2026 KBS Entertainment Awards" },
+    type: "broadcast",
+    place: "서울 여의도 KBS홀",
+    link: "https://www.mydaily.co.kr/page/view/2026121708043217595",
+  },
+  // 원이 출연 보드게임 예능 '카우몰' 첫 방송: 이투데이 보도(2026-12-17), 2026-12-18 확인. ENA 오후 8시 30분 (디즈니+는 오후 9시 50분 공개)
+  {
+    id: "2026-12-18-kaumol-woni",
+    date: "2026-12-18T20:30:00+09:00",
+    members: ["woni"],
+    title: "보드게임 예능 '카우몰' 첫 방송",
+    i18n: { ja: "ボードゲームバラエティ『カウモル』初回放送", en: "Board game variety show 'Kaumol' premiere" },
+    type: "broadcast",
+    place: "ENA · 디즈니+",
+    link: "https://www.etoday.co.kr/news/view/2662235",
+  },
+  // D AWARDS 2027: 사무국 발표(2026-12-08)로 파리(1/16~17) 개최가 무산되고 2027-01-16 인천 남동체육관 개최로 바뀜. 출연진에 리센느 포함.
+  // 뉴스엔·미디어펜 보도(2026-12-08), 2026-12-18 확인. 시작 시간은 미공개라 allDay. 파리 2일 차 일정은 없어져서 뺌
   {
     id: "2027-01-16-dawards",
-    date: "2027-01-16T02:00:00+09:00",
-    title: "D AWARDS 2027 in PARIS 1일 차",
-    i18n: { ja: "D AWARDS 2027 in PARIS 1日目", en: "D AWARDS 2027 in PARIS · Day 1" },
+    date: "2027-01-16T00:00:00+09:00",
+    allDay: true,
+    title: "D AWARDS 2027 출연",
+    i18n: { ja: "D AWARDS 2027 出演", en: "D AWARDS 2027" },
     type: "event",
-    place: "프랑스 파리 플레니튀드 아레나",
-    link: "https://www.koreadaily.com/article/20261012172027290",
-  },
-  {
-    id: "2027-01-17-dawards",
-    date: "2027-01-17T01:00:00+09:00",
-    title: "D AWARDS 2027 in PARIS 2일 차",
-    i18n: { ja: "D AWARDS 2027 in PARIS 2日目", en: "D AWARDS 2027 in PARIS · Day 2" },
-    type: "event",
-    place: "프랑스 파리 플레니튀드 아레나",
-    link: "https://www.koreadaily.com/article/20261012172027290",
+    place: "인천 남동체육관",
+    link: "https://www.newsen.com/news_view.php?uid=202612081116432410",
   },
   // 제41회 골든디스크어워즈 1차 라인업(주최 HLL, 2026-11-26 발표): 리센느 포함. 코리아데일리·톱스타뉴스 보도, 2026-12-03 확인.
   // 1/9~1/10 중 어느 날 무대인지·시간은 미공개라 이틀 구간 allDay
