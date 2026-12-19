@@ -48,9 +48,9 @@ export const news: NewsItem[] = [
       en: "Congratulations to 꼬맹메이 and 리센느영원히 on winning the album!",
     },
     note: {
-      ko: "이벤트에 참여해 주신 모든 분들 감사드려요! 사이트가 더 알려지면 다시 한번 이벤트를 열 테니 많은 홍보 부탁드려요 💜 · 당첨자는 12/22(화)까지 문의로 배송 정보를 보내 주세요",
-      ja: "ご参加いただいた皆さん、ありがとうございました！サイトがもっと広まったら、またイベントを開きます。たくさんの拡散をお願いします 💜・当選者は12/22（火）までにお問い合わせで配送情報をお送りください",
-      en: "Thank you to everyone who joined! When the site grows, we'll hold another event, so please help spread the word 💜 · Winners, please send your shipping details via the contact page by Dec 22",
+      ko: "리센느 PULSE 앨범 · 12/22(화)까지 문의로 배송 정보를 보내 주세요 · 없으면 다음 순번에게 넘어가요",
+      ja: "RESCENE『PULSE』アルバム・12/22（火）までにお問い合わせで配送情報をお送りください・ない場合は次の順番の方へ",
+      en: "RESCENE 'PULSE' album · Please send your shipping details via the contact page by Dec 22 · Otherwise it passes to the next in line",
     },
     href: "/event",
     pin: true,
@@ -94,21 +94,21 @@ export const news: NewsItem[] = [
     until: "2026-12-22T00:00:00+09:00",
   },
   {
-    // 나와 닮은 리센느 멤버는? 테스트 (/member-test). 새 콘텐츠 홍보 띠, 맨 위 고정. 끝나는 날 없음 (내릴 때 운영자가 지움)
-    id: "2026-member-test",
+    // 앨범 이벤트 참여 감사 인사 (2026-12-19 운영자 요청: 홈의 '나와 닮은 멤버' 테스트 띠를 내리고 그 자리에). 1주 표시
+    id: "2026-referral-event-thanks",
     emoji: "💜",
     text: {
-      ko: "나와 닮은 리센느 멤버는? 지금 테스트해 보세요!",
-      ja: "私に似ているRESCENEのメンバーは？ 今すぐ診断！",
-      en: "Which RESCENE member are you? Take the quiz now!",
+      ko: "이벤트에 참여해 주신 모든 분들 감사드려요!",
+      ja: "イベントに参加してくださった皆さん、ありがとうございました！",
+      en: "Thank you to everyone who joined the event!",
     },
     note: {
-      ko: "질문 8개 · 결과를 친구와 공유해 보세요",
-      ja: "8つの質問・結果を友だちとシェアしよう",
-      en: "8 questions · Share your result with friends",
+      ko: "사이트가 더 알려지면 다시 한번 이벤트를 열게요 · 많은 홍보 부탁드려요!!",
+      ja: "サイトがもっと広まったら、またイベントを開きます・たくさんの拡散をお願いします！！",
+      en: "When the site grows, we'll hold another event · Please help spread the word!!",
     },
-    href: "/member-test",
     pin: true,
+    until: "2026-12-27T00:00:00+09:00",
   },
   {
     // 스타뉴스 단독 보도(2026-11-26 12:20, 운영자 제보 캡처로 확인): 미나미, 2026 MBC 방송연예대상 MC (전현무·장도연과 함께).
