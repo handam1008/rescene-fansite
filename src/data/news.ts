@@ -39,23 +39,23 @@ export const news: NewsItem[] = [
     until: "2026-12-22T00:00:00+09:00",
   },
   {
-    // 추천인 티켓 이벤트 마감 안내 (2026-12-13 운영자 요청): 12/14 0시 마감 직후부터 표시, 12/19(토) 17시 유튜브 라이브 핀볼 추첨 예고. 결과 발표 전까지 맨 위 고정. 발표하면 이 항목을 결과 띠로 바꾸기
-    id: "2026-referral-event-closed",
-    emoji: "🎟️",
+    // 추천인 티켓 이벤트 당첨 발표 (2026-12-19 유튜브 라이브 핀볼 추첨). 당첨자는 3일(12/22) 안에 문의로 배송 정보를 보내야 하고, 없으면 다음 순번(data/event-winners.ts)
+    id: "2026-referral-event-winners",
+    emoji: "🎉",
     text: {
-      ko: "응모 마감! 12/19(토) 오후 5시 유튜브 라이브로 당첨자를 뽑아요",
-      ja: "応募締め切り！12/19（土）17時（韓国時間）にYouTubeライブで当選者を抽選します",
-      en: "Entries closed! Winners will be drawn live on YouTube, Sat Dec 19, 5 PM KST",
+      ko: "축하드려요! 꼬맹메이님, 리센느영원히님 앨범 당첨!",
+      ja: "おめでとうございます！꼬맹메이さん、리센느영원히さんがアルバム当選！",
+      en: "Congratulations to 꼬맹메이 and 리센느영원히 on winning the album!",
     },
     note: {
-      ko: "리센느 PULSE 앨범 2명 · 티켓 수만큼 공이 들어가는 핀볼 추첨 · 참여해 주셔서 감사해요",
-      ja: "RESCENE『PULSE』アルバム2名・チケットの数だけボールが入るピンボール抽選・ご参加ありがとうございました",
-      en: "RESCENE 'PULSE' album for 2 · Pinball draw with one ball per ticket · Thank you for joining",
+      ko: "리센느 PULSE 앨범 · 12/22(화)까지 문의로 배송 정보를 보내 주세요 · 없으면 다음 순번에게 넘어가요 · 참여해 주셔서 감사해요",
+      ja: "RESCENE『PULSE』アルバム・12/22（火）までにお問い合わせで配送情報をお送りください・ない場合は次の順番の方へ・ご参加ありがとうございました",
+      en: "RESCENE 'PULSE' album · Please send your shipping details via the contact page by Dec 22 · Otherwise it passes to the next in line · Thank you for joining",
     },
     href: "/event",
     pin: true,
-    from: "2026-12-14T00:00:00+09:00",
-    until: "2026-12-20T00:00:00+09:00",
+    from: "2026-12-19T00:00:00+09:00",
+    until: "2026-12-27T00:00:00+09:00",
   },
   {
     // 콘서트 티켓 사기 주의 (2026-12-11 운영자 요청): SNS 에 BLOOMING 콘서트 양도·되팔이 글이 많이 돌고 사기 피해 제보가 있음. 콘서트 끝날 때까지 맨 위 고정
