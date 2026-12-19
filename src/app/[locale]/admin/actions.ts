@@ -462,6 +462,39 @@ export async function approveSuggestion(formData: FormData) {
   revalidateLocalized("/photocards", "layout");
 }
 
+/**
+ * 제보를 도감에 이미 있는 카드로 옮겨서 승인 (새 카드를 만들지 않음).
+ * 고른 카드의 출처·세트·멤버·구분을 그대로 넘기면 accept_photocard_suggestion 이 그 카드를 찾아 인증을 붙임.
+ * 도감 이미지는 그 카드에 사진이 없을 때만 제보 사진으로 채움 (approveProof 기본 동작)
+ */
+export async function attachSuggestion(formData: FormData) {
+  await requireAdmin();
+  const picked = String(formData.get("card") ?? "");
+  const cardId = Number(picked.match(/^#(\d+)/)?.[1] ?? picked);
+  if (!Number.isInteger(cardId) || cardId < 1) throw new Error("옮길 카드를 목록에서 골라 주세요.");
+  const supabase = await createClient();
+  const { data: card } = await supabase
+    .from("photocard_catalog")
+    .select("source, album, member, label")
+    .eq("id", cardId)
+    .maybeSingle();
+  if (!card) throw new Error("고른 카드를 찾지 못했어요.");
+  const { data: proofId, error } = await supabase.rpc("accept_photocard_suggestion", {
+    p_id: Number(formData.get("id")),
+    p_source: card.source,
+    p_album: card.album,
+    p_member: card.member,
+    p_label: card.label,
+  });
+  if (error) throw new Error("제보를 옮기지 못했어요.");
+  if (proofId) {
+    const f = new FormData();
+    f.set("id", String(proofId));
+    await approveProof(f);
+  }
+  revalidateLocalized(`/photocards/${cardId}`);
+}
+
 /** 제보 반려: 기록은 반려로 남기고 올린 사진은 지움 */
 export async function rejectSuggestion(formData: FormData) {
   await requireAdmin();

@@ -40,6 +40,7 @@ import {
   adminDeletePost,
   approveProof,
   approveSuggestion,
+  attachSuggestion,
   rejectSuggestion,
   moveProof,
   moveCatalogImage,
@@ -859,6 +860,9 @@ async function SuggestionSection({ catalog }: { catalog: CatalogCard[] }) {
   const urls = await proofImageUrls(list.map((x) => x.photo_path as string));
   const sources = [...new Set(catalog.map((c) => c.source ?? "앨범"))];
   const albums = [...new Set(catalog.map((c) => c.album))];
+  const memberName = (slug: string) => pokedexMembers.find((mm) => mm.slug === slug)?.name ?? slug;
+  // 기존 카드로 옮기기: "#번호 세트 · 구분 · 멤버 (출처)" 를 검색해서 고름
+  const cardOption = (c: CatalogCard) => `#${c.id} ${c.album} · ${c.label || "-"} · ${memberName(c.member)} (${c.source ?? "앨범"})`;
   return (
     <section>
       <h2 className="mb-3 border-b-2 border-lilac-500 pb-1.5 font-bold">
@@ -867,6 +871,7 @@ async function SuggestionSection({ catalog }: { catalog: CatalogCard[] }) {
       <p className="mb-3 text-xs text-ink-soft">출처·세트 이름은 아래 목록의 기존 이름과 맞추면 같은 탭·세트로 묶여요. 같은 카드가 이미 있으면 새로 만들지 않고 그 카드에 인증·사진이 들어가요.</p>
       <datalist id="sug-sources">{sources.map((x) => <option key={x} value={x} />)}</datalist>
       <datalist id="sug-albums">{albums.map((x) => <option key={x} value={x} />)}</datalist>
+      <datalist id="sug-cards">{catalog.map((c) => <option key={c.id} value={cardOption(c)} />)}</datalist>
       <ul className="space-y-3">
         {list.map((x) => (
           <AdminQueueItem key={x.id} className="card flex flex-col gap-4 p-4 sm:flex-row">
@@ -896,6 +901,13 @@ async function SuggestionSection({ catalog }: { catalog: CatalogCard[] }) {
                 </label>
                 <label className="text-xs">구분(버전)<input name="label" defaultValue={x.label} className={inputClass} /></label>
                 <button type="submit" className="border border-mint-dream-200 bg-mint-dream-100 px-3 py-2 text-sm font-semibold sm:col-span-2">승인 · 도감에 추가</button>
+              </form>
+              <form action={attachSuggestion} data-done className="flex flex-col gap-2 border-t border-lilac-200 pt-2 sm:flex-row sm:items-end">
+                <input type="hidden" name="id" value={x.id} />
+                <label className="min-w-0 flex-1 text-xs">이미 도감에 있는 카드면 (세트·구분·멤버로 검색)
+                  <input name="card" list="sug-cards" required placeholder={`예: ${x.album} 스탠다드`} autoComplete="off" className={inputClass} />
+                </label>
+                <button type="submit" className="border border-lilac-300 bg-lilac-100 px-3 py-2 text-sm font-semibold">기존 카드로 옮겨서 승인</button>
               </form>
               <form action={rejectSuggestion} data-done>
                 <input type="hidden" name="id" value={x.id} />
