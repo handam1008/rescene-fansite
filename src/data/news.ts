@@ -48,9 +48,9 @@ export const news: NewsItem[] = [
       en: "Congratulations to 꼬맹메이 and 리센느영원히 on winning the album!",
     },
     note: {
-      ko: "리센느 PULSE 앨범 · 12/22(화)까지 문의로 배송 정보를 보내 주세요 · 없으면 다음 순번에게 넘어가요 · 참여해 주셔서 감사해요",
-      ja: "RESCENE『PULSE』アルバム・12/22（火）までにお問い合わせで配送情報をお送りください・ない場合は次の順番の方へ・ご参加ありがとうございました",
-      en: "RESCENE 'PULSE' album · Please send your shipping details via the contact page by Dec 22 · Otherwise it passes to the next in line · Thank you for joining",
+      ko: "이벤트에 참여해 주신 모든 분들 감사드려요! 사이트가 더 알려지면 다시 한번 이벤트를 열 테니 많은 홍보 부탁드려요 💜 · 당첨자는 12/22(화)까지 문의로 배송 정보를 보내 주세요",
+      ja: "ご参加いただいた皆さん、ありがとうございました！サイトがもっと広まったら、またイベントを開きます。たくさんの拡散をお願いします 💜・当選者は12/22（火）までにお問い合わせで配送情報をお送りください",
+      en: "Thank you to everyone who joined! When the site grows, we'll hold another event, so please help spread the word 💜 · Winners, please send your shipping details via the contact page by Dec 22",
     },
     href: "/event",
     pin: true,

@@ -37,7 +37,7 @@ const T: Record<Locale, { title: string; body: string; fields: string; deadline:
   },
 };
 
-/** 당첨자가 사이트에 들어오면 뜨는 안내. '나중에'는 이 탭에서만 닫고, 다음 접속 때 다시 뜸 */
+/** 당첨자가 사이트에 들어오면 뜨는 안내 (운영자에게도 같은 화면이 뜸: 확인용). '나중에'는 이 탭에서만 닫고, 다음 접속 때 다시 뜸 */
 export default function EventWinnerPopup() {
   const viewer = useViewer();
   const { locale } = useI18n();
@@ -49,7 +49,7 @@ export default function EventWinnerPopup() {
       if (sessionStorage.getItem(`winner-${EVENT_WINNERS.id}`)) setClosed(true);
     } catch {}
   }, []);
-  if (!viewer || closed || !now || now > Date.parse(EVENT_WINNERS.deadline) || !EVENT_WINNERS.active.includes(viewer.id)) return null;
+  if (!viewer || closed || !now || now > Date.parse(EVENT_WINNERS.deadline) || !(EVENT_WINNERS.active.includes(viewer.id) || viewer.isAdmin)) return null;
   const t = T[locale];
   const close = () => {
     setClosed(true);
