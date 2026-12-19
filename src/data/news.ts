@@ -22,23 +22,40 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
-    // 추천인 티켓 이벤트 마감 안내 (2026-12-13 운영자 요청): 12/14 0시 마감 직후부터 표시, 12/19(토) 17시 유튜브 라이브 핀볼 추첨 예고. 결과 발표 전까지 맨 위 고정. 발표하면 이 항목을 결과 띠로 바꾸기
-    id: "2026-referral-event-closed",
-    emoji: "🎟️",
+    // 원이 건강 응원 (2026-12-19 운영자 요청): 공식 공지(더뮤즈엔터테인먼트 X, 12/19)로 감기·발열 증세로 오늘 팬사인회 불참 확인. 쾌유 응원 띠, 맨 위 고정, 3일 표시
+    id: "2026-woni-get-well",
+    emoji: "🩷",
     text: {
-      ko: "응모 마감! 12/19(토) 오후 5시 유튜브 라이브로 당첨자를 뽑아요",
-      ja: "応募締め切り！12/19（土）17時（韓国時間）にYouTubeライブで当選者を抽選します",
-      en: "Entries closed! Winners will be drawn live on YouTube, Sat Dec 19, 5 PM KST",
+      ko: "원이야, 아프지 마! 푹 쉬고 건강하게 다시 만나요",
+      ja: "ウォニ、無理しないで！ゆっくり休んで、元気な姿でまた会おうね",
+      en: "Woni, please don't be sick! Rest well and see you again soon, healthy",
     },
     note: {
-      ko: "리센느 PULSE 앨범 2명 · 티켓 수만큼 공이 들어가는 핀볼 추첨 · 참여해 주셔서 감사해요",
-      ja: "RESCENE『PULSE』アルバム2名・チケットの数だけボールが入るピンボール抽選・ご参加ありがとうございました",
-      en: "RESCENE 'PULSE' album for 2 · Pinball draw with one ball per ticket · Thank you for joining",
+      ko: "감기·발열 증세로 오늘 팬사인회 불참 (공식 공지 12/19) · 모두 따뜻한 응원 보내 주세요",
+      ja: "風邪・発熱の症状により本日のサイン会は欠席（公式告知 12/19）・みんなで温かい応援を送ろう",
+      en: "Missing today's fansign due to a cold and fever (official notice, Dec 19) · Let's send her warm wishes",
     },
-    href: "/event",
     pin: true,
-    from: "2026-12-14T00:00:00+09:00",
-    until: "2026-12-20T00:00:00+09:00",
+    until: "2026-12-22T00:00:00+09:00",
+  },
+  {
+    // 추천인 티켓 이벤트 당첨 발표 (2026-12-19 유튜브 라이브 핀볼 추첨). 당첨자는 3일(12/22) 안에 문의로 배송 정보를 보내야 하고, 없으면 다음 순번(data/event-winners.ts)
+    id: "2026-referral-event-winners",
+    emoji: "🎉",
+    text: {
+      ko: "축하드려요! 꼬맹메이님, 리센느영원히님 앨범 당첨!",
+      ja: "おめでとうございます！꼬맹메이さん、리센느영원히さんがアルバム当選！",
+      en: "Congratulations to 꼬맹메이 and 리센느영원히 on winning the album!",
+    },
+    note: {
+      ko: "리센느 PULSE 앨범 · 12/22(화)까지 문의로 배송 정보를 보내 주세요 · 없으면 다음 순번에게 넘어가요",
+      ja: "RESCENE『PULSE』アルバム・12/22（火）までにお問い合わせで配送情報をお送りください・ない場合は次の順番の方へ",
+      en: "RESCENE 'PULSE' album · Please send your shipping details via the contact page by Dec 22 · Otherwise it passes to the next in line",
+    },
+    href: "https://www.youtube.com/live/PKHiZLumkxo",
+    pin: true,
+    from: "2026-12-19T00:00:00+09:00",
+    until: "2026-12-27T00:00:00+09:00",
   },
   {
     // 콘서트 티켓 사기 주의 (2026-12-11 운영자 요청): SNS 에 BLOOMING 콘서트 양도·되팔이 글이 많이 돌고 사기 피해 제보가 있음. 콘서트 끝날 때까지 맨 위 고정
@@ -77,21 +94,21 @@ export const news: NewsItem[] = [
     until: "2026-12-22T00:00:00+09:00",
   },
   {
-    // 나와 닮은 리센느 멤버는? 테스트 (/member-test). 새 콘텐츠 홍보 띠, 맨 위 고정. 끝나는 날 없음 (내릴 때 운영자가 지움)
-    id: "2026-member-test",
+    // 앨범 이벤트 참여 감사 인사 (2026-12-19 운영자 요청: 홈의 '나와 닮은 멤버' 테스트 띠를 내리고 그 자리에). 1주 표시
+    id: "2026-referral-event-thanks",
     emoji: "💜",
     text: {
-      ko: "나와 닮은 리센느 멤버는? 지금 테스트해 보세요!",
-      ja: "私に似ているRESCENEのメンバーは？ 今すぐ診断！",
-      en: "Which RESCENE member are you? Take the quiz now!",
+      ko: "이벤트에 참여해 주신 모든 분들 감사드려요!",
+      ja: "イベントに参加してくださった皆さん、ありがとうございました！",
+      en: "Thank you to everyone who joined the event!",
     },
     note: {
-      ko: "질문 8개 · 결과를 친구와 공유해 보세요",
-      ja: "8つの質問・結果を友だちとシェアしよう",
-      en: "8 questions · Share your result with friends",
+      ko: "사이트가 더 알려지면 다시 한번 이벤트를 열게요 · 많은 홍보 부탁드려요!!",
+      ja: "サイトがもっと広まったら、またイベントを開きます・たくさんの拡散をお願いします！！",
+      en: "When the site grows, we'll hold another event · Please help spread the word!!",
     },
-    href: "/member-test",
     pin: true,
+    until: "2026-12-27T00:00:00+09:00",
   },
   {
     // 스타뉴스 단독 보도(2026-11-26 12:20, 운영자 제보 캡처로 확인): 미나미, 2026 MBC 방송연예대상 MC (전현무·장도연과 함께).
