@@ -9,6 +9,7 @@ import ScrollTopButton from "@/components/ScrollTopButton";
 import SitePresence from "@/components/SitePresence";
 import LevelUpCelebration from "@/components/LevelUpCelebration";
 import WelcomeSetup from "@/components/WelcomeSetup";
+import EventWinnerPopup from "@/components/EventWinnerPopup";
 import PushToggle from "@/components/PushToggle";
 import { LeftRail, RightRail } from "@/components/SideRails";
 import TopBar from "@/components/TopBar";
@@ -113,6 +114,7 @@ export default async function RootLayout({
           <SitePresence />
           <LevelUpCelebration />
           <WelcomeSetup />
+          <EventWinnerPopup />
           <ReferralCapture />
           <PushToggle variant="prompt" />
         </I18nProvider>
