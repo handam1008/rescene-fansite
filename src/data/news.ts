@@ -52,7 +52,7 @@ export const news: NewsItem[] = [
       ja: "RESCENE『PULSE』アルバム・12/22（火）までにお問い合わせで配送情報をお送りください・ない場合は次の順番の方へ",
       en: "RESCENE 'PULSE' album · Please send your shipping details via the contact page by Dec 22 · Otherwise it passes to the next in line",
     },
-    href: "/event",
+    href: "https://www.youtube.com/live/PKHiZLumkxo",
     pin: true,
     from: "2026-12-19T00:00:00+09:00",
     until: "2026-12-27T00:00:00+09:00",
