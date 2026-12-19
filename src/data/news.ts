@@ -22,6 +22,23 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    // 원이 건강 응원 (2026-12-19 운영자 요청): 공식 공지(더뮤즈엔터테인먼트 X, 12/19)로 감기·발열 증세로 오늘 팬사인회 불참 확인. 쾌유 응원 띠, 맨 위 고정, 3일 표시
+    id: "2026-woni-get-well",
+    emoji: "🩷",
+    text: {
+      ko: "원이야, 아프지 마! 푹 쉬고 건강하게 다시 만나요",
+      ja: "ウォニ、無理しないで！ゆっくり休んで、元気な姿でまた会おうね",
+      en: "Woni, please don't be sick! Rest well and see you again soon, healthy",
+    },
+    note: {
+      ko: "감기·발열 증세로 오늘 팬사인회 불참 (공식 공지 12/19) · 모두 따뜻한 응원 보내 주세요",
+      ja: "風邪・発熱の症状により本日のサイン会は欠席（公式告知 12/19）・みんなで温かい応援を送ろう",
+      en: "Missing today's fansign due to a cold and fever (official notice, Dec 19) · Let's send her warm wishes",
+    },
+    pin: true,
+    until: "2026-12-22T00:00:00+09:00",
+  },
+  {
     // 추천인 티켓 이벤트 마감 안내 (2026-12-13 운영자 요청): 12/14 0시 마감 직후부터 표시, 12/19(토) 17시 유튜브 라이브 핀볼 추첨 예고. 결과 발표 전까지 맨 위 고정. 발표하면 이 항목을 결과 띠로 바꾸기
     id: "2026-referral-event-closed",
     emoji: "🎟️",
