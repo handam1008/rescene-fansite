@@ -22,6 +22,24 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    // 한터 뮤직 어워즈 투표 안내 (2026-12-20 운영자 요청, 리센느 음원총공팀 X 공지 캡처): 인기상은 1위만 수상이라 표를 나누지 말고 후즈팬 '본상 투표 1차'(12/18 11시~12/31)에 집중. 마감까지 맨 위 고정
+    id: "2026-hma-vote-focus",
+    emoji: "🚨",
+    text: {
+      ko: "한터 뮤직 어워즈는 ‘본상 1차’ 투표에 모아 주세요! 인기상 투표는 잠시 멈춰요",
+      ja: "ハンターミュージックアワードは「本賞1次」投票に集中！人気賞への投票はいったんストップ",
+      en: "Hanteo Music Awards: please put all votes into the Main Award round 1! Hold off on the Popularity Award",
+    },
+    note: {
+      ko: "인기상은 1위만 받을 수 있어 표가 나뉘면 둘 다 놓칠 수 있어요 · 후즈팬 본상 투표 1차 ~12/31 · 주변 리마인에게도 알려 주세요 (리센느 음원총공팀 안내)",
+      ja: "人気賞は1位のみ受賞のため、票が分かれると両方逃すかもしれません・Whosfan 本賞投票1次 ~12/31・周りのREMINEにも伝えてね（RESCENE音源総攻チーム案内）",
+      en: "Only 1st place wins the Popularity Award, so splitting votes could cost us both · Whosfan Main Award vote round 1, until Dec 31 · Please tell other REMINEs too (RESCENE streaming team notice)",
+    },
+    href: "/votes",
+    pin: true,
+    until: "2027-01-01T00:00:00+09:00",
+  },
+  {
     // 원이 건강 응원 (2026-12-19 운영자 요청): 공식 공지(더뮤즈엔터테인먼트 X, 12/19)로 감기·발열 증세로 오늘 팬사인회 불참 확인. 쾌유 응원 띠, 맨 위 고정, 3일 표시
     id: "2026-woni-get-well",
     emoji: "🩷",
