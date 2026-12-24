@@ -49,11 +49,11 @@ export function pokedexCategoryOf(source: string): PokedexCategory {
 export const pokedexSets: Record<string, PokedexSet> = {
   "안원잘부 다이어리": {
     how: "2027 안원잘부 다이어리(멤버별 5종 · 5종 세트) 구성품 · 장면별 등급이 매겨진 미공개 포토카드 3장 동봉(같은 확률) · 인쇄 사인 포토카드 · 오픈 기념 100명 추첨 친필 사인 포토카드 1종",
-    note: "임시 구성이에요. 미공개 포토카드는 전체 몇 종인지, 등급이 B~S까지 있는지 아직 공개되지 않아 확인된 카드(A등급 '뷰 감상')만 넣었어요. 인쇄 사인 포토카드는 멤버별 1장씩으로 추정했고, 어느 멤버 카드인지 모르는 것은 '단체'로 두었어요. 공식 안내가 나오면 고칠게요.",
+    note: "임시 구성이에요. 미공개 포토카드는 팬들이 모은 실물 사진을 보고 S~D등급 20종을 더 넣었어요(공식 전체 목록은 아직 없어요). 카드 이름에 멤버가 나오지 않거나 여러 명이 나온 카드, 인쇄 사인 포토카드 중 어느 멤버인지 모르는 것은 '단체'로 두었어요. 틀린 곳이 있으면 제보해 주세요. 공식 안내가 나오면 고칠게요.",
     link: "https://helloiamwoni.com/",
     i18n: {
-      ja: { how: "2027 안원잘부 ダイアリー（メンバー別5種・5種セット）の同梱品・場面別に等級がついた未公開トレカ3枚封入（同確率）・印刷サイントレカ・オープン記念100名抽選の直筆サイントレカ1種", note: "仮の構成です。未公開トレカの全種類数や、等級がB〜Sまであるかはまだ公開されていないため、確認できたカード（A等級『뷰 감상』）のみ入れました。印刷サイントレカはメンバー1枚ずつと推定、誰のカードか不明なものは「グループ」にしています。公式案内が出たら直します。" },
-      en: { how: "Included with the 2027 안원잘부 diary (5 member editions / 5-set) · 3 unreleased photocards with scene-based grades (equal odds) · printed-signature photocard · 1 handwritten-signature card for a 100-person opening draw", note: "Provisional lineup. The total number of unreleased cards and whether grades run B–S haven't been announced, so only the confirmed card (grade A 'View appreciation') is listed. Printed-signature cards are assumed one per member; cards whose member is unknown are filed under 'Group'. We'll fix it once the official notice is out." },
+      ja: { how: "2027 안원잘부 ダイアリー（メンバー別5種・5種セット）の同梱品・場面別に等級がついた未公開トレカ3枚封入（同確率）・印刷サイントレカ・オープン記念100名抽選の直筆サイントレカ1種", note: "仮の構成です。未公開トレカは、ファンが集めた実物の写真をもとにS〜D等級の20種を追加しました（公式の全リストはまだありません）。カード名にメンバーが出てこないもの・複数人のもの、誰のものか分からない印刷サイントレカは「グループ」にしています。間違いがあれば教えてください。公式案内が出たら直します。" },
+      en: { how: "Included with the 2027 안원잘부 diary (5 member editions / 5-set) · 3 unreleased photocards with scene-based grades (equal odds) · printed-signature photocard · 1 handwritten-signature card for a 100-person opening draw", note: "Provisional lineup. Based on photos of real cards collected by fans, 20 more unreleased cards (grades S–D) were added; there is no official full list yet. Cards whose name doesn't say the member, cards with several members, and printed-signature cards of unknown members are filed under 'Group'. Let us know if anything is wrong. We'll fix it once the official notice is out." },
     },
   },
   "안원잘부 의류·잡화": {
