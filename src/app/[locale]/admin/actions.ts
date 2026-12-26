@@ -419,6 +419,16 @@ export async function replyInquiry(formData: FormData) {
   const { error } = await supabase.from("inquiries").update(update).eq("id", id);
   if (error) throw new Error("답변을 저장하지 못했어요.");
   if (dropped.length) await removeFiles(supabase, PROOF_BUCKET, dropped);
+  // 이미 답변한 문의를 고칠 때는 DB 트리거가 알림을 다시 보내지 않으므로, 원하면 운영자 메시지로 알림
+  if (formData.get("notifyAgain") === "1") {
+    const { data: q } = await supabase.from("inquiries").select("user_id").eq("id", id).maybeSingle();
+    if (q?.user_id) {
+      await supabase.rpc("admin_send_message", {
+        p_user: q.user_id,
+        p_message: "📮 운영자가 문의 답변을 새로 남겼어요. 문의 화면에서 확인해 주세요.\nrescene-fans.site/contact",
+      });
+    }
+  }
   revalidateInquiries();
 }
 

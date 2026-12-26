@@ -30,6 +30,8 @@ export default function AdminInquiryReply({
   const [previews, setPreviews] = useState<string[]>([]);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string>();
+  // 이미 답변한 문의를 고칠 때 회원에게 다시 알릴지
+  const [notifyAgain, setNotifyAgain] = useState(false);
   const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -71,6 +73,7 @@ export default function AdminInquiryReply({
     form.set("id", String(id));
     form.set("reply", body);
     form.set("images", JSON.stringify([...kept.map((k) => k.path), ...uploaded]));
+    if (reply && notifyAgain) form.set("notifyAgain", "1");
     try {
       await replyInquiry(form);
     } catch (err) {
@@ -120,6 +123,12 @@ export default function AdminInquiryReply({
       )}
       {error && <p className="text-xs font-semibold text-blush-500">{error}</p>}
       <div className="flex flex-wrap items-center justify-end gap-2">
+        {reply && (
+          <label className="mr-auto flex items-center gap-1.5 text-xs">
+            <input type="checkbox" checked={notifyAgain} onChange={(e) => setNotifyAgain(e.target.checked)} />
+            회원에게 다시 알림
+          </label>
+        )}
         {room > 0 && (
           <label className="cursor-pointer border border-lilac-300 bg-surface px-3 py-1.5 text-xs font-semibold">
             📷 사진 첨부 ({kept.length + files.length}/{INQUIRY_REPLY_IMAGE_LIMIT})
