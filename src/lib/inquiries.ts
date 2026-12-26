@@ -15,7 +15,17 @@ export type Inquiry = {
   reply: string | null;
   replied_at: string | null;
   closed_at: string | null;
+  /** 운영자가 답변에 붙인 사진 (0076, 비공개 저장소 pc-proofs 의 inquiry/<문의 id>-<랜덤>.jpg) */
+  reply_images?: string[];
 };
+
+/** 답변 사진 최대 장수 (DB inquiries_reply_images_check 와 같게) */
+export const INQUIRY_REPLY_IMAGE_LIMIT = 4;
+
+/** 이 문의의 답변 사진 경로인지 */
+export function isInquiryImagePath(inquiryId: number, path: unknown): path is string {
+  return typeof path === "string" && new RegExp(`^inquiry/${inquiryId}-[A-Za-z0-9-]+\\.(jpg|png|webp)$`).test(path);
+}
 
 export type InquiryStatus = "open" | "answered" | "closed";
 

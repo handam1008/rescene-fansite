@@ -1,4 +1,5 @@
 import AdminQueueItem from "@/components/AdminQueueItem";
+import AdminInquiryReply from "@/components/AdminInquiryReply";
 import AdminProofCheck from "@/components/AdminProofCheck";
 import AdminEmbedSync from "@/components/AdminEmbedSync";
 import { setRequestLocale, type LocaleParams } from "@/i18n/server";
@@ -59,7 +60,6 @@ import {
   endLiveLink,
   hidePost,
   rejectProof,
-  replyInquiry,
   restorePost,
   setAdmin,
   unbanMember,
@@ -1331,6 +1331,8 @@ async function InquiriesSection() {
   ]);
   const openRows = (open ?? []) as unknown as AdminInquiry[];
   const doneRows = (done ?? []) as unknown as AdminInquiry[];
+  // 답변 사진(비공개)을 잠깐 볼 수 있는 주소
+  const imageUrls = await proofImageUrls([...openRows, ...doneRows].flatMap((q) => q.reply_images ?? []));
 
   return (
     <div className="space-y-8">
@@ -1346,7 +1348,7 @@ async function InquiriesSection() {
         ) : (
           <ul className="space-y-3">
             {openRows.map((q) => (
-              <InquiryItem key={q.id} q={q} />
+              <InquiryItem key={q.id} q={q} imageUrls={imageUrls} />
             ))}
           </ul>
         )}
@@ -1359,7 +1361,7 @@ async function InquiriesSection() {
         ) : (
           <ul className="space-y-3">
             {doneRows.map((q) => (
-              <InquiryItem key={q.id} q={q} />
+              <InquiryItem key={q.id} q={q} imageUrls={imageUrls} />
             ))}
           </ul>
         )}
@@ -1368,7 +1370,7 @@ async function InquiriesSection() {
   );
 }
 
-function InquiryItem({ q }: { q: AdminInquiry }) {
+function InquiryItem({ q, imageUrls }: { q: AdminInquiry; imageUrls: Map<string, string> }) {
   const status = inquiryStatus(q);
   return (
     <li className={`card p-4 text-sm ${status === "open" ? "border-lilac-500" : ""}`}>
@@ -1383,23 +1385,12 @@ function InquiryItem({ q }: { q: AdminInquiry }) {
       </div>
       <p className="mt-2 break-words whitespace-pre-wrap">{q.content}</p>
 
-      <form action={replyInquiry} className="mt-3 space-y-2">
-        <input type="hidden" name="id" value={q.id} />
-        <textarea
-          name="reply"
-          required
-          maxLength={2000}
-          rows={3}
-          defaultValue={q.reply ?? ""}
-          placeholder="답변을 적어주세요. 회원에게 그대로 보여요."
-          className={`${inputClass} leading-relaxed`}
-        />
-        <div className="flex flex-wrap justify-end gap-2">
-          <button type="submit" className="border border-lilac-500 bg-lilac-500 px-3 py-1.5 font-bold text-white">
-            {q.reply ? "답변 고치기" : "답변 보내기"}
-          </button>
-        </div>
-      </form>
+      <AdminInquiryReply
+        key={`${q.id}-${q.replied_at ?? ""}`}
+        id={q.id}
+        reply={q.reply}
+        existing={(q.reply_images ?? []).map((path) => ({ path, url: imageUrls.get(path) }))}
+      />
       <div className="mt-2 flex flex-wrap justify-end gap-2 text-xs">
         {status !== "answered" && (
           <form action={closeInquiry}>

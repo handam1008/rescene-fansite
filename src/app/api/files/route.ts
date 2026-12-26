@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { BUCKET_RULES, filesOnR2, isFileBucket, isSafePath, type FileBucket } from "@/lib/files-config";
 import { r2Remove, r2SignedUrl, r2UploadUrl } from "@/lib/r2";
+import { PROOF_BUCKET } from "@/lib/supabase/env";
 import { getCurrentUser } from "@/lib/supabase/server";
 
 /*
@@ -28,8 +29,10 @@ export async function POST(req: Request) {
   if (!user) return fail("login", 401);
   // Supabase 규칙과 같음: 관리자 버킷은 관리자만, 나머지는 첫 폴더가 내 id 인 경로만 (관리자는 삭제·보기 모두 가능)
   const mine = (p: string) => p.startsWith(`${user.id}/`);
+  // 관리자는 비공개 저장소의 inquiry/ 폴더(문의 답변 사진, 0076)에도 올릴 수 있음
+  const adminFolder = (p: string) => bucket === PROOF_BUCKET && p.startsWith("inquiry/");
   const allowed = (p: string, write: boolean) =>
-    isSafePath(p) && (rule.who === "admin" ? user.isAdmin : mine(p) || (!write && user.isAdmin));
+    isSafePath(p) && (rule.who === "admin" ? user.isAdmin : mine(p) || (user.isAdmin && (!write || adminFolder(p))));
 
   try {
     if (body.action === "sign") {

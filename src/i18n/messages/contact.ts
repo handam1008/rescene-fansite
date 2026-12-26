@@ -24,6 +24,7 @@ const ko = {
     statusAnswered: "답변 완료",
     statusClosed: "처리 완료",
     reply: "운영자 답변",
+    replyImage: "운영자 답변 사진",
   },
 };
 
@@ -53,6 +54,7 @@ const ja: ContactMessages = {
     statusAnswered: "返信済み",
     statusClosed: "対応済み",
     reply: "管理者からの返信",
+    replyImage: "管理者の返信の写真",
   },
 };
 
@@ -80,6 +82,7 @@ const en: ContactMessages = {
     statusAnswered: "Answered",
     statusClosed: "Resolved",
     reply: "Admin's reply",
+    replyImage: "Photo attached to the admin's reply",
   },
 };
 

@@ -5,7 +5,8 @@ import { EmptyState, PageHeader, SupabaseNotice } from "@/components/ui";
 import { getI18n, setRequestLocale, type LocaleParams } from "@/i18n/server";
 import { formatFullDateTime } from "@/lib/format";
 import { inquiryStatus, type Inquiry, type InquiryStatus } from "@/lib/inquiries";
-import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { signedFileUrls } from "@/lib/files-server";
+import { isSupabaseConfigured, PROOF_BUCKET } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
@@ -62,6 +63,8 @@ export default async function ContactPage({ params }: LocaleParams) {
     .order("created_at", { ascending: false })
     .limit(30);
   const mine = (data ?? []) as Inquiry[];
+  // 운영자가 답변에 붙인 사진 (비공개, 0076). 내 문의만 읽었으므로 내 문의 사진 주소만 만듦
+  const imageUrls = await signedFileUrls(supabase, PROOF_BUCKET, mine.flatMap((q) => q.reply_images ?? []), 3600);
   const statusLabel: Record<InquiryStatus, string> = {
     open: m.contact.statusOpen,
     answered: m.contact.statusAnswered,
@@ -98,6 +101,20 @@ export default async function ContactPage({ params }: LocaleParams) {
                         {q.replied_at && <span className="ml-2 font-normal text-ink-soft tabular-nums">{formatFullDateTime(q.replied_at)}</span>}
                       </p>
                       <p className="mt-1 break-words whitespace-pre-wrap">{q.reply}</p>
+                      {(q.reply_images ?? []).some((p) => imageUrls.has(p)) && (
+                        <ul className="mt-2 flex flex-wrap gap-2">
+                          {(q.reply_images ?? []).map((p) =>
+                            imageUrls.get(p) ? (
+                              <li key={p}>
+                                <a href={imageUrls.get(p)} target="_blank" rel="noopener noreferrer">
+                                  {/* eslint-disable-next-line @next/next/no-img-element -- 비공개 답변 사진(임시 주소) */}
+                                  <img src={imageUrls.get(p)} alt={m.contact.replyImage} className="h-28 w-28 border border-lilac-200 object-cover" />
+                                </a>
+                              </li>
+                            ) : null,
+                          )}
+                        </ul>
+                      )}
                     </div>
                   )}
                 </li>

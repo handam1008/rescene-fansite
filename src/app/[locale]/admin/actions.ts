@@ -9,6 +9,7 @@ import { createClient, getCurrentUser } from "@/lib/supabase/server";
 import { missingCatalogCards } from "@/data/catalog-maintenance";
 import { pokedexMembers } from "@/data/members";
 import { copyFile, removeFiles } from "@/lib/files-server";
+import { INQUIRY_REPLY_IMAGE_LIMIT, isInquiryImagePath } from "@/lib/inquiries";
 
 // 관리자 기능. 화면에서도 확인하지만, 실제로 막는 건 DB 보안 규칙(public.is_admin())입니다.
 
@@ -394,12 +395,30 @@ export async function replyInquiry(formData: FormData) {
   await requireAdmin();
   const reply = String(formData.get("reply") ?? "").trim();
   if (!reply || reply.length > 2000) throw new Error("답변은 1~2000자로 적어주세요.");
+  const id = Number(formData.get("id"));
   const supabase = await createClient();
-  const { error } = await supabase
-    .from("inquiries")
-    .update({ reply, replied_at: new Date().toISOString(), closed_at: null })
-    .eq("id", Number(formData.get("id")));
+  const update: { reply: string; replied_at: string; closed_at: null; reply_images?: string[] } = {
+    reply,
+    replied_at: new Date().toISOString(),
+    closed_at: null,
+  };
+  // 답변 사진 (0076): 이 문의 폴더의 경로만, 최대 4장. 빠진 예전 사진은 저장 뒤 파일도 지움
+  let dropped: string[] = [];
+  const rawImages = formData.get("images");
+  if (rawImages !== null) {
+    let list: unknown = [];
+    try {
+      list = JSON.parse(String(rawImages));
+    } catch {}
+    const images = (Array.isArray(list) ? list : []).filter((p) => isInquiryImagePath(id, p));
+    if (images.length > INQUIRY_REPLY_IMAGE_LIMIT) throw new Error(`사진은 ${INQUIRY_REPLY_IMAGE_LIMIT}장까지 붙일 수 있어요.`);
+    const { data: before } = await supabase.from("inquiries").select("reply_images").eq("id", id).maybeSingle();
+    dropped = ((before?.reply_images as string[] | undefined) ?? []).filter((p) => !images.includes(p));
+    update.reply_images = images;
+  }
+  const { error } = await supabase.from("inquiries").update(update).eq("id", id);
   if (error) throw new Error("답변을 저장하지 못했어요.");
+  if (dropped.length) await removeFiles(supabase, PROOF_BUCKET, dropped);
   revalidateInquiries();
 }
 
@@ -417,7 +436,10 @@ export async function closeInquiry(formData: FormData) {
 export async function deleteInquiry(formData: FormData) {
   await requireAdmin();
   const supabase = await createClient();
-  await supabase.from("inquiries").delete().eq("id", Number(formData.get("id")));
+  const { data } = await supabase.from("inquiries").delete().eq("id", Number(formData.get("id"))).select("reply_images").maybeSingle();
+  // 답변 사진도 함께 지움 (0076)
+  const images = (data?.reply_images as string[] | undefined) ?? [];
+  if (images.length) await removeFiles(supabase, PROOF_BUCKET, images);
   revalidateInquiries();
 }
 

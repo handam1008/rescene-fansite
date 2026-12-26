@@ -80,6 +80,11 @@ export async function deleteAccount(_prev: FormState, formData: FormData): Promi
     await removeFiles(supabase, bucket, paths, user.id);
   }
 
+  // 내 문의에 운영자가 붙인 답변 사진 (0076). 문의 기록은 계정과 함께 지워지므로 먼저 파일을 지움
+  const { data: myInquiries } = await supabase.from("inquiries").select("reply_images").eq("user_id", user.id);
+  const inquiryImages = (myInquiries ?? []).flatMap((q) => (q.reply_images as string[] | null) ?? []);
+  if (inquiryImages.length) await removeFiles(supabase, PROOF_BUCKET, inquiryImages).catch(() => {});
+
   const { error } = await supabase.rpc("delete_my_account");
   if (error) return { error: m.account.errDelete };
 
